@@ -31,7 +31,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/theme/quarto-ec09f9c39cb2191832864c9aef7436ef.css">
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/theme/quarto-9830a2e2a25575a0c882e2ebf3f73901.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
@@ -183,11 +183,11 @@
 <section id="台のトースター" class="slide level2" data-chapter="I-1">
 <h2>3台のトースター</h2>
 <p><span class="crumb">① 問い</span></p>
-<div id="482efb53" class="cell" data-execution_count="6">
+<div id="53c21597" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=5d11173b" width="868" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=bd1ef852" width="868" height="318"></p>
 </figure>
 </div>
 </div>
@@ -206,11 +206,11 @@
 <h2>多項式の次数でも</h2>
 <p><span class="crumb">① 問い</span></p>
 <p>0次から8次の多項式を、同じ40行に当てはめる。</p>
-<div id="236587a7" class="cell" data-execution_count="7">
+<div id="5ab29d94" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=5d11173b" width="774" height="402"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=bd1ef852" width="774" height="402"></p>
 </figure>
 </div>
 </div>
@@ -220,11 +220,11 @@
 <h2>回帰の変数でも</h2>
 <p><span class="crumb">① 問い</span></p>
 <p>8個の説明変数から、1個ずつ足していく。</p>
-<div id="f0926ff4" class="cell" data-execution_count="8">
+<div id="0de73812" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=5d11173b" width="773" height="402"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=bd1ef852" width="773" height="402"></p>
 </figure>
 </div>
 </div>
@@ -254,11 +254,11 @@
 <li>手元の行への当てはまりは、同じ行で測るので甘くなる</li>
 <li>試験の問題を見てから勉強し、同じ問題で点数を測るのと同じ構造</li>
 </ul>
-<div id="9843ab10" class="cell" data-execution_count="12">
+<div id="69ed8757" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=5d11173b" width="726" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=bd1ef852" width="726" height="318"></p>
 </figure>
 </div>
 </div>
@@ -299,8 +299,9 @@
 <h2>統計モデルの例：正規分布とt分布</h2>
 <p><span class="crumb">② 何で測るか</span></p>
 <ul>
-<li>正規分布 <span class="math inline">N(\mu,\sigma^2)</span>：平均と分散の2つのパラメータ</li>
-<li>t分布：位置、尺度、自由度 <span class="math inline">\nu</span>。自由度が大きいと正規分布に近づく</li>
+<li>正規分布 <span class="math inline">N(\mu,\sigma^2)</span>：平均 <span class="math inline">\mu</span>、分散 <span class="math inline">\sigma^2</span></li>
+<li>t分布 <span class="math inline">T(\mu,\sigma^2,\nu)</span>：位置 <span class="math inline">\mu</span>、尺度 <span class="math inline">\sigma</span>、自由度 <span class="math inline">\nu</span></li>
+<li><span class="math inline">\nu</span> が大きいと、t分布は正規分布に近づく</li>
 <li>裾が重いデータには、t分布の型が向く</li>
 </ul>
 </section>
@@ -370,90 +371,94 @@
 <p><span class="blockmap">① 問い　② 何で測るか　<span class="now">③ AIC</span>　④ BIC　⑤ 比べる　⑥ 当てはめる</span></p>
 <p><span class="blockq">新しい行での当てはまりを、手元の行だけでどう見積もるか</span></p>
 </section>
-<section id="真の分布と統計モデル" class="slide level2 smaller" data-chapter="I-5">
+<section id="aicの使い方式" class="slide level2" data-chapter="I-1">
+<h2>AICの使い方：式</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>候補ごとに <span class="math inline">\mathrm{AIC}=-2\hat\ell+2d</span> を計算する</li>
+<li><span class="math inline">-2\hat\ell</span>：当てはまりの悪さ。大きいモデルほど下がる</li>
+<li><span class="math inline">2d</span>：罰則。大きいモデルほど上がる</li>
+</ul>
+<div id="1ee99a8c" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=bd1ef852" width="783" height="243"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="aicの使い方最小を選ぶ" class="slide level2" data-chapter="I-1">
+<h2>AICの使い方：最小を選ぶ</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>AICが最小のモデルを選ぶ</li>
+<li>冒頭の多項式では、2次で最小。真の次数と一致する</li>
+</ul>
+<div id="4ef25adf" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=bd1ef852" width="783" height="243"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="でもなぜ-2d-なのか" class="slide level2" data-chapter="I-1">
+<h2>でも、なぜ 2d なのか</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>罰則を足す理由は、② で見た：手元の行は甘い</li>
+<li>では、なぜ罰則は <span class="math inline">d</span> でも <span class="math inline">3d</span> でもなく、<span class="math inline">2d</span> なのか</li>
+<li><span class="math inline">-2\hat\ell+2d</span> は、何を見積もっているのか</li>
+</ul>
+<p>この塊で、AICを導いて答える。</p>
+</section>
+<section id="真の分布と統計モデル" class="slide level2" data-chapter="I-5">
 <h2>真の分布と統計モデル</h2>
 <p><span class="crumb">③ AIC</span></p>
-<p>真の分布 <span class="math inline">g</span> は未知。統計モデルは分布の曲面で、<span class="math inline">\theta</span> で曲面上の1点が決まる。</p>
-<div id="d2022f69" class="cell" data-execution_count="14">
+<p>真の分布 <span class="math inline">g</span> は未知。統計モデルは分布の曲面で、<span class="math inline">\theta</span> を決めると曲面上の1点が決まる。</p>
+<div id="38bf7340" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=5d11173b" width="551" height="414"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=bd1ef852" width="482" height="349"></p>
 </figure>
 </div>
 </div>
 </div>
-</section>
-<section id="真の分布とのずれkl情報量" class="slide level2 smaller" data-chapter="I-5">
-<h2>真の分布とのずれ：KL情報量</h2>
-<p><span class="crumb">③ AIC</span></p>
-<p>真の分布 <span class="math inline">g</span>、モデル（分布）<span class="math inline">f(\cdot\mid\boldsymbol\theta)</span>。</p>
-<p><span class="math display">
-D_{\mathrm{KL}}(g\,\|\,f)=\mathbb{E}_{z\sim g}\!\left[\log\frac{g(z)}{f(z)}\right]
-</span></p>
-<p>「本当は <span class="math inline">g</span> から来るデータを <span class="math inline">f</span> で説明すると、平均でどれだけ損をするか」</p>
-<div id="53ffcb8f" class="cell" data-execution_count="15">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=5d11173b" width="872" height="295"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="kl情報量の直感予測の損失の差" class="slide level2" data-chapter="I-5">
-<h2>KL情報量の直感：予測の損失の差</h2>
-<p><span class="crumb">③ AIC</span></p>
-<ul>
-<li>損失：分布 <span class="math inline">f</span> で値 <span class="math inline">x</span> を予測したときの損失は <span class="math inline">-\log f(x)</span>（確率が小さいほど大きい）</li>
-<li><span class="math inline">D_{\mathrm{KL}}(g\,\|\,f)=\mathbb{E}_g[\log g]-\mathbb{E}_g[\log f]</span></li>
-<li><span class="math inline">-\mathbb{E}_g[\log f]</span> は、<span class="math inline">f</span> の平均の損失である</li>
-<li><span class="math inline">f=g</span> なら差は0。ずれるほど、差は大きくなる</li>
-</ul>
-</section>
-<section id="kl情報量の性質" class="slide level2 smaller" data-chapter="I-5">
-<h2>KL情報量の性質</h2>
-<p><span class="crumb">③ AIC</span></p>
-<ol type="1">
-<li>0以上で、<span class="math inline">g=f</span> のときだけ0</li>
-<li>向きがある。逆向きの値は違う（数学的な距離ではない）</li>
-<li>データの対数尤度比の平均は、KL情報量に近づく</li>
-</ol>
-</section>
-<section id="対数尤度の期待値はklの裏返し" class="slide level2 smaller" data-chapter="I-5">
-<h2>対数尤度の期待値は、KLの裏返し</h2>
-<p><span class="crumb">③ AIC</span></p>
-<p><span class="math display">
-D_{\mathrm{KL}}(g\,\|\,f_{\boldsymbol\theta})=\mathbb{E}_g[\log g]-\eta(\boldsymbol\theta),\qquad \eta(\boldsymbol\theta)=\mathbb{E}_{z\sim g}[\log f(z\mid\boldsymbol\theta)]
-</span></p>
-<ul>
-<li>左の項は、モデルによらない</li>
-<li>よって、KL情報量を最小にする分布（<span class="math inline">\boldsymbol\theta</span>）を選ぶことは、平均対数尤度 <span class="math inline">\eta</span> を最大にする分布を選ぶことと同じ</li>
-<li>真の分布 <span class="math inline">g</span> を知らなくても、モデル同士は <span class="math inline">\eta</span> で比べられる</li>
-</ul>
 </section>
 <section id="aicは何を測るか" class="slide level2" data-chapter="I-5">
 <h2>AICは何を測るか</h2>
 <p><span class="crumb">③ AIC</span></p>
-<p>新しい <span class="math inline">n</span> 個のデータに対する平均対数尤度を、手元のデータで見積もりたい。</p>
+<p>新しい <span class="math inline">n</span> 行での対数尤度を、手元で見積もりたい。</p>
 <p><span class="math display">
-T=n\,\eta(\hat{\boldsymbol\theta})=\mathbb{E}_{\text{新}}\!\left[\sum_{i=1}^{n}\log f(\boldsymbol z_i\mid\hat{\boldsymbol\theta})\right]
+n\,\eta(\hat{\boldsymbol\theta})=\mathbb{E}\!\left[\sum_{i=1}^{n}\log f(\boldsymbol x_i^{\mathrm{new}}\mid\hat{\boldsymbol\theta})\right]
 </span></p>
 <ul>
-<li><span class="math inline">\hat\ell</span> は、<span class="math inline">T</span> を手元で見積もった量になっているか</li>
-<li>ずれ <span class="math inline">\hat\ell-T</span> の期待値を調べる</li>
+<li><span class="math inline">\eta</span> は、新しい1行あたりの対数尤度の期待値</li>
+<li><span class="math inline">\hat{\boldsymbol\theta}</span> は手元で固定し、<span class="math inline">\boldsymbol x_i^{\mathrm{new}}</span> で期待値をとる</li>
+<li>ずれ <span class="math inline">\hat\ell-n\eta(\hat{\boldsymbol\theta})</span> の期待値を調べる</li>
 </ul>
 </section>
-<section id="aicの前提真の分布は候補の中にあるか" class="slide level2" data-chapter="I-5">
-<h2>AICの前提：真の分布は候補の中にあるか</h2>
+<section id="なぜ対数尤度で測るか" class="slide level2" data-chapter="I-5">
+<h2>なぜ対数尤度で測るか</h2>
 <p><span class="crumb">③ AIC</span></p>
 <ul>
-<li>前提1：真の分布 <span class="math inline">g</span> は統計モデルに含まれる（<span class="math inline">g=f(\cdot\mid\boldsymbol\theta_0)</span>）</li>
-<li>前提1のもとで、<span class="math inline">A</span> と <span class="math inline">C</span> の期待値は、ともに <span class="math inline">\frac d2</span></li>
-<li>前提1が崩れると、この <span class="math inline">\frac d2</span> は <span class="math inline">d</span> とは別の量になる</li>
-<li>例：ガンマ分布のデータを正規分布で当てはめる。<span class="math inline">d=2</span> に対して、<span class="math inline">3.5</span></li>
+<li>新しい行での対数尤度の期待値 <span class="math inline">\eta</span> は、真の分布そのものを使うと最大になる</li>
+<li>だから、<span class="math inline">\eta</span> が大きいモデルほど、真の分布に近い</li>
 </ul>
+<div id="c6e95d08" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=bd1ef852" width="761" height="294"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="テイラー展開統計学の道具" class="slide level2" data-chapter="I-4">
 <h2>テイラー展開：統計学の道具</h2>
@@ -484,11 +489,11 @@ f(x)\approx f(a)+f'(a)(x-a)
 <li><span class="math inline">f(0)=0</span>、<span class="math inline">f'(0)=1</span> なので、1次の近似は <span class="math inline">f(x)\approx x</span></li>
 <li><span class="math inline">x=0.5</span>：正しい値は <span class="math inline">0.4055</span>、近似は <span class="math inline">0.5</span>（誤差 <span class="math inline">0.0945</span>）</li>
 </ul>
-<div id="89bab9e7" class="cell" data-execution_count="16">
+<div id="10dbe7a8" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=5d11173b" width="738" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=bd1ef852" width="738" height="318"></p>
 </figure>
 </div>
 </div>
@@ -516,11 +521,11 @@ f(x)\approx f(a)+f'(a)(x-a)+\frac12 f''(a)(x-a)^2
 <li><span class="math inline">x=0.5</span>：1次の誤差 <span class="math inline">0.0945</span>、2次の誤差 <span class="math inline">0.0305</span></li>
 <li><span class="math inline">x=0.2</span>：1次の誤差 <span class="math inline">0.0177</span>、2次の誤差 <span class="math inline">0.0023</span></li>
 </ul>
-<div id="8f14d82d" class="cell" data-execution_count="17">
+<div id="73fb1fa1" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=5d11173b" width="749" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=bd1ef852" width="749" height="318"></p>
 </figure>
 </div>
 </div>
@@ -533,11 +538,11 @@ f(x)\approx f(a)+f'(a)(x-a)+\frac12 f''(a)(x-a)^2
 <p><span class="math display">
 \ell(\theta)\approx\ell(\hat\theta)+\tfrac12\,\ell''(\hat\theta)(\theta-\hat\theta)^2
 </span></p>
-<div id="beec7149" class="cell" data-execution_count="18">
+<div id="8a6f41c7" class="cell" data-execution_count="21">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=5d11173b" width="774" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=bd1ef852" width="774" height="342"></p>
 </figure>
 </div>
 </div>
@@ -550,11 +555,11 @@ f(x)\approx f(a)+f'(a)(x-a)+\frac12 f''(a)(x-a)^2
 <li><span class="math inline">\ell</span> は <span class="math inline">n</span> 行の和なので、2階微分 <span class="math inline">\ell''(\hat\theta)</span> もおよそ <span class="math inline">n</span> 倍になる</li>
 <li>行が増えると、山は鋭くなる</li>
 </ul>
-<div id="783a6a55" class="cell" data-execution_count="19">
+<div id="cd249694" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=5d11173b" width="774" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=bd1ef852" width="774" height="342"></p>
 </figure>
 </div>
 </div>
@@ -571,6 +576,17 @@ f(x)\approx f(a)+f'(a)(x-a)+\frac12 f''(a)(x-a)^2
 <li>両辺を <span class="math inline">-2</span> 倍して、<span class="math inline">\mathrm{AIC}=-2\hat\ell+2d</span></li>
 </ol>
 </section>
+<section id="導出の前提4つ" class="slide level2" data-chapter="I-5">
+<h2>導出の前提：4つ</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li><span class="prem">前提1</span>：真の分布はモデルに含まれる。<span class="math inline">g=f(\cdot\mid\boldsymbol\theta_0)</span></li>
+<li><span class="prem">前提2</span>：<span class="math inline">\boldsymbol\theta_0</span> は範囲の端でなく内側にあり、曲がり <span class="math inline">\boldsymbol I</span> は正定値</li>
+<li><span class="prem">前提3</span>：<span class="math inline">\hat{\boldsymbol\theta}</span> は <span class="math inline">\boldsymbol\theta_0</span> に近づき、ずれは正規分布に近づく</li>
+<li><span class="prem">前提4</span>：<span class="math inline">n</span> が大きく、大数の法則が使える</li>
+</ul>
+<p>導出の各段で、どの前提を使うかを示す。</p>
+</section>
 <section id="導出①三つに分ける" class="slide level2 smaller" data-chapter="I-5">
 <h2>導出①：三つに分ける</h2>
 <p><span class="crumb">③ AIC</span></p>
@@ -580,7 +596,72 @@ f(x)\approx f(a)+f'(a)(x-a)+\frac12 f''(a)(x-a)^2
 <ul>
 <li><span class="math inline">A</span>：手元の側。<span class="math inline">\hat{\boldsymbol\theta}</span> が手元の行に寄る分</li>
 <li><span class="math inline">C</span>：新しい側。新しい行では <span class="math inline">\hat{\boldsymbol\theta}</span> が <span class="math inline">\boldsymbol\theta_0</span> からずれて損する分</li>
+<li><span class="prem">前提なし</span>：足して引いただけなので、いつでも成り立つ</li>
 </ul>
+</section>
+<section id="kl情報量予測の損失の差" class="slide level2" data-chapter="I-5">
+<h2>KL情報量：予測の損失の差</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>値 <span class="math inline">x</span> を <span class="math inline">f</span> で予測した損失を <span class="math inline">-\log f(x)</span> とする</li>
+<li>起きたことに付けた確率が小さいほど、損失は大きい</li>
+<li><span class="math inline">g</span> の代わりに <span class="math inline">f</span> を使うと、平均の損失が増える</li>
+</ul>
+<p><span class="math display">
+D_{\mathrm{KL}}(g\,\|\,f)=\mathbb{E}_g[-\log f]-\mathbb{E}_g[-\log g]
+</span></p>
+<ul>
+<li>この増加分を、KL情報量と呼ぶ</li>
+</ul>
+</section>
+<section id="例硬貨で測る" class="slide level2" data-chapter="I-5">
+<h2>例：硬貨で測る</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>真の硬貨は表が0.5。モデルは表を0.7とする</li>
+</ul>
+<p><span class="math display">
+D_{\mathrm{KL}}=0.5\log\frac{0.5}{0.7}+0.5\log\frac{0.5}{0.3}\approx0.087
+</span></p>
+<ul>
+<li>1回投げるごとに、対数尤度を平均0.087失う</li>
+<li>100回なら8.7。真の分布の尤度は、モデルの約 <span class="math inline">e^{8.7}\approx6000</span> 倍になる</li>
+<li>KL情報量は「1回あたり、尤度が何倍に開くか」の対数</li>
+</ul>
+</section>
+<section id="klの形真の点で0近くは放物線" class="slide level2" data-chapter="I-5">
+<h2>KLの形：真の点で0、近くは放物線</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>0以上で、真の値でだけ0</li>
+<li>近くでは放物線 <span class="math inline">\tfrac12 I(\theta-\theta_0)^2</span>（<span class="math inline">I</span> はフィッシャー情報量）</li>
+</ul>
+<div id="8febd96a" class="cell" data-execution_count="23">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=bd1ef852" width="775" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="新しい側真の分布からのずれ" class="slide level2" data-chapter="I-5">
+<h2>新しい側：真の分布からのずれ</h2>
+<p><span class="crumb">③ AIC</span></p>
+<p>前提1のもとで <span class="math inline">\eta(\boldsymbol\theta_0)=\mathbb{E}_g[\log g]</span> なので</p>
+<p><span class="math display">
+C=n\,D_{\mathrm{KL}}\bigl(g\,\|\,f(\cdot\mid\hat{\boldsymbol\theta})\bigr)
+</span></p>
+<div id="b606d1f9" class="cell" data-execution_count="24">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=bd1ef852" width="583" height="294"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="導出②真ん中は平均0" class="slide level2" data-chapter="I-5">
 <h2>導出②：真ん中は平均0</h2>
@@ -591,6 +672,7 @@ B=\sum_{i=1}^{n}\bigl\{\log f(\boldsymbol x_i\mid\boldsymbol\theta_0)-\eta(\bold
 <ul>
 <li>独立で、平均0の項の和</li>
 <li>よって <span class="math inline">\mathbb{E}[B]=0</span></li>
+<li><span class="prem">前提なし</span>：<span class="math inline">\eta</span> の定義から、いつでも成り立つ</li>
 </ul>
 </section>
 <section id="導出③手元の側-a" class="slide level2" data-chapter="I-5">
@@ -602,6 +684,8 @@ A\approx\tfrac12\,n(\hat{\boldsymbol\theta}-\boldsymbol\theta_0)^\top\boldsymbol
 </span></p>
 <ul>
 <li>山頂の曲がり具合は、データ数 <span class="math inline">n</span> に比例する</li>
+<li><span class="prem">前提2・3</span>：<span class="math inline">\hat{\boldsymbol\theta}</span> は内側の山頂なので、勾配が0</li>
+<li><span class="prem">前提4</span>：曲がり具合を <span class="math inline">n\boldsymbol I</span> に置き換える</li>
 </ul>
 </section>
 <section id="導出④新しい側-c" class="slide level2" data-chapter="I-5">
@@ -614,15 +698,17 @@ C\approx\tfrac12\,n(\hat{\boldsymbol\theta}-\boldsymbol\theta_0)^\top\boldsymbol
 <ul>
 <li><span class="math inline">A</span> と同じ形になる</li>
 <li>手元の側と新しい側で、同じ量が <span class="math inline">\tfrac12</span> ずつ効く</li>
+<li><span class="prem">前提2</span>：<span class="math inline">\boldsymbol\theta_0</span> は内側の山頂なので、<span class="math inline">\eta</span> の勾配が0</li>
 </ul>
 </section>
 <section id="導出⑤χ²の期待値" class="slide level2" data-chapter="I-5">
 <h2>導出⑤：χ²の期待値</h2>
 <p><span class="crumb">③ AIC</span></p>
 <ul>
-<li><span class="math inline">\sqrt n(\hat{\boldsymbol\theta}-\boldsymbol\theta_0)</span> は、分散 <span class="math inline">\boldsymbol I^{-1}</span> の正規分布に近づく</li>
-<li>その二次形式は、自由度 <span class="math inline">d</span> の <span class="math inline">\chi^2</span> 分布に近づく</li>
-<li><span class="math inline">\chi^2_d</span> の期待値は <span class="math inline">d</span>。よって <span class="math inline">A</span> と <span class="math inline">C</span> の期待値は、それぞれ <span class="math inline">d/2</span></li>
+<li><span class="prem">前提3</span>：<span class="math inline">\sqrt n(\hat{\boldsymbol\theta}-\boldsymbol\theta_0)</span> は正規分布に近づく</li>
+<li><span class="prem">前提1</span>：その分散は <span class="math inline">\boldsymbol I^{-1}</span>。真の分布がモデルに含まれるから</li>
+<li>よって、<span class="math inline">A</span> と <span class="math inline">C</span> の二次形式は、自由度 <span class="math inline">d</span> の <span class="math inline">\chi^2</span> 分布に近づく</li>
+<li><span class="prem">前提4</span>：期待値と極限を入れ替えて、<span class="math inline">A</span> と <span class="math inline">C</span> の期待値はそれぞれ <span class="math inline">d/2</span></li>
 </ul>
 </section>
 <section id="導出⑥まとめ" class="slide level2" data-chapter="I-5">
@@ -632,8 +718,204 @@ C\approx\tfrac12\,n(\hat{\boldsymbol\theta}-\boldsymbol\theta_0)^\top\boldsymbol
 \mathbb{E}[\Delta]\approx\frac d2+0+\frac d2=d
 </span></p>
 <ul>
-<li><span class="math inline">\hat\ell-d</span> は、<span class="math inline">T</span> の漸近的に不偏な推定量</li>
+<li><span class="math inline">\hat\ell-d</span> は、<span class="math inline">n\eta(\hat{\boldsymbol\theta})</span> の漸近的に不偏な推定量</li>
 <li>両辺を <span class="math inline">-2</span> 倍して、<span class="math inline">\mathrm{AIC}=-2\hat\ell+2d</span></li>
+</ul>
+</section>
+<section id="前提2山頂が内側にある" class="slide level2" data-chapter="I-7">
+<h2>前提2：山頂が内側にある</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>③④では、山頂で勾配が0なので、1次の項が消えた</li>
+<li>山頂が内側なら、その近くの対数尤度は放物線になる</li>
+</ul>
+<div id="b607fbcd" class="cell" data-execution_count="25">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=bd1ef852" width="894" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="前提2が崩れると端で最大" class="slide level2" data-chapter="I-7">
+<h2>前提2が崩れると：端で最大</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>真の混合比は0。端 <span class="math inline">\pi=0</span> で最大になる</li>
+<li>勾配が0でないので、1次の項が残り、放物線が使えない</li>
+</ul>
+<div id="fdf45e73" class="cell" data-execution_count="26">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=bd1ef852" width="894" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="前提4手元の曲がりが安定する" class="slide level2" data-chapter="I-7">
+<h2>前提4：手元の曲がりが安定する</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>③では、手元の曲がり <span class="math inline">-\ell''(\hat\theta)</span> を <span class="math inline">n\boldsymbol I</span> に置き換えた</li>
+<li><span class="math inline">n</span> が大きいと、作り直しても <span class="math inline">-\ell''(\hat\theta)/n</span> は <span class="math inline">I</span> に集まる</li>
+</ul>
+<div id="12c1d8e0" class="cell" data-execution_count="27">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=bd1ef852" width="894" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="前提4が崩れるとn-が小さい" class="slide level2" data-chapter="I-7">
+<h2>前提4が崩れると：n が小さい</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li><span class="math inline">n=20</span> では、曲がりがデータごとに大きく揺れる</li>
+<li>置き換えが粗くなり、罰則は <span class="math inline">2d</span> からずれる</li>
+</ul>
+<div id="b653bf21" class="cell" data-execution_count="28">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=bd1ef852" width="894" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="前提3ずれは正規分布に近い" class="slide level2" data-chapter="I-7">
+<h2>前提3：ずれは正規分布に近い</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>⑤では、ずれ <span class="math inline">\sqrt n(\hat\theta-\theta_0)</span> を正規分布とみなした</li>
+<li>真の比率0.1、<span class="math inline">n=200</span> では、正規分布に重なる</li>
+</ul>
+<div id="1c8b08c8" class="cell" data-execution_count="29">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=bd1ef852" width="894" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="前提3が崩れるとずれが偏る" class="slide level2" data-chapter="I-7">
+<h2>前提3が崩れると：ずれが偏る</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li><span class="math inline">n=10</span> では、右に偏り、正規分布から外れる</li>
+<li>二次形式は <span class="math inline">\chi^2</span> にならない</li>
+</ul>
+<div id="5c188e25" class="cell" data-execution_count="30">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=bd1ef852" width="894" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="前提1曲がりと揺れが釣り合う" class="slide level2" data-chapter="I-7">
+<h2>前提1：曲がりと揺れが釣り合う</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>曲がりが <span class="math inline">\boldsymbol I</span> なら、揺れの分散は <span class="math inline">\boldsymbol I^{-1}</span> であってほしい</li>
+<li>モデルが真の分布を含むと、そうなる。<span class="math inline">\chi^2_2</span> に重なる</li>
+</ul>
+<div id="3a406c94" class="cell" data-execution_count="31">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=bd1ef852" width="894" height="305"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="前提1が崩れると揺れが大きい" class="slide level2" data-chapter="I-7">
+<h2>前提1が崩れると：揺れが大きい</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>ガンマ分布のデータを、<span class="math inline">N(\mu,\sigma^2)</span> で当てはめる</li>
+<li>曲がりから見込むより大きく揺れ、平均は 3.55</li>
+</ul>
+<div id="ed2f7a55" class="cell" data-execution_count="32">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=bd1ef852" width="894" height="305"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="前提1が崩れたときの規準tic" class="slide level2" data-chapter="I-7">
+<h2>前提1が崩れたときの規準：TIC</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>揺れの分散は <span class="math inline">\boldsymbol I^{-1}\boldsymbol J\boldsymbol I^{-1}</span> になる（<span class="math inline">\boldsymbol J</span> はスコアの分散）</li>
+<li><span class="math inline">A</span> と <span class="math inline">C</span> の期待値は、それぞれ <span class="math inline">\tfrac12\operatorname{tr}(\boldsymbol I^{-1}\boldsymbol J)</span></li>
+<li><span class="math inline">d</span> を <span class="math inline">\operatorname{tr}(\boldsymbol I^{-1}\boldsymbol J)</span> に置き換えると、竹内の情報量規準（TIC）</li>
+<li>ガンマの例では <span class="math inline">\operatorname{tr}(\boldsymbol I^{-1}\boldsymbol J)=3.5</span>。AICの罰則 <span class="math inline">2d=4</span> は、要る罰則 <span class="math inline">7</span> より小さい</li>
+</ul>
+</section>
+<section id="小さすぎる候補はどう扱うか" class="slide level2" data-chapter="I-7">
+<h2>小さすぎる候補はどう扱うか</h2>
+<p><span class="crumb">③ AIC</span></p>
+<ul>
+<li>一番近い点でもKLが残り、<span class="math inline">\hat\ell</span> の差は <span class="math inline">n</span> に比例して開く</li>
+<li>罰則のずれは <span class="math inline">n</span> で増えない。実用上はAICで比べてよい</li>
+</ul>
+<div id="1453d5f8" class="cell" data-execution_count="33">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=bd1ef852" width="434" height="293"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="前提の使いどころ" class="slide level2 smaller" data-chapter="I-5">
+<h2>前提の使いどころ</h2>
+<p><span class="crumb">③ AIC</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>導出の段</th>
+<th>使う前提</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>① 三つに分ける、② <span class="math inline">B</span> は平均0</td>
+<td>なし</td>
+</tr>
+<tr class="even">
+<td>③ <span class="math inline">A</span>、④ <span class="math inline">C</span> を山頂で展開</td>
+<td>前提2（内側の山頂）、前提3、前提4（大数の法則）</td>
+</tr>
+<tr class="odd">
+<td>⑤ χ² の期待値</td>
+<td>前提3（正規分布に近づく）、前提1（分散が <span class="math inline">\boldsymbol I^{-1}</span>）、前提4</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>証明で前提1が効くのは、⑤の分散だけ</li>
 </ul>
 </section>
 <section id="罰則の2はどこから来るか" class="slide level2 smaller" data-chapter="I-3">
@@ -645,11 +927,11 @@ C\approx\tfrac12\,n(\hat{\boldsymbol\theta}-\boldsymbol\theta_0)^\top\boldsymbol
 <li>新しい行では、平均で 1.17 上がる</li>
 <li>変化の差は 2.20。ほぼ2</li>
 </ul>
-<div id="d10b59ed" class="cell" data-execution_count="20">
+<div id="4e686cd7" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=5d11173b" width="872" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=bd1ef852" width="872" height="294"></p>
 </figure>
 </div>
 </div>
@@ -668,11 +950,11 @@ C\approx\tfrac12\,n(\hat{\boldsymbol\theta}-\boldsymbol\theta_0)^\top\boldsymbol
 <h2>楽観バイアス</h2>
 <p><span class="crumb">③ AIC</span></p>
 <p>手元の <span class="math inline">-2\hat\ell</span> と、新しい行での期待値の差。真の次数 <span class="math inline">d=2</span> で、<span class="math inline">2d=8</span> に近いか。</p>
-<div id="5124b5a4" class="cell" data-execution_count="21">
+<div id="41b3c604" class="cell" data-execution_count="41">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=5d11173b" width="724" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=bd1ef852" width="724" height="318"></p>
 </figure>
 </div>
 </div>
@@ -786,11 +1068,11 @@ p(D\mid M)\approx\pi(\hat{\boldsymbol\theta})\,e^{\hat\ell}\int\exp\Bigl\{-\tfra
 <li>硬貨の例（一様な事前分布、表が70％）で、厳密な周辺尤度と比べる</li>
 <li>差は <span class="math inline">n</span> が増えても0にならず、定数に近づく</li>
 </ul>
-<div id="d1609f7d" class="cell" data-execution_count="24">
+<div id="a8103c02" class="cell" data-execution_count="44">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=5d11173b" width="728" height="286"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=bd1ef852" width="728" height="286"></p>
 </figure>
 </div>
 </div>
@@ -813,11 +1095,11 @@ p(D\mid M)\approx\pi(\hat{\boldsymbol\theta})\,e^{\hat\ell}\int\exp\Bigl\{-\tfra
 <section id="二つの罰則を並べる" class="slide level2" data-chapter="I-7">
 <h2>二つの罰則を並べる</h2>
 <p><span class="crumb">⑤ 比べる</span></p>
-<div id="28d052b1" class="cell" data-execution_count="26">
+<div id="7433bccf" class="cell" data-execution_count="46">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=5d11173b" width="727" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=bd1ef852" width="727" height="294"></p>
 </figure>
 </div>
 </div>
@@ -954,11 +1236,11 @@ p(D\mid M)\approx\pi(\hat{\boldsymbol\theta})\,e^{\hat\ell}\int\exp\Bigl\{-\tfra
 <li>混合正規分布の群 <span class="math inline">q</span> は、混合比 <span class="math inline">\pi_q</span>、平均 <span class="math inline">\boldsymbol\mu_q</span>、共分散 <span class="math inline">\boldsymbol\Sigma_q</span> をもつ</li>
 <li>共分散の形を、4つの型から選ぶ：群ごと、共通、対角、球</li>
 </ul>
-<div id="706e7b3b" class="cell" data-execution_count="29">
+<div id="35b63889" class="cell" data-execution_count="49">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=5d11173b" width="871" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-50-output-1.png?v=bd1ef852" width="871" height="295"></p>
 </figure>
 </div>
 </div>
@@ -979,11 +1261,11 @@ d=(k-1)+kp+c_{\text{型}}
 <section id="群の数の候補を比べる" class="slide level2" data-chapter="I-7">
 <h2>群の数の候補を比べる</h2>
 <p><span class="crumb">⑥ 当てはめる</span></p>
-<div id="0dd4a158" class="cell" data-execution_count="30">
+<div id="fd5535d8" class="cell" data-execution_count="50">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=5d11173b" width="868" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-51-output-1.png?v=bd1ef852" width="868" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1030,11 +1312,11 @@ d=(k-1)+kp+c_{\text{型}}
 <section id="新しい行で測る" class="slide level2" data-chapter="I-7">
 <h2>新しい行で測る</h2>
 <p><span class="crumb">⑥ 当てはめる</span></p>
-<div id="8b93dacd" class="cell" data-execution_count="32">
+<div id="61eeb469" class="cell" data-execution_count="52">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=5d11173b" width="873" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=bd1ef852" width="873" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1106,11 +1388,11 @@ d=(k-1)+kp+c_{\text{型}}
 <section id="回作り直す" class="slide level2" data-chapter="I-7">
 <h2>100回作り直す</h2>
 <p><span class="crumb">⑥ 当てはめる</span></p>
-<div id="dffb2ff7" class="cell" data-execution_count="34">
+<div id="5b2386d2" class="cell" data-execution_count="54">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=5d11173b" width="729" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-55-output-1.png?v=bd1ef852" width="729" height="274"></p>
 </figure>
 </div>
 </div>
@@ -1178,11 +1460,11 @@ d=(k-1)+kp+c_{\text{型}}
 <li>k-meansの <span class="math inline">J</span> は尤度ではない。AICにもBICにもならない</li>
 <li>シルエット係数：<span class="math inline">s_i=(b_i-a_i)/\max(a_i,b_i)</span>。<span class="math inline">a_i</span> は同じ群までの平均距離、<span class="math inline">b_i</span> は最も近い他の群までの平均距離</li>
 </ul>
-<div id="547222e4" class="cell" data-execution_count="36">
+<div id="c22bdbf8" class="cell" data-execution_count="56">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=5d11173b" width="729" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-57-output-1.png?v=bd1ef852" width="729" height="274"></p>
 </figure>
 </div>
 </div>
@@ -1262,11 +1544,11 @@ d=(k-1)+kp+c_{\text{型}}
 <section id="次数の選ばれ方" class="slide level2" data-chapter="I-7">
 <h2>次数の選ばれ方</h2>
 <p><span class="crumb">⑥ 当てはめる</span></p>
-<div id="1bc5efa4" class="cell" data-execution_count="46">
+<div id="21c053f4" class="cell" data-execution_count="66">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=5d11173b" width="872" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-67-output-1.png?v=bd1ef852" width="872" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1276,11 +1558,11 @@ d=(k-1)+kp+c_{\text{型}}
 <h2>繰り返すと</h2>
 <p><span class="crumb">⑥ 当てはめる</span></p>
 <p>真の2次を選んだ割合（2000回）。</p>
-<div id="63f0843b" class="cell" data-execution_count="47">
+<div id="8445dcf1" class="cell" data-execution_count="67">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=5d11173b" width="726" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-68-output-1.png?v=bd1ef852" width="726" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1294,11 +1576,11 @@ d=(k-1)+kp+c_{\text{型}}
 <li><span class="math inline">w_i=\exp(-\Delta_i/2)/\sum_j\exp(-\Delta_j/2)</span></li>
 <li>2次の重み：AICで 0.61、BICで 0.84</li>
 </ul>
-<div id="c55ebd82" class="cell" data-execution_count="48">
+<div id="ddb1eab4" class="cell" data-execution_count="68">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=5d11173b" width="729" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-69-output-1.png?v=bd1ef852" width="729" height="274"></p>
 </figure>
 </div>
 </div>
@@ -1322,11 +1604,11 @@ d=(k-1)+kp+c_{\text{型}}
 <li>候補の説明変数は8個。本当に効くのは1番目と2番目</li>
 <li>各段階で、RSSが最も下がる変数を1つ足す</li>
 </ul>
-<div id="9d37dfc6" class="cell" data-execution_count="53">
+<div id="3c7b4086" class="cell" data-execution_count="73">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-54-output-1.png?v=5d11173b" width="872" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-74-output-1.png?v=bd1ef852" width="872" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1358,11 +1640,11 @@ d=(k-1)+kp+c_{\text{型}}
 <li>無関係な説明変数の中から、AICで前向きに選ぶ（<span class="math inline">n=100</span>、300回）</li>
 <li>候補が多いほど、無関係な変数が選ばれる</li>
 </ul>
-<div id="7a9ae44f" class="cell" data-execution_count="56">
+<div id="296eab6b" class="cell" data-execution_count="76">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-57-output-1.png?v=5d11173b" width="873" height="391"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-77-output-1.png?v=bd1ef852" width="873" height="391"></p>
 </figure>
 </div>
 </div>
@@ -1386,11 +1668,11 @@ d=(k-1)+kp+c_{\text{型}}
 <li>三つとも、他の特殊ケースではない</li>
 <li>情報量規準は、これらを直接比べられる</li>
 </ul>
-<div id="17589911" class="cell" data-execution_count="57">
+<div id="304e510a" class="cell" data-execution_count="77">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-58-output-1.png?v=5d11173b" width="728" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-78-output-1.png?v=bd1ef852" width="728" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1435,11 +1717,11 @@ d=(k-1)+kp+c_{\text{型}}
 <li>変数は、噴出の続いた時間と、次の噴出までの待ち時間（分）</li>
 <li>相関は 0.90。点は、短い噴出と長い噴出の二つの塊に分かれて見える</li>
 </ul>
-<div id="385f5004" class="cell" data-execution_count="62">
+<div id="b149fb7a" class="cell" data-execution_count="82">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-63-output-1.png?v=5d11173b" width="870" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-83-output-1.png?v=bd1ef852" width="870" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1521,11 +1803,11 @@ d=(k-1)+kp+c_{\text{型}}
 <li>AICの最小は、群ごとの型・<span class="math inline">k=4</span>（768.6）</li>
 <li>BICの選んだ <span class="math inline">k=3</span>（共通の型）より多い</li>
 </ul>
-<div id="25e0d9d4" class="cell" data-execution_count="65">
+<div id="896e0afa" class="cell" data-execution_count="85">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-66-output-1.png?v=5d11173b" width="873" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-86-output-1.png?v=bd1ef852" width="873" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1533,11 +1815,11 @@ d=(k-1)+kp+c_{\text{型}}
 </section>
 <section id="結果③シルエット" class="slide level2" data-chapter="II-3">
 <h2>結果③：シルエット</h2>
-<div id="e55a950d" class="cell" data-execution_count="66">
+<div id="6f36af76" class="cell" data-execution_count="86">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-67-output-1.png?v=5d11173b" width="729" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-87-output-1.png?v=bd1ef852" width="729" height="274"></p>
 </figure>
 </div>
 </div>
@@ -1703,11 +1985,11 @@ d=(k-1)+kp+c_{\text{型}}
 <li>一般化の差（実測）は、WAICの罰則 <span class="math inline">2p_{\mathrm{WAIC}}</span> に近い</li>
 <li><span class="math inline">p_{\mathrm{WAIC}}</span> は約0.9。パラメータ数 <span class="math inline">2</span> より小さい</li>
 </ul>
-<div id="86f644c1" class="cell" data-execution_count="74">
+<div id="706a48a8" class="cell" data-execution_count="94">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-75-output-1.png?v=5d11173b" width="749" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-95-output-1.png?v=bd1ef852" width="749" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1719,11 +2001,11 @@ d=(k-1)+kp+c_{\text{型}}
 <li>正確な周辺尤度からのずれ：BIC（<span class="math inline">d=2</span>）は <span class="math inline">\log n</span> ほど大きい</li>
 <li>WBICは、正確な値にほぼ一致する</li>
 </ul>
-<div id="c7ee1f9c" class="cell" data-execution_count="75">
+<div id="0349d01a" class="cell" data-execution_count="95">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-76-output-1.png?v=5d11173b" width="749" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-96-output-1.png?v=bd1ef852" width="749" height="330"></p>
 </figure>
 </div>
 </div>
