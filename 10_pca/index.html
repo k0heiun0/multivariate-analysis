@@ -31,7 +31,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/theme/quarto-8a767225a46d1c0e9037b85e1e5b22fd.css">
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/theme/quarto-9830a2e2a25575a0c882e2ebf3f73901.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
@@ -146,7 +146,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第10回 主成分分析①</h1>
-  <p class="subtitle">X を1回特異値分解し、上位 Q 本を残す</p>
+  <p class="subtitle">X を1回特異値分解し、上位 Q 本を残して軸を読む</p>
 
 <div class="quarto-title-authors">
 </div>
@@ -166,11 +166,11 @@
 </section>
 <section id="場面①写真1枚" class="slide level2" data-chapter="I-1">
 <h2>場面①：写真1枚</h2>
-<div id="3b37ae13" class="cell" data-execution_count="2">
+<div id="98add215" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="888" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="888" height="378"></p>
 </figure>
 </div>
 </div>
@@ -179,11 +179,11 @@
 </section>
 <section id="場面②写真は数の表" class="slide level2" data-chapter="I-1">
 <h2>場面②：写真は数の表</h2>
-<div id="a2dd6f1f" class="cell" data-execution_count="3">
+<div id="fe2090df" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="888" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="888" height="378"></p>
 </figure>
 </div>
 </div>
@@ -192,11 +192,11 @@
 </section>
 <section id="困りごと①数が多すぎる" class="slide level2" data-chapter="I-1">
 <h2>困りごと①：数が多すぎる</h2>
-<div id="588faf00" class="cell" data-execution_count="4">
+<div id="d71e4d52" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="231" height="324"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="231" height="324"></p>
 </figure>
 </div>
 </div>
@@ -205,11 +205,11 @@
 </section>
 <section id="困りごと②未知が2つの積" class="slide level2" data-chapter="I-1">
 <h2>困りごと②：未知が2つの積</h2>
-<div id="bb5cf5b9" class="cell" data-execution_count="5">
+<div id="e3ca98c5" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="489" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="489" height="295"></p>
 </figure>
 </div>
 </div>
@@ -218,11 +218,11 @@
 </section>
 <section id="困りごと③何を捨てるのか" class="slide level2" data-chapter="I-1">
 <h2>困りごと③：何を捨てるのか</h2>
-<div id="f574d866" class="cell" data-execution_count="6">
+<div id="7ac0e965" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="888" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="888" height="378"></p>
 </figure>
 </div>
 </div>
@@ -246,11 +246,11 @@
 <div class="column" style="width:45%;">
 <p>もっと簡単な場面で考える。ここでは人工的なデータ。食パン 40 枚の焼き時間と焦げ目（列の平均を引いた値）。各点は <span class="math inline">\tilde{\boldsymbol x}_i=[x_{i1},x_{i2}]^\top</span>。</p>
 </div><div class="column" style="width:55%;">
-<div id="de2692a7" class="cell" data-execution_count="9">
+<div id="f8d22674" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=79d7613a" width="343" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=e6fffbe3" width="343" height="342"></p>
 </figure>
 </div>
 </div>
@@ -263,11 +263,11 @@
 <div class="column" style="width:45%;">
 <p>赤は原点を通る直線。向きを長さ1のベクトル <span class="math inline">\boldsymbol a</span> で表す。</p>
 </div><div class="column" style="width:55%;">
-<div id="0b50d994" class="cell" data-execution_count="10">
+<div id="43c46ded" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=79d7613a" width="343" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=e6fffbe3" width="343" height="342"></p>
 </figure>
 </div>
 </div>
@@ -280,11 +280,11 @@
 <div class="column" style="width:45%;">
 <p>各点を、直線の上の青い点 <span class="math inline">f_i\boldsymbol a</span> で近似する。<span class="math inline">f_i</span> は直線の上の位置。2つの数を1つの数 <span class="math inline">f_i</span> で言う。</p>
 </div><div class="column" style="width:55%;">
-<div id="596bcf5f" class="cell" data-execution_count="11">
+<div id="45f4bfa9" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=79d7613a" width="343" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=e6fffbe3" width="343" height="342"></p>
 </figure>
 </div>
 </div>
@@ -297,11 +297,11 @@
 <div class="column" style="width:45%;">
 <p>誤差は灰色の線 <span class="math inline">\tilde{\boldsymbol x}_i-f_i\boldsymbol a</span>。直線への垂線になる。</p>
 </div><div class="column" style="width:55%;">
-<div id="d8f9b8fc" class="cell" data-execution_count="12">
+<div id="453b80f5" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=79d7613a" width="343" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=e6fffbe3" width="343" height="342"></p>
 </figure>
 </div>
 </div>
@@ -315,11 +315,11 @@
 <p>第1回の回帰（<span class="math inline">x_2</span> を <span class="math inline">x_1</span> で当てる）なら、誤差は縦の線。</p>
 <p>回帰は <span class="math inline">x_2</span> だけを近似した。ここでは2列を対等に近似する。</p>
 </div><div class="column" style="width:55%;">
-<div id="9f0f13da" class="cell" data-execution_count="13">
+<div id="39c6250e" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=79d7613a" width="343" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=e6fffbe3" width="343" height="342"></p>
 </figure>
 </div>
 </div>
@@ -333,11 +333,11 @@
 <p>向きを160度にすると、垂線が長くなる。</p>
 <p>誤差の二乗和は 7.0 から 54.4 へ。よい向きと悪い向きがある。</p>
 </div><div class="column" style="width:55%;">
-<div id="4576b708" class="cell" data-execution_count="14">
+<div id="b94757cd" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=79d7613a" width="343" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=e6fffbe3" width="343" height="342"></p>
 </figure>
 </div>
 </div>
@@ -346,11 +346,11 @@
 </section>
 <section id="行列で見る①x-f" class="slide level2" data-chapter="I-2">
 <h2>行列で見る①：X ≈ F</h2>
-<div id="6ae63345" class="cell" data-execution_count="15">
+<div id="99d08684" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="539" height="324"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="539" height="324"></p>
 </figure>
 </div>
 </div>
@@ -359,11 +359,11 @@
 </section>
 <section id="行列で見る②x-faᵀ" class="slide level2" data-chapter="I-2">
 <h2>行列で見る②：X ≈ FAᵀ</h2>
-<div id="bdc4a734" class="cell" data-execution_count="16">
+<div id="b8cfeedf" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="539" height="324"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="539" height="324"></p>
 </figure>
 </div>
 </div>
@@ -372,11 +372,11 @@
 </section>
 <section id="困りごと①に戻る" class="slide level2" data-chapter="I-2">
 <h2>困りごと①に戻る</h2>
-<div id="793775c9" class="cell" data-execution_count="17">
+<div id="0b035676" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="489" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="489" height="295"></p>
 </figure>
 </div>
 </div>
@@ -389,10 +389,6 @@
 \mathbf X=\mathbf F\mathbf A^\top+\mathbf E
 </span></p>
 <p>第1回の「データ＝モデル＋誤差」。モデルが <span class="math inline">\mathbf X\boldsymbol\beta</span> から、未知どうしの積 <span class="math inline">\mathbf F\mathbf A^\top</span> に替わった。</p>
-</section>
-<section id="pcaは何をするか" class="slide level2" data-chapter="I-1">
-<h2>PCAは何をするか</h2>
-<p>軸を1本（または数本）選び、各点を軸に直角に下ろした足で近似する。近似のずれ（誤差）の二乗和を最小にする軸を選ぶ。</p>
 </section>
 <section id="次の問い誤差をどう測るか" class="slide level2" data-chapter="I-1">
 <h2>次の問い：誤差をどう測るか</h2>
@@ -413,11 +409,11 @@ J=\sum_{i=1}^{n}\sum_{j=1}^{p}\bigl(x_{ij}-f_i\,a_j\bigr)^2
 </div>
 <p>軸が1本（<span class="math inline">Q=1</span>）。マス <span class="math inline">x_{ij}</span> を、行の位置 <span class="math inline">f_i</span> と軸の向きの成分 <span class="math inline">a_j</span> の積で近似する。灰色の線の長さの二乗の和。</p>
 </div><div class="column" style="width:55%;">
-<div id="c51bd6f5" class="cell" data-execution_count="20">
+<div id="5f271179" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=79d7613a" width="343" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=e6fffbe3" width="343" height="342"></p>
 </figure>
 </div>
 </div>
@@ -435,11 +431,11 @@ J(\mathbf F,\mathbf A)=\lVert\mathbf X-\mathbf F\mathbf A^\top\rVert_F^2
 </div>
 <p>フロベニウスノルムは全マスの二乗和（第7回）。k-meansの <span class="math inline">\lVert\mathbf X-\mathbf G\mathbf C\rVert_F^2</span> の <span class="math inline">\mathbf G</span> を <span class="math inline">\mathbf F</span> に、<span class="math inline">\mathbf C</span> を <span class="math inline">\mathbf A^\top</span> に替えた形。</p>
 </div><div class="column" style="width:55%;">
-<div id="1f338fa4" class="cell" data-execution_count="21">
+<div id="61282d49" class="cell" data-execution_count="21">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=79d7613a" width="462" height="279"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=e6fffbe3" width="462" height="279"></p>
 </figure>
 </div>
 </div>
@@ -495,11 +491,11 @@ J(\mathbf F,\mathbf A)=\lVert\mathbf X-\mathbf F\mathbf A^\top\rVert_F^2
 </section>
 <section id="平均を引かないと" class="slide level2" data-chapter="I-7">
 <h2>平均を引かないと</h2>
-<div id="fe6ff137" class="cell" data-execution_count="22">
+<div id="22d70af7" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="864" height="396"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="864" height="396"></p>
 </figure>
 </div>
 </div>
@@ -515,11 +511,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="中心化してから近似する" class="slide level2" data-chapter="I-7">
 <h2>中心化してから近似する</h2>
-<div id="481c4632" class="cell" data-execution_count="23">
+<div id="f4148e8c" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="864" height="396"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="864" height="396"></p>
 </figure>
 </div>
 </div>
@@ -580,11 +576,6 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </tbody>
 </table>
 </section>
-<section id="答えの見通しxそのものを分ける" class="slide level2" data-chapter="I-1">
-<h2>答えの見通し：Xそのものを分ける</h2>
-<p><span class="math inline">\mathbf X</span> を、どんな行列にも使える分解（特異値分解）で3つの行列の積に分ける。</p>
-<p>その上位の分を残すと、<span class="math inline">\mathbf F</span> と <span class="math inline">\mathbf A</span> が1回で出る。まず、その分解を見る。</p>
-</section>
 <section id="特異値分解" class="slide level2" data-chapter="I-4">
 <h2>特異値分解</h2>
 <p><span class="math display">
@@ -596,11 +587,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="特異値分解箱で見る" class="slide level2" data-chapter="I-4">
 <h2>特異値分解：箱で見る</h2>
-<div id="0e7f7875" class="cell" data-execution_count="25">
+<div id="15196454" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="750" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="750" height="306"></p>
 </figure>
 </div>
 </div>
@@ -621,11 +612,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 <div class="column" style="width:45%;">
 <p>点の雲の節の食パン 40 枚に戻る。<span class="math inline">\mathbf X</span> は 40×2。</p>
 </div><div class="column" style="width:55%;">
-<div id="dab0102b" class="cell" data-execution_count="27">
+<div id="57f55c08" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=79d7613a" width="367" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=e6fffbe3" width="367" height="366"></p>
 </figure>
 </div>
 </div>
@@ -641,11 +632,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </span></p>
 <p>今度は、この40×2の表そのものを分解する。</p>
 </div><div class="column" style="width:55%;">
-<div id="e880602f" class="cell" data-execution_count="28">
+<div id="cb6af649" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=79d7613a" width="367" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=e6fffbe3" width="367" height="366"></p>
 </figure>
 </div>
 </div>
@@ -658,11 +649,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 <div class="column" style="width:45%;">
 <p><span class="math inline">\mathbf L=[\boldsymbol l_1,\boldsymbol l_2]</span> は長さ1で互いに直角。<span class="math inline">\boldsymbol l_1</span> は点の雲の長い向き。</p>
 </div><div class="column" style="width:55%;">
-<div id="22f471d2" class="cell" data-execution_count="29">
+<div id="09eb7d1d" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=79d7613a" width="367" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=e6fffbe3" width="367" height="366"></p>
 </figure>
 </div>
 </div>
@@ -678,11 +669,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </span></p>
 <p>各点の座標を、<span class="math inline">\boldsymbol l_1</span> と <span class="math inline">\boldsymbol l_2</span> の向きで測り直したもの。</p>
 </div><div class="column" style="width:55%;">
-<div id="3ea6590e" class="cell" data-execution_count="30">
+<div id="d4595b2f" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=79d7613a" width="367" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=e6fffbe3" width="367" height="366"></p>
 </figure>
 </div>
 </div>
@@ -695,11 +686,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 <div class="column" style="width:45%;">
 <p><span class="math inline">\boldsymbol l_1</span> の座標 <span class="math inline">\delta_1k_{i1}</span> だけを残す。青い点は、点の雲の節の直線の上の近似と同じ形。</p>
 </div><div class="column" style="width:55%;">
-<div id="ce2989db" class="cell" data-execution_count="31">
+<div id="faad124c" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=79d7613a" width="367" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=e6fffbe3" width="367" height="366"></p>
 </figure>
 </div>
 </div>
@@ -712,11 +703,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 <div class="column" style="width:45%;">
 <p>捨てた <span class="math inline">\boldsymbol l_2</span> の座標 <span class="math inline">\delta_2k_{i2}</span> が、そのまま誤差（紫）になる。</p>
 </div><div class="column" style="width:55%;">
-<div id="e97eeefa" class="cell" data-execution_count="32">
+<div id="96eb1c8f" class="cell" data-execution_count="32">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=79d7613a" width="367" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=e6fffbe3" width="367" height="366"></p>
 </figure>
 </div>
 </div>
@@ -732,11 +723,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </span></p>
 <p><span class="math inline">\mathbf K</span> の列は長さ1なので、紫の線の二乗和は <span class="math inline">\delta_2^2</span> = 6.98。</p>
 </div><div class="column" style="width:55%;">
-<div id="f04a3888" class="cell" data-execution_count="33">
+<div id="c14c72ce" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=79d7613a" width="367" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=e6fffbe3" width="367" height="366"></p>
 </figure>
 </div>
 </div>
@@ -757,11 +748,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 <div class="column" style="width:45%;">
 <p>0でない特異値の個数をランクと呼ぶ。青い点を並べた40×2の行列は、どの行も <span class="math inline">\boldsymbol l_1</span> の定数倍で、ランク1。</p>
 </div><div class="column" style="width:55%;">
-<div id="fe0bea12" class="cell" data-execution_count="35">
+<div id="3a2221d3" class="cell" data-execution_count="35">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=79d7613a" width="367" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=e6fffbe3" width="367" height="366"></p>
 </figure>
 </div>
 </div>
@@ -779,11 +770,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="導出の道具回しても二乗和は同じ" class="slide level2" data-chapter="I-4">
 <h2>導出の道具：回しても二乗和は同じ</h2>
-<div id="2b8c2a00" class="cell" data-execution_count="36">
+<div id="fc5f6830" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="712" height="341"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="712" height="341"></p>
 </figure>
 </div>
 </div>
@@ -806,11 +797,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="分解①1枚はランク1" class="slide level2" data-chapter="I-5">
 <h2>分解①：1枚はランク1</h2>
-<div id="93da3415" class="cell" data-execution_count="38">
+<div id="eacb8eb4" class="cell" data-execution_count="38">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="886" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="886" height="342"></p>
 </figure>
 </div>
 </div>
@@ -826,16 +817,16 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="分解②箱で見る" class="slide level2" data-chapter="I-5">
 <h2>分解②：箱で見る</h2>
-<div id="d0822500" class="cell" data-execution_count="39">
+<div id="a83ec802" class="cell" data-execution_count="39">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="1014" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="1014" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">\mathbf X_1</span> も <span class="math inline">\mathbf X_2</span> も <span class="math inline">n\times p</span>。<span class="math inline">\mathbf X_1</span> は <span class="math inline">n\times Q</span> と <span class="math inline">Q\times p</span> の積なので、<span class="math inline">(n+p)Q</span> 個の数で持てる。</p>
+<p><span class="math inline">\mathbf X_1</span> も <span class="math inline">\mathbf X_2</span> も <span class="math inline">n\times p</span>。<span class="math inline">\mathbf X_1</span> が上位 <span class="math inline">Q</span> 枚、<span class="math inline">\mathbf X_2</span> が残り。</p>
 </section>
 <section id="次の問い最も近いのはどれか" class="slide level2" data-chapter="I-1">
 <h2>次の問い：最も近いのはどれか</h2>
@@ -887,11 +878,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="上に配る" class="slide level2" data-chapter="I-5">
 <h2>④上に配る</h2>
-<div id="9e7522f7" class="cell" data-execution_count="41">
+<div id="085c28ee" class="cell" data-execution_count="41">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="888" height="348"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="888" height="348"></p>
 </figure>
 </div>
 </div>
@@ -939,52 +930,21 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 <ul>
 <li><span class="math inline">J</span> は、捨てた特異値の二乗和だった</li>
 <li>捨てた小さい特異値の分は、何だったのか</li>
-<li>軸1・軸2の向きは、1つに決まるのか</li>
 </ul>
 <p>使いどころ：近似した結果を人に報告する前に、何を捨て、何が決まったかを知る。（困りごと③）</p>
 </section>
-<section id="帰結①ホットケーキ60枚" class="slide level2" data-chapter="I-7">
-<h2>帰結①：ホットケーキ60枚</h2>
-<div id="af76f69a" class="cell" data-execution_count="43">
+<section id="帰結①jは捨てたδ²の和" class="slide level2" data-chapter="I-7">
+<h2>帰結①：Jは捨てたδ²の和</h2>
+<div id="127e1113" class="cell" data-execution_count="43">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-44-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="533" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-44-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="533" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>証明の図のホットケーキ 60 枚（人工データ）。直径・厚さ・重さを分解した、特異値の二乗。</p>
-</section>
-<section id="帰結②jは捨てたδ²の和" class="slide level2" data-chapter="I-7">
-<h2>帰結②：Jは捨てたδ²の和</h2>
-<div id="fa1ece48" class="cell" data-execution_count="44">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="533" height="378"></p>
-</figure>
-</div>
-</div>
-</div>
-<p><span class="math inline">Q=2</span> なら、灰の棒がそのまま <span class="math inline">J</span> = 1.27。軸を1本足すごとに、<span class="math inline">J</span> は次の <span class="math inline">\delta_m^2</span> だけ下がる。</p>
-</section>
-<section id="列の例に戻る" class="slide level2" data-chapter="I-7">
-<h2>2列の例に戻る</h2>
-<div class="columns">
-<div class="column" style="width:45%;">
-<p><span class="math inline">p=2</span>、<span class="math inline">Q=1</span> なら、捨てるのは <span class="math inline">\delta_2</span> だけ。<span class="math inline">\min J=\delta_2^2</span> = 6.98 が、紫の線の二乗和だった。</p>
-</div><div class="column" style="width:55%;">
-<div id="bc2a7d40" class="cell" data-execution_count="45">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=79d7613a" width="367" height="366"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
+<p>証明の図のホットケーキ 60 枚（人工データ）の特異値の二乗。<span class="math inline">Q=2</span> なら、灰の棒がそのまま <span class="math inline">J</span> = 1.27。軸を1本足すごとに、<span class="math inline">J</span> は次の <span class="math inline">\delta_m^2</span> だけ下がる。</p>
 </section>
 <section id="クイズ②jはいくつか" class="slide level2" data-chapter="I-7">
 <h2>クイズ②：Jはいくつか</h2>
@@ -1022,39 +982,39 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </div>
 <p>捨てるのは3本目と4本目。<span class="math inline">J=15+5=20</span>。残した80は、全体100のうち近似が受け持つ分。</p>
 </section>
-<section id="帰結③温度計10台" class="slide level2" data-chapter="I-7">
-<h2>帰結③：温度計10台</h2>
-<div id="bca9fe6a" class="cell" data-execution_count="46">
+<section id="帰結②温度計10台" class="slide level2" data-chapter="I-7">
+<h2>帰結②：温度計10台</h2>
+<div id="4eda1678" class="cell" data-execution_count="44">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="824" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="824" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>10台の温度計の100日分（人工データ）。本当は2つの模様と、温度計ごとの測りむら。特異値は2つだけが大きく、残り8つは小さく平ら。</p>
 </section>
-<section id="帰結④小さい層はノイズ" class="slide level2" data-chapter="I-7">
-<h2>帰結④：小さい層はノイズ</h2>
-<div id="d767ba76" class="cell" data-execution_count="47">
+<section id="帰結③小さい層はノイズ" class="slide level2" data-chapter="I-7">
+<h2>帰結③：小さい層はノイズ</h2>
+<div id="d193eeaa" class="cell" data-execution_count="45">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="825" height="290"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="825" height="290"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">J</span> は <span class="math inline">Q</span> とともに下がり続ける。本当の信号との誤差は <span class="math inline">Q</span> = 2 で最小になり、それより多く残すと測りむらまで写して離れる。</p>
+<p><span class="math inline">J</span> は下がり続けるが、本当の信号との誤差は <span class="math inline">Q</span> = 2 で最小。それより多く残すと測りむらまで写す。困りごと③の答え：捨てるのは小さい層（ノイズ）。</p>
 </section>
 <section id="たとえ話を3行で要約する" class="slide level2" data-chapter="I-7">
 <h2>たとえ：話を3行で要約する</h2>
-<div id="3f1fb121" class="cell" data-execution_count="48">
+<div id="34237a3f" class="cell" data-execution_count="46">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="828" height="264"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="828" height="264"></p>
 </figure>
 </div>
 </div>
@@ -1073,11 +1033,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="スクリープロット" class="slide level2" data-chapter="I-7">
 <h2>スクリープロット</h2>
-<div id="27210785" class="cell" data-execution_count="49">
+<div id="d622e7e0" class="cell" data-execution_count="47">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-50-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="824" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="824" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1086,47 +1046,61 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="肘で切る" class="slide level2" data-chapter="I-7">
 <h2>肘で切る</h2>
-<div id="d8a5c02d" class="cell" data-execution_count="50">
+<div id="45090621" class="cell" data-execution_count="48">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-51-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="824" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="824" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>急に平らになる手前（肘）までを残す。温度計は2本で累積寄与率 84.2%。本当の信号に最も近かった <span class="math inline">Q</span> と同じ。</p>
 </section>
-<section id="困りごと③に戻る" class="slide level2" data-chapter="I-7">
-<h2>困りごと③に戻る</h2>
-<div id="2af8f7e7" class="cell" data-execution_count="52">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="825" height="290"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>捨てたのは、特異値の小さい層。データの中の小さな揺れ（ノイズ）とみなして捨て、大きな模様だけを残す。</p>
-</section>
 <section id="困りごと②に戻る" class="slide level2" data-chapter="I-5">
 <h2>困りごと②に戻る</h2>
-<div id="51e9d457" class="cell" data-execution_count="57">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_files/figure-revealjs/cell-58-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="1014" height="306"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>未知が2つの積でも、<span class="math inline">\mathbf X</span> を1回特異値分解し、上位 <span class="math inline">Q</span> 本（青）を取るだけ。<span class="math inline">\hat{\mathbf F}=\mathbf K_1\boldsymbol\Delta_1</span>、<span class="math inline">\hat{\mathbf A}=\mathbf L_1</span>。</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>回帰</th>
+<th>k-means</th>
+<th>主成分分析</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>未知</td>
+<td><span class="math inline">\boldsymbol\beta</span></td>
+<td><span class="math inline">\mathbf G</span> と <span class="math inline">\mathbf C</span></td>
+<td><span class="math inline">\mathbf F</span> と <span class="math inline">\mathbf A</span></td>
+</tr>
+<tr class="even">
+<td>モデル</td>
+<td><span class="math inline">\mathbf X\boldsymbol\beta</span></td>
+<td><span class="math inline">\mathbf G\mathbf C</span></td>
+<td><span class="math inline">\mathbf F\mathbf A^\top</span></td>
+</tr>
+<tr class="odd">
+<td>解き方</td>
+<td>1回解く</td>
+<td>交互に（局所解）</td>
+<td>特異値分解を1回（最小）</td>
+</tr>
+</tbody>
+</table>
+<p>k-meansは交互に解き、局所解に止まることがあった（第7回）。主成分分析は、未知が2つの積でも1回で最小に届く。</p>
 </section>
 <section id="アルゴリズム特異値分解1回" class="slide level2 smaller" data-chapter="I-6">
 <h2>アルゴリズム：特異値分解1回</h2>
 <ol type="1">
-<li>用意する：列の平均を0にしたデータ行列 <span class="math inline">\mathbf X</span>（<span class="math inline">n\times p</span>）と、軸の数 <span class="math inline">Q</span></li>
+<li>用意する：列の平均を0にしたデータ行列 <span class="math inline">\mathbf X</span>（<span class="math inline">n\times p</span>。単位がまちまちなら標準化する）と、軸の数 <span class="math inline">Q</span></li>
 <li>特異値分解を1回：<span class="math inline">\mathbf X=\mathbf K\boldsymbol\Delta\mathbf L^\top</span></li>
 <li>上位 <span class="math inline">Q</span> 本を取る：<span class="math inline">\mathbf A\leftarrow\mathbf L_1</span>（<span class="math inline">\mathbf L</span> の左から <span class="math inline">Q</span> 列）、<span class="math inline">\mathbf F\leftarrow\mathbf X\mathbf A</span>（<span class="math inline">=\mathbf K_1\boldsymbol\Delta_1</span>）</li>
 <li>誤差を出す：<span class="math inline">J=\sum_{m&gt;Q}\delta_m^2</span></li>
@@ -1134,61 +1108,451 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="qを変えるとき" class="slide level2" data-chapter="I-6">
 <h2>Qを変えるとき</h2>
-<div id="bbfd9ecf" class="cell" data-execution_count="58">
+<div id="9fc943fb" class="cell" data-execution_count="53">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-59-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="1014" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-54-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="1014" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>分解は <span class="math inline">Q</span> によらない。<span class="math inline">Q</span> を変えるときは、同じ分解から取る列の数を変えるだけ。</p>
 </section>
-<section id="位置づけ地図のpcaの行" class="slide level2 smaller" data-chapter="I-1">
-<h2>位置づけ：地図のPCAの行</h2>
+<section id="次の問い別の形で書くと" class="slide level2" data-chapter="I-1">
+<h2>次の問い：別の形で書くと</h2>
+<ul>
+<li>ここまでは、<span class="math inline">\mathbf X</span> を少数の軸の積で近似する形（低ランク近似）で解いた</li>
+<li>同じ主成分分析を、影の形と、ばらつきの形でも書ける</li>
+</ul>
+<p>使いどころ：答えを、図形（影）やばらつきの言葉で説明する。</p>
+</section>
+<section id="定式化②射影" class="slide level2" data-chapter="I-3">
+<h2>定式化②：射影</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div style="font-size: 80%;">
+<p><span class="math display">
+\begin{aligned}
+&amp;\min_{\mathbf A}\ \lVert\mathbf X-\mathbf X\mathbf P\rVert_F^2\\
+&amp;\mathbf P=\mathbf A\mathbf A^\top
+\end{aligned}
+</span></p>
+</div>
+<p><span class="math inline">\hat{\mathbf F}=\mathbf X\mathbf A</span> を代入した。各行を、軸の張る面に下ろした足 <span class="math inline">\mathbf P\tilde{\boldsymbol x}_i</span>（青）で近似する。</p>
+</div><div class="column" style="width:55%;">
+<div id="c940a795" class="cell" data-execution_count="54">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-55-output-1.png?v=e6fffbe3" width="343" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="射影行列影を作る" class="slide level2" data-chapter="I-4">
+<h2>射影行列：影を作る</h2>
+<p><span class="math display">
+\begin{aligned}
+&amp;\mathbf P=\mathbf A\mathbf A^\top,\qquad
+\mathbf P^\top=\mathbf P\\
+&amp;\mathbf P\mathbf P=\mathbf A(\mathbf A^\top\mathbf A)\mathbf A^\top=\mathbf P
+\end{aligned}
+</span></p>
+<p><span class="math inline">\mathbf P</span> を掛けると、点は面への足（影）に移る。影の影は同じ影。第3回の <span class="math inline">\mathbf H</span> と同じ性質の、射影行列。</p>
+</section>
+<section id="直角三角形" class="slide level2" data-chapter="I-5">
+<h2>直角三角形</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div style="font-size: 80%;">
+<p><span class="math display">
+\begin{aligned}
+\lVert\tilde{\boldsymbol x}_i\rVert_2^2&amp;=\lVert\mathbf P\tilde{\boldsymbol x}_i\rVert_2^2\\
+&amp;\quad+\lVert\tilde{\boldsymbol x}_i-\mathbf P\tilde{\boldsymbol x}_i\rVert_2^2
+\end{aligned}
+</span></p>
+</div>
+<p>誤差（灰）は面に直角。原点・足・点が直角三角形になる。<span class="math inline">\lVert\mathbf P\tilde{\boldsymbol x}_i\rVert_2^2=\lVert\mathbf A^\top\tilde{\boldsymbol x}_i\rVert_2^2</span> は得点の二乗和。</p>
+</div><div class="column" style="width:55%;">
+<div id="cd9b2dc9" class="cell" data-execution_count="55">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-56-output-1.png?v=e6fffbe3" width="343" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="足し上げると" class="slide level2" data-chapter="I-5">
+<h2>足し上げると</h2>
+<p><span class="math display">
+\underbrace{\lVert\mathbf X\rVert_F^2}_{\text{一定}}
+=\underbrace{\lVert\mathbf X\mathbf A\rVert_F^2}_{\text{得点の二乗和}}
++\underbrace{\lVert\mathbf X-\mathbf X\mathbf A\mathbf A^\top\rVert_F^2}_{J}
+</span></p>
+<p>三角形を <span class="math inline">n</span> 行分足した。左辺は <span class="math inline">\mathbf A</span> によらないので、<span class="math inline">J</span> を小さくすることは、得点の二乗和を大きくすることと同じ。</p>
+</section>
+<section id="つの向きで確かめる" class="slide level2" data-chapter="I-7">
+<h2>2つの向きで確かめる</h2>
+<div id="3953b626" class="cell" data-execution_count="56">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-57-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="950" height="253"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>合計はどちらも 75.5。得点の取り分が大きい向きほど、<span class="math inline">J</span> は小さい。</p>
+</section>
+<section id="定式化③分散最大化" class="slide level2" data-chapter="I-3">
+<h2>定式化③：分散最大化</h2>
+<p><span class="math display">
+\begin{aligned}
+&amp;\max_{\mathbf A}\ \operatorname{tr}\bigl(\mathbf A^\top\mathbf X^\top\mathbf X\mathbf A\bigr)
+=\sum_{m=1}^{Q}\sum_{i=1}^{n}f_{im}^2\\
+&amp;\text{ただし}\ \mathbf A^\top\mathbf A=\mathbf I_Q
+\end{aligned}
+</span></p>
+<p><span class="math inline">\mathbf X</span> は中心化してあるので、得点の平均も0。<span class="math inline">\frac1n\sum_if_{im}^2</span> は軸 <span class="math inline">m</span> の得点の分散。得点の分散の和を最大にする向きを探す。</p>
+</section>
+<section id="つは同じ問題" class="slide level2 smaller" data-chapter="I-5">
+<h2>3つは同じ問題</h2>
 <table class="caption-top">
 <colgroup>
-<col style="width: 15%">
-<col style="width: 26%">
-<col style="width: 15%">
-<col style="width: 15%">
-<col style="width: 26%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>モデル</th>
-<th style="text-align: center;">近似する相手</th>
+<th>定式化</th>
 <th>目的関数</th>
-<th>解き方</th>
-<th style="text-align: center;">回</th>
+<th>読み方</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>線形回帰</td>
-<td style="text-align: center;"><span class="math inline">y</span></td>
-<td><span class="math inline">\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2</span></td>
-<td>正規方程式を1回解く</td>
-<td style="text-align: center;">第1回</td>
+<td>① 低ランク近似</td>
+<td><span class="math inline">\min\lVert\mathbf X-\mathbf F\mathbf A^\top\rVert_F^2</span></td>
+<td><span class="math inline">\mathbf X</span> を少数の軸の積で近似する</td>
 </tr>
 <tr class="even">
-<td>k-means</td>
-<td style="text-align: center;"><span class="math inline">\mathbf X</span></td>
-<td><span class="math inline">\lVert\mathbf X-\mathbf G\mathbf C\rVert_F^2</span></td>
-<td>交互に解く（局所解）</td>
-<td style="text-align: center;">第7回</td>
+<td>② 射影</td>
+<td><span class="math inline">\min\lVert\mathbf X-\mathbf X\mathbf A\mathbf A^\top\rVert_F^2</span></td>
+<td>各行を面に下ろした影で近似する</td>
 </tr>
 <tr class="odd">
-<td>主成分分析</td>
-<td style="text-align: center;"><span class="math inline">\mathbf X</span></td>
-<td><span class="math inline">\lVert\mathbf X-\mathbf F\mathbf A^\top\rVert_F^2</span></td>
-<td>特異値分解を1回（最小）</td>
-<td style="text-align: center;">第10回</td>
+<td>③ 分散最大化</td>
+<td><span class="math inline">\max\operatorname{tr}(\mathbf A^\top\mathbf X^\top\mathbf X\mathbf A)</span></td>
+<td>得点の分散の和を最大にする</td>
 </tr>
 </tbody>
 </table>
-<p>どちらも未知の行列の積。k-meansは交互に解いて局所解に止まりうるが、主成分分析は1回で最小に届く。</p>
+<p>①で <span class="math inline">\hat{\mathbf F}=\mathbf X\mathbf A</span> を代入すると②、直角三角形を足すと③。答えの <span class="math inline">\mathbf A</span> は3つとも同じ。</p>
+</section>
+<section id="分散共分散行列" class="slide level2" data-chapter="I-4">
+<h2>分散共分散行列</h2>
+<p><span class="math display">
+\mathbf S=\frac1n\mathbf X^\top\mathbf X,\qquad
+s_{jk}=\frac1n\sum_{i=1}^{n}x_{ij}x_{ik}
+</span></p>
+<p>分散最大化の主役。<span class="math inline">\mathbf X</span> は中心化してあるので、対角は各列の分散、対角の外は2列の共分散。食パンなら分散は 1.04 と 0.85、共分散は 0.76。</p>
+</section>
+<section id="固有ベクトル" class="slide level2" data-chapter="I-4">
+<h2>固有ベクトル</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><span class="math display">
+\mathbf S\boldsymbol l=\lambda\boldsymbol l
+</span></p>
+<p><span class="math inline">\mathbf S</span> を掛けても向きが変わらず、長さだけが <span class="math inline">\lambda</span> 倍になる向き <span class="math inline">\boldsymbol l</span> を固有ベクトル、<span class="math inline">\lambda</span> を固有値と呼ぶ。</p>
+</div><div class="column" style="width:55%;">
+<div id="12a8e80e" class="cell" data-execution_count="59">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-60-output-1.png?v=e6fffbe3" width="359" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="固有値分解" class="slide level2" data-chapter="I-4">
+<h2>固有値分解</h2>
+<p><span class="math display">
+\begin{aligned}
+&amp;\mathbf S=\mathbf L\boldsymbol\Lambda\mathbf L^\top,\qquad
+\mathbf L^\top\mathbf L=\mathbf L\mathbf L^\top=\mathbf I_p\\
+&amp;\boldsymbol\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_p),\quad \lambda_1\ge\dots\ge\lambda_p
+\end{aligned}
+</span></p>
+<p>対称行列は、直角な固有ベクトルを並べた <span class="math inline">\mathbf L</span> と、固有値の対角行列 <span class="math inline">\boldsymbol\Lambda</span> でこう書ける。</p>
+</section>
+<section id="特異値分解から出る" class="slide level2" data-chapter="I-5">
+<h2>特異値分解から出る</h2>
+<p><span class="math display">
+\mathbf S=\frac1n\mathbf X^\top\mathbf X=\mathbf L\,\frac{\boldsymbol\Delta^2}{n}\,\mathbf L^\top
+</span></p>
+<p>特異値分解 <span class="math inline">\mathbf X=\mathbf K\boldsymbol\Delta\mathbf L^\top</span> を代入した（展開は読み物）。固有値分解と同じ形なので、固有ベクトルは <span class="math inline">\mathbf L</span> の列、固有値は <span class="math inline">\lambda_m=\delta_m^2/n</span>。</p>
+</section>
+<section id="固有値は得点の分散" class="slide level2" data-chapter="I-5">
+<h2>固有値は得点の分散</h2>
+<p><span class="math display">
+\frac1n\lVert\mathbf X\boldsymbol l_m\rVert_2^2=\boldsymbol l_m^\top\mathbf S\boldsymbol l_m=\boldsymbol l_m^\top\lambda_m\boldsymbol l_m=\lambda_m
+</span></p>
+<p>軸 <span class="math inline">m</span> の得点 <span class="math inline">\mathbf X\boldsymbol l_m</span> の分散が、そのまま固有値。食パンでは <span class="math inline">\lambda_1</span> = 1.71、<span class="math inline">\lambda_2</span> = 0.17。</p>
+</section>
+<section id="次の問い軸の向きをどう読むか" class="slide level2" data-chapter="I-1">
+<h2>次の問い：軸の向きをどう読むか</h2>
+<ul>
+<li>軸の向き <span class="math inline">\boldsymbol a_m</span> は、<span class="math inline">p</span> 個の列への重み</li>
+<li>得点 <span class="math inline">f_{im}</span> は、その重みで列を足し合わせた値</li>
+</ul>
+<p>重みの符号と大きさから、軸の意味を読む。使いどころ：軸に名前を付けて、人に説明する。</p>
+</section>
+<section id="人工データ弁当60個" class="slide level2 smaller" data-chapter="I-2">
+<h2>人工データ：弁当60個</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>弁当</th>
+<th>ご飯（g）</th>
+<th>おかず（g）</th>
+<th>値段（円）</th>
+<th>カロリー（kcal）</th>
+<th>野菜（g）</th>
+<th>塩分（g）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>201</td>
+<td>147</td>
+<td>493</td>
+<td>738</td>
+<td>66</td>
+<td>2.9</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>207</td>
+<td>156</td>
+<td>529</td>
+<td>750</td>
+<td>58</td>
+<td>3.1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>188</td>
+<td>146</td>
+<td>482</td>
+<td>666</td>
+<td>65</td>
+<td>2.9</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>148</td>
+<td>121</td>
+<td>448</td>
+<td>579</td>
+<td>36</td>
+<td>3.7</td>
+</tr>
+</tbody>
+</table>
+<p>ここでは人工的なデータ。弁当 60 個の6項目（4個だけ示した）。単位は g・円・kcalとまちまち。まず元の単位のまま解いてみる。</p>
+</section>
+<section id="元の単位のまま" class="slide level2" data-chapter="I-7">
+<h2>元の単位のまま</h2>
+<div id="30e247fa" class="cell" data-execution_count="62">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-63-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="984" height="324"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>軸1はほぼカロリー（kcal）と値段（円）。数の大きい列が、分散の大半を持つから。塩分（g）はほぼ0。</p>
+</section>
+<section id="標準化すると" class="slide level2" data-chapter="I-7">
+<h2>標準化すると</h2>
+<div id="4561070e" class="cell" data-execution_count="63">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-64-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="984" height="324"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>標準化すると、量の4列がそろって軸1に乗る。どの列も分散1にそろえて数えたから。</p>
+</section>
+<section id="なぜ単位は列の重み" class="slide level2" data-chapter="I-5">
+<h2>なぜ：単位は列の重み</h2>
+<p><span class="math display">
+\mathbf X\ \to\ \mathbf X\mathbf D,\qquad
+\mathbf S\ \to\ \frac1n\mathbf D\mathbf X^\top\mathbf X\mathbf D=\mathbf D\mathbf S\mathbf D
+</span></p>
+<p><span class="math inline">\mathbf D</span> は単位の換算の倍率を並べた対角行列（g→kg なら0.001）。<span class="math inline">\mathbf D\mathbf S\mathbf D</span> の固有ベクトルは、<span class="math inline">\mathbf S</span> の固有ベクトルに <span class="math inline">\mathbf D</span> を掛けたものではない。</p>
+</section>
+<section id="標準化は1つの選び方" class="slide level2" data-chapter="I-7">
+<h2>標準化は1つの選び方</h2>
+<p><span class="math display">
+\mathbf Z=\mathbf X\mathbf D_s,\qquad
+\mathbf D_s=\operatorname{diag}\Bigl(\frac1{\sqrt{s_{11}}},\dots,\frac1{\sqrt{s_{pp}}}\Bigr)
+</span></p>
+<p>標準化は、<span class="math inline">\mathbf D</span> を「各列の分散が1になる倍率」に決めること。中立な既定値ではなく、すべての列を同じ重さで数えるという選択。</p>
+</section>
+<section id="相関行列" class="slide level2" data-chapter="I-4">
+<h2>相関行列</h2>
+<p><span class="math display">
+\mathbf C=\frac1n\mathbf Z^\top\mathbf Z,\qquad
+c_{jk}=\frac{s_{jk}}{\sqrt{s_{jj}s_{kk}}}=r_{jk}
+</span></p>
+<p><span class="math inline">\mathbf Z</span> は各列を標準化した行列。その分散共分散行列は、元の列の相関係数を並べた相関行列。対角はすべて1。</p>
+</section>
+<section id="負荷量を棒で見る" class="slide level2" data-chapter="I-7">
+<h2>負荷量を棒で見る</h2>
+<div id="60bcf439" class="cell" data-execution_count="64">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-65-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="950" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>標準化した6列の軸の向き <span class="math inline">\boldsymbol a_m</span> の成分（主成分負荷量）を棒にした。赤は正、青は負。</p>
+</section>
+<section id="軸1量の軸" class="slide level2" data-chapter="I-7">
+<h2>軸1：量の軸</h2>
+<div id="0fd41cc8" class="cell" data-execution_count="65">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-66-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="950" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>ご飯・おかず・値段・カロリーがそろって大きい。得点1が大きい弁当は、どれも大きい。「量の軸」と読める。</p>
+</section>
+<section id="軸2野菜と塩分の対比" class="slide level2" data-chapter="I-7">
+<h2>軸2：野菜と塩分の対比</h2>
+<div id="b5796d4e" class="cell" data-execution_count="66">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-67-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="950" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>野菜と塩分が逆の符号。得点2は、野菜が多く塩分が少ない弁当と、その逆を分ける。</p>
+</section>
+<section id="列と得点の相関はaλ" class="slide level2" data-chapter="I-5">
+<h2>列と得点の相関はa√λ</h2>
+<p><span class="math display">
+\operatorname{corr}(\boldsymbol z_j,\boldsymbol f_m)=a_{jm}\sqrt{\lambda_m}
+</span></p>
+<p>得点 <span class="math inline">\boldsymbol f_m=\mathbf Z\boldsymbol a_m</span> と列 <span class="math inline">\boldsymbol z_j</span> の共分散は <span class="math inline">\lambda_ma_{jm}</span>。列の標準偏差1と得点の標準偏差 <span class="math inline">\sqrt{\lambda_m}</span> で割った（展開は読み物）。同じ軸の中では、負荷量の大小がそのまま相関の大小。</p>
+</section>
+<section id="クイズ③相関はいくつか" class="slide level2" data-chapter="I-5">
+<h2>クイズ③：相関はいくつか</h2>
+<p>標準化したデータの主成分分析で、軸1の固有値が <span class="math inline">\lambda_1=4</span>、列 <span class="math inline">j</span> の負荷量が <span class="math inline">a_{j1}=0.45</span> だった。列 <span class="math inline">j</span> と得点1の相関は？</p>
+<div class="quiz">
+<div class="c">
+<p><span class="k">A</span>0.45</p>
+</div>
+<div class="c">
+<p><span class="k">B</span>0.9</p>
+</div>
+<div class="c">
+<p><span class="k">C</span>1.8</p>
+</div>
+<div class="c">
+<p><span class="k">D</span>0.2</p>
+</div>
+</div>
+</section>
+<section id="クイズ③の答えb" class="slide level2" data-chapter="I-5">
+<h2>クイズ③の答え：B</h2>
+<div class="quiz answer">
+<div class="c">
+<p><span class="k">A</span>0.45</p>
+</div>
+<div class="c ok">
+<p><span class="k">B</span>0.9</p>
+</div>
+<div class="c">
+<p><span class="k">C</span>1.8</p>
+</div>
+<div class="c">
+<p><span class="k">D</span>0.2</p>
+</div>
+</div>
+<p><span class="math inline">a_{j1}\sqrt{\lambda_1}=0.45\times2=0.9</span>。負荷量そのもの（A）と相関は、<span class="math inline">\sqrt{\lambda_1}</span> 倍だけ違う。</p>
+</section>
+<section id="バイプロット①得点を点で" class="slide level2" data-chapter="I-7">
+<h2>バイプロット①：得点を点で</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>弁当60個の得点1と得点2を散布図にした。1個が1点。6列は散布図に描けないが、得点2列なら1枚に描ける。</p>
+</div><div class="column" style="width:55%;">
+<div id="5ff93225" class="cell" data-execution_count="68">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-69-output-1.png?v=e6fffbe3" width="391" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="バイプロット②列を矢印で" class="slide level2" data-chapter="I-7">
+<h2>バイプロット②：列を矢印で</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>各列と得点の相関 <span class="math inline">(a_{j1}\sqrt{\lambda_1},\,a_{j2}\sqrt{\lambda_2})</span> を矢印で重ねた。矢印の向きにある点ほど、その列の値が大きい。</p>
+</div><div class="column" style="width:55%;">
+<div id="4978a321" class="cell" data-execution_count="69">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-70-output-1.png?v=e6fffbe3" width="391" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="符号は決まらない" class="slide level2" data-chapter="I-7">
+<h2>符号は決まらない</h2>
+<p><span class="math display">
+(\mathbf F\mathbf R)(\mathbf A\mathbf R)^\top=\mathbf F\mathbf A^\top,\qquad \mathbf R=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}
+</span></p>
+<p>軸2の向きを裏返しても、近似も <span class="math inline">J</span> も同じ。符号そのものではなく、どの列とどの列が同じ向き・逆向きかを読む。</p>
 </section></section>
 <section>
 <section id="第ii部-実データ解析" class="title-slide slide level1 part center">
@@ -1201,6 +1565,7 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 <li>第I部の人工データは、現象がはっきり出るように作った</li>
 <li>実データは、理論どおりにいくとは限らない</li>
 <li>外れたら、その理由を第I部の道具で考える</li>
+<li>この回は3つのデータで試す：写真1枚、手書き数字、米国債の利回り</li>
 </ul>
 <p>うまくいったら最高。</p>
 </section>
@@ -1251,11 +1616,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="結果①q1の近似" class="slide level2" data-chapter="II-3">
 <h2>結果①：Q=1の近似</h2>
-<div id="8105224d" class="cell" data-execution_count="60">
+<div id="9e8ebbd0" class="cell" data-execution_count="74">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-61-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-75-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
 </figure>
 </div>
 </div>
@@ -1264,11 +1629,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="結果①q1の誤差" class="slide level2" data-chapter="II-3">
 <h2>結果①：Q=1の誤差</h2>
-<div id="b0ee95dd" class="cell" data-execution_count="61">
+<div id="fe1b5096" class="cell" data-execution_count="75">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-62-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-76-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
 </figure>
 </div>
 </div>
@@ -1277,11 +1642,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="結果①q5" class="slide level2" data-chapter="II-3">
 <h2>結果①：Q=5</h2>
-<div id="29d713ea" class="cell" data-execution_count="62">
+<div id="9ffee720" class="cell" data-execution_count="76">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-63-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-77-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
 </figure>
 </div>
 </div>
@@ -1290,11 +1655,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="結果①q20" class="slide level2" data-chapter="II-3">
 <h2>結果①：Q=20</h2>
-<div id="94025dd2" class="cell" data-execution_count="63">
+<div id="a1228f41" class="cell" data-execution_count="77">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-64-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-78-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
 </figure>
 </div>
 </div>
@@ -1303,11 +1668,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="結果①q50" class="slide level2" data-chapter="II-3">
 <h2>結果①：Q=50</h2>
-<div id="6a4d2bb9" class="cell" data-execution_count="64">
+<div id="c9ccac0f" class="cell" data-execution_count="78">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-65-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-79-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
 </figure>
 </div>
 </div>
@@ -1316,50 +1681,37 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="結果①少ない数で持てる" class="slide level2" data-chapter="II-3">
 <h2>結果①：少ない数で持てる</h2>
-<div id="1ac9175a" class="cell" data-execution_count="65">
+<div id="b0d7f3dc" class="cell" data-execution_count="79">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-66-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-80-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="1032" height="396"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>数は <span class="math inline">(n+p)Q</span> = 41,350 個で、元の 170,800 個の 24%。</p>
 </section>
-<section id="結果①jの減り方" class="slide level2" data-chapter="II-3">
-<h2>結果①：Jの減り方</h2>
-<div id="5179c57c" class="cell" data-execution_count="66">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_files/figure-revealjs/cell-67-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="794" height="389"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>線は <span class="math inline">\sum_{m&gt;Q}\delta_m^2</span>。はじめの数本で大きく下がり、あとはゆっくり下がる。</p>
-</section>
 <section id="結果①累積寄与率" class="slide level2" data-chapter="II-3">
 <h2>結果①：累積寄与率</h2>
-<div id="56d98fcb" class="cell" data-execution_count="67">
+<div id="37f214d8" class="cell" data-execution_count="80">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-68-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="795" height="389"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-81-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="795" height="389"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>同じ線を <span class="math inline">1-J/\lVert\mathbf X\rVert_F^2</span> で裏返したもの。2本で 70.4%。</p>
+<p>残した分の割合 <span class="math inline">1-J/\lVert\mathbf X\rVert_F^2</span>。はじめの数本で大きく上がり、あとはゆっくり上がる。2本で 70.4%。</p>
 </section>
 <section id="結果①スクリープロット" class="slide level2" data-chapter="II-3">
 <h2>結果①：スクリープロット</h2>
-<div id="fe377509" class="cell" data-execution_count="68">
+<div id="6ae5e59b" class="cell" data-execution_count="81">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-69-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="820" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-82-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="820" height="342"></p>
 </figure>
 </div>
 </div>
@@ -1368,11 +1720,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="結果①予想は外れた" class="slide level2" data-chapter="II-3">
 <h2>結果①：予想は外れた</h2>
-<div id="2746dd3e" class="cell" data-execution_count="69">
+<div id="2d3d2ca7" class="cell" data-execution_count="82">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-70-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="795" height="389"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-83-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="795" height="389"></p>
 </figure>
 </div>
 </div>
@@ -1415,53 +1767,15 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </tr>
 </tbody>
 </table>
-<p>3本目以降の <span class="math inline">\delta_m^2</span> は、1本ずつは小さい。だが写真には 398 本ある。<span class="math inline">J</span> はその和。</p>
-</section>
-<section id="なぜ細かな模様が散る" class="slide level2 smaller" data-chapter="II-5">
-<h2>なぜ：細かな模様が散る</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th>列の数</th>
-<th>上位2本の累積寄与率</th>
-<th>3本目以降の1本（最大）</th>
-<th>3本目以降の合計</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>ホットケーキ（第I部）</td>
-<td>3</td>
-<td>99.6%</td>
-<td>0.4%</td>
-<td>0.4%</td>
-</tr>
-<tr class="even">
-<td>写真</td>
-<td>400</td>
-<td>70.4%</td>
-<td>3.4%</td>
-<td>29.6%</td>
-</tr>
-</tbody>
-</table>
-<p>ホットケーキは、2本の向きに小さなずれを足して作った。写真の葉や輪郭は、小さな <span class="math inline">\delta_m^2</span> の多くの軸に散る。温度計の測りむらと同じ散り方。</p>
+<p>3本目以降の <span class="math inline">\delta_m^2</span> は1本ずつは小さいが、写真には 398 本あり、<span class="math inline">J</span> はその和。葉や輪郭は、小さな <span class="math inline">\delta_m^2</span> の多くの軸に散る。温度計の測りむらと同じ。</p>
 </section>
 <section id="結果②1枚ずつの模様" class="slide level2" data-chapter="II-4">
 <h2>結果②：1枚ずつの模様</h2>
-<div id="33e039a8" class="cell" data-execution_count="76">
+<div id="6bf449fc" class="cell" data-execution_count="88">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-77-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="877" height="262"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-89-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="877" height="262"></p>
 </figure>
 </div>
 </div>
@@ -1475,11 +1789,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="落とし穴①1本目を平均が取る" class="slide level2" data-chapter="II-6">
 <h2>落とし穴①：1本目を平均が取る</h2>
-<div id="cd8662c1" class="cell" data-execution_count="78">
+<div id="ddb27b65" class="cell" data-execution_count="90">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-79-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="608" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-91-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="608" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1580,6 +1894,263 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 <li>予想どおり：1枚目から順に、大きな明暗から細部へ</li>
 <li>平均を引かないと、1本目を平均の明るさに取られ、寄与率が高く見える</li>
 </ul>
+</section>
+<section id="応用②手書き数字" class="slide level2" data-chapter="II-1">
+<h2>応用②：手書き数字</h2>
+<div id="2a26e9c6" class="cell" data-execution_count="96">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-97-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="951" height="102"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>2つ目のデータ。手書き数字 1,797 字。1字は8×8画素で、各画素の濃さ（0〜16）を並べた 64 列の行。</p>
+</section>
+<section id="予想64列を2本で描く" class="slide level2" data-chapter="II-1">
+<h2>予想：64列を2本で描く</h2>
+<ul>
+<li>64列は散布図に描けないが、得点2列なら1枚に描ける（バイプロットと同じ）</li>
+<li>予想①：同じ数字の字は、似た形なので近くに集まるはず</li>
+<li>予想②：軸の向き <span class="math inline">\boldsymbol a_m</span> は64個の重み。8×8に並べ直せば、画像として読めるはず</li>
+<li>予想③：小さい層を捨てると、ノイズを足した字がきれいになるはず（温度計と同じ）</li>
+</ul>
+</section>
+<section id="手続き" class="slide level2 smaller" data-chapter="II-2">
+<h2>手続き</h2>
+<ol type="1">
+<li>用意する：1,797×64 の行列から列の平均を引いた <span class="math inline">\mathbf X</span>。どの列も同じ濃さの目盛りなので、標準化はしない</li>
+<li>特異値分解を1回：<span class="math inline">\mathbf X=\mathbf K\boldsymbol\Delta\mathbf L^\top</span></li>
+<li>描く：得点 <span class="math inline">\hat{\mathbf F}=\mathbf X\mathbf L_1</span>（<span class="math inline">Q=2</span>）を散布図にし、数字ごとに色を付ける。色は計算には使わない</li>
+<li>読む：<span class="math inline">\boldsymbol l_1</span>、<span class="math inline">\boldsymbol l_2</span> を8×8に並べ直して描く</li>
+<li>ノイズを落とす：各画素に標準偏差 4 のずれを足した字を同じ手順で分解し、<span class="math inline">Q</span> 本だけで戻す</li>
+</ol>
+</section>
+<section id="結果①得点の散布図" class="slide level2" data-chapter="II-3">
+<h2>結果①：得点の散布図</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>1字が1点。64列の行を、得点の2つの数で描いた。まだ数字の色は付けていない。</p>
+</div><div class="column" style="width:55%;">
+<div id="694b8aa6" class="cell" data-execution_count="97">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-98-output-1.png?v=e6fffbe3" width="414" height="380"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="結果①数字ごとに色を付ける" class="slide level2" data-chapter="II-3">
+<h2>結果①：数字ごとに色を付ける</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>0・4・6は、それぞれ離れた所に集まった。予想①どおり。一方、5と8は中ほどで、ほかの数字と重なる。</p>
+</div><div class="column" style="width:55%;">
+<div id="3daea1ec" class="cell" data-execution_count="98">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-99-output-1.png?v=e6fffbe3" width="414" height="380"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="なぜ重なるか2本は28" class="slide level2" data-chapter="II-5">
+<h2>なぜ重なるか：2本は28%</h2>
+<div id="70ef8ff7" class="cell" data-execution_count="99">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-100-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="822" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>2本の累積寄与率は 28.5%。80%に 13 本要る。散布図は、残り7割を捨てた影。影で重なっても、64列では離れているかもしれない。</p>
+</section>
+<section id="結果②軸を画像で読む" class="slide level2" data-chapter="II-4">
+<h2>結果②：軸を画像で読む</h2>
+<div id="8d9f0dee" class="cell" data-execution_count="100">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-101-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="687" height="241"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>赤は正、青は負の重み。得点1が大きい字は、赤の画素が濃く、青の画素が薄い。負荷量を8×8に並べ直すと、軸が「どこが濃いか」の模様として読める。</p>
+</section>
+<section id="結果②軸に沿って字が変わる" class="slide level2" data-chapter="II-4">
+<h2>結果②：軸に沿って字が変わる</h2>
+<div id="40d33572" class="cell" data-execution_count="101">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-102-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="729" height="298"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>平均の字に、軸の向きを足し引きした。軸1の負の側は4や6、正の側は3や9の形に近づく。散布図での数字の並びと合う。予想②どおり。</p>
+</section>
+<section id="結果③ノイズを足した字" class="slide level2" data-chapter="II-3">
+<h2>結果③：ノイズを足した字</h2>
+<div id="9d8078e9" class="cell" data-execution_count="102">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-103-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="661" height="291"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>各画素に標準偏差 4 のずれを足した字を、14 本の軸だけで戻した。ざらつきが減り、元の字に近づく。</p>
+</section>
+<section id="結果③戻すのに使う軸の数" class="slide level2" data-chapter="II-3">
+<h2>結果③：戻すのに使う軸の数</h2>
+<div id="ed14156a" class="cell" data-execution_count="103">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-104-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="864" height="312"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>誤差は <span class="math inline">Q</span> = 14 で最小。ノイズを足した字のまま（<span class="math inline">Q</span> = 64）より、誤差が 44%に減った。予想③どおり。小さい層は、ノイズの置き場所。</p>
+</section>
+<section id="このデータでわかったこと-1" class="slide level2" data-chapter="II-6">
+<h2>このデータでわかったこと</h2>
+<ul>
+<li>予想どおり：0・4・6は2本の得点でも離れて集まった。軸は8×8の画像として読めた</li>
+<li>外れた所：ほかの数字は重なった。2本は 28.5% しか表さない影だから</li>
+<li>予想どおり：小さい層を捨てると、ノイズを足した字が元の字に近づいた（14 本で最小）</li>
+</ul>
+</section>
+<section id="応用③米国債の利回り" class="slide level2" data-chapter="II-1">
+<h2>応用③：米国債の利回り</h2>
+<div id="cb8ca585" class="cell" data-execution_count="110">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-111-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="847" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>3つ目のデータ。米国債の利回りを、満期 11 通り（1か月〜30年）で 216 か月（2007〜2024年）。1か月が1行で、満期を横に並べた線を利回り曲線と呼ぶ。</p>
+</section>
+<section id="予想数本で足りるはず" class="slide level2" data-chapter="II-1">
+<h2>予想：数本で足りるはず</h2>
+<ul>
+<li>どの満期の利回りも、だいたい一緒に上がり下がりする（列どうしの相関が強い）</li>
+<li>予想①：写真と違い、数本の軸で累積寄与率がほぼ100%になり、肘が出るはず</li>
+<li>予想②：軸1は、どの満期も同じ符号。曲線全体が上下する「水準」の軸のはず</li>
+<li>単位はどの列も年率の%なので、標準化しない</li>
+</ul>
+</section>
+<section id="手続き-1" class="slide level2 smaller" data-chapter="II-2">
+<h2>手続き</h2>
+<ol type="1">
+<li>用意する：日ごとの利回りを月ごとに平均した 216×11 の行列から、列の平均を引いた <span class="math inline">\mathbf X</span></li>
+<li>特異値分解を1回：<span class="math inline">\mathbf X=\mathbf K\boldsymbol\Delta\mathbf L^\top</span></li>
+<li>寄与率とスクリープロットを見る</li>
+<li>読む：<span class="math inline">\boldsymbol l_1</span>〜<span class="math inline">\boldsymbol l_3</span> を、満期を横軸にした線で描く</li>
+<li>得点 <span class="math inline">\hat{\mathbf F}=\mathbf X\mathbf L_1</span>（<span class="math inline">Q=3</span>）を、月の順に並べる</li>
+</ol>
+</section>
+<section id="結果①3本で99.8" class="slide level2" data-chapter="II-3">
+<h2>結果①：3本で99.8%</h2>
+<div id="8260a6cb" class="cell" data-execution_count="111">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-112-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="823" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>1本で 90.1%、2本で 98.6%、3本で 99.8%。3本目の後に肘。予想①どおり。11列が、ほぼ3つの数で表せる。</p>
+</section>
+<section id="結果②軸1は水準" class="slide level2" data-chapter="II-4">
+<h2>結果②：軸1は水準</h2>
+<div id="a5e1aa7d" class="cell" data-execution_count="112">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-113-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="848" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>11個の負荷量がすべて正。得点1が大きい月は、どの満期も利回りが高い。予想②どおり。ただし重みは平らでなく、短い満期ほど大きい。</p>
+</section>
+<section id="なぜ短い満期ほど揺れた" class="slide level2" data-chapter="II-5">
+<h2>なぜ：短い満期ほど揺れた</h2>
+<div id="cd6f6a4d" class="cell" data-execution_count="113">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-114-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="847" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>1か月の標準偏差は 1.82、30年は 0.92。この期間、短い満期は0%近くと5%台を行き来した。分散の大きい列ほど、軸1の重みが大きくなる。</p>
+</section>
+<section id="結果③軸2は傾き" class="slide level2" data-chapter="II-4">
+<h2>結果③：軸2は傾き</h2>
+<div id="c46866f5" class="cell" data-execution_count="114">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-115-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="848" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>短い満期が負、長い満期が正。得点2が大きい月は、長い満期ほど利回りが高い（右上がりの曲線）。予想していなかった軸に、名前が付く。</p>
+</section>
+<section id="結果③軸3は曲がり" class="slide level2" data-chapter="II-4">
+<h2>結果③：軸3は曲がり</h2>
+<div id="230772e8" class="cell" data-execution_count="115">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-116-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="848" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>両端が正、真ん中（2〜5年）が負。得点3は、曲線の真ん中のへこみ具合を表す。符号の変わる回数が、軸1は0回、軸2は1回、軸3は2回。</p>
+</section>
+<section id="結果④得点を月の順に" class="slide level2" data-chapter="II-4">
+<h2>結果④：得点を月の順に</h2>
+<div id="9df62a52" class="cell" data-execution_count="116">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-117-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="897" height="285"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>得点1（水準）は2020年に最も低く、2023年に最も高い。得点2（傾き）は、2010年ごろに大きく、2020年ごろに小さい。11列の動きを、3つの数の動きとして追える。</p>
+</section>
+<section id="このデータでわかったこと-2" class="slide level2" data-chapter="II-6">
+<h2>このデータでわかったこと</h2>
+<ul>
+<li>予想どおり：3本で 99.8%、肘も出た。列どうしの相関が強いと、主成分分析はよく縮める</li>
+<li>予想どおり：軸1はすべて同じ符号の「水準」。ただし重みは、揺れの大きい短い満期ほど大きい</li>
+<li>予想を超えて：軸2は「傾き」、軸3は「曲がり」と読めた。負荷量を満期の順に並べると、軸の意味が形で見える</li>
+</ul>
 </section></section>
 <section>
 <section id="締め" class="title-slide slide level1 part center">
@@ -1588,11 +2159,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="まとめ①xを1回分解する" class="slide level2" data-chapter="締め">
 <h2>まとめ①：Xを1回分解する</h2>
-<div id="a43f1c0f" class="cell" data-execution_count="83">
+<div id="3a1e55d3" class="cell" data-execution_count="120">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-84-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="1014" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-121-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="1014" height="306"></p>
 </figure>
 </div>
 </div>
@@ -1601,45 +2172,39 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="まとめ②捨てるのは小さい層" class="slide level2" data-chapter="締め">
 <h2>まとめ②：捨てるのは小さい層</h2>
-<div id="4691b56c" class="cell" data-execution_count="84">
+<div id="d1f93883" class="cell" data-execution_count="121">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-85-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="820" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-122-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="820" height="342"></p>
 </figure>
 </div>
 </div>
 </div>
 <p><span class="math inline">J</span> は捨てた特異値の二乗和。小さい層はノイズとみなして捨てる。</p>
 </section>
-<section id="まとめ③向きは回る" class="slide level2" data-chapter="締め">
-<h2>まとめ③：向きは回る</h2>
-<div id="6857b6ee" class="cell" data-execution_count="85">
+<section id="まとめ③軸を読む" class="slide level2" data-chapter="締め">
+<h2>まとめ③：軸を読む</h2>
+<div id="0bc6d2d5" class="cell" data-execution_count="122">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-86-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="888" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-123-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="343" height="342"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>目的関数だけでは軸は回る。特異値分解は <span class="math inline">\delta_m</span> の順に並べ、得点を無相関にする。</p>
+<p>単位がまちまちなら標準化して解く。負荷量とバイプロットで、どの列が同じ向き・逆向きかを読む。</p>
 </section>
-<section id="次回予告①軸は何を表すか" class="slide level2" data-chapter="締め">
-<h2>次回予告①：軸は何を表すか</h2>
+<section id="次回予告誤差はどの列も同じか" class="slide level2" data-chapter="締め">
+<h2>次回予告：誤差はどの列も同じか</h2>
 <ul>
-<li>答えの <span class="math inline">\mathbf A</span> の各列は、<span class="math inline">p</span> 個の列への重み</li>
-<li>得点 <span class="math inline">\mathbf F</span> は、各行の軸の上の位置</li>
+<li>主成分分析は、捨てた誤差をどの列でも同じ重さで数えた</li>
+<li>列ごとに、その列だけの揺れ（測りむら）の大きさが違うなら？</li>
+<li>標準化は、すべての列を同じ重さで数えるという選択だった</li>
+<li>単位をどう選んでも同じ答えになる方法はあるか</li>
 </ul>
-<p>この2つを、どう読めばよいか。</p>
-</section>
-<section id="次回予告②単位がまちまちなら" class="slide level2" data-chapter="締め">
-<h2>次回予告②：単位がまちまちなら</h2>
-<ul>
-<li>写真の列は、どれも同じ明るさの目盛りだった</li>
-<li>g・mg・kcal のように単位がまちまちな列なら、どう扱うか</li>
-</ul>
-<p>問い：残した軸は何を表し、どう読めばよいか？</p>
+<p>問い：誤差の大きさを列ごとに分けると、何が変わるか？</p>
 </section></section>
 <section>
 <section id="発展" class="title-slide slide level1 part center">
@@ -1648,11 +2213,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="発展ノイズの層はどこまで" class="slide level2" data-chapter="発展">
 <h2>発展：ノイズの層はどこまで</h2>
-<div id="426cad22" class="cell" data-execution_count="87">
+<div id="da1d40eb" class="cell" data-execution_count="124">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-88-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="824" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-125-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="824" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1661,11 +2226,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="ノイズだけの行列" class="slide level2" data-chapter="発展">
 <h2>ノイズだけの行列</h2>
-<div id="bafec1d1" class="cell" data-execution_count="88">
+<div id="9b2b5b13" class="cell" data-execution_count="125">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-89-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="833" height="326"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-126-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="833" height="326"></p>
 </figure>
 </div>
 </div>
@@ -1674,11 +2239,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="マルチェンコパスツール則" class="slide level2" data-chapter="発展">
 <h2>マルチェンコ–パスツール則</h2>
-<div id="83ce7386" class="cell" data-execution_count="89">
+<div id="e825f6ad" class="cell" data-execution_count="126">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-90-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="833" height="326"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-127-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="833" height="326"></p>
 </figure>
 </div>
 </div>
@@ -1694,11 +2259,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="温度計に当てはめる" class="slide level2" data-chapter="発展">
 <h2>温度計に当てはめる</h2>
-<div id="63fe14d6" class="cell" data-execution_count="90">
+<div id="51494688" class="cell" data-execution_count="127">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-91-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="825" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-128-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="825" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1714,11 +2279,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="飛び出すのは境目から" class="slide level2" data-chapter="発展">
 <h2>飛び出すのは境目から</h2>
-<div id="476072eb" class="cell" data-execution_count="93">
+<div id="597b6718" class="cell" data-execution_count="130">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-94-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="821" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-131-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="821" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1727,11 +2292,11 @@ x_{ij}\ \to\ x_{ij}-\bar x_j,\qquad \bar x_j=\frac1n\sum_{i=1}^{n}x_{ij}
 </section>
 <section id="向きは当たるか" class="slide level2" data-chapter="発展">
 <h2>向きは当たるか</h2>
-<div id="ffe81132" class="cell" data-execution_count="94">
+<div id="d14cb53e" class="cell" data-execution_count="131">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-95-output-1.png?v=79d7613a" class="quarto-figure quarto-figure-center" width="821" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-132-output-1.png?v=e6fffbe3" class="quarto-figure quarto-figure-center" width="821" height="318"></p>
 </figure>
 </div>
 </div>
