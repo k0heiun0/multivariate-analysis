@@ -146,7 +146,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第11回 主成分分析②</h1>
-  <p class="subtitle">誤差を列ごとに分ける：因子分析と確率的主成分分析</p>
+  <p class="subtitle">誤差を変数ごとに分ける：因子分析と確率的主成分分析</p>
 
 <div class="quarto-title-authors">
 </div>
@@ -166,11 +166,11 @@
 </span></p>
 <p>第10回で、データ行列を1回特異値分解し、上位 <span class="math inline">Q</span> 本を残して主成分分析を解いた。軸は負荷量とバイプロットで読み、単位がまちまちなら標準化した。</p>
 </section>
-<section id="前回の問い誤差はどの列も同じか" class="slide level2" data-chapter="I-1">
-<h2>前回の問い：誤差はどの列も同じか</h2>
+<section id="前回の問い誤差は全変数で同じか" class="slide level2" data-chapter="I-1">
+<h2>前回の問い：誤差は全変数で同じか</h2>
 <ul>
-<li>主成分分析は、捨てた誤差をどの列でも同じ重さで数えた</li>
-<li>標準化は、すべての列を同じ重さで数えるという1つの選択だった</li>
+<li>主成分分析は、捨てた誤差の二乗和で、どの変数にも同じ重みを置いた</li>
+<li>標準化は、すべての変数に同じ重みを置くという1つの選択だった</li>
 </ul>
 </section>
 <section id="場面①シリアル65銘柄" class="slide level2 smaller" data-chapter="I-1">
@@ -247,59 +247,59 @@
 </tr>
 </tbody>
 </table>
-<p>米国の朝食シリアル 65 銘柄の、1カップあたりの栄養成分 8 列（4銘柄だけ示した）。</p>
+<p>米国の朝食シリアル 65 銘柄の、1カップあたりの栄養成分 8 変数（4銘柄だけ示した）。</p>
 </section>
 <section id="場面②主成分分析をかけた" class="slide level2" data-chapter="I-1">
 <h2>場面②：主成分分析をかけた</h2>
-<div id="34e29e1a" class="cell" data-execution_count="4">
+<div id="291743e0" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="942" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="942" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>8列を標準化し、第10回の手順で <span class="math inline">Q=2</span> の軸を求めた。答えの <span class="math inline">\mathbf A</span> は、8個の数が2列。</p>
+<p>8変数を標準化し、第10回の手順で <span class="math inline">Q=2</span> の軸を求めた。答えの <span class="math inline">\mathbf A</span> は、8個の数が2列。</p>
 </section>
 <section id="困りごと①単位で答えが変わる" class="slide level2" data-chapter="I-1">
 <h2>困りごと①：単位で答えが変わる</h2>
-<div id="892b9a04" class="cell" data-execution_count="5">
+<div id="b6d1d4ab" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="942" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="942" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>標準化せずに解くと、軸1はほぼカリウムとナトリウム（どちらもmg）だけになる。どちらを信じるか？</p>
 </section>
-<section id="困りごと②列だけの揺れ" class="slide level2" data-chapter="I-1">
-<h2>困りごと②：列だけの揺れ</h2>
-<div id="33a18cf2" class="cell" data-execution_count="6">
+<section id="困りごと②変数に固有の変動" class="slide level2" data-chapter="I-1">
+<h2>困りごと②：変数に固有の変動</h2>
+<div id="3f9fe250" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="874" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="874" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>ナトリウムは 48% が残った。軸が足りないのか、ナトリウムだけの揺れなのか？</p>
+<p>ナトリウムは 48% が残差として残った。軸が足りないのか、ナトリウムに固有の変動なのか？</p>
 </section>
 <section id="今回の問い" class="slide level2" data-chapter="I-1">
 <h2>今回の問い</h2>
-<p>誤差の大きさを列ごとに分けると、何が変わるか？（困りごと①②に答える）</p>
+<p>誤差の大きさを変数ごとに分けると、何が変わるか？（困りごと①②に答える）</p>
 <p>今回覚える言葉</p>
 <ul>
 <li>因子分析（共通性・独自分散）、最尤法、回転、因子得点</li>
 <li>確率的主成分分析（主成分分析は因子分析の特別な場合）</li>
 </ul>
 </section>
-<section id="次の問い誤差を列ごとに分けると" class="slide level2" data-chapter="I-1">
-<h2>次の問い：誤差を列ごとに分けると</h2>
-<p>列の揺れを、列どうしに共通する要因と、列ごとの誤差（独自の揺れ）に分ける。主成分分析は誤差を捨てる軸を選ぶが、因子分析は列ごとの誤差の大きさを推定する。</p>
+<section id="次の問い誤差を変数ごとに分ける" class="slide level2" data-chapter="I-1">
+<h2>次の問い：誤差を変数ごとに分ける</h2>
+<p>各変数の変動を、変数どうしに共通する要因と、変数ごとの誤差（独自の変動）に分ける。主成分分析は誤差を捨てる軸を選ぶが、因子分析は変数ごとの誤差の分散を推定する。</p>
 <p>使いどころ：評価やアンケートの背後にある、少数の共通の要因を探す。</p>
 </section>
 <section id="人工データパン屋100軒" class="slide level2 smaller" data-chapter="I-2">
@@ -359,52 +359,52 @@
 </section>
 <section id="主成分分析で読むと" class="slide level2" data-chapter="I-7">
 <h2>主成分分析で読むと</h2>
-<div id="1ac54392" class="cell" data-execution_count="10">
+<div id="95b2775c" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="945" height="285"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="945" height="285"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>駅からの近さも、軸1に 0.46 で乗る。近さはどちらの要因からも作っていない。</p>
+<p>駅からの近さも、軸1の得点との相関が 0.46 ある。近さはどちらの要因からも作っていない。</p>
 </section>
 <section id="誤差の扱い①主成分分析" class="slide level2" data-chapter="I-7">
 <h2>誤差の扱い①：主成分分析</h2>
-<div id="e1502353" class="cell" data-execution_count="11">
+<div id="2c49237d" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="903" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="902" height="274"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>2本で近似して残った分散（赤）は、どの列も置いた値（黒の線）より小さい。主成分分析は、列だけの揺れまで軸で近似しようとする。</p>
+<p>2本の軸で近似した残差の分散（赤）は、どの変数も真値（黒の線）より小さい。主成分分析は、変数に固有の変動まで軸で近似しようとする。</p>
 </section>
 <section id="たとえマイクごとの雑音" class="slide level2" data-chapter="I-7">
 <h2>たとえ：マイクごとの雑音</h2>
-<div id="bdec66f0" class="cell" data-execution_count="12">
+<div id="d55e633b" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="1063" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="1063" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>同じ歌を4本のマイクで録る。歌（黒）は全部に入る。雑音はマイクごとに大きさが違うので、マイクごとに見積もって外したい。</p>
+<p>同じ歌を4本のマイクで録る。歌（黒）はどのマイクにも入る。雑音の分散はマイクごとに違うので、マイクごとに推定して取り除きたい。</p>
 </section>
 <section id="モデル①行列で書く" class="slide level2" data-chapter="I-2">
 <h2>モデル①：行列で書く</h2>
 <p><span class="math display">
 \mathbf X=\mathbf F\mathbf A^\top+\mathbf E
 </span></p>
-<p>形は主成分分析と同じ。<span class="math inline">\mathbf F</span>（<span class="math inline">n\times Q</span>）は共通因子、<span class="math inline">\mathbf A</span>（<span class="math inline">p\times Q</span>）は因子負荷量、<span class="math inline">\mathbf E</span>（<span class="math inline">n\times p</span>）は列ごとの独自因子。</p>
+<p>形は主成分分析と同じ。<span class="math inline">\mathbf F</span>（<span class="math inline">n\times Q</span>）は共通因子、<span class="math inline">\mathbf A</span>（<span class="math inline">p\times Q</span>）は因子負荷量、<span class="math inline">\mathbf E</span>（<span class="math inline">n\times p</span>）は変数ごとの独自因子。</p>
 </section>
-<section id="モデル②行ごとの出方" class="slide level2" data-chapter="I-2">
-<h2>モデル②：行ごとの出方</h2>
+<section id="モデル②サンプルごとの出方" class="slide level2" data-chapter="I-2">
+<h2>モデル②：サンプルごとの出方</h2>
 <p><span class="math display">
 \begin{aligned}
 \tilde{\boldsymbol x}_i&amp;=\mathbf A\tilde{\boldsymbol f}_i+\tilde{\boldsymbol\varepsilon}_i\\
@@ -412,30 +412,30 @@
 \tilde{\boldsymbol\varepsilon}_i\sim N(\mathbf 0,\boldsymbol\Psi)
 \end{aligned}
 </span></p>
-<p>行 <span class="math inline">i</span> を縦に並べた。<span class="math inline">\tilde{\boldsymbol f}_i</span> と <span class="math inline">\tilde{\boldsymbol\varepsilon}_i</span> は独立。<span class="math inline">\mathbf F</span> も <span class="math inline">\mathbf E</span> も、第8回の所属と同じく見えない。</p>
+<p>サンプル <span class="math inline">i</span> の値を縦に並べた。<span class="math inline">\tilde{\boldsymbol f}_i</span> と <span class="math inline">\tilde{\boldsymbol\varepsilon}_i</span> は独立。<span class="math inline">\mathbf F</span> も <span class="math inline">\mathbf E</span> も、第8回の所属と同じく観測されない変数。</p>
 </section>
 <section id="モデル③ψは対角" class="slide level2" data-chapter="I-2">
 <h2>モデル③：Ψは対角</h2>
 <p><span class="math display">
 \boldsymbol\Psi=\operatorname{diag}(\psi_1,\dots,\psi_p)
 </span></p>
-<p>独自因子どうしは無相関。大きさ <span class="math inline">\psi_j</span> は列ごとに違ってよい。マイクごとの雑音の大きさ。</p>
+<p>独自因子どうしは無相関。分散 <span class="math inline">\psi_j</span> は変数ごとに違ってよい。マイクのたとえでは、マイクごとの雑音の分散。</p>
 </section>
 <section id="共分散の形" class="slide level2" data-chapter="I-3">
 <h2>共分散の形</h2>
 <p><span class="math display">
 \boldsymbol\Sigma=\operatorname{\mathbb{C}ov}(\tilde{\boldsymbol x}_i)=\mathbf A\mathbf A^\top+\boldsymbol\Psi
 </span></p>
-<div id="3b9a5d24" class="cell" data-execution_count="13">
+<div id="09374d14" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="845" height="219"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="845" height="219"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>共通因子と独自因子は独立なので、2つの分散共分散行列の和になる（展開は読み物）。パン屋を作ったときの値で描いた。</p>
+<p>共通因子と独自因子は独立なので、2つの分散共分散行列の和になる（展開は読み物）。パン屋のデータを作ったときの <span class="math inline">\mathbf A</span> と <span class="math inline">\boldsymbol\Psi</span> で描いた。</p>
 </section>
 <section id="対角の外は共通因子だけ" class="slide level2" data-chapter="I-3">
 <h2>対角の外は共通因子だけ</h2>
@@ -445,11 +445,11 @@
 \sigma_{jj}&amp;=\underbrace{\sum_{m=1}^{Q}a_{jm}^2}_{\text{共通性}}+\underbrace{\psi_j}_{\text{独自性}}
 \end{aligned}
 </span></p>
-<p>列どうしの共分散は、共通因子だけが作る。各列の分散は、共通性と独自性に分かれる。</p>
+<p>変数どうしの共分散は、共通因子だけが作る。各変数の分散は、共通性と独自性に分かれる。</p>
 </section>
 <section id="クイズ②独自性はいくつか" class="slide level2" data-chapter="I-3">
 <h2>クイズ②：独自性はいくつか</h2>
-<p>標準化した列 <span class="math inline">j</span>（分散1）の因子負荷量が、2つの因子に <span class="math inline">a_{j1}=0.6</span>、<span class="math inline">a_{j2}=0.6</span> だった。列 <span class="math inline">j</span> の独自性 <span class="math inline">\psi_j</span> は？</p>
+<p>標準化した変数 <span class="math inline">j</span>（分散1）の因子負荷量が、2つの因子に <span class="math inline">a_{j1}=0.6</span>、<span class="math inline">a_{j2}=0.6</span> だった。変数 <span class="math inline">j</span> の独自性 <span class="math inline">\psi_j</span> は？</p>
 <div class="quiz">
 <div class="c">
 <p><span class="k">A</span>0.28</p>
@@ -481,33 +481,33 @@
 <p><span class="k">D</span>0.72</p>
 </div>
 </div>
-<p>共通性は <span class="math inline">0.6^2+0.6^2=0.72</span>（D）。分散1の残りが独自性で <span class="math inline">1-0.72=0.28</span>。負荷量を足した1.2を1から引く（B）のではない。</p>
+<p>共通性は <span class="math inline">0.6^2+0.6^2=0.72</span>（D）。分散1から共通性を引いた値が独自性で <span class="math inline">1-0.72=0.28</span>。負荷量の1つ0.6をそのまま1から引く（B）のではない。</p>
 </section>
 <section id="共通性と独自性" class="slide level2" data-chapter="I-7">
 <h2>共通性と独自性</h2>
-<div id="46661fd7" class="cell" data-execution_count="14">
+<div id="c62e37fe" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="873" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="873" height="274"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>パン屋に当てはめた（推定の仕方は次の節）。駅からの近さは独自性が 0.89。ほとんどがこの列だけの揺れ。</p>
+<p>パン屋に当てはめた（推定の仕方は次の節）。駅からの近さは独自性が 0.89。分散のほとんどが、この変数に固有の変動。</p>
 </section>
 <section id="誤差の扱い②因子分析" class="slide level2" data-chapter="I-7">
 <h2>誤差の扱い②：因子分析</h2>
-<div id="ef8f04af" class="cell" data-execution_count="15">
+<div id="0a0c1ac5" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="903" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="902" height="274"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>独自性（青）は、作るときに置いた値（黒の線）の近く。主成分分析が軸に乗せた近さの揺れを、因子分析は独自因子に回した。</p>
+<p>推定した独自性（青）は、真値（黒の線）に近い。主成分分析が軸で近似した近さの変動を、因子分析は独自分散として推定した。</p>
 </section>
 <section id="違い誤差か独自分散か" class="slide level2 smaller" data-chapter="I-7">
 <h2>違い：誤差か、独自分散か</h2>
@@ -529,7 +529,7 @@
 <tr class="odd">
 <td>軸で説明しきれない分</td>
 <td>誤差：近似のずれとして捨てる</td>
-<td>独自分散 <span class="math inline">\psi_j</span>：列ごとに推定する</td>
+<td>独自分散 <span class="math inline">\psi_j</span>：変数ごとに推定する</td>
 </tr>
 <tr class="even">
 <td>モデルの中の扱い</td>
@@ -537,41 +537,41 @@
 <td>共通因子と並ぶ、モデルの一部</td>
 </tr>
 <tr class="odd">
-<td>軸・共通因子が受け持つもの</td>
-<td>各列の分散も含めた <span class="math inline">\mathbf S</span> 全体</td>
-<td>列どうしの共分散（<span class="math inline">\mathbf S</span> の対角の外）</td>
+<td>軸・共通因子が説明するもの</td>
+<td>各変数の分散も含めた <span class="math inline">\mathbf S</span> 全体</td>
+<td>変数どうしの共分散（<span class="math inline">\mathbf S</span> の対角の外）</td>
 </tr>
 </tbody>
 </table>
-<p>主成分分析と因子分析の大きな違いは、残りを誤差とみるか、独自分散とみるかにある。</p>
+<p>主成分分析と因子分析の大きな違いは、軸で説明しきれない部分を誤差とみるか、独自分散とみるかにある。</p>
 </section>
-<section id="図で見る残りはどこに出るか" class="slide level2" data-chapter="I-7">
-<h2>図で見る：残りはどこに出るか</h2>
-<div id="a68b0a37" class="cell" data-execution_count="16">
+<section id="図で見る残差はどこに出るか" class="slide level2" data-chapter="I-7">
+<h2>図で見る：残差はどこに出るか</h2>
+<div id="8b2a728d" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="756" height="289"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="756" height="289"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>主成分分析は各列の分散（対角）まで軸で近似し、対角の外も最大 0.15 ずれた。因子分析は対角の残りを独自分散が受け持ち、対角の外のずれは最大 0.03。</p>
+<p>主成分分析は各変数の分散（対角）まで軸で近似し、対角の外も最大 0.15 ずれた。因子分析では対角の残差を独自分散が説明し、対角の外のずれは最大 0.03。</p>
 </section>
 <section id="独自分散の中身" class="slide level2" data-chapter="I-7">
 <h2>独自分散の中身</h2>
 <p><span class="math display">
-\psi_j=\underbrace{\text{特殊因子の分散}}_{\text{その列だけの本物の揺れ}}+\underbrace{\text{測定誤差の分散}}_{\text{測り間違い}}
+\psi_j=\underbrace{\text{特殊因子の分散}}_{\text{変数に固有の真の変動}}+\underbrace{\text{測定誤差の分散}}_{\text{測定による変動}}
 </span></p>
-<p>独自分散は、測り間違いだけではない。駅からの近さは店ごとに本当に違うが、おいしさともお得さとも関係しない。データからは2つを分けられない。</p>
+<p>独自分散は、測定誤差だけではない。駅からの近さは店ごとに実際に異なるが、おいしさともお得さとも相関しない。データからは2つを識別できない。</p>
 </section>
 <section id="次の問いどう推定するか" class="slide level2" data-chapter="I-1">
 <h2>次の問い：どう推定するか</h2>
 <ul>
 <li>未知は因子負荷量 <span class="math inline">\mathbf A</span> と独自性 <span class="math inline">\boldsymbol\Psi</span></li>
-<li>行の出方を正規分布で置いたので、第6回・第8回の最尤法が使える</li>
+<li>各サンプルに正規分布を仮定したので、第6回・第8回の最尤法が使える</li>
 </ul>
-<p>使いどころ：独自分散 <span class="math inline">\psi_j</span> を、データから見積もる。</p>
+<p>使いどころ：独自分散 <span class="math inline">\psi_j</span> を、データから推定する。</p>
 </section>
 <section id="目的関数対数尤度" class="slide level2" data-chapter="I-3">
 <h2>目的関数：対数尤度</h2>
@@ -585,31 +585,31 @@
 </section>
 <section id="図で見るσsで最大" class="slide level2" data-chapter="I-7">
 <h2>図で見る：Σ＝Sで最大</h2>
-<div id="e545b4b3" class="cell" data-execution_count="19">
+<div id="bdd4709a" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="825" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="825" height="300"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>1列なら <span class="math inline">\sigma^2=s</span> で最大（点）。行列でも、制限が無ければ <span class="math inline">\boldsymbol\Sigma=\mathbf S</span> で最大。因子分析は <span class="math inline">\boldsymbol\Sigma</span> を <span class="math inline">\mathbf A\mathbf A^\top+\boldsymbol\Psi</span> の形に限り、その中で <span class="math inline">\mathbf S</span> に最も合うものを選ぶ。</p>
+<p>1変数なら <span class="math inline">\sigma^2=s</span> で最大（点）。行列でも、制限が無ければ <span class="math inline">\boldsymbol\Sigma=\mathbf S</span> で最大。因子分析は <span class="math inline">\boldsymbol\Sigma</span> を <span class="math inline">\mathbf A\mathbf A^\top+\boldsymbol\Psi</span> の形に限り、その中で <span class="math inline">\mathbf S</span> に最もよく当てはまるものを選ぶ。</p>
 </section>
-<section id="回してもσは同じ" class="slide level2" data-chapter="I-5">
-<h2>回してもΣは同じ</h2>
+<section id="回転してもσは同じ" class="slide level2" data-chapter="I-5">
+<h2>回転してもΣは同じ</h2>
 <p><span class="math display">
 (\mathbf A\mathbf R)(\mathbf A\mathbf R)^\top=\mathbf A\mathbf R\mathbf R^\top\mathbf A^\top=\mathbf A\mathbf A^\top
 </span></p>
-<p><span class="math inline">\mathbf R</span> は <span class="math inline">Q\times Q</span> の回転（<span class="math inline">\mathbf R\mathbf R^\top=\mathbf I_Q</span>）。<span class="math inline">\mathbf A</span> を <span class="math inline">\mathbf A\mathbf R</span> に替えても、<span class="math inline">\boldsymbol\Sigma</span> も <span class="math inline">\ell</span> も同じ。データからは区別できない。これを回転の不定性と呼ぶ。</p>
+<p><span class="math inline">\mathbf R</span> は <span class="math inline">Q\times Q</span> の回転（<span class="math inline">\mathbf R\mathbf R^\top=\mathbf I_Q</span>）。<span class="math inline">\mathbf A</span> を <span class="math inline">\mathbf A\mathbf R</span> に替えても、<span class="math inline">\boldsymbol\Sigma</span> も <span class="math inline">\ell</span> も同じ。データからは識別できない。これを回転の不定性と呼ぶ。</p>
 </section>
 <section id="次の問いψσ²iなら" class="slide level2" data-chapter="I-1">
 <h2>次の問い：Ψ＝σ²Iなら？</h2>
 <ul>
-<li>主成分分析は、全列の誤差を同じ重さで足した</li>
-<li>独自性をどの列も同じ <span class="math inline">\psi_j=\sigma^2</span> にすると、因子分析の答えはどうなるか</li>
+<li>主成分分析は、全変数の誤差を同じ重みで二乗和にした</li>
+<li>独自性をどの変数も同じ <span class="math inline">\psi_j=\sigma^2</span> にすると、因子分析の答えはどうなるか</li>
 </ul>
-<p>使いどころ：主成分分析を、確率のモデルの言葉で説明する。</p>
+<p>使いどころ：主成分分析を、確率モデルとして解釈する。</p>
 </section>
 <section id="定理主成分分析と同じ向き" class="slide level2" data-chapter="I-5">
 <h2>定理：主成分分析と同じ向き</h2>
@@ -649,7 +649,7 @@
 </section>
 <section id="クイズ③σ²はいくつか" class="slide level2" data-chapter="I-5">
 <h2>クイズ③：σ²はいくつか</h2>
-<p>4列の <span class="math inline">\mathbf S</span> の固有値が <span class="math inline">5,\ 3,\ 1.5,\ 0.5</span> だった。<span class="math inline">\boldsymbol\Psi=\sigma^2\mathbf I</span> の因子分析を <span class="math inline">Q=2</span> で最尤推定すると、<span class="math inline">\hat\sigma^2</span> は？</p>
+<p>4変数の <span class="math inline">\mathbf S</span> の固有値が <span class="math inline">5,\ 3,\ 1.5,\ 0.5</span> だった。<span class="math inline">\boldsymbol\Psi=\sigma^2\mathbf I</span> の因子分析を <span class="math inline">Q=2</span> で最尤推定すると、<span class="math inline">\hat\sigma^2</span> は？</p>
 <div class="quiz">
 <div class="c">
 <p><span class="k">A</span>0.5</p>
@@ -681,30 +681,30 @@
 <p><span class="k">D</span>2.5</p>
 </div>
 </div>
-<p>捨てた2本の平均 <span class="math inline">(1.5+0.5)/2=1.0</span>。残した2本の取り分は <span class="math inline">d_1^2=4</span>、<span class="math inline">d_2^2=2</span>。全体の平均（D）でも最小（A）でもない。</p>
+<p>捨てた2本の平均 <span class="math inline">(1.5+0.5)/2=1.0</span>。残した2本で共通因子が説明する分散は <span class="math inline">d_1^2=4</span>、<span class="math inline">d_2^2=2</span>。全体の平均（D）でも最小（A）でもない。</p>
 </section>
 <section id="主成分分析の位置" class="slide level2" data-chapter="I-7">
 <h2>主成分分析の位置</h2>
-<div id="87c23958" class="cell" data-execution_count="22">
+<div id="0ccb3ad5" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="947" height="263"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="947" height="263"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>主成分分析の軸は、誤差がどの列も同じ大きさとみなした因子分析の答えの向き。因子分析は、その大きさを列ごとに変えてよいとした。</p>
+<p>主成分分析の軸は、誤差分散がどの変数も等しいとみなした因子分析の答えの向き。因子分析は、誤差分散を変数ごとに変えてよいとした。</p>
 </section>
 <section id="次の問いψが対角なら" class="slide level2" data-chapter="I-1">
 <h2>次の問い：Ψが対角なら？</h2>
 <ul>
 <li><span class="math inline">\boldsymbol\Psi=\sigma^2\mathbf I</span> なら、固有値分解1回で解けた</li>
-<li>列ごとに <span class="math inline">\psi_j</span> が違うときは、どう解くか</li>
+<li>変数ごとに <span class="math inline">\psi_j</span> が違うときは、どう解くか</li>
 </ul>
 </section>
-<section id="列を測り直す" class="slide level2" data-chapter="I-5">
-<h2>列を測り直す</h2>
+<section id="変数の尺度を変換する" class="slide level2" data-chapter="I-5">
+<h2>変数の尺度を変換する</h2>
 <p><span class="math display">
 \begin{aligned}
 \mathbf S^*&amp;=\boldsymbol\Psi^{-1/2}\mathbf S\boldsymbol\Psi^{-1/2},\qquad
@@ -712,7 +712,7 @@
 \boldsymbol\Sigma^*&amp;=\boldsymbol\Psi^{-1/2}\boldsymbol\Sigma\boldsymbol\Psi^{-1/2}=\mathbf A^*\mathbf A^{*\top}+\mathbf I_p
 \end{aligned}
 </span></p>
-<p><span class="math inline">\boldsymbol\Psi</span> を固定し、各列を独自因子の標準偏差 <span class="math inline">\sqrt{\psi_j}</span> で割った。測り直すと、独自性はどの列も1になる。</p>
+<p><span class="math inline">\boldsymbol\Psi</span> を固定し、各変数を独自因子の標準偏差 <span class="math inline">\sqrt{\psi_j}</span> で割った。この尺度変換で、独自性はどの変数も1になる。</p>
 </section>
 <section id="ψを固定すると" class="slide level2" data-chapter="I-5">
 <h2>Ψを固定すると</h2>
@@ -722,22 +722,22 @@
 \hat{\mathbf A}&amp;=\boldsymbol\Psi^{1/2}\mathbf L_1^*\bigl(\boldsymbol\Gamma_1-\mathbf I_Q\bigr)^{1/2}
 \end{aligned}
 </span></p>
-<p>前の節の定理を <span class="math inline">\sigma^2=1</span> で使い、<span class="math inline">\mathbf A=\boldsymbol\Psi^{1/2}\mathbf A^*</span> に戻した。<span class="math inline">\boldsymbol\Psi</span> を固定すると、独自性で測り直した列の主成分分析（固有値分解1回）で <span class="math inline">\mathbf A</span> が決まる。</p>
+<p>前の節の定理を <span class="math inline">\sigma^2=1</span> で使い、<span class="math inline">\mathbf A=\boldsymbol\Psi^{1/2}\mathbf A^*</span> に戻した。<span class="math inline">\boldsymbol\Psi</span> を固定すると、独自性で尺度変換した変数の主成分分析（固有値分解1回）で <span class="math inline">\mathbf A</span> が決まる。</p>
 </section>
 <section id="アルゴリズム因子分析" class="slide level2 smaller" data-chapter="I-6">
 <h2>アルゴリズム：因子分析</h2>
 <ol type="1">
-<li>用意する：列の平均を引いた <span class="math inline">\mathbf X</span> から <span class="math inline">\mathbf S</span>。<span class="math inline">\boldsymbol\Psi</span> の初期値（例：<span class="math inline">\psi_j=s_{jj}/2</span>）</li>
-<li>測り直す：<span class="math inline">\mathbf S^*\leftarrow\boldsymbol\Psi^{-1/2}\mathbf S\boldsymbol\Psi^{-1/2}</span>、固有値分解 <span class="math inline">\mathbf S^*=\mathbf L^*\boldsymbol\Gamma\mathbf L^{*\top}</span></li>
+<li>用意する：各変数の平均を引いた <span class="math inline">\mathbf X</span> から <span class="math inline">\mathbf S</span>。<span class="math inline">\boldsymbol\Psi</span> の初期値（例：<span class="math inline">\psi_j=s_{jj}/2</span>）</li>
+<li>尺度変換：<span class="math inline">\mathbf S^*\leftarrow\boldsymbol\Psi^{-1/2}\mathbf S\boldsymbol\Psi^{-1/2}</span>、固有値分解 <span class="math inline">\mathbf S^*=\mathbf L^*\boldsymbol\Gamma\mathbf L^{*\top}</span></li>
 <li>負荷量：<span class="math inline">\mathbf A\leftarrow\boldsymbol\Psi^{1/2}\mathbf L_1^*(\boldsymbol\Gamma_1-\mathbf I_Q)^{1/2}</span></li>
-<li>独自分散：<span class="math inline">\mathbf A</span> を2.〜3.の答えとした <span class="math inline">\ell</span> を、<span class="math inline">\psi_j\ge0</span> の範囲で数値的に大きくする</li>
-<li>2.〜4.を、<span class="math inline">\ell</span> が増えなくなるまで繰り返す。最後に回転を選ぶ（次の節）</li>
+<li>独自分散：<span class="math inline">\mathbf A</span> を2.〜3.の答えとした <span class="math inline">\ell</span> を、<span class="math inline">\psi_j\ge0</span> の範囲で数値的に最大化する</li>
+<li>2.〜4.を、<span class="math inline">\ell</span> が収束するまで反復する。最後に回転を選ぶ</li>
 </ol>
 </section>
 <section id="次の問い単位を変えると" class="slide level2" data-chapter="I-1">
 <h2>次の問い：単位を変えると？</h2>
 <ul>
-<li>主成分分析の答えは、単位（列の重み）で変わった</li>
+<li>主成分分析の答えは、単位（変数の重み）で変わった</li>
 <li>因子分析の最尤法では、どうなるか（困りごと①）</li>
 </ul>
 <p>使いどころ：標準化するかどうかに迷わずに済む。</p>
@@ -752,15 +752,15 @@
 &amp;\boldsymbol\Sigma\to\mathbf D\boldsymbol\Sigma\mathbf D
 \end{aligned}
 </span></p>
-<p><span class="math inline">\mathbf D</span> は換算の倍率の対角行列。負荷量の行と独自性を同じ倍率で直すと、<span class="math inline">\boldsymbol\Sigma</span> も同じ形で変わる。<span class="math inline">\mathbf D\boldsymbol\Psi\mathbf D</span> も対角。</p>
+<p><span class="math inline">\mathbf D</span> は単位換算の倍率の対角行列。負荷量の行と独自性を同じ倍率で変換すると、<span class="math inline">\boldsymbol\Sigma</span> も同じ形で変わる。<span class="math inline">\mathbf D\boldsymbol\Psi\mathbf D</span> も対角。</p>
 </section>
 <section id="図で見る弁当で比べる" class="slide level2" data-chapter="I-7">
 <h2>図で見る：弁当で比べる</h2>
-<div id="7dc82633" class="cell" data-execution_count="25">
+<div id="dcab4646" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="1119" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="1119" height="295"></p>
 </figure>
 </div>
 </div>
@@ -773,14 +773,14 @@
 <li>主成分分析の本数は、スクリープロットと寄与率の目安で考えた</li>
 <li>因子分析は尤度のあるモデルなので、第9回の道具が使える</li>
 </ul>
-<p>使いどころ：因子の数を、目で探さずに比べる。</p>
+<p>使いどころ：因子の数を、目視に頼らずに比べる。</p>
 </section>
 <section id="パラメータを数える" class="slide level2" data-chapter="I-4">
 <h2>パラメータを数える</h2>
 <p><span class="math display">
 d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\boldsymbol\Psi}-\underbrace{\frac{Q(Q-1)}{2}}_{\text{回転}}
 </span></p>
-<p>回しても <span class="math inline">\boldsymbol\Sigma</span> は同じなので、回転を決める数を引く。<span class="math inline">Q\times Q</span> の回転は <span class="math inline">Q(Q-1)/2</span> 個の角度で決まる（<span class="math inline">Q=2</span> なら角度1つ）。</p>
+<p>回転しても <span class="math inline">\boldsymbol\Sigma</span> は同じなので、回転を決めるパラメータの数を引く。<span class="math inline">Q\times Q</span> の回転は <span class="math inline">Q(Q-1)/2</span> 個の角度で決まる（<span class="math inline">Q=2</span> なら角度1つ）。</p>
 </section>
 <section id="bicで比べる" class="slide level2" data-chapter="I-3">
 <h2>BICで比べる</h2>
@@ -821,44 +821,44 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </tr>
 </tbody>
 </table>
-<p><span class="math inline">\hat\ell</span> は因子を増やすほど上がるが、BICは 2 個で最も小さい。作ったときの要因の数と同じ。</p>
+<p><span class="math inline">\hat\ell</span> は因子を増やすほど上がるが、BICは 2 個で最も小さい。データを作ったときの因子の数と同じ。</p>
 </section>
-<section id="次の問いどの向きに回すか" class="slide level2" data-chapter="I-1">
-<h2>次の問い：どの向きに回すか</h2>
+<section id="次の問いどの向きに回転するか" class="slide level2" data-chapter="I-1">
+<h2>次の問い：どの向きに回転するか</h2>
 <ul>
 <li>負荷量は回転の分だけ決まらない</li>
 <li>主成分分析は、<span class="math inline">\delta_m</span> の順に並べてこの自由を使い切った</li>
 </ul>
-<p>因子分析では、この自由を「読みやすい向きを選ぶ」ことに使う。</p>
+<p>因子分析では、この自由を「解釈しやすい向きを選ぶ」ことに使う。</p>
 </section>
 <section id="回転①負荷量を平面に" class="slide level2" data-chapter="I-7">
 <h2>回転①：負荷量を平面に</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>6列の負荷量 <span class="math inline">(a_{j1},a_{j2})</span> を点にした。前の節の手順のままでは、どの列も2つの因子に少しずつ乗る。</p>
+<p>6変数の負荷量 <span class="math inline">(a_{j1},a_{j2})</span> を点にした。回転前は、どの変数も2つの因子の両方に中程度の負荷量を持つ。</p>
 </div><div class="column" style="width:55%;">
-<div id="b3a7d4fe" class="cell" data-execution_count="29">
+<div id="35b1e59c" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=31621433" width="377" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=9d1b88f3" width="377" height="378"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="回転②40度回しても同じ" class="slide level2" data-chapter="I-7">
-<h2>回転②：40度回しても同じ</h2>
+<section id="回転②40度回転しても同じ" class="slide level2" data-chapter="I-7">
+<h2>回転②：40度回転しても同じ</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p><span class="math inline">\mathbf A\mathbf R</span>（40度回した）。点の並びが回っただけで、<span class="math inline">\boldsymbol\Sigma</span> も <span class="math inline">\ell</span> も同じ（回転の不定性）。どの向きも、データには同じくよく合う。</p>
+<p><span class="math inline">\mathbf A\mathbf R</span>（40度回転した）。点の配置が回転しただけで、<span class="math inline">\boldsymbol\Sigma</span> も <span class="math inline">\ell</span> も同じ（回転の不定性）。どの向きも、データへの当てはまりは同じ。</p>
 </div><div class="column" style="width:55%;">
-<div id="10406a7f" class="cell" data-execution_count="30">
+<div id="3a93b0ad" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=31621433" width="377" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=9d1b88f3" width="377" height="378"></p>
 </figure>
 </div>
 </div>
@@ -869,13 +869,13 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 <h2>回転③：バリマックス</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>どの向きも同じくよいので、読みやすい向きを選ぶ。各列がなるべく1つの因子だけに乗る向きに回した。点が2本の軸のそばに集まる（単純構造）。</p>
+<p>当てはまりは同じなので、解釈しやすい向きを選ぶ。各変数がなるべく1つの因子にだけ大きな負荷量を持つ向きに回転した。点が2本の軸の近くに集まる（単純構造）。</p>
 </div><div class="column" style="width:55%;">
-<div id="47b4ca22" class="cell" data-execution_count="31">
+<div id="7169d06d" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=31621433" width="377" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=9d1b88f3" width="377" height="378"></p>
 </figure>
 </div>
 </div>
@@ -888,20 +888,20 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 \max_{\mathbf R}\ \sum_{m=1}^{Q}\biggl[\frac1p\sum_{j=1}^{p}b_{jm}^4-\Bigl(\frac1p\sum_{j=1}^{p}b_{jm}^2\Bigr)^2\biggr],\quad
 \mathbf B=\mathbf A\mathbf R
 </span></p>
-<p>因子ごとに、回した負荷量の二乗のばらつきを大きくする。負荷量は「0に近い」か「大きい」かに分かれ、読みやすくなる。</p>
+<p>因子ごとに、回転後の負荷量の二乗の分散を大きくする。負荷量は「0に近い」か「大きい」かに分かれ、解釈しやすくなる。</p>
 </section>
 <section id="因子に名前を付ける" class="slide level2" data-chapter="I-7">
 <h2>因子に名前を付ける</h2>
-<div id="d5856f7b" class="cell" data-execution_count="32">
+<div id="85d47a6a" class="cell" data-execution_count="32">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="945" height="284"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="945" height="284"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>因子1は味・香り・食感の「おいしさ」、因子2は値段の安さ・量の「お得さ」。駅からの近さはどちらにもほぼ乗らない。</p>
+<p>因子1は味・香り・食感の「おいしさ」、因子2は値段の安さ・量の「お得さ」。駅からの近さは、どちらの因子の負荷量もほぼ0。</p>
 </section>
 <section id="回転法直交と斜交" class="slide level2 smaller" data-chapter="I-3">
 <h2>回転法：直交と斜交</h2>
@@ -922,12 +922,12 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 <tr class="odd">
 <td>バリマックス</td>
 <td>無相関（直交）</td>
-<td>因子ごとの、負荷量の二乗のばらつき</td>
+<td>因子ごとの、負荷量の二乗の分散</td>
 </tr>
 <tr class="even">
 <td>クォーティマックス</td>
 <td>無相関（直交）</td>
-<td>列ごとの、負荷量の二乗のばらつき。1つの因子に集まりやすい</td>
+<td>変数ごとの、負荷量の二乗の分散。1つの因子に集まりやすい</td>
 </tr>
 <tr class="odd">
 <td>プロマックス</td>
@@ -937,17 +937,17 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 <tr class="even">
 <td>ジオミン</td>
 <td>相関を許す（斜交）</td>
-<td>各列の負荷量の二乗の幾何平均を小さくする</td>
+<td>各変数の負荷量の二乗の幾何平均を小さくする</td>
 </tr>
 </tbody>
 </table>
-<p>斜交回転では、因子の相関行列 <span class="math inline">\boldsymbol\Phi</span> も出る（<span class="math inline">\boldsymbol\Sigma=\mathbf A\boldsymbol\Phi\mathbf A^\top+\boldsymbol\Psi</span>）。どの回転法も <span class="math inline">\boldsymbol\Sigma</span> と <span class="math inline">\ell</span> は変えず、読みやすさの基準だけが違う。</p>
+<p>斜交回転では、因子の相関行列 <span class="math inline">\boldsymbol\Phi</span> も出る（<span class="math inline">\boldsymbol\Sigma=\mathbf A\boldsymbol\Phi\mathbf A^\top+\boldsymbol\Psi</span>）。どの回転法も <span class="math inline">\boldsymbol\Sigma</span> と <span class="math inline">\ell</span> は変えず、解釈しやすさの基準だけが違う。</p>
 </section>
 <section id="次の問い店ごとの因子は" class="slide level2" data-chapter="I-1">
 <h2>次の問い：店ごとの因子は？</h2>
 <ul>
 <li>主成分分析の得点は <span class="math inline">\hat{\mathbf F}=\mathbf X\mathbf A</span> で、データから計算で決まった</li>
-<li>因子分析の共通因子は、独自因子と混ざって見えない。店ごとの値をどう推し量るか</li>
+<li>共通因子は独自因子と足し合わさって観測され、直接は観測できない。店ごとの値をどう推定するか</li>
 </ul>
 <p>使いどころ：店や回答者を、因子の値で並べる。</p>
 </section>
@@ -957,20 +957,20 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 \hat{\tilde{\boldsymbol f}}_i=\mathbf A^\top\boldsymbol\Sigma^{-1}\tilde{\boldsymbol x}_i
 =\bigl(\mathbf I_Q+\mathbf A^\top\boldsymbol\Psi^{-1}\mathbf A\bigr)^{-1}\mathbf A^\top\boldsymbol\Psi^{-1}\tilde{\boldsymbol x}_i
 </span></p>
-<p><span class="math inline">\tilde{\boldsymbol x}_i</span> の1次式で <span class="math inline">\tilde{\boldsymbol f}_i</span> を、2乗誤差が最小になるように当てた（導出は読み物）。<span class="math inline">\boldsymbol\Psi^{-1}</span> が掛かるので、独自分散の大きい列ほど軽く数える。これを因子得点と呼ぶ。</p>
+<p><span class="math inline">\tilde{\boldsymbol x}_i</span> の1次式で <span class="math inline">\tilde{\boldsymbol f}_i</span> を、2乗誤差の期待値が最小になるように推定した（導出は読み物）。<span class="math inline">\boldsymbol\Psi^{-1}</span> が掛かるので、独自分散の大きい変数ほど重みが小さい。これを因子得点と呼ぶ。</p>
 </section>
 <section id="図で見る得点の重み" class="slide level2" data-chapter="I-7">
 <h2>図で見る：得点の重み</h2>
-<div id="1e2e3775" class="cell" data-execution_count="34">
+<div id="a92fdb0e" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="945" height="284"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="945" height="284"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>駅からの近さの重みは 0.03、0.02 でほぼ0。主成分分析の軸1の得点では、どの列も同じ重さで数えるので 0.28 が掛かる。</p>
+<p>駅からの近さの重みは 0.03、0.02 でほぼ0。主成分分析の軸1の得点は独自分散で重み付けしないので、0.28 が掛かる。</p>
 </section>
 <section id="位置づけ地図の2つの行" class="slide level2 smaller" data-chapter="I-1">
 <h2>位置づけ：地図の2つの行</h2>
@@ -994,7 +994,7 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 <tbody>
 <tr class="odd">
 <td>k-means</td>
-<td>群ごとの代表点からのずれ</td>
+<td>群ごとの代表点からの偏差</td>
 <td>最小二乗</td>
 <td>交互に解く</td>
 <td style="text-align: center;">第7回</td>
@@ -1008,21 +1008,21 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </tr>
 <tr class="odd">
 <td>主成分分析</td>
-<td>どの列も同じ重さ</td>
+<td>どの変数も同じ重み</td>
 <td>最小二乗</td>
 <td>固有値分解1回</td>
 <td style="text-align: center;">第10回</td>
 </tr>
 <tr class="even">
 <td>因子分析</td>
-<td>列ごとの正規分布 <span class="math inline">N(0,\psi_j)</span></td>
+<td>変数ごとの正規分布 <span class="math inline">N(0,\psi_j)</span></td>
 <td>最尤法</td>
 <td><span class="math inline">\boldsymbol\Psi</span> を固定して固有値分解</td>
 <td style="text-align: center;">第11回</td>
 </tr>
 </tbody>
 </table>
-<p>最小二乗のモデルに正規分布を置いて最尤法にする。第7回→第8回と同じ一歩を、第10回→第11回でも踏んだ。</p>
+<p>最小二乗のモデルに正規分布を仮定して最尤法にする。第7回→第8回と同じ拡張を、第10回→第11回でも行った。</p>
 </section></section>
 <section>
 <section id="第ii部-実データ解析" class="title-slide slide level1 part center">
@@ -1044,7 +1044,7 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 <li>予想①：因子分析の答えは、元の単位でも標準化しても同じはず</li>
 <li>予想②：負荷量とバイプロットで、軸に名前が付けられるはず</li>
 <li>予想③：BICは、ある因子の数で最も小さくなるはず（パン屋は2）</li>
-<li>予想④：回転すると各列が1つの因子に乗り、因子得点の上位は名前どおりの銘柄で、ナトリウムの独自分散は大きいはず</li>
+<li>予想④：回転すると各変数が1つの因子にだけ大きな負荷量を持ち、因子得点の上位は名前どおりの銘柄で、ナトリウムの独自分散は大きいはず</li>
 </ul>
 </section>
 <section id="データシリアル65銘柄" class="slide level2 smaller" data-chapter="II-1">
@@ -1056,12 +1056,12 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </colgroup>
 <tbody>
 <tr class="odd">
-<td>行</td>
+<td>サンプル</td>
 <td>米国の朝食シリアル 65 銘柄（MASS パッケージの UScereal）</td>
 </tr>
 <tr class="even">
-<td>列</td>
-<td>1カップあたりのカロリー・たんぱく質・脂質・ナトリウム・食物繊維・炭水化物・糖分・カリウム（8 列）</td>
+<td>変数</td>
+<td>1カップあたりのカロリー・たんぱく質・脂質・ナトリウム・食物繊維・炭水化物・糖分・カリウム（8 変数）</td>
 </tr>
 <tr class="odd">
 <td>単位</td>
@@ -1073,11 +1073,11 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 <section id="手続き何をどう計算したか" class="slide level2 smaller" data-chapter="II-2">
 <h2>手続き：何をどう計算したか</h2>
 <ol type="1">
-<li>用意する：8列から列の平均を引いた <span class="math inline">\mathbf X</span> と、標準化した <span class="math inline">\mathbf Z</span></li>
+<li>用意する：8変数それぞれから平均を引いた <span class="math inline">\mathbf X</span> と、標準化した <span class="math inline">\mathbf Z</span></li>
 <li>主成分分析：<span class="math inline">\mathbf X</span> と <span class="math inline">\mathbf Z</span> をそれぞれ特異値分解し、固有値と負荷量を出す</li>
-<li>読む：<span class="math inline">\mathbf Z</span> の負荷量の棒とバイプロット。1銘柄ずつ抜いて解き直し（65通り）、軸の向きが変わらないか</li>
-<li>因子分析：<span class="math inline">\mathbf Z</span> に <span class="math inline">Q=1</span>〜4 の最尤法を当て、BICを比べる。<span class="math inline">\mathbf X</span> でも解き、答えを比べる</li>
-<li>読む：3因子をバリマックス回転し、共通性と独自性を出す。1銘柄ずつ抜いても解き直す</li>
+<li>解釈：<span class="math inline">\mathbf Z</span> の負荷量の棒とバイプロット。1銘柄ずつ除いて再推定し（65通り）、軸の向きが安定か</li>
+<li>因子分析：<span class="math inline">\mathbf Z</span> に <span class="math inline">Q=1</span>〜4 の最尤法を当てはめ、BICを比べる。<span class="math inline">\mathbf X</span> でも解き、答えを比べる</li>
+<li>解釈：3因子をバリマックス回転し、共通性と独自性を出す。1銘柄ずつ除いても再推定する</li>
 </ol>
 </section>
 <section id="結果①寄与率も見かけが変わる" class="slide level2 smaller" data-chapter="II-3">
@@ -1103,7 +1103,7 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </tr>
 </tbody>
 </table>
-<p>困りごと①で見たとおり、元の単位では軸1がmgの2列で決まる。この2列が分散のほとんどを占めるので、寄与率も高く見える。分母が違うものどうしは比べられない。</p>
+<p>困りごと①で見たとおり、元の単位では軸1がmgの2変数で決まる。この2変数が分散のほとんどを占めるので、寄与率も高く見える。分母が違うものどうしは比べられない。</p>
 </section>
 <section id="結果②因子分析は同じ答え" class="slide level2 smaller" data-chapter="II-3">
 <h2>結果②：因子分析は同じ答え</h2>
@@ -1122,7 +1122,7 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </thead>
 <tbody>
 <tr class="odd">
-<td>元の単位で解き、標準化の目盛りに直す vs 標準化して解く</td>
+<td>元の単位で解き、標準化した尺度に変換 vs 標準化して解く</td>
 <td>6.4e-06</td>
 <td>2.2e-04</td>
 </tr>
@@ -1132,24 +1132,24 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </section>
 <section id="結果③軸1を読む" class="slide level2" data-chapter="II-4">
 <h2>結果③：軸1を読む</h2>
-<div id="1d782139" class="cell" data-execution_count="40">
+<div id="db53a725" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="942" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="942" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>8列すべてが同じ符号。1カップに詰まった量が多い銘柄ほど、どの成分も多い。「1杯の中身の多さ」の軸と読める。</p>
+<p>8変数すべてが同じ符号。1カップに詰まった量が多い銘柄ほど、どの成分も多い。「1杯の中身の多さ」の軸と読める。</p>
 </section>
 <section id="結果③軸2を読む" class="slide level2" data-chapter="II-4">
 <h2>結果③：軸2を読む</h2>
-<div id="e00e65d4" class="cell" data-execution_count="41">
+<div id="a01dda7d" class="cell" data-execution_count="41">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="942" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="942" height="306"></p>
 </figure>
 </div>
 </div>
@@ -1160,25 +1160,25 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 <h2>結果③：バイプロット</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>上に伸びるのは All-Branなどのブラン系。軸1の右端は、1カップに詰まった重い銘柄。予想どおり、軸に名前が付けられた。</p>
+<p>軸2の得点が大きいのは All-Branなどのブラン系。軸1の得点が大きいのは、1カップあたりの重量が大きい銘柄。予想どおり、軸に名前が付けられた。</p>
 </div><div class="column" style="width:55%;">
-<div id="f12afe9d" class="cell" data-execution_count="42">
+<div id="894a3b72" class="cell" data-execution_count="42">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-43-output-1.png?v=31621433" width="467" height="393"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-43-output-1.png?v=9d1b88f3" width="467" height="393"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="落とし穴①1銘柄抜いて解き直す" class="slide level2" data-chapter="II-6">
-<h2>落とし穴①：1銘柄抜いて解き直す</h2>
+<section id="落とし穴①1銘柄除いて再推定する" class="slide level2" data-chapter="II-6">
+<h2>落とし穴①：1銘柄除いて再推定する</h2>
 <ul>
 <li>標準化したシリアルの固有値は 4.24、1.34、1.18、0.61…</li>
 <li>2本目と3本目の固有値は、ほぼ同じ</li>
-<li>1銘柄ずつ抜いて解き直し（65通り）、軸の向きが変わらないかを見る</li>
+<li>1銘柄ずつ除いて再推定し（65通り）、軸の向きが安定かを調べる</li>
 </ul>
 </section>
 <section id="落とし穴①軸2と軸3は入れ替わる" class="slide level2 smaller" data-chapter="II-6">
@@ -1194,7 +1194,7 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </thead>
 <tbody>
 <tr class="odd">
-<td>向きのそろい（最小）</td>
+<td>元の向きとのコサインの絶対値（最小）</td>
 <td>0.995</td>
 <td>0.129</td>
 <td>0.127</td>
@@ -1207,14 +1207,14 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </tr>
 </tbody>
 </table>
-<p>軸1はどの銘柄を抜いても同じ向き。軸2・軸3は、All-Bran with Extra Fiber などを抜くと向きが大きく変わる。</p>
+<p>軸1はどの銘柄を除いても同じ向き。軸2・軸3は、All-Bran with Extra Fiber などを除くと向きが大きく変わる。</p>
 </section>
 <section id="なぜ固有値に段差がない" class="slide level2" data-chapter="II-5">
 <h2>なぜ：固有値に段差がない</h2>
 <ul>
-<li>固有値がほぼ同じ2本は、その2本の張る面の中でどの向きでもほぼ同じだけ分散を受け持つ</li>
-<li>第10回の「軸は回しても同じ近似」が、ほぼそのまま現れる</li>
-<li>軸2の「ブラン系か甘い系か」という名前も、データが少し変わると付け替わる</li>
+<li>固有値がほぼ同じ2本が張る平面の中では、どの向きの軸でも説明する分散がほぼ同じ</li>
+<li>第10回の「軸を回転しても近似は同じ」が、ほぼそのまま現れる</li>
+<li>軸2の「ブラン系か甘い系か」という解釈も、データが少し変わると変わる</li>
 </ul>
 </section>
 <section id="結果④bicは下がり続ける" class="slide level2 smaller" data-chapter="II-3">
@@ -1260,31 +1260,31 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 <section id="なぜ要因の数が決まっていない" class="slide level2" data-chapter="II-5">
 <h2>なぜ：要因の数が決まっていない</h2>
 <ul>
-<li>パン屋は「2つの要因＋列ごとの独立な揺れ」から作った。モデルが本当だった</li>
-<li>シリアルでは、3因子を当てた後も、列どうしの相関が最大 0.21 残る</li>
-<li>残る相関を説明できる限り、BICは因子を足すほうを選ぶ</li>
+<li>パン屋は「2つの共通因子＋変数ごとに独立な独自因子」から作った。モデルが正しかった</li>
+<li>シリアルでは、3因子を当てはめた後も、変数どうしの残差相関が最大 0.21 ある</li>
+<li>残差相関を説明できる限り、BICは因子を増やすほうを選ぶ</li>
 </ul>
 </section>
 <section id="結果⑤因子分析の3因子" class="slide level2" data-chapter="II-4">
 <h2>結果⑤：因子分析の3因子</h2>
-<div id="65c8a88b" class="cell" data-execution_count="48">
+<div id="a6d99ae5" class="cell" data-execution_count="48">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="1062" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="1062" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>3因子・バリマックス回転。各列がほぼ1つの因子に乗る。</p>
+<p>3因子・バリマックス回転。各変数がほぼ1つの因子にだけ大きな負荷量を持つ。</p>
 </section>
 <section id="結果⑤因子に名前を付ける" class="slide level2" data-chapter="II-4">
 <h2>結果⑤：因子に名前を付ける</h2>
-<div id="235cc02c" class="cell" data-execution_count="49">
+<div id="38bba21d" class="cell" data-execution_count="49">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-50-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="1062" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-50-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="1062" height="306"></p>
 </figure>
 </div>
 </div>
@@ -1329,15 +1329,15 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </tr>
 </tbody>
 </table>
-<p>因子得点の上位3銘柄。因子3の上位はAll-Bran系で、名前どおりで、予想どおり。因子1・2の重みは、独自分散がほぼ0のカロリーと炭水化物に集まった。</p>
+<p>因子得点の上位3銘柄。因子3の上位はAll-Bran系で、名前どおりで、予想どおり。因子1・2の得点の重みは、独自分散がほぼ0のカロリーと炭水化物に集まった。</p>
 </section>
 <section id="結果⑤共通性と独自性" class="slide level2" data-chapter="II-4">
 <h2>結果⑤：共通性と独自性</h2>
-<div id="b25f5d25" class="cell" data-execution_count="51">
+<div id="a4f3a935" class="cell" data-execution_count="51">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-52-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="869" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-52-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="869" height="306"></p>
 </figure>
 </div>
 </div>
@@ -1346,16 +1346,16 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </section>
 <section id="結果⑤カロリーの独自性は0" class="slide level2" data-chapter="II-4">
 <h2>結果⑤：カロリーの独自性は0</h2>
-<div id="b233f4dd" class="cell" data-execution_count="52">
+<div id="d9b9d1a9" class="cell" data-execution_count="52">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="869" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="869" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>一方、カロリーと炭水化物の独自分散はほぼ0で、Heywoodケースになった（0.0001、0.0001）。列だけの揺れが全く無い、という答え。なぜか。</p>
+<p>一方、カロリーと炭水化物の独自分散はほぼ0で、Heywoodケースになった（0.0001、0.0001）。変数に固有の変動が全く無い、という推定。なぜか。</p>
 </section>
 <section id="なぜカロリーはほぼ計算で決まる" class="slide level2" data-chapter="II-5">
 <h2>なぜ：カロリーはほぼ計算で決まる</h2>
@@ -1365,14 +1365,14 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 &amp;\quad+4.9\,\text{炭水化物}+4.2\,\text{糖分}
 \end{aligned}
 </span></p>
-<p>ほかの4列で回帰すると決定係数は 0.981（第3回の <span class="math inline">R_j^2</span>）。カロリーは栄養成分から計算で決まる量で、その列だけの揺れはほとんど無い。<span class="math inline">\psi_j</span> は0に張り付く。</p>
+<p>ほかの4変数で回帰すると決定係数は 0.981（第3回の <span class="math inline">R_j^2</span>）。カロリーは栄養成分から計算で決まる量で、変数に固有の変動はほとんど無い。<span class="math inline">\psi_j</span> は下限の0になる。</p>
 </section>
-<section id="結果⑤1銘柄抜いても" class="slide level2 smaller" data-chapter="II-5">
-<h2>結果⑤：1銘柄抜いても</h2>
+<section id="結果⑤1銘柄除いても" class="slide level2 smaller" data-chapter="II-5">
+<h2>結果⑤：1銘柄除いても</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>向きのそろい（65通りの最小）</th>
+<th>コサインの絶対値（65通りの最小）</th>
 <th>1本目</th>
 <th>2本目</th>
 <th>3本目</th>
@@ -1393,16 +1393,16 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </tr>
 </tbody>
 </table>
-<p>主成分分析の軸2・3は入れ替わったが、回転した因子は1銘柄抜いても向きが保たれる。バリマックスは、面の中から「各列が1つの因子に乗る」向きを選ぶので、データが少し変わってもあまり動かない。</p>
+<p>主成分分析の軸2・3は入れ替わったが、回転した因子は1銘柄除いても向きが保たれる。バリマックスは、平面の中から「各変数が1つの因子にだけ大きな負荷量を持つ」向きを選ぶので、データが少し変わってもあまり動かない。</p>
 </section>
 <section id="このデータでわかったこと" class="slide level2 smaller" data-chapter="II-6">
 <h2>このデータでわかったこと</h2>
 <ul>
 <li>予想どおり：因子分析は、元の単位でも標準化しても同じ答え</li>
-<li>予想どおり：主成分分析の軸に名前は付いたが、軸2・軸3は1銘柄抜くだけで入れ替わる</li>
+<li>予想どおり：主成分分析の軸に名前は付いたが、軸2・軸3は1銘柄除くだけで入れ替わる</li>
 <li>外れた：BICは上限まで下がり続けた（少数の因子から作られたデータではない）</li>
 <li>予想どおり：3因子に名前が付き、因子得点の上位も名前どおり。ナトリウムは独自分散が大きく、向きも保たれた</li>
-<li>予想外：カロリーの独自性は0（ほかの列から計算で決まる）</li>
+<li>予想外：カロリーの独自性は0（ほかの変数から計算で決まる）</li>
 </ul>
 </section></section>
 <section>
@@ -1410,70 +1410,70 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 <h1>締め</h1>
 
 </section>
-<section id="まとめ①誤差を列ごとに分ける" class="slide level2" data-chapter="締め">
-<h2>まとめ①：誤差を列ごとに分ける</h2>
-<div id="681596ec" class="cell" data-execution_count="58">
+<section id="まとめ①誤差を変数ごとに分ける" class="slide level2" data-chapter="締め">
+<h2>まとめ①：誤差を変数ごとに分ける</h2>
+<div id="d1708c33" class="cell" data-execution_count="58">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-59-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="945" height="285"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-59-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="945" height="285"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>主成分分析は残りを誤差として捨て、因子分析は独自分散 <span class="math inline">\psi_j</span> として列ごとに推定する。主成分分析は <span class="math inline">\boldsymbol\Psi=\sigma^2\mathbf I</span> の因子分析と同じ向きになる。</p>
+<p>軸で説明しきれない部分を、主成分分析は誤差として捨て、因子分析は独自分散 <span class="math inline">\psi_j</span> として変数ごとに推定する。主成分分析は <span class="math inline">\boldsymbol\Psi=\sigma^2\mathbf I</span> の因子分析と同じ向きになる。</p>
 </section>
-<section id="まとめ②回して読む" class="slide level2" data-chapter="締め">
-<h2>まとめ②：回して読む</h2>
-<div id="19b6af0d" class="cell" data-execution_count="59">
+<section id="まとめ②回転して解釈する" class="slide level2" data-chapter="締め">
+<h2>まとめ②：回転して解釈する</h2>
+<div id="e0dc8ed5" class="cell" data-execution_count="59">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-60-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="1063" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-60-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="1063" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>回転の自由で単純構造を選ぶ。シリアルでは3因子に名前が付き、塩の揺れは独自因子へ回った。</p>
+<p>回転の自由で単純構造を選ぶ。シリアルでは3因子に名前が付き、ナトリウムに固有の変動は独自分散として推定された。</p>
 </section>
-<section id="次回予告①列はすべて数だった" class="slide level2" data-chapter="締め">
-<h2>次回予告①：列はすべて数だった</h2>
+<section id="次回予告①変数はすべて数だった" class="slide level2" data-chapter="締め">
+<h2>次回予告①：変数はすべて数だった</h2>
 <ul>
-<li>これまでの列は、g・mg・kcalのような量だった</li>
+<li>これまでの変数は、g・mg・kcalのような量だった</li>
 <li>平均を引き、分散共分散行列を作り、分解した</li>
 </ul>
 </section>
 <section id="次回予告②数えた表なら" class="slide level2" data-chapter="締め">
 <h2>次回予告②：数えた表なら</h2>
 <ul>
-<li>行も列もカテゴリで、マスには「何回あったか」を数えた表もある</li>
+<li>行も列もカテゴリで、セルには「何回あったか」を数えた表もある</li>
 <li>数の行列とみて、そのまま分解すると、何が起きるか</li>
 </ul>
-<p>問い：行も列もカテゴリの、数えた表をどう縮めて描くか？</p>
+<p>問い：行も列もカテゴリの、数えた表を、どう低次元の図に表すか？</p>
 </section></section>
 <section>
 <section id="発展" class="title-slide slide level1 part center">
 <h1>発展</h1>
 
 </section>
-<section id="発展遺伝子の数だけ列がある" class="slide level2" data-chapter="発展">
-<h2>発展：遺伝子の数だけ列がある</h2>
-<div id="4accd031" class="cell" data-execution_count="60">
+<section id="発展遺伝子の数だけ変数がある" class="slide level2" data-chapter="発展">
+<h2>発展：遺伝子の数だけ変数がある</h2>
+<div id="4ab57e0b" class="cell" data-execution_count="60">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-61-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="943" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-61-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="942" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>細胞1つずつについて、約2万の遺伝子がどれだけ働いているか（RNAの数）を数える。データ行列は2万列。そのままでは図に描けない。</p>
+<p>細胞1つずつについて、約2万の遺伝子の発現量（RNAの数）を数える。変数は約2万。そのままでは図に描けない。</p>
 </section>
-<section id="まず主成分分析で縮める" class="slide level2" data-chapter="発展">
-<h2>まず主成分分析で縮める</h2>
+<section id="まず主成分分析で次元を削減" class="slide level2" data-chapter="発展">
+<h2>まず主成分分析で次元を削減</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>論文でも、寄与率を並べて肘を探す。この例では5〜7本目に肘がある。</p>
+<p>論文でも、寄与率を並べてエルボーを探す。この例では5〜7本目にエルボーがある。</p>
 <p>多くの解析は、上位の数十本を残してから次へ進む。</p>
 </div><div class="column" style="width:55%;">
 <p><img data-src="papers/luecken2019_fig4F.jpg" style="width:100.0%"></p>
@@ -1508,53 +1508,53 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </figure>
 </div>
 <p><span class="credit">出典：Kobak &amp; Berens (2019) Nat. Commun. 10: 5416, Fig. 2b, c（一部を切り出した。CC BY 4.0）</span></p>
-<p>マウスの大脳皮質の23,822細胞。色は133の細胞の種類。主成分分析の2本では大きな塊が3つ。t-SNEでは種類ごとの島に分かれる。</p>
+<p>マウスの大脳皮質の23,822細胞。色は133の細胞の種類。主成分分析の2本では大きな塊が3つ。t-SNEでは種類ごとのクラスターに分かれる。</p>
 </section>
 <section id="t-sneの考え方" class="slide level2" data-chapter="発展">
 <h2>t-SNEの考え方</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="papers/kobak2019_fig2bc.jpg" class="quarto-figure quarto-figure-center" height="270"></p>
-</figure>
-</div>
-<p><span class="credit">出典：Kobak &amp; Berens (2019) Nat. Commun. 10: 5416, Fig. 2b, c（一部を切り出した。CC BY 4.0）</span></p>
-<ul>
-<li>元の空間で、点ごとに近所を決める（近いほど重い）</li>
-<li>2次元でも同じ近所になるよう、点を少しずつ動かす</li>
-<li>遠い点どうしの距離は保たない</li>
-</ul>
-</section>
-<section id="umap近所のつながりを描き直す" class="slide level2" data-chapter="発展">
-<h2>UMAP：近所のつながりを描き直す</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>近所のつながりをグラフにし、そのつながりが残るように2次元に描き直す。</p>
+<ul>
+<li>元の空間で、点ごとに近傍を決める（近いほど大きな重み）</li>
+<li>2次元でも近傍がそろうよう、点の位置を反復で更新する</li>
+<li>遠い点どうしの距離は保たない</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<p><img data-src="papers/kobak2019_fig2bc.jpg" style="width:100.0%"></p>
+<p><span class="credit">出典：Kobak &amp; Berens (2019) Nat. Commun. 10: 5416, Fig. 2b, c（一部を切り出した。CC BY 4.0）</span></p>
+</div></div>
+</section>
+<section id="umap近傍グラフを保って描く" class="slide level2" data-chapter="発展">
+<h2>UMAP：近傍グラフを保って描く</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>近傍の関係をグラフ（近傍グラフ）にし、そのグラフが保たれるように2次元に配置する。</p>
 <p>考え方はt-SNEに近く、大きなデータでも速い。いまの論文で最もよく見る図。</p>
 </div><div class="column" style="width:55%;">
 <p><img data-src="papers/luecken2019_fig6A.jpg" style="width:86.0%"></p>
 <p><span class="credit">出典：Luecken &amp; Theis (2019) Mol. Syst. Biol. 15: e8746, Fig. 6A（一部を切り出した。CC BY 4.0）</span></p>
 </div></div>
 </section>
-<section id="島に名前を付ける" class="slide level2" data-chapter="発展">
-<h2>島に名前を付ける</h2>
+<section id="クラスターに名前を付ける" class="slide level2" data-chapter="発展">
+<h2>クラスターに名前を付ける</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>島ごとに、どの遺伝子が働いているかを調べ、細胞の種類の名前を付ける（幹細胞、杯細胞など）。</p>
+<p>クラスターごとに、どの遺伝子が発現しているかを調べ、細胞の種類の名前を付ける（幹細胞、杯細胞など）。</p>
 <p>因子に名前を付けたのと同じ読み方。</p>
 </div><div class="column" style="width:55%;">
 <p><img data-src="papers/luecken2019_fig6A.jpg" style="width:86.0%"></p>
 <p><span class="credit">出典：Luecken &amp; Theis (2019) Mol. Syst. Biol. 15: e8746, Fig. 6A（一部を切り出した。CC BY 4.0）</span></p>
 </div></div>
 </section>
-<section id="注意①島どうしの距離" class="slide level2" data-chapter="発展">
-<h2>注意①：島どうしの距離</h2>
+<section id="注意①クラスター間の距離" class="slide level2" data-chapter="発展">
+<h2>注意①：クラスター間の距離</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
 <p><img data-src="papers/chari2023_fig2b.png" class="quarto-figure quarto-figure-center" height="330"></p>
 </figure>
 </div>
 <p><span class="credit">出典：Chari &amp; Pachter (2023) PLoS Comput. Biol. 19: e1011288, Fig. 2b(i)（一部を切り出した。CC BY 4.0）</span></p>
-<p>細胞の種類どうしの「近さの順位」が元のデータとどれだけそろうか（1で一致）。主成分分析50本は約0.75、t-SNE・UMAPは約0.3。</p>
+<p>細胞の種類どうしの「近さの順位」が元のデータとどれだけ一致するか（1で完全に一致）。主成分分析50本は約0.75、t-SNE・UMAPは約0.3。</p>
 </section>
 <section id="注意②象の形にも描ける" class="slide level2" data-chapter="発展">
 <h2>注意②：象の形にも描ける</h2>
@@ -1583,7 +1583,7 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 </thead>
 <tbody>
 <tr class="odd">
-<td>写し方</td>
+<td>写像</td>
 <td>線形（射影 <span class="math inline">\mathbf X\mathbf A</span>）</td>
 <td>非線形</td>
 </tr>
@@ -1595,33 +1595,33 @@ d=\underbrace{p}_{\text{平均}}+\underbrace{pQ}_{\mathbf A}+\underbrace{p}_{\bo
 <tr class="odd">
 <td>保つもの</td>
 <td>得点の分散（遠い点どうしの関係も）</td>
-<td>近所の関係だけ</td>
+<td>近傍の関係だけ</td>
 </tr>
 <tr class="even">
 <td>解き方</td>
 <td>特異値分解1回、答えは1つ</td>
-<td>反復。初期の位置と設定で絵が変わる</td>
+<td>反復。初期の位置と設定で配置が変わる</td>
 </tr>
 <tr class="odd">
 <td>使いどころ</td>
 <td>前処理、軸の解釈</td>
-<td>島を眺め、名前を付ける</td>
+<td>クラスターを見つけ、名前を付ける</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="発展のまとめ標準の流れ" class="slide level2" data-chapter="発展">
 <h2>発展のまとめ：標準の流れ</h2>
-<div id="8a77b95f" class="cell" data-execution_count="61">
+<div id="3e634311" class="cell" data-execution_count="61">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-62-output-1.png?v=31621433" class="quarto-figure quarto-figure-center" width="1069" height="253"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-62-output-1.png?v=9d1b88f3" class="quarto-figure quarto-figure-center" width="1069" height="253"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>主成分分析は、2次元の絵の手前で働く前処理。</p>
+<p>主成分分析は、2次元に描く前の前処理。</p>
 
 </section></section>
     </div>

@@ -146,7 +146,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第13回 残差と多重対応分析</h1>
-  <p class="subtitle">推定に使われた分で割って、1マスのずれを比べる</p>
+  <p class="subtitle">てこ比で割り直して、1セルの残差を判定する</p>
 
 <div class="quarto-title-authors">
 </div>
@@ -165,48 +165,48 @@
 &amp;\chi^2/n=\lVert\mathbf S\rVert_F^2=\textstyle\sum_m\delta_m^2
 \end{aligned}
 </span></p>
-<p>独立の表を引き、重みで割って特異値分解した。総慣性を軸に分けて、関連の形を地図にした。</p>
+<p>期待度数の表を引き、重みで割って特異値分解した。総慣性を軸に分解し、関連の構造を布置図に描いた。</p>
 </section>
-<section id="前回の問い1マスのずれ" class="slide level2" data-chapter="I-1">
-<h2>前回の問い：1マスのずれ</h2>
+<section id="前回の問い1セルの残差" class="slide level2" data-chapter="I-1">
+<h2>前回の問い：1セルの残差</h2>
 <p><span class="math display">
 \chi^2=\sum_{i,j}\Bigl(\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}}}\Bigr)^2
 </span></p>
-<p>同じ総慣性は、マスごとにも分かれる。問い：1セルのズレは大きいのか？</p>
+<p>同じ総慣性は、セルごとにも分かれる。問い：1セルの残差は大きいのか？</p>
 </section>
 <section id="データ自販機の1年" class="slide level2" data-chapter="I-1">
 <h2>データ：自販機の1年</h2>
-<div id="ed4d63c0" class="cell" data-execution_count="2">
+<div id="324e2482" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>この問いを、新しい表で考える。自動販売機1台の1年の売上 1,000 本を、飲み物 × 季節で数えた（人工データ）。</p>
 </section>
-<section id="独立なら何本か" class="slide level2" data-chapter="I-1">
-<h2>独立なら何本か</h2>
-<div id="cea32476" class="cell" data-execution_count="3">
+<section id="独立のモデルの期待度数" class="slide level2" data-chapter="I-1">
+<h2>独立のモデルの期待度数</h2>
+<div id="3f8b97cb" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>行の合計 × 列の合計 ÷ 総数（第12回の期待度数）。お茶 × 夏は、期待 168.4 本に実際 191 本。</p>
+<p>期待度数 ＝ 行（飲み物）の合計 × 列（季節）の合計 ÷ 総数（第12回）。お茶 × 夏は、期待度数 168.4 本に対し観測度数 191 本。</p>
 </section>
-<section id="マスのずれ" class="slide level2" data-chapter="I-1">
-<h2>1マスのずれ</h2>
-<div id="0f74c156" class="cell" data-execution_count="4">
+<section id="セルの残差" class="slide level2" data-chapter="I-1">
+<h2>1セルの残差</h2>
+<div id="5d58dedd" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
 </figure>
 </div>
 </div>
@@ -215,64 +215,64 @@
 </section>
 <section id="と比べると" class="slide level2" data-chapter="I-1">
 <h2>±2と比べると</h2>
-<div id="9c33ea9e" class="cell" data-execution_count="5">
+<div id="84223dfa" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>標準正規なら ±2を超えるのは4.55%。枠のマスは「大きい」、お茶 × 夏は届かない。</p>
+<p>標準正規分布なら ±2を超える確率は4.55%。±2を臨界値とすると、枠のセルは有意、お茶 × 夏は有意でない。</p>
 </section>
-<section id="物差しを試す" class="slide level2" data-chapter="I-1">
-<h2>物差しを試す</h2>
+<section id="臨界値2を試す" class="slide level2" data-chapter="I-1">
+<h2>臨界値±2を試す</h2>
 <ul>
-<li>行と列が本当に独立なモデルから、表を作る</li>
-<li>同じ周辺、同じ 1,000 本。どのマスにも本当の関連は無い</li>
+<li>飲み物と季節が独立なモデルから、表を生成する</li>
+<li>周辺度数も総度数 1,000 本も同じ。どのセルにも関連は無い</li>
 <li>それを2,000回くり返し、毎回 <span class="math inline">(o-e)/\sqrt e</span> を計算する</li>
 </ul>
 <p>関連が無いなら、±2を超えるのは4.55%のはず。</p>
 </section>
-<section id="困りごと①山が細い" class="slide level2" data-chapter="I-1">
-<h2>困りごと①：山が細い</h2>
-<div id="65dfddc2" class="cell" data-execution_count="6">
+<section id="困りごと①分散が1より小さい" class="slide level2" data-chapter="I-1">
+<h2>困りごと①：分散が1より小さい</h2>
+<div id="ecc8b0fe" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="312"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="312"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>関連の無い2,000表の全マスを集めた。分散は1ではなく 0.60。</p>
+<p>関連の無い2,000表の全セルの <span class="math inline">(o-e)/\sqrt e</span> を集めた。分散は1ではなく 0.60。</p>
 </section>
 <section id="をほとんど超えない" class="slide level2" data-chapter="I-1">
 <h2>±2をほとんど超えない</h2>
-<div id="84f1c213" class="cell" data-execution_count="7">
+<div id="0f05b9a4" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="312"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="312"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>±2を超えたのは 1.1%だけ（4.55%のはず）。この物差しでは、本当のずれも見落とす。</p>
+<p>±2を超えたのは 1.1%だけ（4.55%のはず）。この臨界値では、本当の関連も見落とす。</p>
 </section>
-<section id="困りごと②20マスを眺める" class="slide level2" data-chapter="I-1">
-<h2>困りごと②：20マスを眺める</h2>
-<div id="c45f07fe" class="cell" data-execution_count="8">
+<section id="困りごと②20セルを眺める" class="slide level2" data-chapter="I-1">
+<h2>困りごと②：20セルを眺める</h2>
+<div id="70ecdf41" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>20マスのうち 8 マスに枠。枠を拾うのは、20回比べたこと。関連が無い表でも、どれかは超えてしまわないか。</p>
+<p>20セルのうち 8 セルに枠。枠のセルを有意とすれば、20回比べたことになる。関連が無い表でも、どれかは超えてしまわないか。</p>
 </section>
 <section id="困りごと③10年分なら" class="slide level2 smaller" data-chapter="I-1">
 <h2>困りごと③：10年分なら</h2>
@@ -286,17 +286,17 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td>観測 <span class="math inline">o</span></td>
+<td>観測度数 <span class="math inline">o</span></td>
 <td style="text-align: center;">191本</td>
 <td style="text-align: center;">1,910本</td>
 </tr>
 <tr class="even">
-<td>期待 <span class="math inline">e</span></td>
+<td>期待度数 <span class="math inline">e</span></td>
 <td style="text-align: center;">168.4本</td>
 <td style="text-align: center;">1684本</td>
 </tr>
 <tr class="odd">
-<td>期待の何倍か <span class="math inline">o/e</span></td>
+<td>観測度数と期待度数の比 <span class="math inline">o/e</span></td>
 <td style="text-align: center;">1.13</td>
 <td style="text-align: center;">1.13</td>
 </tr>
@@ -311,14 +311,14 @@
 </section>
 <section id="今回の問い" class="slide level2" data-chapter="I-1">
 <h2>今回の問い</h2>
-<p>1セルのズレは大きいのか？（困りごと①。②③にも答える）</p>
+<p>1セルの残差は大きいのか？（困りごと①。②③にも答える）</p>
 <p>今回覚える言葉</p>
 <ul>
 <li>独立のモデルの最尤推定・<span class="math inline">G^2</span> 統計量</li>
 <li>標準化残差・逸脱度残差・調整済み残差・てこ比</li>
-<li>ボンフェローニ補正・ホルムの方法</li>
-<li>モザイク図</li>
-<li>多重対応分析・バート行列</li>
+<li>多重比較・ファミリーワイズ誤り率・ボンフェローニ補正・ホルムの方法</li>
+<li>クラメールの連関係数・モザイク図</li>
+<li>多重対応分析・指示行列・バート行列</li>
 </ul>
 </section>
 <section id="今回の道筋" class="slide level2" data-chapter="I-1">
@@ -327,8 +327,8 @@
 <li>期待度数は、どのモデルを、どの推定法で推定した値か</li>
 <li>推定に使うと、残差の分散はいくつに縮むか</li>
 <li>何で割り直せば、±2が使えるか</li>
-<li>たくさんのマスを見るとき、本数が多いときは</li>
-<li>表を絵にするには。3つ以上のカテゴリなら</li>
+<li>多重比較のとき、総度数が多いときは</li>
+<li>表を図示するには。変数が3つ以上なら</li>
 </ol>
 </section>
 <section id="位置づけ独立のモデル最尤法" class="slide level2 smaller" data-chapter="I-1">
@@ -344,13 +344,13 @@
 <tr class="header">
 <th>モデル</th>
 <th>推定法</th>
-<th>当てはまりの物差し</th>
+<th>当てはまりの指標</th>
 <th style="text-align: center;">回</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>独立 ＋ ランク <span class="math inline">Q</span> のずれ</td>
+<td>独立 ＋ ランク <span class="math inline">Q</span> の項</td>
 <td>重み付き最小二乗法</td>
 <td>総慣性 <span class="math inline">\chi^2/n</span></td>
 <td style="text-align: center;">第12回</td>
@@ -358,49 +358,49 @@
 <tr class="even">
 <td>独立のモデル（<span class="math inline">Q=0</span>）</td>
 <td>最尤法</td>
-<td><span class="math inline">G^2</span>、マスごとに調整済み残差</td>
+<td><span class="math inline">G^2</span>、セルごとに調整済み残差</td>
 <td style="text-align: center;">今回</td>
 </tr>
 </tbody>
 </table>
 <p>同じ独立のモデルを、最尤法の側から見直す。</p>
 </section>
-<section id="モデル①1本ずつマスへ" class="slide level2" data-chapter="I-2">
-<h2>モデル①：1本ずつマスへ</h2>
+<section id="モデル①多項分布" class="slide level2" data-chapter="I-2">
+<h2>モデル①：多項分布</h2>
 <p><span class="math display">
 \begin{gathered}
-\Pr(\text{1本がマス}\ (i,j)\ \text{に入る})=\pi_{ij}\\
+\Pr(\text{1本がセル}\ (i,j)\ \text{に入る})=\pi_{ij}\\
 \sum_{i=1}^{I}\sum_{j=1}^{J}\pi_{ij}=1
 \end{gathered}
 </span></p>
-<p>売れた <span class="math inline">n</span> 本が1本ずつ、確率 <span class="math inline">\pi_{ij}</span> でどれか1つのマスに入る。</p>
+<p>売れた <span class="math inline">n</span> 本が互いに独立に、確率 <span class="math inline">\pi_{ij}</span> でセル <span class="math inline">(i,j)</span> に入る（多項分布）。</p>
 </section>
 <section id="モデル②独立はランク1" class="slide level2" data-chapter="I-2">
 <h2>モデル②：独立はランク1</h2>
-<div id="0d8475a9" class="cell" data-execution_count="12">
+<div id="c6a2d0ee" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="595" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="595" height="274"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">\boldsymbol\Pi=\boldsymbol\pi_r\boldsymbol\pi_c^\top</span>：第12回の <span class="math inline">\mathbf P=\boldsymbol r\boldsymbol c^\top</span> を確率のモデルとして書いたもの。マスで読めば <span class="math inline">\pi_{ij}=\pi_{i\cdot}\pi_{\cdot j}</span>（飲み物の確率 × 季節の確率）。推定するのは赤く塗った箱だけ。</p>
+<p><span class="math inline">\boldsymbol\Pi=\boldsymbol\pi_r\boldsymbol\pi_c^\top</span>：第12回の <span class="math inline">\mathbf P=\boldsymbol r\boldsymbol c^\top</span> を確率のモデルとして書いたもの。セルで読めば <span class="math inline">\pi_{ij}=\pi_{i\cdot}\pi_{\cdot j}</span>（飲み物の確率 × 季節の確率）。推定するのは赤く塗った箱だけ。</p>
 </section>
 <section id="目的関数①行列で" class="slide level2" data-chapter="I-3">
 <h2>目的関数①：行列で</h2>
 <p><span class="math display">
 \ell(\boldsymbol\Pi)=\mathbf 1_I^\top\bigl(\mathbf O\odot\log\boldsymbol\Pi\bigr)\mathbf 1_J=\sum_{i,j}o_{ij}\log\pi_{ij}
 </span></p>
-<p><span class="math inline">\odot</span> はマスごとの積、<span class="math inline">\log</span> は成分ごとの対数。1本がマス <span class="math inline">(i,j)</span> に入る確率は <span class="math inline">\pi_{ij}</span> で、そこに <span class="math inline">o_{ij}</span> 本入った。</p>
+<p><span class="math inline">\odot</span> はセルごとの積、<span class="math inline">\log</span> は成分ごとの対数。1本がセル <span class="math inline">(i,j)</span> に入る確率は <span class="math inline">\pi_{ij}</span> で、そこに <span class="math inline">o_{ij}</span> 本入った。</p>
 </section>
 <section id="目的関数②行と列に分かれる" class="slide level2" data-chapter="I-3">
 <h2>目的関数②：行と列に分かれる</h2>
 <p><span class="math display">
 \ell=(\mathbf O\mathbf 1_J)^\top\log\boldsymbol\pi_r+(\mathbf O^\top\mathbf 1_I)^\top\log\boldsymbol\pi_c
 </span></p>
-<p>独立のモデルを代入すると、行の部分と列の部分に分かれる。<span class="math inline">\mathbf O\mathbf 1_J</span> は行の合計、<span class="math inline">\mathbf O^\top\mathbf 1_I</span> は列の合計。必要なのは周辺だけ。</p>
+<p>独立のモデルを代入すると、行の部分と列の部分に分かれる。<span class="math inline">\mathbf O\mathbf 1_J</span> は行の合計、<span class="math inline">\mathbf O^\top\mathbf 1_I</span> は列の合計。必要なのは周辺度数だけ。</p>
 </section>
 <section id="最尤推定②期待度数" class="slide level2" data-chapter="I-5">
 <h2>最尤推定②：期待度数</h2>
@@ -414,7 +414,7 @@
 <p><span class="math display">
 \pi_{ij}\ \text{を自由に}\quad\Longrightarrow\quad \hat\pi_{ij}=\frac{o_{ij}}{n}=p_{ij}
 </span></p>
-<p>マスごとに確率を1つずつ持つモデル。表を完全に再現する。</p>
+<p>セルごとに確率を1つずつ持つモデル。表を完全に再現する。</p>
 </section>
 <section id="当てはまり②g²統計量" class="slide level2" data-chapter="I-5">
 <h2>当てはまり②：G²統計量</h2>
@@ -428,15 +428,15 @@ G^2=2\bigl(\ell_{\text{飽和}}-\hat\ell\bigr)=2\sum_{i,j}o_{ij}\log\frac{o_{ij}
 <p><span class="math display">
 G^2=2\sum_{i,j}o_{ij}\log\frac{o_{ij}}{e_{ij}}\approx\sum_{i,j}\frac{(o_{ij}-e_{ij})^2}{e_{ij}}=\chi^2
 </span></p>
-<p><span class="math inline">o/e</span> が1に近いとき、<span class="math inline">\log</span> を2次まで近似すると <span class="math inline">\chi^2</span> になる（展開は読み物）。最尤法の物差しと、第12回の重み付き二乗の物差しが一致する。</p>
+<p><span class="math inline">o/e</span> が1に近いとき、<span class="math inline">\log</span> を2次まで近似すると <span class="math inline">\chi^2</span> になる（展開は読み物）。最尤法の指標と、第12回の重み付き二乗の指標が一致する。</p>
 </section>
 <section id="当てはまり⑤2つの残差" class="slide level2" data-chapter="I-5">
 <h2>当てはまり⑤：2つの残差</h2>
-<div id="14f599f8" class="cell" data-execution_count="14">
+<div id="d2544d8a" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="822" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="822" height="342"></p>
 </figure>
 </div>
 </div>
@@ -449,7 +449,7 @@ G^2=2\sum_{i,j}o_{ij}\log\frac{o_{ij}}{e_{ij}}\approx\sum_{i,j}\frac{(o_{ij}-e_{
 <li>期待度数は、表の行の合計と列の合計から推定した</li>
 <li>推定に使った分だけ、残差 <span class="math inline">o-e</span> は小さくなるはず</li>
 </ul>
-<p>推定したものが少ない順に、1マス、1行、表全体と広げて分散を求める（困りごと①）。使いどころ：表の目立つマスを報告する前に、物差しを確かめる。</p>
+<p>推定するパラメータが少ない順に、1セル、1行、表全体と広げて分散を求める（困りごと①）。使いどころ：表の有意なセルを報告する前に、残差の分散を確かめる。</p>
 </section>
 <section id="言葉標準化残差" class="slide level2" data-chapter="I-5">
 <h2>言葉：標準化残差</h2>
@@ -464,11 +464,11 @@ G^2=2\sum_{i,j}o_{ij}\log\frac{o_{ij}}{e_{ij}}\approx\sum_{i,j}\frac{(o_{ij}-e_{
 d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 =\frac{\sqrt n\,s_{ij}}{\sqrt{(1-r_i)(1-c_j)}}
 </span></p>
-<p>分散が1にそろう。±2の物差しはこちらに当てる。</p>
+<p>分散が1にそろう。臨界値 ±2 と比べるのはこちら。</p>
 </section>
 <section id="クイズ①割り直すといくつか" class="slide level2" data-chapter="I-5">
 <h2>クイズ①：割り直すといくつか</h2>
-<p>行の合計の割合 <span class="math inline">r_i=0.5</span>、列の合計の割合 <span class="math inline">c_j=0.5</span> のマスで、標準化残差 <span class="math inline">(o-e)/\sqrt e</span> が <span class="math inline">+1.5</span> だった。調整済み残差 <span class="math inline">d</span> は？</p>
+<p>行の合計の割合 <span class="math inline">r_i=0.5</span>、列の合計の割合 <span class="math inline">c_j=0.5</span> のセルで、標準化残差 <span class="math inline">(o-e)/\sqrt e</span> が <span class="math inline">+1.5</span> だった。調整済み残差 <span class="math inline">d</span> は？</p>
 <div class="quiz">
 <div class="c">
 <p><span class="k">A</span><span class="math inline">+1.5</span></p>
@@ -505,60 +505,60 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <section id="アルゴリズム残差を読む手順" class="slide level2 smaller" data-chapter="I-6">
 <h2>アルゴリズム：残差を読む手順</h2>
 <ol type="1">
-<li>周辺：<span class="math inline">\mathbf P=\mathbf O/n</span>、<span class="math inline">\boldsymbol r=\mathbf P\mathbf 1_J</span>、<span class="math inline">\boldsymbol c=\mathbf P^\top\mathbf 1_I</span>（最尤推定値）</li>
+<li>周辺分布：<span class="math inline">\mathbf P=\mathbf O/n</span>、<span class="math inline">\boldsymbol r=\mathbf P\mathbf 1_J</span>、<span class="math inline">\boldsymbol c=\mathbf P^\top\mathbf 1_I</span>（最尤推定値）</li>
 <li>期待度数：<span class="math inline">\mathbf E=n\boldsymbol r\boldsymbol c^\top</span>。<span class="math inline">G^2=2\,\mathbf 1_I^\top\bigl(\mathbf O\odot\log(\mathbf O\oslash\mathbf E)\bigr)\mathbf 1_J</span>、<span class="math inline">\chi^2=n\lVert\mathbf S\rVert_F^2</span></li>
 <li>標準化残差：<span class="math inline">\sqrt n\,\mathbf S=\sqrt n\,\mathbf D_r^{-1/2}(\mathbf P-\boldsymbol r\boldsymbol c^\top)\mathbf D_c^{-1/2}</span>（第12回）</li>
 <li>割り直す：<span class="math inline">\mathbf D_d=\sqrt n\,(\mathbf I-\mathbf D_r)^{-1/2}\,\mathbf S\,(\mathbf I-\mathbf D_c)^{-1/2}</span></li>
-<li>比べる：±2と比べる。強さは <span class="math inline">\mathbf E</span> との比 <span class="math inline">\mathbf O\oslash\mathbf E</span> で読む</li>
+<li>判定：±2と比べる。関連の強さは観測度数と期待度数の比 <span class="math inline">\mathbf O\oslash\mathbf E</span> で読む</li>
 </ol>
 </section>
 <section id="第12回の手順との違い" class="slide level2" data-chapter="I-6">
 <h2>第12回の手順との違い</h2>
 <ul>
-<li>手順1〜3は、第12回で <span class="math inline">\mathbf S</span> を作るところまでと同じ（<span class="math inline">\oslash</span> はマスごとの割り算）</li>
-<li>違うのは手順4だけ：周辺から決まる対角行列を、左右から掛ける</li>
+<li>手順1〜3は、第12回で <span class="math inline">\mathbf S</span> を作るところまでと同じ（<span class="math inline">\oslash</span> はセルごとの割り算）</li>
+<li>違うのは手順4だけ：周辺分布から決まる対角行列を、左右から掛ける</li>
 </ul>
-<p>特異値分解は要らない。行列の積と割り算だけで、全マスの調整済み残差が出る。</p>
+<p>特異値分解は要らない。行列の積と割り算だけで、全セルの調整済み残差が出る。</p>
 </section>
 <section id="次の問い割り直すと何が言えるか" class="slide level2" data-chapter="I-1">
 <h2>次の問い：割り直すと何が言えるか</h2>
-<p>どのマスがどれだけ縮むのか。回帰の残差と何が同じか。自販機の表で確かめる。</p>
+<p>どのセルがどれだけ縮むのか。回帰の残差と何が同じか。自販機の表で確かめる。</p>
 </section>
-<section id="帰結①どのマスが縮むか" class="slide level2" data-chapter="I-7">
-<h2>帰結①：どのマスが縮むか</h2>
+<section id="帰結①どのセルが縮むか" class="slide level2" data-chapter="I-7">
+<h2>帰結①：どのセルが縮むか</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>自販機の表で、標準化残差の分散をマスごとに並べた。</p>
-<p>行の合計と列の合計の大きいマス（お茶 × 夏）ほど小さい。</p>
+<p>自販機の表で、標準化残差の分散をセルごとに並べた。</p>
+<p>行の合計と列の合計の大きいセル（お茶 × 夏）ほど小さい。</p>
 </div><div class="column" style="width:55%;">
-<div id="7a236760" class="cell" data-execution_count="18">
+<div id="1b0f2ba3" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=aa375311" width="393" height="389"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=4c9c4f09" width="393" height="389"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="帰結③推定に使われた度合い" class="slide level2" data-chapter="I-7">
-<h2>帰結③：推定に使われた度合い</h2>
+<section id="帰結③分割表のてこ比" class="slide level2" data-chapter="I-7">
+<h2>帰結③：分割表のてこ比</h2>
 <p><span class="math display">
 \begin{aligned}
 &amp;h_{ij}=1-(1-r_i)(1-c_j)=r_i+c_j-r_ic_j\\
 &amp;\sum_{i,j}h_{ij}=I+J-1
 \end{aligned}
 </span></p>
-<p><span class="math inline">I+J-1</span> ＝ 総数1 ＋ 行の確率 <span class="math inline">I-1</span> ＋ 列の確率 <span class="math inline">J-1</span>：推定した数の個数。</p>
+<p><span class="math inline">h_{ij}</span> をセルのてこ比と呼ぶ。和 <span class="math inline">I+J-1</span> は推定したパラメータの個数（総数1 ＋ 行 <span class="math inline">I-1</span> ＋ 列 <span class="math inline">J-1</span>）。</p>
 </section>
 <section id="たとえ自分も入った平均" class="slide level2" data-chapter="I-7">
 <h2>たとえ：自分も入った平均</h2>
-<div id="71557cd6" class="cell" data-execution_count="19">
+<div id="b91f949c" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="945" height="284"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="945" height="284"></p>
 </figure>
 </div>
 </div>
@@ -567,11 +567,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="帰結⑦お茶夏を割り直す" class="slide level2" data-chapter="I-7">
 <h2>帰結⑦：お茶×夏を割り直す</h2>
-<div id="37b1fb75" class="cell" data-execution_count="20">
+<div id="b1cf25ca" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="318"></p>
 </figure>
 </div>
 </div>
@@ -600,130 +600,130 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <td style="text-align: center;">4.5%</td>
 </tr>
 <tr class="odd">
-<td>自販機の表で ±2を超えるマス</td>
+<td>自販機の表で ±2を超えるセル</td>
 <td style="text-align: center;">8</td>
 <td style="text-align: center;">10</td>
 </tr>
 </tbody>
 </table>
-<p>山が細かったのは、推定に使われた分だけ縮んでいたから。<span class="math inline">\sqrt{(1-r_i)(1-c_j)}</span> で割り戻せば、±2が使える。</p>
+<p>分散が小さかったのは、てこ比の分だけ残差が縮んでいたから。<span class="math inline">\sqrt{(1-r_i)(1-c_j)}</span> で割り直せば、±2が使える。</p>
 </section>
-<section id="次の問い20マスを一度に見ると" class="slide level2" data-chapter="I-1">
-<h2>次の問い：20マスを一度に見ると</h2>
+<section id="次の問い20セルを一度に見ると" class="slide level2" data-chapter="I-1">
+<h2>次の問い：20セルを一度に見ると</h2>
 <ul>
-<li>±2は、1つのマスを見るときの物差し</li>
-<li>表を眺めて、超えたマスを拾うと、20回比べたことになる</li>
+<li>±2は、1つのセルを判定するときの臨界値</li>
+<li>表を眺めて、超えたセルを有意とすると、20回比べたことになる（多重比較）</li>
 </ul>
-<p>問い：たくさんのマスを見るとき、物差しをどうするか？（困りごと②）使いどころ：表の全マスを眺めて、目立つマスを報告するとき。</p>
+<p>問い：多重比較では、臨界値をどう決めるか？（困りごと②）使いどころ：表の全セルを判定して、有意なセルを報告するとき。</p>
 </section>
 <section id="帰結⑧どれかが超える" class="slide level2" data-chapter="I-7">
 <h2>帰結⑧：どれかが超える</h2>
-<div id="296bf6f1" class="cell" data-execution_count="22">
+<div id="7dff1ed2" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="826" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="826" height="294"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>本当の関連はどこにも無いのに、53%の表で、どれかのマスが ±2を超えた。</p>
+<p>本当の関連はどこにも無いのに、53%の表で、どれかのセルが ±2を超えた。</p>
 </section>
 <section id="たとえ20人のコイン投げ" class="slide level2" data-chapter="I-7">
 <h2>たとえ：20人のコイン投げ</h2>
-<div id="39112bdf" class="cell" data-execution_count="23">
+<div id="f107ce41" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="834" height="263"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="834" height="263"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>5回とも表は 3.1%。20人が投げれば、誰かがそうなる確率は 47%。その人のコインに細工があるとは言えない。</p>
 </section>
-<section id="帰結⑨物差しを上げる" class="slide level2" data-chapter="I-7">
-<h2>帰結⑨：物差しを上げる</h2>
-<div id="59ede4d8" class="cell" data-execution_count="24">
+<section id="帰結⑨臨界値を上げる" class="slide level2" data-chapter="I-7">
+<h2>帰結⑨：臨界値を上げる</h2>
+<div id="eb2f351a" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="826" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="826" height="294"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">M</span> マスを見るなら <span class="math inline">\pm z_{0.025/M}</span>（ボンフェローニ補正）。<span class="math inline">M=20</span> で ±3.02、超えるのは 4.5%。</p>
+<p><span class="math inline">M</span> セルを判定するなら臨界値を <span class="math inline">\pm z_{0.025/M}</span> にする（ボンフェローニ補正）。<span class="math inline">M=20</span> で ±3.02、どれかが超える表は 4.5%。</p>
 </section>
 <section id="帰結⑨5以下になる理由" class="slide level2" data-chapter="I-7">
 <h2>帰結⑨：5%以下になる理由</h2>
 <p><span class="math display">
 \Pr\bigl(\text{どれかの}\ |d|&gt;z_{0.025/M}\bigr)\le M\times\frac{0.05}{M}=0.05
 </span></p>
-<p>どれかが超える確率は、1マスずつの確率 <span class="math inline">0.05/M</span> の和を超えない。2つ以上が同時に超える場合を、右辺は重ねて数えるから。</p>
+<p>どれかが誤って超える確率（ファミリーワイズ誤り率）は、1セルずつの確率 <span class="math inline">0.05/M</span> の和を超えない。2つ以上が同時に超える場合を、右辺は重ねて数えるから。</p>
 </section>
 <section id="帰結⑩大きい順に並べる" class="slide level2" data-chapter="I-7">
 <h2>帰結⑩：大きい順に並べる</h2>
-<div id="55c785a6" class="cell" data-execution_count="25">
+<div id="3f3780ec" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1110" height="327"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1110" height="327"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>20マスの <span class="math inline">|d|</span> を大きい順に並べた。ボンフェローニでは、どれも ±3.02 と比べる。超えるのは 8 マス。</p>
+<p>20セルの <span class="math inline">|d|</span> を大きい順に並べた。ボンフェローニでは、どれも ±3.02 と比べる。超えるのは 8 セル。</p>
 </section>
 <section id="帰結⑩ホルムの方法" class="slide level2" data-chapter="I-7">
 <h2>帰結⑩：ホルムの方法</h2>
-<div id="397864da" class="cell" data-execution_count="26">
+<div id="4103ea74" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1110" height="327"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1110" height="327"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">k</span> 番目は <span class="math inline">\pm z_{0.025/(M-k+1)}</span> と比べ、初めて届かなければ止める。超えたマスを除くたびに、残りの数で物差しを決め直す。</p>
+<p><span class="math inline">k</span> 番目は <span class="math inline">\pm z_{0.025/(M-k+1)}</span> と比べ、初めて届かなければ止める。超えたセルを除くたびに、残りの数で臨界値を決め直す。</p>
 </section>
 <section id="帰結⑩お茶夏も超える" class="slide level2" data-chapter="I-7">
 <h2>帰結⑩：お茶×夏も超える</h2>
-<div id="ce491977" class="cell" data-execution_count="27">
+<div id="cf4510f8" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1110" height="327"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1110" height="327"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>お茶 × 夏（橙）は 9 番目で、物差しは ±2.87。<span class="math inline">|d|</span> = 2.95 で超える。</p>
+<p>お茶 × 夏（橙）は 9 番目で、臨界値は ±2.87。<span class="math inline">|d|</span> = 2.95 で超える。</p>
 </section>
-<section id="帰結⑩ずれの無いマスの順位" class="slide level2" data-chapter="I-7">
-<h2>帰結⑩：ずれの無いマスの順位</h2>
+<section id="帰結⑩関連の無いセルの順位" class="slide level2" data-chapter="I-7">
+<h2>帰結⑩：関連の無いセルの順位</h2>
 <ul>
-<li>本当のずれが無いマスを <span class="math inline">m_0</span> 個とする</li>
-<li>その中で最初に「大きい」とされたのが <span class="math inline">k</span> 番目なら、前の <span class="math inline">k-1</span> 個はずれの有るマス：<span class="math inline">k-1\le M-m_0</span></li>
-<li>比べた物差しは <span class="math inline">z_{0.025/(M-k+1)}\ge z_{0.025/m_0}</span></li>
+<li>本当の関連が無いセルを <span class="math inline">m_0</span> 個とする</li>
+<li>その中で最初に有意とされたのが <span class="math inline">k</span> 番目なら、前の <span class="math inline">k-1</span> 個は関連の有るセル：<span class="math inline">k-1\le M-m_0</span></li>
+<li>比べた臨界値は <span class="math inline">z_{0.025/(M-k+1)}\ge z_{0.025/m_0}</span></li>
 </ul>
-<p>ずれの無いマスを拾うのは、物差しが <span class="math inline">\pm z_{0.025/m_0}</span> 以上のときだけ。</p>
+<p>関連の無いセルを有意とするのは、<span class="math inline">\pm z_{0.025/m_0}</span> 以上の臨界値を超えたときだけ。</p>
 </section>
 <section id="帰結⑩ホルムも5以下" class="slide level2" data-chapter="I-7">
 <h2>帰結⑩：ホルムも5%以下</h2>
 <p><span class="math display">
 \begin{aligned}
-&amp;\Pr(\text{ずれの無いマスを拾う})\\
+&amp;\Pr(\text{関連の無いセルを有意とする})\\
 &amp;\le\Pr\bigl(\text{どれかが}\ |d|&gt;z_{0.025/m_0}\bigr)\\
 &amp;\le m_0\times0.05/m_0=0.05
 \end{aligned}
 </span></p>
-<p>2行目の「どれか」は、ずれの無い <span class="math inline">m_0</span> マスのどれか。3行目は、確率の和で押さえた。<span class="math inline">m_0</span> がいくつでも成り立つ。関連の無い表（<span class="math inline">m_0=M</span>）だけでなく、ずれの有るマスが混じっても守られる。</p>
+<p>2行目の「どれか」は、関連の無い <span class="math inline">m_0</span> セルのどれか。3行目は、確率の和で押さえた。<span class="math inline">m_0</span> がいくつでも成り立つ。関連の無い表（<span class="math inline">m_0=M</span>）だけでなく、関連の有るセルが混じっても守られる。</p>
 </section>
 <section id="クイズ②ホルムの3番目" class="slide level2" data-chapter="I-7">
 <h2>クイズ②：ホルムの3番目</h2>
-<p>20マスをホルムの方法で見る。大きい順に1番目と2番目は物差しを超えた。3番目のマスの <span class="math inline">|d|</span> と比べる物差しは？</p>
+<p>20セルをホルムの方法で見る。大きい順に1番目と2番目は臨界値を超えた。3番目のセルの <span class="math inline">|d|</span> と比べる臨界値は？</p>
 <div class="quiz">
 <div class="c">
 <p><span class="k">A</span><span class="math inline">\pm z_{0.025/20}</span></p>
@@ -755,122 +755,122 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <p><span class="k">D</span><span class="math inline">\pm2</span></p>
 </div>
 </div>
-<p><span class="math inline">k=3</span> なら <span class="math inline">M-k+1=20-3+1=18</span>。超えた2マスを除いた残り18マスで、ボンフェローニの物差しを決め直す。</p>
+<p><span class="math inline">k=3</span> なら <span class="math inline">M-k+1=20-3+1=18</span>。超えた2セルを除いた残り18セルで、ボンフェローニの臨界値を決め直す。</p>
 </section>
-<section id="次の問い本数が多いと" class="slide level2" data-chapter="I-1">
-<h2>次の問い：本数が多いと？</h2>
+<section id="次の問い総度数が多いと" class="slide level2" data-chapter="I-1">
+<h2>次の問い：総度数が多いと？</h2>
 <ul>
 <li>困りごと③：同じ形の表でも、10年分なら ±2を大きく超えた</li>
-<li>±2を超えたことは、ずれが強いことを意味するのか</li>
+<li>±2を超えたことは、関連が強いことを意味するのか</li>
 </ul>
-<p>問い：本数を増やすと、何が変わり、何が変わらないか？（困りごと③）使いどころ：何万件ものデータから作った表を読むとき。</p>
+<p>問い：総度数を増やすと、何が変わり、何が変わらないか？（困りごと③）使いどころ：何万件ものデータから作った表を読むとき。</p>
 </section>
-<section id="帰結⑪本数をt倍すると" class="slide level2" data-chapter="I-7">
-<h2>帰結⑪：本数をt倍すると</h2>
-<div id="4331e4df" class="cell" data-execution_count="28">
+<section id="帰結⑪度数をt倍すると" class="slide level2" data-chapter="I-7">
+<h2>帰結⑪：度数をt倍すると</h2>
+<div id="098b37e5" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>同じ形の表で、本数だけ <span class="math inline">t</span> 倍にする。お茶 × 夏の <span class="math inline">d</span> は <span class="math inline">\sqrt t</span> 倍：本数が多いほど ±2を超える。</p>
+<p>同じ形の表で、度数をすべて <span class="math inline">t</span> 倍にする。お茶 × 夏の <span class="math inline">d</span> は <span class="math inline">\sqrt t</span> 倍：総度数が多いほど ±2を超える。</p>
 </section>
-<section id="帰結⑫何倍かは変わらない" class="slide level2" data-chapter="I-7">
-<h2>帰結⑫：何倍かは変わらない</h2>
-<div id="56dc1a23" class="cell" data-execution_count="29">
+<section id="帰結⑫oe-と-v-は変わらない" class="slide level2" data-chapter="I-7">
+<h2>帰結⑫：o/e と V は変わらない</h2>
+<div id="92cd50f5" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">o/e</span> と <span class="math inline">V=\sqrt{\chi^2/(n(\min(I,J)-1))}</span> は <span class="math inline">t</span> によらない。「偶然では説明しにくい」と「期待の何倍か」は別の問い（困りごと③）。</p>
+<p><span class="math inline">o/e</span> とクラメールの連関係数 <span class="math inline">V=\sqrt{\chi^2/(n(\min(I,J)-1))}</span> は <span class="math inline">t</span> によらない。有意かどうかと関連の強さは、別の問い（困りごと③）。</p>
 </section>
-<section id="次の問い表を1枚の絵に" class="slide level2" data-chapter="I-1">
-<h2>次の問い：表を1枚の絵に</h2>
+<section id="次の問い表を1枚の図に" class="slide level2" data-chapter="I-1">
+<h2>次の問い：表を1枚の図に</h2>
 <ul>
-<li>調整済み残差の表からは、本数の大小が見えない</li>
-<li>強さ（何倍か）と、偶然では説明しにくいかを、一度に見せたい</li>
+<li>調整済み残差の表からは、度数の大小が見えない</li>
+<li>関連の強さ（<span class="math inline">o/e</span>）と有意かどうかを、一度に示したい</li>
 </ul>
-<p>問い：表のずれを、1枚の絵でどう見せるか？ 使いどころ：報告や発表で、分割表を1枚で見せる。</p>
+<p>問い：表の関連を、1枚の図でどう示すか？ 使いどころ：報告や発表で、分割表を1枚で見せる。</p>
 </section>
-<section id="モザイク図①面積が本数" class="slide level2" data-chapter="I-7">
-<h2>モザイク図①：面積が本数</h2>
-<div id="817b8718" class="cell" data-execution_count="32">
+<section id="モザイク図①面積が度数" class="slide level2" data-chapter="I-7">
+<h2>モザイク図①：面積が度数</h2>
+<div id="e671152e" class="cell" data-execution_count="32">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="396"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="396"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>横幅は季節の本数、季節の中の高さは飲み物の割合。四角の面積が、そのマスの本数に比例する。</p>
+<p>横幅は季節の度数、季節の中の高さは飲み物の割合。長方形の面積が、そのセルの度数に比例する。</p>
 </section>
 <section id="モザイク図②独立なら線がそろう" class="slide level2" data-chapter="I-7">
 <h2>モザイク図②：独立なら線がそろう</h2>
-<div id="591691fa" class="cell" data-execution_count="33">
+<div id="f19536d6" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="396"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="396"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>独立なら、どの季節でも飲み物の割合は同じ。横の線が一直線にそろう。(a) で線がずれた所が、関連。</p>
+<p>独立なら、どの季節でも飲み物の割合は同じ。横の線が一直線にそろう。(a) で線がそろわない所に、関連がある。</p>
 </section>
 <section id="モザイク図③色で残差" class="slide level2" data-chapter="I-7">
 <h2>モザイク図③：色で残差</h2>
-<div id="43a18c42" class="cell" data-execution_count="34">
+<div id="5238b837" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="360"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="360"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>色と数は調整済み残差、黒い枠は ±2を超えるマス。高さのずれで強さを、色で偶然かどうかを読む。</p>
+<p>色と数は調整済み残差、黒い枠は ±2を超えるセル。高さの違いで関連の強さを、色で有意かどうかを読む。</p>
 </section>
-<section id="最後の問い3つ以上のカテゴリ" class="slide level2" data-chapter="I-1">
-<h2>最後の問い：3つ以上のカテゴリ</h2>
+<section id="最後の問い3つ以上の変数" class="slide level2" data-chapter="I-1">
+<h2>最後の問い：3つ以上の変数</h2>
 <ul>
-<li>第12回の対応分析が扱ったのは、行と列の2つのカテゴリの表</li>
-<li>自販機なら、飲み物・季節に加えて、温度（ホット・つめたい）も一緒に見たい</li>
+<li>第12回の対応分析が扱ったのは、行と列の2つのカテゴリカル変数の分割表</li>
+<li>自販機なら、飲み物・季節に加えて、温度（ホット・つめたい）も同時に分析したい</li>
 </ul>
-<p>3つ以上のカテゴリを、1枚の地図にできるか。</p>
+<p>3つ以上のカテゴリカル変数を、同じ平面に布置できるか。</p>
 </section>
 <section id="多重対応①1本を01で書く" class="slide level2" data-chapter="I-7">
 <h2>多重対応①：1本を0/1で書く</h2>
-<div id="7f21a085" class="cell" data-execution_count="36">
+<div id="eda84c0b" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="942" height="329"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="942" height="329"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>1本ごとに、飲み物の5つの値のどれかに1。第7回の所属行列と同じ形（<span class="math inline">\mathbf G_1\mathbf 1=\mathbf 1</span>）。</p>
+<p>1本ごとに、飲み物の5つのカテゴリのどれかに1。第7回の所属行列と同じ形（<span class="math inline">\mathbf G_1\mathbf 1=\mathbf 1</span>）。</p>
 </section>
 <section id="多重対応②横に並べる" class="slide level2" data-chapter="I-7">
 <h2>多重対応②：横に並べる</h2>
-<div id="814a01f7" class="cell" data-execution_count="37">
+<div id="720071cf" class="cell" data-execution_count="37">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="942" height="329"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="942" height="329"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">\mathbf Z=[\mathbf G_1\ \mathbf G_2\ \mathbf G_3]</span> を指示行列と呼ぶ。どの行の和も、カテゴリの数 <span class="math inline">p=3</span>。</p>
+<p><span class="math inline">\mathbf Z=[\mathbf G_1\ \mathbf G_2\ \mathbf G_3]</span> を指示行列と呼ぶ。どのサンプルの行も、和は変数の数 <span class="math inline">p=3</span>。</p>
 </section>
 <section id="多重対応③zを分割表とみる" class="slide level2" data-chapter="I-7">
 <h2>多重対応③：Zを分割表とみる</h2>
@@ -879,14 +879,14 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 \boldsymbol r=\frac1n\mathbf 1_n,\qquad
 \boldsymbol c=\frac{\mathbf Z^\top\mathbf 1_n}{np}
 </span></p>
-<p>行が1本1本、列がカテゴリの値の分割表。総数は <span class="math inline">np</span>。</p>
+<p>行がサンプル（1本ずつ）、列がカテゴリの分割表。総度数は <span class="math inline">np</span>。</p>
 </section>
 <section id="多重対応④第12回の手順" class="slide level2" data-chapter="I-7">
 <h2>多重対応④：第12回の手順</h2>
 <p><span class="math display">
 \mathbf S_Z=\mathbf D_r^{-1/2}\bigl(\mathbf P-\boldsymbol r\boldsymbol c^\top\bigr)\mathbf D_c^{-1/2}=\mathbf K\boldsymbol\Delta\mathbf L^\top
 </span></p>
-<p>特異値分解を1回。値の点 <span class="math inline">\mathbf D_c^{-1/2}\mathbf L_1\boldsymbol\Delta_1</span> を描くと、すべての値が1枚に並ぶ。</p>
+<p>特異値分解を1回。カテゴリの主座標 <span class="math inline">\mathbf D_c^{-1/2}\mathbf L_1\boldsymbol\Delta_1</span> を描くと、すべての変数のカテゴリが同じ平面に布置される。</p>
 </section>
 <section id="多重対応⑤バート行列" class="slide level2" data-chapter="I-7">
 <h2>多重対応⑤：バート行列</h2>
@@ -898,7 +898,7 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 \mathbf G_3^\top\mathbf G_1&amp;\mathbf G_3^\top\mathbf G_2&amp;\mathbf G_3^\top\mathbf G_3
 \end{bmatrix}
 </span></p>
-<p>対角は各値の本数、外は2つずつの分割表。地図は2つずつの表のずれからできる。</p>
+<p>バート行列の対角は各カテゴリの度数、対角の外は2変数ずつの分割表。布置図は2変数ずつの分割表の関連からできる。</p>
 </section>
 <section id="多重対応⑥総慣性はjp1" class="slide level2" data-chapter="I-7">
 <h2>多重対応⑥：総慣性はJ/p−1</h2>
@@ -913,11 +913,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <p><span class="math display">
 \delta_{Z}^2=\frac{1\pm\delta_m}{2}\qquad(\text{それ以外の軸は}\ 1/2)
 </span></p>
-<p><span class="math inline">\delta_m</span> は、2つのカテゴリの表を第12回の対応分析にかけた特異値。関連が0でも慣性は <span class="math inline">1/2</span>。</p>
+<p><span class="math inline">\delta_m</span> は、2変数の分割表を第12回の対応分析にかけた特異値。関連が0でも慣性は <span class="math inline">1/2</span>。</p>
 </section>
 <section id="クイズ③多重対応の慣性" class="slide level2" data-chapter="I-7">
 <h2>クイズ③：多重対応の慣性</h2>
-<p>2つのカテゴリの分割表を対応分析にかけると、軸1の特異値は <span class="math inline">\delta_1=0.6</span> だった。同じデータの指示行列（<span class="math inline">p=2</span>）を多重対応分析にかけたとき、いちばん大きい慣性は？</p>
+<p>2変数の分割表を対応分析にかけると、軸1の特異値は <span class="math inline">\delta_1=0.6</span> だった。同じデータの指示行列（<span class="math inline">p=2</span>）を多重対応分析にかけたとき、いちばん大きい慣性は？</p>
 <div class="quiz">
 <div class="c">
 <p><span class="k">A</span><span class="math inline">0.8</span></p>
@@ -953,19 +953,19 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="多重対応⑧寄与率は低く出る" class="slide level2" data-chapter="I-7">
 <h2>多重対応⑧：寄与率は低く出る</h2>
-<div id="aab68d3c" class="cell" data-execution_count="38">
+<div id="1d444749" class="cell" data-execution_count="38">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1110" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1110" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>同じ自販機の表でも、軸1は対応分析で 96%、多重対応分析で 20%。総慣性の多くは、関連と無関係な分。</p>
+<p>同じ自販機の表でも、軸1は対応分析で 96%、多重対応分析で 20%。総慣性の多くは、関連によらない部分。</p>
 </section>
-<section id="多重対応⑨数え直す補正" class="slide level2" data-chapter="I-7">
-<h2>多重対応⑨：数え直す補正</h2>
+<section id="多重対応⑨benzécriの補正" class="slide level2" data-chapter="I-7">
+<h2>多重対応⑨：Benzécriの補正</h2>
 <p><span class="math display">
 \tilde\lambda_m=\Bigl(\frac{p}{p-1}\Bigl(\delta_{Z,m}^2-\frac1p\Bigr)\Bigr)^2
 </span></p>
@@ -973,31 +973,31 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="数量化iii類並べ替えると対角" class="slide level2" data-chapter="I-7">
 <h2>数量化III類：並べ替えると対角</h2>
-<div id="c5cd6ed3" class="cell" data-execution_count="39">
+<div id="39b3b0f2" class="cell" data-execution_count="39">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1134" height="327"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1134" height="327"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>本と値に数を付け、1のマスでの2つの数の相関を最大にする。その順に並べると、1が対角に集まる。</p>
+<p>サンプル（1本ずつ）とカテゴリに得点を付け、1のセルでの2つの得点の相関を最大にする。得点の順に並べると、1が対角に集まる。</p>
 </section>
 <section id="数量化iii類林知己夫の方法" class="slide level2" data-chapter="I-7">
 <h2>数量化III類：林知己夫の方法</h2>
-<div id="1d48eb26" class="cell" data-execution_count="40">
+<div id="e850b2fd" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1138" height="271"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1138" height="271"></p>
 </figure>
 </div>
 </div>
 </div>
 <ul>
 <li>林知己夫（統計数理研究所）が1950年代に作った数量化理論の1つ</li>
-<li>第12回の「相関の最大はδ₁」を指示行列に当てたもので、答えは多重対応分析の軸1（相関 0.96）</li>
+<li>第12回の「相関の最大はδ₁」を指示行列に適用したもので、答えは多重対応分析の軸1（相関 0.96）</li>
 </ul>
 </section></section>
 <section>
@@ -1019,8 +1019,8 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <ul>
 <li>予想：期待度数は最尤推定値なので、<span class="math inline">G^2</span> とχ²はほぼ同じになるはず</li>
 <li>予想：行が2つの表では <span class="math inline">1-r_i\approx0.5</span>。割り直すと残差は1.4倍以上になるはず</li>
-<li>予想：ホルムの方法は、ボンフェローニより多くのマスを拾うことがあるはず</li>
-<li>予想：多重対応分析の地図の寄与率は、低く出るはず</li>
+<li>予想：ホルムの方法は、ボンフェローニより多くのセルを有意とすることがあるはず</li>
+<li>予想：多重対応分析の布置図の寄与率は、低く出るはず</li>
 </ul>
 </section>
 <section id="データキノコの図鑑" class="slide level2 smaller" data-chapter="II-1">
@@ -1036,8 +1036,8 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <td>UCI機械学習リポジトリのMushroom（id 73）。図鑑の記述から作った仮想の標本</td>
 </tr>
 <tr class="even">
-<td>1行</td>
-<td>キノコ1本。全 8,124 本、22 列すべてカテゴリ（かさの形・色、におい、生える場所…）</td>
+<td>サンプル</td>
+<td>キノコ1本。全 8,124 本、22 個の変数すべてカテゴリカル変数（かさの形・色、におい、生える場所…）</td>
 </tr>
 <tr class="odd">
 <td>表</td>
@@ -1045,7 +1045,7 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </tr>
 <tr class="even">
 <td>多重対応</td>
-<td>食べられるか・かさの色・生える場所・傷で色が変わるかの 4 列</td>
+<td>食べられるか・かさの色・生える場所・傷で色が変わるかの 4 変数</td>
 </tr>
 </tbody>
 </table>
@@ -1053,24 +1053,24 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="データ2-10の表" class="slide level2" data-chapter="II-1">
 <h2>データ：2 × 10の表</h2>
-<div id="04aab022" class="cell" data-execution_count="45">
+<div id="a1215f75" class="cell" data-execution_count="45">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=aa375311" width="1120" height="252"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=4c9c4f09" width="1120" height="252"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>食べられるか × かさの色の本数。茶・灰・赤・黄・白で、全体の大半を占める。</p>
+<p>食べられるか × かさの色の観測度数。茶・灰・赤・黄・白で、全体の大半を占める。</p>
 </section>
 <section id="手続き何をどう計算したか" class="slide level2 smaller" data-chapter="II-2">
 <h2>手続き：何をどう計算したか</h2>
 <ol type="1">
 <li>期待度数：食べられるか × かさの色の表（2 × 10）でI-6の手順1〜4。<span class="math inline">\mathbf E</span>、標準化残差、調整済み残差</li>
-<li>当てはまりの悪さ：χ²と <span class="math inline">G^2</span> を計算し、マスごとに比べる</li>
-<li>独立の表を作る：同じ <span class="math inline">n</span>・<span class="math inline">\boldsymbol r</span>・<span class="math inline">\boldsymbol c</span> の独立のモデルから2,000表。マスごとの分散を測る</li>
-<li>10色を一度に見る：ボンフェローニとホルムの方法。モザイク図を描く</li>
+<li>当てはまりの悪さ：χ²と <span class="math inline">G^2</span> を計算し、セルごとに比べる</li>
+<li>独立のモデルから生成：同じ <span class="math inline">n</span>・<span class="math inline">\boldsymbol r</span>・<span class="math inline">\boldsymbol c</span> の独立のモデルから2,000表。セルごとの分散を測る</li>
+<li>10色の多重比較：ボンフェローニとホルムの方法。モザイク図を描く</li>
 <li>多重対応分析：200本に満たない 5 色を「その他の色」にまとめ、指示行列（8,124 × 17）に第12回の手順</li>
 </ol>
 </section>
@@ -1098,110 +1098,110 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </tr>
 </tbody>
 </table>
-<p>差は 18.4。独立の表の差よりはるかに大きい。予想は外れた。</p>
+<p>差は 18.4。独立のモデルから作った表での差よりはるかに大きい。予想は外れた。</p>
 </section>
 <section id="なぜ離れたか" class="slide level2" data-chapter="II-5">
 <h2>なぜ離れたか</h2>
-<div id="b8244058" class="cell" data-execution_count="46">
+<div id="9ae104e2" class="cell" data-execution_count="46">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=aa375311" width="1120" height="252"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=4c9c4f09" width="1120" height="252"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>緑と紫の毒は、期待 7.7 本に観測0本（橙の枠）。<span class="math inline">x=(o-e)/e=-1</span> で、logの近似が成り立たない。</p>
+<p>緑と紫の毒は、期待度数 7.7 本に観測度数0本（橙の枠）。<span class="math inline">x=(o-e)/e=-1</span> で、logの近似が成り立たない。</p>
 </section>
-<section id="なぜ離れたか2マスで大半" class="slide level2" data-chapter="II-5">
-<h2>なぜ離れたか：2マスで大半</h2>
-<div id="167e85c6" class="cell" data-execution_count="47">
+<section id="なぜ離れたか2セルで大半" class="slide level2" data-chapter="II-5">
+<h2>なぜ離れたか：2セルで大半</h2>
+<div id="b869e862" class="cell" data-execution_count="47">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=aa375311" width="1120" height="252"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=4c9c4f09" width="1120" height="252"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">o=0</span> のマスの <span class="math inline">G^2-\chi^2</span> への寄与は <span class="math inline">e</span>。差 18.4 のうち、この2マスで 15.4。</p>
+<p><span class="math inline">o=0</span> のセルの <span class="math inline">G^2-\chi^2</span> への寄与は <span class="math inline">e</span>。差 18.4 のうち、この2セルで 15.4。</p>
 </section>
 <section id="なぜ離れたか逸脱度残差" class="slide level2" data-chapter="II-5">
 <h2>なぜ離れたか：逸脱度残差</h2>
-<div id="0306355d" class="cell" data-execution_count="48">
+<div id="21b1cb49" class="cell" data-execution_count="48">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1113" height="341"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1113" height="341"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>観測0本のマスは、標準化残差 -2.78 に対し逸脱度残差 -3.93。ほかのマスは、ほぼ同じ。</p>
+<p>観測0本のセルは、標準化残差 -2.78 に対し逸脱度残差 -3.93。ほかのセルは、ほぼ同じ。</p>
 </section>
 <section id="結果②割る前" class="slide level2" data-chapter="II-3">
 <h2>結果②：割る前</h2>
-<div id="41c36785" class="cell" data-execution_count="50">
+<div id="2eb09dd8" class="cell" data-execution_count="50">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-51-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="384"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-51-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="384"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>±2に届かないのはシナモン × 食べられるの +1.93 だけ（橙の枠）。本数が多いからである（帰結⑪）。</p>
+<p>±2に届かないのはシナモン × 食べられるの +1.93 だけ（橙の枠）。総度数が多いからである（帰結⑪）。</p>
 </section>
 <section id="結果②割った後" class="slide level2" data-chapter="II-3">
 <h2>結果②：割った後</h2>
-<div id="cf9c606c" class="cell" data-execution_count="51">
+<div id="2fd8e53b" class="cell" data-execution_count="51">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-52-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="384"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-52-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="384"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>割り直すと、どのマスも 1.39〜1.70 倍。予想どおり。シナモンは +2.79 で ±2を超える。</p>
+<p>割り直すと、どのセルも 1.39〜1.70 倍。予想どおり。シナモンは +2.79 で ±2を超える。</p>
 </section>
 <section id="結果②10色を一度に見る" class="slide level2" data-chapter="II-4">
 <h2>結果②：10色を一度に見る</h2>
-<div id="89eec877" class="cell" data-execution_count="52">
+<div id="4f0b27c1" class="cell" data-execution_count="52">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1152" height="384"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1152" height="384"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>2行の表では、2つの行の <span class="math inline">d</span> は符号だけが逆。違う値は 10 個なので物差しは ±2.81：シナモンだけが届かない。</p>
+<p>2行の表では、2つの行の <span class="math inline">d</span> は符号だけが逆。<span class="math inline">M</span> = 10 で臨界値は ±2.81：シナモンだけが届かない。</p>
 </section>
-<section id="結果③ホルムで拾う" class="slide level2" data-chapter="II-4">
-<h2>結果③：ホルムで拾う</h2>
-<div id="372e4298" class="cell" data-execution_count="53">
+<section id="結果③ホルムなら有意" class="slide level2" data-chapter="II-4">
+<h2>結果③：ホルムなら有意</h2>
+<div id="16c33948" class="cell" data-execution_count="53">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-54-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1110" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-54-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1110" height="330"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>ほかの9色が大きく超えたので、最後のシナモンは ±1.96 と比べる。<span class="math inline">|d|</span> = 2.79 で超える。予想どおり。</p>
 </section>
-<section id="読み方①何倍か" class="slide level2 smaller" data-chapter="II-5">
-<h2>読み方①：何倍か</h2>
+<section id="読み方①oe-で読む" class="slide level2 smaller" data-chapter="II-5">
+<h2>読み方①：o/e で読む</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>マス</th>
-<th>観測</th>
+<th>セル</th>
+<th>観測度数</th>
 <th>期待度数</th>
-<th>何倍か</th>
-<th>標準化</th>
-<th>調整済み</th>
+<th><span class="math inline">o/e</span></th>
+<th>標準化残差</th>
+<th>調整済み残差</th>
 </tr>
 </thead>
 <tbody>
@@ -1247,19 +1247,19 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </tr>
 </tbody>
 </table>
-<p>白いかさの食べられるものは期待の 1.34 倍。調整済み残差も表の中で最も大きい。</p>
+<p>白いかさ × 食べられるの <span class="math inline">o/e</span> は 1.34。調整済み残差も表の中で最も大きい。</p>
 </section>
-<section id="読み方②強いのに小さい" class="slide level2 smaller" data-chapter="II-5">
-<h2>読み方②：強いのに小さい</h2>
+<section id="読み方②oeが大きくdが小さい" class="slide level2 smaller" data-chapter="II-5">
+<h2>読み方②：o/eが大きくdが小さい</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>マス</th>
-<th>観測</th>
+<th>セル</th>
+<th>観測度数</th>
 <th>期待度数</th>
-<th>何倍か</th>
-<th>標準化</th>
-<th>調整済み</th>
+<th><span class="math inline">o/e</span></th>
+<th>標準化残差</th>
+<th>調整済み残差</th>
 </tr>
 </thead>
 <tbody>
@@ -1305,51 +1305,51 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </tr>
 </tbody>
 </table>
-<p>緑は 16 本すべてが食べられる（1.93 倍）。本数が少なく <span class="math inline">d</span> は +3.86。表全体のVは 0.218。</p>
+<p>緑は 16 本すべてが食べられる（<span class="math inline">o/e</span> = 1.93）。度数が少なく <span class="math inline">d</span> は +3.86。クラメールの連関係数 <span class="math inline">V</span> は 0.218。</p>
 </section>
 <section id="読み方③モザイク図" class="slide level2" data-chapter="II-5">
 <h2>読み方③：モザイク図</h2>
-<div id="8ce44ca9" class="cell" data-execution_count="56">
+<div id="aaf52ccc" class="cell" data-execution_count="56">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-57-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1114" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-57-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1114" height="342"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>横幅はかさの色の本数。緑・紫は細すぎて見えない：強く偏っても、面積が小さい。白は幅も偏りも大きい。</p>
+<p>横幅はかさの色の度数。緑・紫は細すぎて見えない：<span class="math inline">o/e</span> が大きくても、面積が小さい。白は度数も関連も大きい。</p>
 </section>
-<section id="地図①多重対応の地図" class="slide level2" data-chapter="II-4">
-<h2>地図①：多重対応の地図</h2>
+<section id="布置図①多重対応分析" class="slide level2" data-chapter="II-4">
+<h2>布置図①：多重対応分析</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
 <p>赤が食べられるか、青がかさの色、緑が生える場所、紫が傷。</p>
-<p>4列の 17 の値が、1枚に並ぶ。</p>
+<p>4変数の 17 カテゴリが、同じ平面に布置される。</p>
 </div><div class="column" style="width:55%;">
-<div id="b1030731" class="cell" data-execution_count="60">
+<div id="291f7803" class="cell" data-execution_count="60">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-61-output-1.png?v=aa375311" width="391" height="414"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-61-output-1.png?v=4c9c4f09" width="391" height="414"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="地図②軸1の右と左" class="slide level2" data-chapter="II-4">
-<h2>地図②：軸1の右と左</h2>
+<section id="布置図②軸1の右と左" class="slide level2" data-chapter="II-4">
+<h2>布置図②：軸1の右と左</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
 <p>右に、食べられる・傷で変色する・白・牧草地・荒れ地。</p>
 <p>左に、毒・変色しない・道ばた・落ち葉・赤。</p>
 </div><div class="column" style="width:55%;">
-<div id="35e3a796" class="cell" data-execution_count="61">
+<div id="32e6ea91" class="cell" data-execution_count="61">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-62-output-1.png?v=aa375311" width="391" height="414"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-62-output-1.png?v=4c9c4f09" width="391" height="414"></p>
 </figure>
 </div>
 </div>
@@ -1359,18 +1359,18 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <section id="結果④寄与率を見る" class="slide level2" data-chapter="II-4">
 <h2>結果④：寄与率を見る</h2>
 <ul>
-<li>4列、値は全部で <span class="math inline">J</span> = 17。総慣性は <span class="math inline">J/p-1</span> = 3.25</li>
+<li>4変数、カテゴリは全部で <span class="math inline">J</span> = 17。総慣性は <span class="math inline">J/p-1</span> = 3.25</li>
 <li>軸は <span class="math inline">J-p</span> = 13 本まで</li>
 </ul>
-<p>地図の2本の軸は、総慣性の何割を表しているか。</p>
+<p>布置図の2本の軸は、総慣性の何割を表しているか。</p>
 </section>
 <section id="結果④2本で3割に届かない" class="slide level2" data-chapter="II-4">
 <h2>結果④：2本で3割に届かない</h2>
-<div id="13089ec5" class="cell" data-execution_count="62">
+<div id="0249682f" class="cell" data-execution_count="62">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-63-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="821" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-63-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="821" height="342"></p>
 </figure>
 </div>
 </div>
@@ -1379,11 +1379,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="結果④同じ表でも低い" class="slide level2" data-chapter="II-4">
 <h2>結果④：同じ表でも低い</h2>
-<div id="5f40e434" class="cell" data-execution_count="63">
+<div id="90674f45" class="cell" data-execution_count="63">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-64-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="821" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-64-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="821" height="342"></p>
 </figure>
 </div>
 </div>
@@ -1392,66 +1392,66 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="結果④補正して読む" class="slide level2" data-chapter="II-4">
 <h2>結果④：補正して読む</h2>
-<div id="bf89cb45" class="cell" data-execution_count="64">
+<div id="683f6edc" class="cell" data-execution_count="64">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-65-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="821" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-65-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="821" height="342"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Benzécriの補正（<span class="math inline">1/p</span> を超える軸だけ数え直す）では、軸1が 68.3%、軸2が 18.1%。</p>
+<p>Benzécriの補正（<span class="math inline">1/p</span> を超える軸だけで寄与率を計算し直す）では、軸1が 68.3%、軸2が 18.1%。</p>
 </section>
-<section id="落とし穴地図で近い2つ" class="slide level2" data-chapter="II-6">
-<h2>落とし穴：地図で近い2つ</h2>
+<section id="落とし穴布置図で近い2つ" class="slide level2" data-chapter="II-6">
+<h2>落とし穴：布置図で近い2つ</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>食べられると街なかは、地図の上で近い（距離 0.31）。</p>
-<p>街なかのキノコは、食べられる側に偏っているのか。</p>
+<p>食べられると街なかは、布置図の上で近い（距離 0.31）。</p>
+<p>街なかと食べられるには、正の関連があるのか。</p>
 </div><div class="column" style="width:55%;">
-<div id="a2f381e0" class="cell" data-execution_count="65">
+<div id="1f866cfb" class="cell" data-execution_count="65">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-66-output-1.png?v=aa375311" width="391" height="414"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-66-output-1.png?v=4c9c4f09" width="391" height="414"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="落とし穴表に戻ると逆向き" class="slide level2" data-chapter="II-6">
-<h2>落とし穴：表に戻ると逆向き</h2>
+<section id="落とし穴分割表では負の関連" class="slide level2" data-chapter="II-6">
+<h2>落とし穴：分割表では負の関連</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
 <p>食べられるか × 生える場所の表：街なかの 368 本のうち、食べられるのは 96 本。</p>
-<p>調整済み残差は -10.10。街なかは毒の側。</p>
+<p>調整済み残差は -10.10。街なかと食べられるは負の関連。</p>
 </div><div class="column" style="width:55%;">
-<div id="0db83776" class="cell" data-execution_count="66">
+<div id="3ae43127" class="cell" data-execution_count="66">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-67-output-1.png?v=aa375311" width="391" height="414"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-67-output-1.png?v=4c9c4f09" width="391" height="414"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="落とし穴白と変色が仲立ち" class="slide level2" data-chapter="II-6">
-<h2>落とし穴：白と変色が仲立ち</h2>
+<section id="落とし穴白と変色を介した関連" class="slide level2" data-chapter="II-6">
+<h2>落とし穴：白と変色を介した関連</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>食べられるは、白（<span class="math inline">d</span> = +12.05）と変色する（+45.20）に偏る。</p>
-<p>街なかも、白（+10.36）と変色する（+12.89）に偏る。</p>
-<p>地図の近さは、2つの表のマスで確かめる。</p>
+<p>食べられるは、白（<span class="math inline">d</span> = +12.05）・変色する（+45.20）と正の関連。</p>
+<p>街なかも、白（+10.36）・変色する（+12.89）と正の関連。</p>
+<p>布置図の近さは、2変数の分割表の調整済み残差で確かめる。</p>
 </div><div class="column" style="width:55%;">
-<div id="77900780" class="cell" data-execution_count="67">
+<div id="6c1a327d" class="cell" data-execution_count="67">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-68-output-1.png?v=aa375311" width="391" height="414"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-68-output-1.png?v=4c9c4f09" width="391" height="414"></p>
 </figure>
 </div>
 </div>
@@ -1461,11 +1461,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <section id="このデータでわかったこと" class="slide level2 smaller" data-chapter="II-6">
 <h2>このデータでわかったこと</h2>
 <ul>
-<li>外れた：<span class="math inline">G^2</span> とχ²は離れた（観測0本の2マスで <span class="math inline">o/e</span> が1から遠い）</li>
+<li>外れた：<span class="math inline">G^2</span> とχ²は離れた（観測度数0の2セルで <span class="math inline">o/e</span> が1から遠い）</li>
 <li>予想どおり：割り直すと残差は 1.4〜1.7 倍。判定が変わるのはシナモンだけ</li>
-<li>予想どおり：ボンフェローニで落ちたシナモンを、ホルムの方法は拾った</li>
+<li>予想どおり：ボンフェローニで有意でないシナモンが、ホルムの方法では有意</li>
 <li>予想どおり：多重対応分析の2本の寄与率は 27%と低い</li>
-<li>地図で近い2つも、表に戻ると逆向きのことがある</li>
+<li>布置図で近い2つのカテゴリも、分割表では負の関連のことがある</li>
 </ul>
 </section></section>
 <section>
@@ -1475,11 +1475,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="まとめ①期待度数は推定値" class="slide level2" data-chapter="締め">
 <h2>まとめ①：期待度数は推定値</h2>
-<div id="ca13362d" class="cell" data-execution_count="70">
+<div id="073705f0" class="cell" data-execution_count="70">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-71-output-1.png?v=aa375311" width="1152" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-71-output-1.png?v=4c9c4f09" width="1152" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1488,29 +1488,29 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="まとめ②割り直して-2" class="slide level2" data-chapter="締め">
 <h2>まとめ②：割り直して ±2</h2>
-<div id="d5817746" class="cell" data-execution_count="71">
+<div id="62073e08" class="cell" data-execution_count="71">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-72-output-1.png?v=aa375311" width="1152" height="312"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-72-output-1.png?v=4c9c4f09" width="1152" height="312"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>残差は推定に使われた分だけ縮む（分散 <span class="math inline">(1-r_i)(1-c_j)</span>）。割り直した調整済み残差に ±2。たくさん見るならホルムの方法で物差しを上げ、強さは <span class="math inline">o/e</span> で。</p>
+<p>残差の分散は <span class="math inline">(1-r_i)(1-c_j)=1-h_{ij}</span> に縮む。割り直した調整済み残差を ±2と比べる。多重比較ではホルムの方法で臨界値を上げ、関連の強さは <span class="math inline">o/e</span> で読む。</p>
 </section>
 <section id="まとめ③多重対応分析" class="slide level2" data-chapter="締め">
 <h2>まとめ③：多重対応分析</h2>
-<div id="94029325" class="cell" data-execution_count="72">
+<div id="bedd27d0" class="cell" data-execution_count="72">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-73-output-1.png?v=aa375311" width="942" height="329"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-73-output-1.png?v=4c9c4f09" width="942" height="329"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>指示行列に第12回の手順。寄与率は低く出る。地図の近さは、2つずつの表のマスで確かめる。</p>
+<p>指示行列に第12回の手順を適用する。寄与率は低く出る。布置図の近さは、2変数の分割表で確かめる。</p>
 </section>
 <section id="ここまでの地図" class="slide level2 smaller" data-chapter="締め">
 <h2>ここまでの地図</h2>
@@ -1629,25 +1629,25 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <td>第3回</td>
 <td>残差平方和</td>
 <td><span class="math inline">n-p</span></td>
-<td>係数 <span class="math inline">p</span> 個のぶん</td>
+<td>係数 <span class="math inline">p</span> 個を推定した分</td>
 </tr>
 <tr class="even">
 <td>第12回</td>
 <td><span class="math inline">o-e</span></td>
 <td><span class="math inline">\sqrt e</span></td>
-<td>期待が大きいと揺れる</td>
+<td>期待度数が大きいほど分散が大きい</td>
 </tr>
 <tr class="odd">
 <td>第13回</td>
 <td>回帰の <span class="math inline">e_i</span></td>
 <td><span class="math inline">\hat\sigma\sqrt{1-h_{ii}}</span></td>
-<td>自分の予測に使われた</td>
+<td>てこ比 <span class="math inline">h_{ii}</span> の分だけ縮む</td>
 </tr>
 <tr class="even">
 <td>第13回</td>
 <td><span class="math inline">o-e</span></td>
 <td><span class="math inline">\sqrt{e(1-r_i)(1-c_j)}</span></td>
-<td>周辺の推定に使われた</td>
+<td>てこ比 <span class="math inline">h_{ij}</span> の分だけ縮む</td>
 </tr>
 </tbody>
 </table>
@@ -1656,7 +1656,7 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <section id="次回予告①行も列も同じもの" class="slide level2" data-chapter="締め">
 <h2>次回予告①：行も列も同じもの</h2>
 <ul>
-<li>ここまでの表は、行と列が別のもの：飲み物 × 季節、個体 × 変数</li>
+<li>ここまでの表は、行と列が別のもの：飲み物 × 季節、サンプル × 変数</li>
 <li>行も列も同じものの表もある：駅 × 駅の乗り換えの人数、店 × 店の同じ日に寄った客の数</li>
 </ul>
 </section>
@@ -1672,18 +1672,18 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <h1>発展</h1>
 
 </section>
-<section id="発展何千ものマスを見る" class="slide level2" data-chapter="発展">
-<h2>発展：何千ものマスを見る</h2>
-<div id="fd2a6580" class="cell" data-execution_count="73">
+<section id="発展何千ものセルを見る" class="slide level2" data-chapter="発展">
+<h2>発展：何千ものセルを見る</h2>
+<div id="9e8b5f48" class="cell" data-execution_count="73">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-74-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="893" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-74-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="893" height="294"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>脳の画像の画素、遺伝子、ウェブの指標では、何千〜何百万を一度に見る。1つも偶然に拾わないようにすると、物差しは上がり続ける。</p>
+<p>脳の画像の画素、遺伝子、ウェブの指標では、何千〜何百万を一度に判定する。ファミリーワイズ誤り率を5%に抑えると、臨界値は上がり続ける。</p>
 </section>
 <section id="偽発見率" class="slide level2 smaller" data-chapter="発展">
 <h2>偽発見率</h2>
@@ -1702,31 +1702,31 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </thead>
 <tbody>
 <tr class="odd">
-<td>1つでも偶然に拾う確率</td>
-<td>1つも間違えたくない</td>
+<td>ファミリーワイズ誤り率</td>
+<td>誤って有意とするものを1つも出さない</td>
 <td>ボンフェローニ補正・ホルムの方法</td>
 </tr>
 <tr class="even">
 <td>偽発見率（FDR）</td>
-<td>拾ったもののうち、本当は関連の無いものの割合</td>
+<td>有意としたもののうち、本当は関連の無いものの割合</td>
 <td>ベンジャミニ・ホッホベルクの方法</td>
 </tr>
 </tbody>
 </table>
-<p>拾ったものの5%までは間違いを許す、と決めれば、物差しを下げて本当のずれを多く拾える。</p>
+<p>有意としたものの5%までは誤りを許すと決めれば、臨界値を下げて、本当の関連をより多く検出できる。</p>
 </section>
 <section id="ベンジャミニホッホベルクの方法" class="slide level2" data-chapter="発展">
 <h2>ベンジャミニ・ホッホベルクの方法</h2>
-<div id="b9eeef97" class="cell" data-execution_count="74">
+<div id="a0fd807b" class="cell" data-execution_count="74">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-75-output-1.png?v=aa375311" class="quarto-figure quarto-figure-center" width="1110" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-75-output-1.png?v=4c9c4f09" class="quarto-figure quarto-figure-center" width="1110" height="318"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">k</span> 番目を <span class="math inline">\pm z_{0.025k/M}</span> と比べ、超えた最後の <span class="math inline">k</span> までを拾う。ボンフェローニは 6 個、この方法は 15 個（うち関連の無いもの 0 個）。</p>
+<p><span class="math inline">k</span> 番目を <span class="math inline">\pm z_{0.025k/M}</span> と比べ、超えた最後の <span class="math inline">k</span> までを有意とする。ボンフェローニは 6 個、この方法は 15 個（うち関連の無いもの 0 個）。</p>
 </section>
 <section id="選んでから推論すると" class="slide level2" data-chapter="発展">
 <h2>選んでから推論すると</h2>
@@ -1792,7 +1792,7 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </tr>
 </tbody>
 </table>
-<p>何を、いくつ見たかを書き残せば、物差しを選び直せる。</p>
+<p>何を、いくつ判定したかを書き残せば、補正の方法を選び直せる。</p>
 
 </section></section>
     </div>

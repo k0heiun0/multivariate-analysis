@@ -146,7 +146,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">第14回 ネットワーク分析</h1>
-  <p class="subtitle">つながりの表からまとまりを見つけ、表が無ければデータ行列から作る（最終回）</p>
+  <p class="subtitle">隣接行列からクラスターを見つけ、無ければデータ行列から推定する（最終回）</p>
 
 <div class="quarto-title-authors">
 </div>
@@ -167,18 +167,18 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <section id="前回の問い行も列も同じ" class="slide level2" data-chapter="I-1">
 <h2>前回の問い：行も列も同じ</h2>
 <ul>
-<li>ここまでの表は、行と列が別のもの：飲み物 × 季節、個体 × 変数</li>
+<li>ここまでの表は、行と列が別のもの：飲み物 × 季節、サンプル × 変数</li>
 <li>行も列も同じものの表もある：駅 × 駅の乗り換えの人数、店 × 店の同じ日に寄った客の数</li>
 </ul>
-<p>問い：つながりの表から、何を読み、どう描くか？</p>
+<p>問い：行も列も同じものの、つながりの表から、何を読み、どう描くか？</p>
 </section>
 <section id="ノードとエッジ" class="slide level2" data-chapter="I-1">
 <h2>ノードとエッジ</h2>
-<div id="626f63f6" class="cell" data-execution_count="2">
+<div id="c1978531" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
 </figure>
 </div>
 </div>
@@ -187,37 +187,37 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="向きと重み" class="slide level2" data-chapter="I-1">
 <h2>向きと重み</h2>
-<div id="3391904d" class="cell" data-execution_count="3">
+<div id="37996a78" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1066" height="264"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1066" height="264"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>引用は向きがあり、乗り換えの人数は重みがある。今回は向きの無い線を扱う。重みは表の値に入れればよい。</p>
+<p>引用には向きがあり、乗り換えの人数には重みがある。今回は無向グラフを扱う。重みは隣接行列の値に入れればよい。</p>
 </section>
 <section id="次数" class="slide level2" data-chapter="I-1">
 <h2>次数</h2>
-<div id="2edda78b" class="cell" data-execution_count="4">
+<div id="bb5918cc" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">\boldsymbol d=\mathbf A\mathbf 1_n</span>。ノードから出るエッジの数を次数と呼ぶ。隣接行列の行の和。1本のエッジは両端で数えるので、和は線の本数の2倍。</p>
+<p><span class="math inline">\boldsymbol d=\mathbf A\mathbf 1_n</span>。ノードから出るエッジの数を次数と呼ぶ。隣接行列の行の和。1本のエッジは両端で数えるので、和はエッジ数の2倍。</p>
 </section>
 <section id="ハブ" class="slide level2" data-chapter="I-1">
 <h2>ハブ</h2>
-<div id="cae14fee" class="cell" data-execution_count="5">
+<div id="b736e643" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
 </figure>
 </div>
 </div>
@@ -226,11 +226,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="次数の分布" class="slide level2" data-chapter="I-1">
 <h2>次数の分布</h2>
-<div id="2b59cc30" class="cell" data-execution_count="6">
+<div id="daa5ef5d" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1061" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1061" height="305"></p>
 </figure>
 </div>
 </div>
@@ -239,36 +239,36 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="スケールフリー" class="slide level2" data-chapter="I-1">
 <h2>スケールフリー</h2>
-<div id="8b7d940d" class="cell" data-execution_count="7">
+<div id="3ad2db3f" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1063" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1063" height="305"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">\Pr(d)\propto d^{-\gamma}</span>。両対数の目盛りで (b) は直線。次数を10倍すると割合は一定の倍率で減り、目安になる大きさが無い。これをスケールフリーと呼ぶ。</p>
+<p><span class="math inline">\Pr(d)\propto d^{-\gamma}</span>。両対数の目盛りで (b) は直線。次数を10倍すると割合は一定の倍率で減り、特徴的なスケールが無い。これをスケールフリーと呼ぶ。</p>
 </section>
 <section id="なぜハブができるか" class="slide level2" data-chapter="I-1">
 <h2>なぜハブができるか</h2>
 <p><span class="math display">
-\Pr(\text{新しいノードが }i\text{ とつながる})=\frac{d_i}{\sum_jd_j}
+\Pr(\text{新しいノードが }i\text{ に接続する})=\frac{d_i}{\sum_jd_j}
 </span></p>
-<p>新しいノードは、すでに次数の大きいノードにつながりやすい（優先的選択）。よく引用された論文はさらに引用される。(b) はこの規則で作った。</p>
+<p>新しいノードは、すでに次数の大きいノードに接続しやすい（優先的選択）。よく引用された論文はさらに引用される。(b) はこの規則で作った。</p>
 </section>
 <section id="クイズ①どれを外すか" class="slide level2" data-chapter="I-1">
 <h2>クイズ①：どれを外すか</h2>
-<p>スケールフリーのネットワーク (b) から、ノードを15%外す。つながった最大の塊を最も小さくするのは？</p>
+<p>スケールフリーのネットワーク (b) から、ノードを15%除去する。最大連結成分（エッジをたどって行き来できるノードの最大の集合）を最も小さくするのは？</p>
 <div class="quiz">
 <div class="c">
-<p><span class="k">A</span>無作為に外す</p>
+<p><span class="k">A</span>ランダムに除去</p>
 </div>
 <div class="c">
-<p><span class="k">B</span>次数の大きい順に外す</p>
+<p><span class="k">B</span>次数の大きい順に除去</p>
 </div>
 <div class="c">
-<p><span class="k">C</span>次数の小さい順に外す</p>
+<p><span class="k">C</span>次数の小さい順に除去</p>
 </div>
 <div class="c">
 <p><span class="k">D</span>どれも同じ</p>
@@ -279,115 +279,115 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <h2>クイズ①の答え：B</h2>
 <div class="quiz answer">
 <div class="c">
-<p><span class="k">A</span>無作為に外す</p>
+<p><span class="k">A</span>ランダムに除去</p>
 </div>
 <div class="c ok">
-<p><span class="k">B</span>次数の大きい順に外す</p>
+<p><span class="k">B</span>次数の大きい順に除去</p>
 </div>
 <div class="c">
-<p><span class="k">C</span>次数の小さい順に外す</p>
+<p><span class="k">C</span>次数の小さい順に除去</p>
 </div>
 <div class="c">
 <p><span class="k">D</span>どれも同じ</p>
 </div>
 </div>
-<p>エッジの多くはハブに集まる。ハブを外すと、残りのノードをつなぐ道が切れる。</p>
+<p>エッジの多くはハブに集まる。ハブを除去すると、残りのノードを結ぶ経路が切れる。</p>
 </section>
-<section id="ハブは強みで弱み" class="slide level2" data-chapter="I-1">
-<h2>ハブは強みで弱み</h2>
-<div id="9871b525" class="cell" data-execution_count="8">
+<section id="故障と攻撃への頑健性" class="slide level2" data-chapter="I-1">
+<h2>故障と攻撃への頑健性</h2>
+<div id="b8b8e2e4" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="872" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="872" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>無作為に15%外しても、84%がつながったまま。次数の大きい順に15%外すと、最大の塊は 7%になる。</p>
+<p>ランダムに15%除去しても、84%が最大連結成分に残る。次数の大きい順に15%除去すると、最大連結成分は 7%になる。</p>
 </section>
 <section id="スモールワールド" class="slide level2" data-chapter="I-1">
 <h2>スモールワールド</h2>
-<div id="0edb7223" class="cell" data-execution_count="9">
+<div id="67eadb1d" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>距離は、何本のエッジをたどれば着くか。近道が数本あるだけで、平均の距離は 10.4 から 5.1 に縮む。知り合いをたどれば、誰にでも数歩で着く。</p>
+<p>距離は最短経路長（たどるエッジの最少の本数）。数本のエッジを付け替えるだけで、平均最短経路長は 10.4 から 5.1 に縮む。知人をたどれば、誰にでも数歩で届く。</p>
 </section>
-<section id="データ13点のつながり" class="slide level2" data-chapter="I-1">
-<h2>データ：13点のつながり</h2>
-<div id="19fe090a" class="cell" data-execution_count="14">
+<section id="データ13ノードのグラフ" class="slide level2" data-chapter="I-1">
+<h2>データ：13ノードのグラフ</h2>
+<div id="9d8a2617" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>次数も距離もノードごとの数。では、どのノードどうしが1つのまとまりか？ 例は13ノード・24 本（人工データ）。</p>
+<p>どのノードどうしが1つのクラスターか？ 例は13ノード・24 エッジ（人工データ）。</p>
 </section>
 <section id="隣接行列" class="slide level2" data-chapter="I-1">
 <h2>隣接行列</h2>
-<div id="6d2ddec9" class="cell" data-execution_count="15">
+<div id="47e59b38" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">a_{ij}=1</span>（<span class="math inline">i</span> と <span class="math inline">j</span> に線）、0（線が無い）。行も列も同じ13点。<span class="math inline">\mathbf A=\mathbf A^\top</span>、対角は0。</p>
+<p><span class="math inline">a_{ij}=1</span>（<span class="math inline">i</span> と <span class="math inline">j</span> にエッジがある）、0（無い）。行も列も同じ13ノード。<span class="math inline">\mathbf A=\mathbf A^\top</span>、対角は0。</p>
 </section>
 <section id="困りごと①並べ方で見えない" class="slide level2" data-chapter="I-1">
 <h2>困りごと①：並べ方で見えない</h2>
-<div id="b44665f6" class="cell" data-execution_count="16">
+<div id="f12c134e" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>表を眺めても、図を描いても、まとまりがあるのかどうか分からない。</p>
+<p>隣接行列を眺めても、グラフを描いても、クラスターがあるのかどうか分からない。</p>
 </section>
 <section id="困りごと②次数では" class="slide level2" data-chapter="I-1">
 <h2>困りごと②：次数では</h2>
-<div id="87d017f2" class="cell" data-execution_count="17">
+<div id="9863f1cb" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="945" height="285"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="945" height="285"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>次数を数えた。13以外はどれも3〜5本でハブは無い。次数からは、どの点とどの点が同じまとまりか分からない。</p>
+<p>13以外の次数はどれも3〜5で、ハブは無い。次数からは、どのノードどうしが同じクラスターか分からない。</p>
 </section>
-<section id="困りごと③少なく切ると1点" class="slide level2" data-chapter="I-1">
-<h2>困りごと③：少なく切ると1点</h2>
-<div id="225009b8" class="cell" data-execution_count="18">
+<section id="困りごと③1ノードだけ分離" class="slide level2" data-chapter="I-1">
+<h2>困りごと③：1ノードだけ分離</h2>
+<div id="061ae6d7" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="340" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="340" height="342"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>2つに分けるとき、切る線（赤）の数を最も少なくすると、13だけが1本で切り離される。</p>
+<p>2群に分割するとき、群間のエッジ（赤）の数を最小にすると、13だけが1本のエッジで分離される。</p>
 </section>
 <section id="今回の問い" class="slide level2" data-chapter="I-1">
 <h2>今回の問い</h2>
-<p>つながりの表から、まとまりをどう見つけて描くか？（困りごと①。②③にも答える）</p>
-<p>今回覚える言葉</p>
+<p>隣接行列から、クラスターをどう見つけて描くか？（困りごと①。②③にも答える）</p>
+<p>今回覚える用語</p>
 <ul>
 <li>ノード・エッジ・次数・ハブ・スケールフリー・スモールワールド</li>
 <li>グラフラプラシアン・レシオカット・正規化カット・スペクトルクラスタリング</li>
@@ -397,11 +397,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <section id="今回の道筋" class="slide level2" data-chapter="I-1">
 <h2>今回の道筋</h2>
 <ol type="1">
-<li>群をまたぐ線の数を、群の大きさで割る</li>
-<li>それを、隣どうしの違いを測る行列で書く</li>
-<li>0/1をあきらめて、固有ベクトルで解く</li>
-<li>表が無いときは、データ行列から表を作る</li>
-<li>作った表を、固有ベクトルで切る（第II部）</li>
+<li>群間のエッジ数を、群のノード数で割る</li>
+<li>それを、隣接ノード間の値の差を測る行列で書く</li>
+<li>0/1の制約を緩和し、固有ベクトルで解く</li>
+<li>隣接行列が無いときは、データ行列から推定する</li>
+<li>推定したグラフを、固有ベクトルで分割する（第II部）</li>
 </ol>
 </section>
 <section id="位置づけ固有値で分ける" class="slide level2 smaller" data-chapter="I-1">
@@ -425,7 +425,7 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <tr class="odd">
 <td>k-means</td>
 <td style="text-align: center;">データ行列 <span class="math inline">\mathbf X</span></td>
-<td style="text-align: center;">交互に解く</td>
+<td style="text-align: center;">交互最小二乗法</td>
 <td style="text-align: center;">第7回</td>
 </tr>
 <tr class="even">
@@ -449,7 +449,7 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <tr class="odd">
 <td>Graphical Lasso</td>
 <td style="text-align: center;">データ行列 <span class="math inline">\mathbf X</span></td>
-<td style="text-align: center;">列ごとのLasso</td>
+<td style="text-align: center;">変数ごとのLasso</td>
 <td style="text-align: center;">今回</td>
 </tr>
 </tbody>
@@ -460,27 +460,27 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <p><span class="math display">
 \mathbf G\in\{0,1\}^{n\times k},\qquad \mathbf G\mathbf 1_k=\mathbf 1_n
 </span></p>
-<p>点 <span class="math inline">i</span> が群 <span class="math inline">q</span> なら <span class="math inline">g_{iq}=1</span>。第7回の所属行列と同じ形。違うのは、点の座標 <span class="math inline">\mathbf X</span> が無く、<span class="math inline">\mathbf A</span> しか無いこと。</p>
+<p>ノード <span class="math inline">i</span> が群 <span class="math inline">q</span> なら <span class="math inline">g_{iq}=1</span>。第7回の所属行列と同じ形。違うのは、ノードの座標 <span class="math inline">\mathbf X</span> が無く、<span class="math inline">\mathbf A</span> しか無いこと。</p>
 </section>
-<section id="まとまりとはカット" class="slide level2" data-chapter="I-2">
-<h2>まとまりとは：カット</h2>
+<section id="クラスターとはカット" class="slide level2" data-chapter="I-2">
+<h2>クラスターとは：カット</h2>
 <p><span class="math display">
 \operatorname{cut}(C_q,\bar C_q)=\boldsymbol g_q^\top\mathbf A(\mathbf 1_n-\boldsymbol g_q)
 </span></p>
-<p><span class="math inline">\boldsymbol g_q</span> は <span class="math inline">\mathbf G</span> の第 <span class="math inline">q</span> 列。群 <span class="math inline">C_q</span> の点から群の外へ出る線の数を、カットと呼ぶ。群の中に線が多く、群をまたぐ線が少ないのがまとまり。</p>
+<p><span class="math inline">\boldsymbol g_q</span> は <span class="math inline">\mathbf G</span> の第 <span class="math inline">q</span> 列。群 <span class="math inline">C_q</span> のノードから群の外へ出るエッジの数を、カットと呼ぶ。群内のエッジが多く、群間のエッジが少ない群をクラスターとみなす。</p>
 </section>
-<section id="目的関数①大きさで割る" class="slide level2" data-chapter="I-3">
-<h2>目的関数①：大きさで割る</h2>
-<div id="2549df8b" class="cell" data-execution_count="20">
+<section id="目的関数①ノード数で割る" class="slide level2" data-chapter="I-3">
+<h2>目的関数①：ノード数で割る</h2>
+<div id="723de712" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="804" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="804" height="330"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">\operatorname{RatioCut}=\sum_{q=1}^{k}\operatorname{cut}(C_q,\bar C_q)/|C_q|</span>。1点だけの群は <span class="math inline">|C_q|=1</span> で重くなる。図は <span class="math inline">k=2</span>。</p>
+<p><span class="math inline">\operatorname{RatioCut}=\sum_{q=1}^{k}\operatorname{cut}(C_q,\bar C_q)/|C_q|</span>。1ノードだけの群は <span class="math inline">|C_q|=1</span> で重くなる。図は <span class="math inline">k=2</span>。</p>
 </section>
 <section id="目的関数②行列で書く" class="slide level2" data-chapter="I-3">
 <h2>目的関数②：行列で書く</h2>
@@ -492,16 +492,16 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </span></p>
 <p>所属行列の列を <span class="math inline">\sqrt{|C_q|}</span> で割ったので、<span class="math inline">\mathbf H^\top\mathbf H=\mathbf I_k</span>。<span class="math inline">\mathbf L</span> をグラフラプラシアンと呼ぶ。</p>
 </section>
-<section id="ラプラシアン隣どうしの違い" class="slide level2" data-chapter="I-3">
-<h2>ラプラシアン：隣どうしの違い</h2>
+<section id="ラプラシアン隣接ノードの差" class="slide level2" data-chapter="I-3">
+<h2>ラプラシアン：隣接ノードの差</h2>
 <p><span class="math display">
 \boldsymbol x^\top\mathbf L\boldsymbol x=\tfrac12\textstyle\sum_{i,j}a_{ij}(x_i-x_j)^2
 </span></p>
-<p>どの <span class="math inline">\boldsymbol x</span> でも、線の両端で値が違うほど大きい。<span class="math inline">\mathbf H</span> の列は群の中で <span class="math inline">1/\sqrt{|C_q|}</span>、外で0なので、群をまたぐ線1本ごとに <span class="math inline">1/|C_q|</span> を数える。</p>
+<p>どの <span class="math inline">\boldsymbol x</span> でも、エッジの両端のノードで値が違うほど大きい。<span class="math inline">\mathbf H</span> の列は群の中で <span class="math inline">1/\sqrt{|C_q|}</span>、外で0なので、群間のエッジ1本ごとに <span class="math inline">1/|C_q|</span> を数える。</p>
 </section>
-<section id="クイズ②違いの合計" class="slide level2" data-chapter="I-3">
-<h2>クイズ②：違いの合計</h2>
-<p>4点が1列につながる（1−2−3−4、線は3本）。<span class="math inline">\boldsymbol x=(2,1,1,-1)^\top</span> のとき、<span class="math inline">\boldsymbol x^\top\mathbf L\boldsymbol x</span> は？</p>
+<section id="クイズ②2次形式の値" class="slide level2" data-chapter="I-3">
+<h2>クイズ②：2次形式の値</h2>
+<p>4ノードが一列に並ぶパスグラフ（1−2−3−4、エッジは3本）。<span class="math inline">\boldsymbol x=(2,1,1,-1)^\top</span> のとき、<span class="math inline">\boldsymbol x^\top\mathbf L\boldsymbol x</span> は？</p>
 <div class="quiz">
 <div class="c">
 <p><span class="k">A</span><span class="math inline">3</span></p>
@@ -533,19 +533,19 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <p><span class="k">D</span><span class="math inline">10</span></p>
 </div>
 </div>
-<p>線ごとに <span class="math inline">(x_i-x_j)^2</span>：1−2で1、2−3で0、3−4で4。足して5。両方の順で数えて <span class="math inline">\frac12</span> を忘れると10（D）。</p>
+<p>エッジごとに <span class="math inline">(x_i-x_j)^2</span>：1−2で1、2−3で0、3−4で4。足して5。両方の順で数えて <span class="math inline">\frac12</span> を忘れると10（D）。</p>
 </section>
-<section id="緩めて固有ベクトルの行を分ける" class="slide level2" data-chapter="I-5">
-<h2>緩めて固有ベクトルの行を分ける</h2>
+<section id="緩和して固有ベクトルの行を分ける" class="slide level2" data-chapter="I-5">
+<h2>緩和して固有ベクトルの行を分ける</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>0/1の形をやめ、<span class="math inline">\mathbf H^\top\mathbf H=\mathbf I_k</span> だけを残す（緩める）。答えは、<span class="math inline">\mathbf L</span> の小さい方から <span class="math inline">k</span> 本の固有ベクトル <span class="math inline">\mathbf U_k</span>。その行を第7回のk-meansで分ける。図は <span class="math inline">k=4</span>。</p>
+<p>0/1の形の制約を外し、<span class="math inline">\mathbf H^\top\mathbf H=\mathbf I_k</span> だけを残す（緩和）。解は、<span class="math inline">\mathbf L</span> の小さい固有値に対応する <span class="math inline">k</span> 本の固有ベクトル <span class="math inline">\mathbf U_k</span>。その行を第7回のk-meansで分類する。図は <span class="math inline">k=4</span>。</p>
 </div><div class="column" style="width:55%;">
-<div id="f60a4cb1" class="cell" data-execution_count="22">
+<div id="2807a3b9" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=f2e8569d" width="415" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=02e67756" width="415" height="295"></p>
 </figure>
 </div>
 </div>
@@ -558,61 +558,61 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <li>次数とラプラシアン：<span class="math inline">\boldsymbol d=\mathbf A\mathbf 1_n</span>、<span class="math inline">\mathbf D=\operatorname{diag}(\boldsymbol d)</span>、<span class="math inline">\mathbf L=\mathbf D-\mathbf A</span></li>
 <li>固有値分解を1回：<span class="math inline">\mathbf L=\mathbf U\boldsymbol\Lambda\mathbf U^\top</span>（小さい順）</li>
 <li>群の数を決める：小さい固有値の並びを見る</li>
-<li>分ける：<span class="math inline">\mathbf U_k</span> の行をk-meansで <span class="math inline">k</span> 群に（2群ならフィードラーベクトルの符号）</li>
-<li>描く：<span class="math inline">(\sqrt n\,u_{i2},\sqrt n\,u_{i3})</span> を点 <span class="math inline">i</span> の位置にする</li>
+<li>分類：<span class="math inline">\mathbf U_k</span> の行をk-meansで <span class="math inline">k</span> 群に（2群ならフィードラーベクトルの符号）</li>
+<li>描く：<span class="math inline">(\sqrt n\,u_{i2},\sqrt n\,u_{i3})</span> をノード <span class="math inline">i</span> の座標にする</li>
 </ol>
-<p>第7回は <span class="math inline">\mathbf X</span> の行をそのまま分けた。今回は <span class="math inline">\mathbf X</span> が無いので、固有ベクトルの行を座標の代わりにする。</p>
+<p>第7回はデータ行列 <span class="math inline">\mathbf X</span> のサンプルをそのまま分類した。今回は <span class="math inline">\mathbf X</span> が無いので、固有ベクトルの各ノードに対応する行を座標の代わりにする。</p>
 </section>
 <section id="次の問い何が見えるか" class="slide level2" data-chapter="I-1">
 <h2>次の問い：何が見えるか</h2>
 <ul>
-<li>固有ベクトルで、点に座標と群が付いた</li>
-<li>並べ方・線の数・1点を切る答え、の3つの困りごとに答えられるか</li>
+<li>固有ベクトルで、各ノードに座標と群が付いた</li>
+<li>並べ方・次数・1ノードの分離、の3つの困りごとに答えられるか</li>
 </ul>
-<p>使いどころ：つながりのデータ（タンパク質の相互作用、乗り換え、共著）を、まとまりごとに描いて報告する。</p>
+<p>使いどころ：ネットワークデータ（タンパク質の相互作用、乗り換え、共著）を、クラスターごとに描いて報告する。</p>
 </section>
-<section id="帰結①並べ替えると塊" class="slide level2" data-chapter="I-7">
-<h2>帰結①：並べ替えると塊</h2>
-<div id="2b3763cb" class="cell" data-execution_count="27">
+<section id="帰結①並べ替えるとブロック" class="slide level2" data-chapter="I-7">
+<h2>帰結①：並べ替えるとブロック</h2>
+<div id="6ba97b3d" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>同じ <span class="math inline">\mathbf A</span> を、<span class="math inline">\sqrt n\,u_{i2}</span> の小さい順に並べ替えた。対角に3つの塊が現れる。</p>
+<p>同じ <span class="math inline">\mathbf A</span> を、<span class="math inline">\sqrt n\,u_{i2}</span> の小さい順に並べ替えた。対角に3つのブロックが現れる。</p>
 </section>
 <section id="困りごと①に戻る" class="slide level2" data-chapter="I-7">
 <h2>困りごと①に戻る</h2>
-<div id="903c3c63" class="cell" data-execution_count="28">
+<div id="2d8c5ab0" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>並べ方を <span class="math inline">13!</span> 通り試さなくても、固有値分解1回で、まとまりの見える順と置き方が決まる。</p>
+<p>並べ方を <span class="math inline">13!</span> 通り試さなくても、固有値分解1回で、クラスターの見える順序と配置が決まる。</p>
 </section>
-<section id="帰結②固有値0は塊の数" class="slide level2" data-chapter="I-7">
-<h2>帰結②：固有値0は塊の数</h2>
-<div id="5820876e" class="cell" data-execution_count="29">
+<section id="帰結②固有値0と連結成分" class="slide level2" data-chapter="I-7">
+<h2>帰結②：固有値0と連結成分</h2>
+<div id="2e37504d" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1063" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1063" height="294"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">\boldsymbol x^\top\mathbf L\boldsymbol x=0</span> なら、どの線でも両端が等しく、<span class="math inline">\boldsymbol x</span> は塊ごとに一定。塊の間の5本を抜くと (a)、固有値0がちょうど3個。</p>
+<p><span class="math inline">\boldsymbol x^\top\mathbf L\boldsymbol x=0</span> なら、どのエッジでも両端の値が等しく、<span class="math inline">\boldsymbol x</span> は連結成分ごとに一定。クリーク間の5本のエッジを除くと (a)、固有値0がちょうど3個。</p>
 </section>
-<section id="クイズ③塊はいくつ" class="slide level2" data-chapter="I-7">
-<h2>クイズ③：塊はいくつ</h2>
-<p>あるグラフのラプラシアンの固有値が、小さい順に <span class="math inline">0,\ 0,\ 0,\ 0.8,\ 2.1,\ \dots</span> だった。線でつながった塊はいくつか？</p>
+<section id="クイズ③連結成分の数" class="slide level2" data-chapter="I-7">
+<h2>クイズ③：連結成分の数</h2>
+<p>あるグラフのラプラシアンの固有値が、小さい順に <span class="math inline">0,\ 0,\ 0,\ 0.8,\ 2.1,\ \dots</span> だった。連結成分はいくつか？</p>
 <div class="quiz">
 <div class="c">
 <p><span class="k">A</span>1個</p>
@@ -644,49 +644,49 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <p><span class="k">D</span>分からない</p>
 </div>
 </div>
-<p>固有値0の数が、つながった塊の数。いちばん小さい0は、どのグラフにも必ずある（<span class="math inline">\mathbf L\mathbf 1=\boldsymbol 0</span>）。</p>
+<p>固有値0の数が、連結成分の数。いちばん小さい0は、どのグラフにも必ずある（<span class="math inline">\mathbf L\mathbf 1=\boldsymbol 0</span>）。</p>
 </section>
-<section id="帰結③隙間でkを選ぶ" class="slide level2" data-chapter="I-7">
-<h2>帰結③：隙間でkを選ぶ</h2>
-<div id="c7b6e3bb" class="cell" data-execution_count="30">
+<section id="帰結③固有値ギャップでk" class="slide level2" data-chapter="I-7">
+<h2>帰結③：固有値ギャップでk</h2>
+<div id="dd2ef1af" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1071" height="230"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1071" height="230"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>線を戻すと (b)、0のうち2個が小さな値になる。小さな固有値が4個（1.71 以下）、その後 4.00 に跳ぶ。跳ぶ手前までの数を <span class="math inline">k</span> にする（<span class="math inline">k=4</span>）。2番目の <span class="math inline">\lambda_2</span> = 0.36 は、2群のレシオカットの最小値の下限になる。</p>
+<p>エッジを戻すと (b)、0のうち2個が小さな正の値になる。小さな固有値が4個（1.71 以下）並び、その後 4.00 へ大きく増える。この差を固有値ギャップと呼び、その手前までの数を <span class="math inline">k</span> にする（<span class="math inline">k=4</span>）。2番目の <span class="math inline">\lambda_2</span> = 0.36 は、2群のレシオカットの最小値の下限になる。</p>
 </section>
 <section id="困りごと②に戻る" class="slide level2" data-chapter="I-7">
 <h2>困りごと②に戻る</h2>
-<div id="364635bd" class="cell" data-execution_count="31">
+<div id="83da4d70" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1063" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1063" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>次数は <span class="math inline">\mathbf L</span> の対角にしか入っていない。次数がほぼ同じでも、フィードラーベクトルは塊ごとにそろう。まとまりは、誰とつながるかで決まる。</p>
+<p>次数は <span class="math inline">\mathbf L</span> の対角にしか入っていない。次数がほぼ同じでも、フィードラーベクトルはクリークごとにそろう。クラスターは、どのノードと隣接するかで決まる。</p>
 </section>
-<section id="次の問い1点の群が残る" class="slide level2" data-chapter="I-1">
-<h2>次の問い：1点の群が残る</h2>
+<section id="次の問い1ノードの群が残る" class="slide level2" data-chapter="I-1">
+<h2>次の問い：1ノードの群が残る</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
 <ul>
-<li><span class="math inline">k=3</span> にすると、13だけで1群。残りは1〜5と6〜12に分かれ、塊がくずれた</li>
-<li>線1本でしかつながらない点を、1つの群として数えてよいか</li>
+<li><span class="math inline">k=3</span> にすると、13だけで1群。残りは1〜5と6〜12でクリークがくずれた</li>
+<li>エッジ1本だけのノードを1群と数えてよいか</li>
 </ul>
-<p>次数の小さい点を、軽く数えられないか。</p>
+<p>次数の小さいノードを、軽く数えられないか。</p>
 </div><div class="column" style="width:55%;">
-<div id="4a8f052b" class="cell" data-execution_count="34">
+<div id="74f5cd9a" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=f2e8569d" width="415" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=02e67756" width="415" height="295"></p>
 </figure>
 </div>
 </div>
@@ -698,95 +698,95 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <p><span class="math display">
 \operatorname{Ncut}=\sum_{q=1}^{k}\frac{\operatorname{cut}(C_q,\bar C_q)}{\operatorname{vol}(C_q)},\qquad \operatorname{vol}(C_q)=\boldsymbol g_q^\top\boldsymbol d
 </span></p>
-<p>点の数 <span class="math inline">|C_q|</span> の代わりに、次数の和 <span class="math inline">\operatorname{vol}(C_q)</span> で割る。線の少ない点は、群の大きさに少ししか効かない。</p>
+<p>ノード数 <span class="math inline">|C_q|</span> の代わりに、次数の和（ボリューム）<span class="math inline">\operatorname{vol}(C_q)</span> で割る。次数の小さいノードは、群の大きさにわずかしか寄与しない。</p>
 </section>
-<section id="つの塊に戻る" class="slide level2" data-chapter="I-7">
-<h2>3つの塊に戻る</h2>
+<section id="つのクリークに戻る" class="slide level2" data-chapter="I-7">
+<h2>3つのクリークに戻る</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>同じく緩めて解くと、<span class="math inline">\mathbf L_{\mathrm{sym}}=\mathbf I-\mathbf D^{-1/2}\mathbf A\mathbf D^{-1/2}</span> の固有ベクトル <span class="math inline">\boldsymbol v_m</span> を <span class="math inline">\mathbf D^{-1/2}</span> 倍した <span class="math inline">\boldsymbol y_m</span> が答え。</p>
+<p>同じく緩和して解くと、正規化グラフラプラシアン <span class="math inline">\mathbf L_{\mathrm{sym}}=\mathbf I-\mathbf D^{-1/2}\mathbf A\mathbf D^{-1/2}</span> の固有ベクトル <span class="math inline">\boldsymbol v_m</span> を <span class="math inline">\mathbf D^{-1/2}</span> 倍した <span class="math inline">\boldsymbol y_m</span> が解。</p>
 <p><span class="math inline">k=3</span> でk-meansにかけると、13は1〜4と同じ群に入る。</p>
 </div><div class="column" style="width:55%;">
-<div id="932b4676" class="cell" data-execution_count="35">
+<div id="80abaaf2" class="cell" data-execution_count="35">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=f2e8569d" width="415" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=02e67756" width="415" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="隣の平均に寄る" class="slide level2" data-chapter="I-7">
-<h2>隣の平均に寄る</h2>
+<section id="隣接ノードの平均に寄る" class="slide level2" data-chapter="I-7">
+<h2>隣接ノードの平均に寄る</h2>
 <p><span class="math display">
 y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\mu_2}
 </span></p>
-<p>点の値は、隣の点の値の平均を <span class="math inline">1/(1-\mu)</span> 倍したもの。13の隣は1だけなので、13は1に引き寄せられる。</p>
+<p>各ノードの値は、隣接ノードの値の平均の <span class="math inline">1/(1-\mu)</span> 倍。13の隣接ノードは1だけなので、13の値は1の値に引き寄せられる。</p>
 </section>
 <section id="aを分割表とみる" class="slide level2" data-chapter="I-7">
 <h2>Aを分割表とみる</h2>
 <p><span class="math display">
 \mathbf D^{-1/2}\mathbf A\mathbf D^{-1/2}=\mathbf I-\mathbf L_{\mathrm{sym}}
 </span></p>
-<p><span class="math inline">\mathbf A</span> を分割表とみると、行の周辺も列の周辺も次数の割合。第12回の対応分析の標準化残差は左辺から作られ、正規化カットと同じ向きの組を使う。隣の平均の式は、第12回の遷移公式と同じ形。</p>
+<p><span class="math inline">\mathbf A</span> を分割表とみると、行の周辺も列の周辺も次数の割合。第12回の対応分析の標準化残差は左辺から作られ、正規化カットと同じ固有ベクトルの組を使う。隣接ノードの平均の式は、第12回の遷移公式と同じ形。</p>
 </section>
-<section id="次の問い表が無いなら" class="slide level2" data-chapter="I-1">
-<h2>次の問い：表が無いなら</h2>
+<section id="次の問い隣接行列が無いなら" class="slide level2" data-chapter="I-1">
+<h2>次の問い：隣接行列が無いなら</h2>
 <p><span class="math display">
 \mathbf X\ (n\times p)\quad\longrightarrow\quad \mathbf A\ (p\times p)\ ?
 </span></p>
-<p>ここまでは、つながりの表 <span class="math inline">\mathbf A</span> が手元にあった。手元に個体 × 変数のデータ行列しか無いとき、変数どうしのつながりの表を作れるか？</p>
+<p>ここまでは、隣接行列 <span class="math inline">\mathbf A</span> が与えられていた。サンプル × 変数のデータ行列しか無いとき、変数間のグラフを推定できるか？</p>
 </section>
-<section id="データ8列のデータ行列" class="slide level2" data-chapter="I-1">
-<h2>データ：8列のデータ行列</h2>
-<div id="e710afff" class="cell" data-execution_count="39">
+<section id="データ8変数のデータ行列" class="slide level2" data-chapter="I-1">
+<h2>データ：8変数のデータ行列</h2>
+<div id="ba3c6e70" class="cell" data-execution_count="39">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">n</span> = 200 行、<span class="math inline">p</span> = 8 列（人工データ）。列どうしの相関を並べた。</p>
+<p>サンプル数 <span class="math inline">n</span> = 200、変数の数 <span class="math inline">p</span> = 8（人工データ）。変数間の相関を並べた。</p>
 </section>
-<section id="相関で線を引く" class="slide level2" data-chapter="I-1">
-<h2>相関で線を引く</h2>
-<div id="87181d3e" class="cell" data-execution_count="40">
+<section id="相関でエッジを引く" class="slide level2" data-chapter="I-1">
+<h2>相関でエッジを引く</h2>
+<div id="564fca13" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>相関の絶対値が 0.2 を超える組に線を引いた。9 本の線ができる。</p>
+<p>相関の絶対値が 0.2 を超える組にエッジを引いた。9 本のエッジができる。</p>
 </section>
-<section id="困りごと④間をはさんだ組" class="slide level2" data-chapter="I-1">
-<h2>困りごと④：間をはさんだ組</h2>
-<div id="0bc003bb" class="cell" data-execution_count="41">
+<section id="困りごと④間接的な相関" class="slide level2" data-chapter="I-1">
+<h2>困りごと④：間接的な相関</h2>
+<div id="b4b79523" class="cell" data-execution_count="41">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>本当のつながりは鎖2本（灰色の太線）。1と3は直接つながっていないのに、2をはさんで相関 0.30。どこで切るかの根拠も無い。</p>
+<p>真のグラフは2本のパス（灰色の太線）。1と3の間にエッジは無いのに、2を介して相関 0.30。しきい値をどこに置くかの根拠も無い。</p>
 </section>
 <section id="モデル①精度行列" class="slide level2" data-chapter="I-2">
 <h2>モデル①：精度行列</h2>
 <p><span class="math display">
 \boldsymbol x\sim\mathrm N_p(\boldsymbol 0,\boldsymbol\Sigma),\qquad \boldsymbol\Theta=\boldsymbol\Sigma^{-1}
 </span></p>
-<p>行 <span class="math inline">\boldsymbol x</span> は <span class="math inline">p</span> 変量正規分布に従う。分散共分散行列の逆行列 <span class="math inline">\boldsymbol\Theta</span> を精度行列と呼ぶ。</p>
+<p>各サンプル <span class="math inline">\boldsymbol x</span> は <span class="math inline">p</span> 変量正規分布に従う。分散共分散行列の逆行列 <span class="math inline">\boldsymbol\Theta</span> を精度行列と呼ぶ。</p>
 </section>
-<section id="モデル②1列を残りで回帰" class="slide level2" data-chapter="I-2">
-<h2>モデル②：1列を残りで回帰</h2>
+<section id="モデル②1変数を残りで回帰" class="slide level2" data-chapter="I-2">
+<h2>モデル②：1変数を残りで回帰</h2>
 <p><span class="math display">
 \begin{aligned}
 &amp;\mathbb E[x_p\mid\boldsymbol x_{-p}]=\boldsymbol\beta^\top\boldsymbol x_{-p},\qquad
@@ -794,11 +794,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 &amp;\operatorname{\mathbb{V}ar}(x_p\mid\boldsymbol x_{-p})=\frac{1}{\theta_{22}}
 \end{aligned}
 </span></p>
-<p>精度行列の最後の列（<span class="math inline">\boldsymbol\theta_{12}</span>、<span class="math inline">\theta_{22}</span>）は、最後の列を残りで回帰したときの係数と、当たらなかった分を表す。導き方は読み物。</p>
+<p>精度行列の最後の列（<span class="math inline">\boldsymbol\theta_{12}</span>、<span class="math inline">\theta_{22}</span>）は、最後の変数を残りの変数で回帰したときの係数と、残差分散を表す。導き方は読み物。</p>
 </section>
 <section id="クイズ④回帰の係数" class="slide level2" data-chapter="I-2">
 <h2>クイズ④：回帰の係数</h2>
-<p>精度行列の最後の列が <span class="math inline">\theta_{22}=2</span>、<span class="math inline">\boldsymbol\theta_{12}=(-0.6,\ 0,\ 0.4)^\top</span> だった。最後の列を残りで回帰したときの係数 <span class="math inline">\boldsymbol\beta</span> は？</p>
+<p>精度行列の最後の列が <span class="math inline">\theta_{22}=2</span>、<span class="math inline">\boldsymbol\theta_{12}=(-0.6,\ 0,\ 0.4)^\top</span> だった。最後の変数を残りの変数で回帰したときの係数 <span class="math inline">\boldsymbol\beta</span> は？</p>
 <div class="quiz">
 <div class="c">
 <p><span class="k">A</span><span class="math inline">(-0.6,\ 0,\ 0.4)</span></p>
@@ -830,37 +830,37 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 <p><span class="k">D</span><span class="math inline">(1.2,\ 0,\ -0.8)</span></p>
 </div>
 </div>
-<p><span class="math inline">\boldsymbol\beta=-\boldsymbol\theta_{12}/\theta_{22}</span>。符号が逆になり、<span class="math inline">\theta_{22}=2</span> で割る。真ん中の列の係数は0。</p>
+<p><span class="math inline">\boldsymbol\beta=-\boldsymbol\theta_{12}/\theta_{22}</span>。符号が逆になり、<span class="math inline">\theta_{22}=2</span> で割る。真ん中の変数の係数は0。</p>
 </section>
-<section id="モデル③0なら線が無い" class="slide level2" data-chapter="I-2">
-<h2>モデル③：0なら線が無い</h2>
+<section id="モデル③零要素と条件付き独立" class="slide level2" data-chapter="I-2">
+<h2>モデル③：零要素と条件付き独立</h2>
 <p><span class="math display">
 \begin{aligned}
 &amp;\theta_{jk}=0\iff\beta_{jk}=0\iff\text{条件付き独立}\\
 &amp;a_{jk}=\begin{cases}1&amp;(\theta_{jk}\ne0)\\0&amp;(\theta_{jk}=0)\end{cases}
 \end{aligned}
 </span></p>
-<p>ほかの列を固定すれば、<span class="math inline">x_k</span> は <span class="math inline">x_j</span> の予測に役立たない。精度行列の0の並びが、つながりの表になる。</p>
+<p>ほかの変数を固定すれば、<span class="math inline">x_k</span> は <span class="math inline">x_j</span> の予測に寄与しない。精度行列の零要素の配置が、隣接行列になる。</p>
 </section>
 <section id="モデル④偏相関" class="slide level2" data-chapter="I-2">
 <h2>モデル④：偏相関</h2>
 <p><span class="math display">
 \rho_{jk\cdot\text{rest}}=-\frac{\theta_{jk}}{\sqrt{\theta_{jj}\theta_{kk}}}
 </span></p>
-<p>ほかの列を固定したときの <span class="math inline">x_j</span> と <span class="math inline">x_k</span> の相関（偏相関）。<span class="math inline">\theta_{jk}=0</span> なら0。線の太さに使う。</p>
+<p>ほかの変数を固定したときの <span class="math inline">x_j</span> と <span class="math inline">x_k</span> の相関（偏相関）。<span class="math inline">\theta_{jk}=0</span> なら0。エッジの太さに使う。</p>
 </section>
 <section id="たとえ傘と長靴" class="slide level2" data-chapter="I-2">
 <h2>たとえ：傘と長靴</h2>
-<div id="6a7755ae" class="cell" data-execution_count="44">
+<div id="5081352a" class="cell" data-execution_count="44">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1064" height="297"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1064" height="297"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>傘と長靴は一緒に売れる。雨の量を固定すれば、関係はほとんど消える。線を引くべきは「雨−傘」「雨−長靴」だけ。</p>
+<p>傘と長靴の売上には正の相関がある。雨量を固定すると、偏相関はほぼ0になる。エッジを引くべきは「雨−傘」「雨−長靴」だけ。</p>
 </section>
 <section id="目的関数①最尤推定はs¹" class="slide level2" data-chapter="I-3">
 <h2>目的関数①：最尤推定はS⁻¹</h2>
@@ -870,20 +870,20 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 &amp;\hat{\boldsymbol\Theta}=\mathbf S^{-1}
 \end{aligned}
 </span></p>
-<p>第11回の対数尤度で <span class="math inline">\boldsymbol\Sigma^{-1}=\boldsymbol\Theta</span> とおいた。形の制限が無ければ <span class="math inline">\boldsymbol\Sigma=\mathbf S</span> で最大なので、最尤推定は <span class="math inline">\mathbf S^{-1}</span>。</p>
+<p>第11回の対数尤度で <span class="math inline">\boldsymbol\Sigma^{-1}=\boldsymbol\Theta</span> とおいた。<span class="math inline">\boldsymbol\Sigma</span> に制約が無ければ <span class="math inline">\boldsymbol\Sigma=\mathbf S</span> で最大なので、最尤推定は <span class="math inline">\mathbf S^{-1}</span>。</p>
 </section>
 <section id="図で見るs¹に0は出ない" class="slide level2" data-chapter="I-7">
 <h2>図で見る：S⁻¹に0は出ない</h2>
-<div id="0c977b60" class="cell" data-execution_count="45">
+<div id="b843839c" class="cell" data-execution_count="45">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="788" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="788" height="330"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>本当は0の組も、<span class="math inline">\mathbf S^{-1}</span> では最大 0.14 の値が残る。どこを0とみなすかは決められない。6行だけなら <span class="math inline">\mathbf S</span> のランクは 5 で、逆行列も無い。</p>
+<p>真の値が0の組も、<span class="math inline">\mathbf S^{-1}</span> では最大 0.14 の偏相関が残る。どの成分を0とみなすかは決められない。6サンプルだけなら <span class="math inline">\mathbf S</span> のランクは 5 で、逆行列も無い。</p>
 </section>
 <section id="目的関数②罰則を足す" class="slide level2" data-chapter="I-3">
 <h2>目的関数②：罰則を足す</h2>
@@ -893,102 +893,102 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 &amp;\lVert\boldsymbol\Theta\rVert_1=\textstyle\sum_{j,k}|\theta_{jk}|
 \end{aligned}
 </span></p>
-<p>そこで、第4回の <span class="math inline">\ell_1</span> 罰則（Lasso）を精度行列に足す。<span class="math inline">\lambda</span> が大きいほど、ちょうど0が増える。Graphical Lassoと呼ぶ。</p>
+<p>そこで、第4回の <span class="math inline">\ell_1</span> 罰則（Lasso）を精度行列に足す。<span class="math inline">\lambda</span> が大きいほど、ちょうど0の成分が増え、推定値はスパースになる。Graphical Lassoと呼ぶ。</p>
 </section>
-<section id="列ずつ見るとlasso" class="slide level2" data-chapter="I-5">
-<h2>1列ずつ見るとLasso</h2>
+<section id="変数ずつ見るとlasso" class="slide level2" data-chapter="I-5">
+<h2>1変数ずつ見るとLasso</h2>
 <p><span class="math display">
 \begin{aligned}
 \text{第4回：}&amp;\quad\min_{\boldsymbol\beta}\ \tfrac12\boldsymbol\beta^\top\tfrac{\mathbf X^\top\mathbf X}{n}\boldsymbol\beta-\tfrac{\boldsymbol y^\top\mathbf X}{n}\boldsymbol\beta+\lambda\lVert\boldsymbol\beta\rVert_1\\
 \text{今回：}&amp;\quad\min_{\boldsymbol\beta}\ \tfrac12\boldsymbol\beta^\top\mathbf W_{11}\boldsymbol\beta-\boldsymbol s_{12}^\top\boldsymbol\beta+\lambda\lVert\boldsymbol\beta\rVert_1
 \end{aligned}
 </span></p>
-<p>最適の条件を最後の列で取り出すと、最後の列を <span class="math inline">\boldsymbol y</span>、残りを <span class="math inline">\mathbf X</span> と見た回帰のLassoになる（導出は読み物）。<span class="math inline">\mathbf W=\hat{\boldsymbol\Theta}^{-1}</span>、<span class="math inline">\boldsymbol\beta</span> はモデル②の係数で、<span class="math inline">\hat\beta_k=0</span> なら線は引かれない。</p>
+<p>最適性条件を <span class="math inline">\mathbf W</span> の最後の列で取り出すと、最後の変数を <span class="math inline">\boldsymbol y</span>、残りの変数を <span class="math inline">\mathbf X</span> と見た回帰のLassoになる（導出は読み物）。<span class="math inline">\mathbf W=\hat{\boldsymbol\Theta}^{-1}</span>、<span class="math inline">\boldsymbol\beta</span> はモデル②の係数で、<span class="math inline">\hat\beta_k=0</span> ならエッジは引かれない。</p>
 </section>
-<section id="図で見る列を回す" class="slide level2" data-chapter="I-7">
-<h2>図で見る：列を回す</h2>
-<div id="7c2f23e6" class="cell" data-execution_count="48">
+<section id="図で見るブロック座標降下" class="slide level2" data-chapter="I-7">
+<h2>図で見る：ブロック座標降下</h2>
+<div id="c68c9ea7" class="cell" data-execution_count="48">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1082" height="329"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1078" height="298"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>青の <span class="math inline">\mathbf W_{11}</span> を固定して、橙の列をLassoで解き、<span class="math inline">\boldsymbol w_{12}\leftarrow\mathbf W_{11}\hat{\boldsymbol\beta}</span> と書き換える。灰の対角は <span class="math inline">s_{jj}+\lambda</span> のまま動かない。</p>
+<p>変数ごとに順に解く（ブロック座標降下）。青の <span class="math inline">\mathbf W_{11}</span> を固定し、橙の列をLassoで解き、<span class="math inline">\boldsymbol w_{12}\leftarrow\mathbf W_{11}\hat{\boldsymbol\beta}</span> と書き換える。灰の対角は <span class="math inline">s_{jj}+\lambda</span> のまま動かない。</p>
 </section>
-<section id="アルゴリズム列ごとのlasso" class="slide level2 smaller" data-chapter="I-6">
-<h2>アルゴリズム：列ごとのLasso</h2>
+<section id="アルゴリズム変数ごとのlasso" class="slide level2 smaller" data-chapter="I-6">
+<h2>アルゴリズム：変数ごとのLasso</h2>
 <ol type="1">
 <li>標準化して <span class="math inline">\mathbf S</span> を作る。<span class="math inline">\mathbf W\leftarrow\mathbf S+\lambda\mathbf I</span></li>
-<li>列 <span class="math inline">j=1,\dots,p</span> を順に「最後の列」にする：<span class="math inline">\mathbf W_{11}</span>、<span class="math inline">\boldsymbol s_{12}</span> を取り出す</li>
+<li>変数 <span class="math inline">j=1,\dots,p</span> を順に「最後の変数」にする：<span class="math inline">\mathbf W_{11}</span>、<span class="math inline">\boldsymbol s_{12}</span> を取り出す</li>
 <li>Lassoを座標降下で解く：<span class="math inline">\beta_k\leftarrow\operatorname{soft}\bigl(s_{12,k}-\sum_{l\ne k}[\mathbf W_{11}]_{kl}\beta_l,\lambda\bigr)/[\mathbf W_{11}]_{kk}</span></li>
 <li>書き換える：<span class="math inline">\boldsymbol w_{12}\leftarrow\mathbf W_{11}\hat{\boldsymbol\beta}</span>。<span class="math inline">\mathbf W</span> が変わらなくなるまで2〜4</li>
-<li>戻す：<span class="math inline">\hat\theta_{jj}=1/(w_{jj}-\boldsymbol w_{12}^\top\hat{\boldsymbol\beta})</span>、<span class="math inline">\hat{\boldsymbol\theta}_{12}=-\hat{\boldsymbol\beta}\hat\theta_{jj}</span>。0でない組に線を引く</li>
+<li>戻す：<span class="math inline">\hat\theta_{jj}=1/(w_{jj}-\boldsymbol w_{12}^\top\hat{\boldsymbol\beta})</span>、<span class="math inline">\hat{\boldsymbol\theta}_{12}=-\hat{\boldsymbol\beta}\hat\theta_{jj}</span>。0でない組にエッジを引く</li>
 </ol>
-<p>第4回は1本の <span class="math inline">\boldsymbol y</span> でLassoを1回解いた。今回は列の数だけ解き、それを何周か繰り返す。</p>
+<p>第4回は1本の <span class="math inline">\boldsymbol y</span> でLassoを1回解いた。今回は変数の数だけ解き、それを収束まで繰り返す。</p>
 </section>
 <section id="次の問いλで何が変わるか" class="slide level2" data-chapter="I-1">
 <h2>次の問い：λで何が変わるか</h2>
 <ul>
-<li>罰則を足すと、精度行列にちょうど0が出る</li>
-<li>間をはさんだ組は消えるか。どこで切るかを決められるか</li>
+<li>罰則を足すと、精度行列の推定値はスパースになる</li>
+<li>間接的な相関のエッジは消えるか。しきい値を決められるか</li>
 </ul>
-<p>使いどころ：多くの指標（売上、検査値、株価）のどれとどれが直接つながるかを、1枚の図で示す。</p>
+<p>使いどころ：多くの指標（売上、検査値、株価）のうち、どの組が条件付き独立でないかを、1枚のグラフで示す。</p>
 </section>
-<section id="帰結①λを上げると線が減る" class="slide level2" data-chapter="I-7">
-<h2>帰結①：λを上げると線が減る</h2>
-<div id="b034936f" class="cell" data-execution_count="49">
+<section id="帰結①λとともにエッジが減る" class="slide level2" data-chapter="I-7">
+<h2>帰結①：λとともにエッジが減る</h2>
+<div id="5d245a53" class="cell" data-execution_count="49">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-50-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1110" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-50-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1110" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">\lambda</span> を上げるほど、偏相関は0へ縮み、ちょうど0になった組から線が消える。本当でない線が先に消える。</p>
+<p><span class="math inline">\lambda</span> を上げるほど、偏相関は0へ縮み、ちょうど0になった組からエッジが消える。偽のエッジが先に消える。</p>
 </section>
 <section id="帰結②λをbicで選ぶ" class="slide level2" data-chapter="I-7">
 <h2>帰結②：λをBICで選ぶ</h2>
-<div id="247ab176" class="cell" data-execution_count="50">
+<div id="79a94016" class="cell" data-execution_count="50">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-51-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="873" height="292"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-51-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="873" height="292"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math inline">\lambda</span> ごとに線の並びを1つのモデルとみて、第9回のBICで比べる。どこで切るかを、相関の大きさではなくBICで決める。</p>
+<p><span class="math inline">\lambda</span> ごとに決まるエッジの集合を1つのモデルとみて、第9回のBICで比べる。エッジを残す基準を、相関の大きさではなくBICで決める。</p>
 </section>
 <section id="困りごと④に戻る" class="slide level2" data-chapter="I-7">
 <h2>困りごと④に戻る</h2>
-<div id="dd7e788a" class="cell" data-execution_count="51">
+<div id="273fb9dd" class="cell" data-execution_count="51">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-52-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="856" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-52-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="856" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>BICで選んだ <span class="math inline">\lambda</span> = 0.25 で、残った線は本当の鎖と一致した。1と3の線は消えた。</p>
+<p>BICで選んだ <span class="math inline">\lambda</span> = 0.25 で、残ったエッジは真のグラフと一致した。1と3のエッジは消えた。</p>
 </section>
-<section id="帰結③小さな相関は切り離す" class="slide level2" data-chapter="I-7">
-<h2>帰結③：小さな相関は切り離す</h2>
+<section id="帰結③相関でブロックに分解" class="slide level2" data-chapter="I-7">
+<h2>帰結③：相関でブロックに分解</h2>
 <p><span class="math display">
 \begin{aligned}
 &amp;|s_{jk}|\le\lambda\quad(j\in C_1,\ k\in C_2\ \text{のすべて})\\
-&amp;\Longrightarrow\quad\hat\theta_{jk}=0\quad(\text{2つの塊の間})
+&amp;\Longrightarrow\quad\hat\theta_{jk}=0\quad(\text{2つのブロックの間})
 \end{aligned}
 </span></p>
-<p>塊をまたぐ相関がどれも <span class="math inline">\lambda</span> 以下なら、間の線はすべて消える。塊ごとに別々に解いて並べたものが答えになる（証明は読み物）。</p>
+<p>ブロック間の相関がどれも <span class="math inline">\lambda</span> 以下なら、ブロック間のエッジはすべて消える。ブロックごとに別々に解いて並べたものが解になる（証明は読み物）。</p>
 </section>
-<section id="クイズ⑤塊はいくつ" class="slide level2" data-chapter="I-7">
-<h2>クイズ⑤：塊はいくつ</h2>
-<p>4列の相関が <span class="math inline">s_{12}=0.6</span>、<span class="math inline">s_{34}=0.5</span>、<span class="math inline">s_{13}=0.2</span>、<span class="math inline">s_{14}=0.1</span>、<span class="math inline">s_{23}=0.15</span>、<span class="math inline">s_{24}=0.25</span>。<span class="math inline">\lambda=0.3</span> なら、線でつながった塊はいくつか？</p>
+<section id="クイズ⑤連結成分の数" class="slide level2" data-chapter="I-7">
+<h2>クイズ⑤：連結成分の数</h2>
+<p>4変数の相関が <span class="math inline">s_{12}=0.6</span>、<span class="math inline">s_{34}=0.5</span>、<span class="math inline">s_{13}=0.2</span>、<span class="math inline">s_{14}=0.1</span>、<span class="math inline">s_{23}=0.15</span>、<span class="math inline">s_{24}=0.25</span>。<span class="math inline">\lambda=0.3</span> なら、連結成分はいくつか？</p>
 <div class="quiz">
 <div class="c">
 <p><span class="k">A</span>1つ</p>
@@ -1020,20 +1020,20 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 <p><span class="k">D</span>4つ</p>
 </div>
 </div>
-<p>{1, 2} と {3, 4} をまたぐ相関は、どれも0.3以下（最大0.25）。帰結③で、間の線はすべて消える。</p>
+<p>{1, 2} と {3, 4} をまたぐ相関は、どれも0.3以下（最大0.25）。帰結③で、間のエッジはすべて消える。</p>
 </section>
-<section id="帰結④作った表を切る" class="slide level2" data-chapter="I-7">
-<h2>帰結④：作った表を切る</h2>
-<div id="ac85500e" class="cell" data-execution_count="52">
+<section id="帰結④推定したグラフを分割" class="slide level2" data-chapter="I-7">
+<h2>帰結④：推定したグラフを分割</h2>
+<div id="26a2026e" class="cell" data-execution_count="52">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="949" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="949" height="294"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Graphical Lassoで作った表 <span class="math inline">\hat{\mathbf A}</span> にも、前半の道具が使える。固有値0は2個で、鎖2本の塊の数と一致する。</p>
+<p>Graphical Lassoで推定した隣接行列 <span class="math inline">\hat{\mathbf A}</span> にも、前半の道具が使える。固有値0は2個で、真のグラフの連結成分の数（パス2本）と一致する。</p>
 </section></section>
 <section>
 <section id="第ii部-実データ解析" class="title-slide slide level1 part center">
@@ -1043,7 +1043,7 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 <section id="第ii部実データで試す" class="slide level2" data-chapter="II-1">
 <h2>第II部：実データで試す</h2>
 <ul>
-<li>第I部の人工データは、塊や鎖がはっきり出るように作った</li>
+<li>第I部の人工データは、クリークやパスがはっきり出るように作った</li>
 <li>実データは理論どおりにいくとは限らない。外れたら、理由を第I部の道具で考える</li>
 <li>うまくいったら最高</li>
 </ul>
@@ -1051,10 +1051,10 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 <section id="理論の予想" class="slide level2 smaller" data-chapter="II-1">
 <h2>理論の予想</h2>
 <ol type="1">
-<li>相関で線を引くと、ほとんどすべての組がつながる（市場全体という共通の原因）</li>
-<li>市場の動きを引いてGraphical Lassoをかけ、BICで <span class="math inline">\lambda</span> を選ぶと、同じ業種どうしの線が残る</li>
-<li>作った表は業種ごとの塊になり、ラプラシアンの固有値0は業種の数（5個）</li>
-<li>正規化カットで切ると、群は業種に分かれる</li>
+<li>相関でエッジを引くと、ほとんどすべての組が結ばれる（市場全体という共通要因）</li>
+<li>市場要因を除いてGraphical Lassoをかけ、BICで <span class="math inline">\lambda</span> を選ぶと、同じ業種内のエッジが残る</li>
+<li>推定したグラフは業種ごとの連結成分に分かれ、ラプラシアンの固有値0は業種の数（5個）</li>
+<li>正規化カットで分割すると、群は業種に一致する</li>
 </ol>
 </section>
 <section id="データsp-500の株価" class="slide level2 smaller" data-chapter="II-1">
@@ -1089,73 +1089,73 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </tr>
 </tbody>
 </table>
-<p>米国の大企業の株価（S&amp;P 500）。2007年の 251 営業日の、日々の値動き（対数収益率）。</p>
+<p>米国の大企業の株価（S&amp;P 500）。2007年の 251 営業日の日次対数収益率。</p>
 </section>
 <section id="手続き何をどう計算したか" class="slide level2 smaller" data-chapter="II-2">
 <h2>手続き：何をどう計算したか</h2>
 <ol type="1">
-<li>1日に±30%を超えて値が飛ぶ銘柄を除き、5業種から8銘柄ずつ（記号のアルファベット順）選んだ</li>
-<li>各銘柄を市場の動き（残った 275 銘柄の平均）で回帰し（第1回）、残りを標準化した</li>
-<li>残りの相関行列（<span class="math inline">40\times40</span>）にGraphical Lassoをかけ、<span class="math inline">\lambda</span> = 0.1〜0.45 からBICで選んだ</li>
-<li>0でない組を1とした表 <span class="math inline">\hat{\mathbf A}</span> のラプラシアンの固有値を見た</li>
-<li>最大の塊を正規化カットで切った。<span class="math inline">k</span> は固有値の跳びで決めた</li>
+<li>1日に±30%を超えて変動する銘柄を除き、5業種から8銘柄ずつ（記号のアルファベット順）選んだ</li>
+<li>各銘柄の収益率を市場収益率（残った 275 銘柄の平均）で回帰し（第1回）、残差を標準化した</li>
+<li>残差の相関行列（<span class="math inline">40\times40</span>）にGraphical Lassoをかけ、<span class="math inline">\lambda</span> = 0.1〜0.45 からBICで選んだ</li>
+<li>非零の組を1とした隣接行列 <span class="math inline">\hat{\mathbf A}</span> のラプラシアンの固有値を見た</li>
+<li>最大連結成分を正規化カットで分割した。<span class="math inline">k</span> は固有値ギャップで決めた</li>
 <li>業種は計算には使わず、答え合わせだけに使う</li>
 </ol>
 </section>
 <section id="結果①相関はどの組も正" class="slide level2" data-chapter="II-3">
 <h2>結果①：相関はどの組も正</h2>
-<div id="df7413a4" class="cell" data-execution_count="59">
+<div id="0d0cd323" class="cell" data-execution_count="59">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-60-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="872" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-60-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="872" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>780 組の相関は、最小 0.05、平均 0.38。どの組も正で、相関で線を引くとほぼ全部つながる。予想どおり。</p>
+<p>780 組の相関は、最小 0.05、平均 0.38。どの組も正で、相関でエッジを引くと、ほぼすべての組が結ばれる。予想どおり。</p>
 </section>
 <section id="結果②bicが選んだλ" class="slide level2" data-chapter="II-3">
 <h2>結果②：BICが選んだλ</h2>
-<div id="8de32a9d" class="cell" data-execution_count="60">
+<div id="8369567c" class="cell" data-execution_count="60">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-61-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="873" height="285"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-61-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="873" height="285"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>市場を引いた残りにGraphical Lasso。BICは <span class="math inline">\lambda</span> = 0.2 で最小。線は 74 本（780組のうち）。</p>
+<p>市場要因を除いた残差にGraphical Lasso。BICは <span class="math inline">\lambda</span> = 0.2 で最小。エッジは 74 本（780組のうち）。</p>
 </section>
-<section id="結果③業種の中の線" class="slide level2" data-chapter="II-3">
-<h2>結果③：業種の中の線</h2>
-<div id="c4385d83" class="cell" data-execution_count="61">
+<section id="結果③同じ業種内のエッジ" class="slide level2" data-chapter="II-3">
+<h2>結果③：同じ業種内のエッジ</h2>
+<div id="92baac32" class="cell" data-execution_count="61">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-62-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="556" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-62-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="556" height="342"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>74 本のうち 82%が同じ業種どうし（でたらめに引けば 18%）。予想どおり。線の太さは偏相関。</p>
+<p>74 本のうち 82%が同じ業種内（ランダムにエッジを置けば 18%）。予想どおり。エッジの太さは偏相関。</p>
 </section>
 <section id="結果④固有値0の数" class="slide level2" data-chapter="II-4">
 <h2>結果④：固有値0の数</h2>
-<div id="3d81f402" class="cell" data-execution_count="62">
+<div id="0da112a1" class="cell" data-execution_count="62">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-63-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1087" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-63-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1087" height="294"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>作った表の固有値0は 12 個（図の (a)）。業種の数の5個ではない。予想は外れた。</p>
+<p>推定したグラフのラプラシアンの固有値0は 12 個（図の (a)）。業種の数の5個ではない。予想は外れた。</p>
 </section>
-<section id="なぜ外れたか線の無い銘柄" class="slide level2 smaller" data-chapter="II-5">
-<h2>なぜ外れたか：線の無い銘柄</h2>
+<section id="なぜ外れたか孤立ノード" class="slide level2 smaller" data-chapter="II-5">
+<h2>なぜ外れたか：孤立ノード</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -1163,61 +1163,61 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </colgroup>
 <thead>
 <tr class="header">
-<th>つながった塊</th>
+<th>連結成分</th>
 <th>銘柄</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>最大の塊（27 銘柄）</td>
+<td>最大連結成分（27 銘柄）</td>
 <td>エネルギー 8・公益 8・金融 6・IT 3・ヘルスケア 2</td>
 </tr>
 <tr class="even">
-<td>小さな塊</td>
+<td>小さな連結成分</td>
 <td>ADI・ALTR・AMAT（半導体）</td>
 </tr>
 <tr class="odd">
-<td>線が1本も無い（10 銘柄）</td>
+<td>孤立ノード（10 銘柄）</td>
 <td>ヘルスケア 6・金融 2・IT 2</td>
 </tr>
 </tbody>
 </table>
-<p>線の無い銘柄は1つで1つの塊と数える。ヘルスケアは製薬・医療機器・医薬品の卸が混ざり、同じ材料に反応しない。</p>
+<p>孤立ノード（次数0）は、それ1つで1つの連結成分と数える。ヘルスケアは製薬・医療機器・医薬品の卸が混ざり、共通の要因に反応しない。</p>
 </section>
-<section id="結果⑤大きな塊を切る" class="slide level2" data-chapter="II-4">
-<h2>結果⑤：大きな塊を切る</h2>
-<div id="e925345d" class="cell" data-execution_count="63">
+<section id="結果⑤最大連結成分を分割" class="slide level2" data-chapter="II-4">
+<h2>結果⑤：最大連結成分を分割</h2>
+<div id="efc03894" class="cell" data-execution_count="63">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-64-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1087" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-64-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1087" height="294"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>最大の塊の <span class="math inline">\mathbf L_{\mathrm{sym}}</span>（図の (b)）は、小さい固有値 5 個の後、0.46 から 0.71 に跳ぶ。<span class="math inline">k</span> = 5 で切る。</p>
+<p>最大連結成分の <span class="math inline">\mathbf L_{\mathrm{sym}}</span>（図の (b)）は、小さい固有値 5 個の後、0.46 から 0.71 へ増える（固有値ギャップ）。<span class="math inline">k</span> = 5 で分割する。</p>
 </section>
 <section id="結果⑥群と業種" class="slide level2" data-chapter="II-3">
 <h2>結果⑥：群と業種</h2>
-<div id="f0b9be36" class="cell" data-execution_count="64">
+<div id="e0c90335" class="cell" data-execution_count="64">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-65-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="544" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-65-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="569" height="342"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>公益とエネルギーは、ほぼそのまま1つずつの群。金融は2つの群に分かれ、ITのBMC・CAは2社で1つの群になった。</p>
 </section>
-<section id="なぜ外れたか業種より細かい塊" class="slide level2 smaller" data-chapter="II-5">
-<h2>なぜ外れたか：業種より細かい塊</h2>
+<section id="なぜ外れたか業種より細かい群" class="slide level2 smaller" data-chapter="II-5">
+<h2>なぜ外れたか：業種より細かい群</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
 <th>群</th>
 <th>銘柄</th>
-<th>共通の材料</th>
+<th>共通の要因</th>
 </tr>
 </thead>
 <tbody>
@@ -1238,17 +1238,17 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </tr>
 </tbody>
 </table>
-<p>業種の分類は粗い。同じ「金融」でも、反応する材料が違えば、市場を引いた残りは一緒に動かない。</p>
+<p>業種の分類は粗い。同じ「金融」でも、反応する要因が違えば、市場要因を除いた残差は連動しない。</p>
 </section>
-<section id="なぜ外れたか細い線に引かれる" class="slide level2 smaller" data-chapter="II-5">
-<h2>なぜ外れたか：細い線に引かれる</h2>
+<section id="なぜ外れたか弱いエッジ" class="slide level2 smaller" data-chapter="II-5">
+<h2>なぜ外れたか：弱いエッジ</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
 <th>銘柄</th>
 <th>業種</th>
 <th style="text-align: center;">次数</th>
-<th>つながる先</th>
+<th>隣接ノード</th>
 <th style="text-align: center;">偏相関の大きさ</th>
 </tr>
 </thead>
@@ -1276,7 +1276,7 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </tr>
 </tbody>
 </table>
-<p>次数1〜2で、偏相関はほぼ0の細い線。0/1の表では細い線も1本と数え、隣の平均に引き寄せられる（帰結：隣の平均に寄る）。</p>
+<p>次数1〜2で、偏相関がほぼ0の弱いエッジ。0/1の隣接行列では弱いエッジも1本と数え、隣接ノードの平均に引き寄せられる（帰結：隣接ノードの平均に寄る）。</p>
 </section>
 <section id="なぜ外れたかガスと電力" class="slide level2 smaller" data-chapter="II-5">
 <h2>なぜ外れたか：ガスと電力</h2>
@@ -1298,17 +1298,17 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </tr>
 </tbody>
 </table>
-<p>エネルギーと公益は別の群に分かれたが、ガスと電力をつなぐ線があるので、同じ塊に入った。ガスは発電の燃料。</p>
+<p>エネルギーと公益は別の群に分かれたが、ガスと電力の企業を結ぶエッジがあるので、同じ連結成分に入った。ガスは発電の燃料。</p>
 </section>
 <section id="このデータでわかったこと" class="slide level2 smaller" data-chapter="II-6">
 <h2>このデータでわかったこと</h2>
 <ul>
-<li>予想どおり：そのままの相関はどの組も正。市場全体が共通の原因</li>
-<li>予想どおり：市場を引いてGraphical Lasso、BICで選ぶと、線の大半は同じ業種どうし</li>
-<li>外れた：固有値0は 12 個。ヘルスケアの多くは線が無く、それぞれ1つの塊</li>
+<li>予想どおり：市場要因を除く前の相関はどの組も正。市場全体が共通要因</li>
+<li>予想どおり：市場要因を除いてGraphical Lasso、BICで選ぶと、エッジの大半は同じ業種内</li>
+<li>外れた：固有値0は 12 個。ヘルスケアの多くは孤立ノード</li>
 <li>予想どおり：正規化カットで、公益とエネルギーは1つずつの群</li>
-<li>外れた：金融は保険とREITに分かれ、ソフトウェアは2社で1群。業種より細かい塊</li>
-<li>外れた：細い線1〜2本の銘柄は、隣の群に引かれた</li>
+<li>外れた：金融は保険とREITに分かれ、ソフトウェアは2社で1群。業種より細かい群</li>
+<li>外れた：弱いエッジ1〜2本の銘柄は、隣接ノードの群に入った</li>
 </ul>
 </section></section>
 <section>
@@ -1318,42 +1318,42 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="まとめ①ネットワークの言葉" class="slide level2" data-chapter="締め">
 <h2>まとめ①：ネットワークの言葉</h2>
-<div id="2e9f0916" class="cell" data-execution_count="69">
+<div id="d9722330" class="cell" data-execution_count="69">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-70-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1063" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-70-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1063" height="305"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>次数・ハブ・スケールフリー・スモールワールドは、ノードごとの数で見るネットワークの形。</p>
+<p>次数・ハブ・スケールフリー・スモールワールドは、ノード単位の量で見るネットワークの構造。</p>
 </section>
-<section id="まとめ②緩めて固有ベクトル" class="slide level2" data-chapter="締め">
-<h2>まとめ②：緩めて固有ベクトル</h2>
-<div id="07529a8c" class="cell" data-execution_count="70">
+<section id="まとめ②緩和と固有ベクトル" class="slide level2" data-chapter="締め">
+<h2>まとめ②：緩和と固有ベクトル</h2>
+<div id="07d0f51d" class="cell" data-execution_count="70">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-71-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-71-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>0/1を実数に緩めると、ラプラシアンの小さい方の固有ベクトルが答え。固有値0の数は塊の数。</p>
+<p>0/1を実数に緩和すると、ラプラシアンの小さい固有値の固有ベクトルが解。固有値0の数は連結成分の数。</p>
 </section>
-<section id="まとめ③線は精度行列の0" class="slide level2" data-chapter="締め">
-<h2>まとめ③：線は精度行列の0</h2>
-<div id="05ee53ef" class="cell" data-execution_count="71">
+<section id="まとめ③エッジは精度行列の非零" class="slide level2" data-chapter="締め">
+<h2>まとめ③：エッジは精度行列の非零</h2>
+<div id="05f25a2d" class="cell" data-execution_count="71">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-72-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="856" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-72-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="856" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>表が無ければ、ほかの列を固定したときの関係で線を引く。<span class="math inline">\ell_1</span> 罰則付きの最尤法で0を出し、<span class="math inline">\lambda</span> はBICで選ぶ。</p>
+<p>隣接行列が無ければ、ほかの変数を固定したときの関係（偏相関）でエッジを決める。<span class="math inline">\ell_1</span> 罰則付き最尤推定でスパースな精度行列を求め、<span class="math inline">\lambda</span> はBICで選ぶ。</p>
 </section>
 <section id="全14回の地図" class="slide level2 smaller" data-chapter="締め">
 <h2>全14回の地図</h2>
@@ -1397,13 +1397,13 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 <td>第13回</td>
 </tr>
 <tr class="even">
-<td>グラフのまとまり ／ ガウシアングラフィカルモデル</td>
+<td>グラフ分割 ／ ガウシアングラフィカルモデル</td>
 <td>第14回 ／ —</td>
 <td>— ／ 第14回</td>
 </tr>
 </tbody>
 </table>
-<p>罰則を足したのは第4回と第14回。どちらも <span class="math inline">\ell_1</span> で、0をちょうど出した。</p>
+<p>罰則を足したのは第4回と第14回。どちらも <span class="math inline">\ell_1</span> 罰則で、スパースな推定値を得た。</p>
 </section>
 <section id="どの回もデータ-モデル" class="slide level2 smaller" data-chapter="締め">
 <h2>どの回も「データ − モデル」</h2>
@@ -1449,8 +1449,8 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </tr>
 <tr class="odd">
 <td>14</td>
-<td>点の値 <span class="math inline">\boldsymbol x</span></td>
-<td>隣どうしは同じ</td>
+<td>ノードの値 <span class="math inline">\boldsymbol x</span></td>
+<td>隣接ノードは同じ値</td>
 <td><span class="math inline">\boldsymbol x^\top\mathbf L\boldsymbol x</span></td>
 </tr>
 <tr class="even">
@@ -1474,44 +1474,44 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="発展年ごとに推定する" class="slide level2" data-chapter="発展">
 <h2>発展：年ごとに推定する</h2>
-<div id="244979e7" class="cell" data-execution_count="73">
+<div id="2c2bc53b" class="cell" data-execution_count="73">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-74-output-1.png?v=f2e8569d" class="quarto-figure quarto-figure-center" width="1112" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-74-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1111" height="315"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>同じ40銘柄・同じ <span class="math inline">\lambda</span> で、2003〜2007年の1年ずつ推定した。前の年の線が残るのは 60〜82%。</p>
+<p>同じ40銘柄・同じ <span class="math inline">\lambda</span> で、2003〜2007年の1年ずつ推定した。前年のエッジが残るのは 60〜82%。</p>
 </section>
-<section id="発展変わったのか揺れか" class="slide level2" data-chapter="発展">
-<h2>発展：変わったのか、揺れか</h2>
+<section id="発展構造変化か標本変動か" class="slide level2" data-chapter="発展">
+<h2>発展：構造変化か標本変動か</h2>
 <ul>
-<li>1年ずつ別々に推定すると、線は年ごとに入れ替わる</li>
-<li>会社どうしの関係が本当に変わったのか、約250日のデータの揺れなのか、区別できない</li>
-<li>隣の年とは、たいてい似ているはず</li>
+<li>1年ずつ別々に推定すると、エッジは年ごとに入れ替わる</li>
+<li>企業間の関係（グラフの構造）が本当に変わったのか、約250日の標本変動なのか、区別できない</li>
+<li>隣接する年のグラフは、たいてい似ているはず</li>
 </ul>
 </section>
-<section id="発展隣の年と似せる罰則" class="slide level2" data-chapter="発展">
-<h2>発展：隣の年と似せる罰則</h2>
+<section id="発展隣接年の差への罰則" class="slide level2" data-chapter="発展">
+<h2>発展：隣接年の差への罰則</h2>
 <p><span class="math display">
 \begin{aligned}
 \max_{\boldsymbol\Theta_1,\dots,\boldsymbol\Theta_T}\ &amp;\textstyle\sum_{t}\bigl(\log\det\boldsymbol\Theta_t-\operatorname{tr}(\mathbf S_t\boldsymbol\Theta_t)\bigr)\\
 &amp;-\lambda\textstyle\sum_t\lVert\boldsymbol\Theta_t\rVert_1-\lambda_2\sum_{t\ge2}\lVert\boldsymbol\Theta_t-\boldsymbol\Theta_{t-1}\rVert_1
 \end{aligned}
 </span></p>
-<p>2つ目の罰則で、隣どうしの差をちょうど0にしやすくする。変わった所だけが変わる（Time-Varying Graphical Lasso）。</p>
+<p>2つ目の罰則で、隣接する時点の差をちょうど0にしやすくする。変化した成分だけが変わる（Time-Varying Graphical Lasso）。</p>
 </section>
-<section id="発展いくつもの群を一緒に" class="slide level2" data-chapter="発展">
-<h2>発展：いくつもの群を一緒に</h2>
+<section id="発展複数の群の同時推定" class="slide level2" data-chapter="発展">
+<h2>発展：複数の群の同時推定</h2>
 <p><span class="math display">
 \begin{aligned}
 &amp;-\lambda_2\textstyle\sum_{t&lt;t'}\lVert\boldsymbol\Theta_t-\boldsymbol\Theta_{t'}\rVert_1\\
 &amp;\text{または}\quad -\lambda_2\textstyle\sum_{j\ne k}\sqrt{\sum_t\theta_{t,jk}^2}
 \end{aligned}
 </span></p>
-<p>時間の順が無い群（病気の人と健康な人、国ごと）でも、群どうしを似せて一緒に推定できる（Joint Graphical Lasso）。</p>
+<p>時間の順が無い群（病気の人と健康な人、国ごと）でも、群間の差に罰則を課して同時に推定できる（Joint Graphical Lasso）。</p>
 </section>
 <section id="発展使われている場所" class="slide level2 smaller" data-chapter="発展">
 <h2>発展：使われている場所</h2>
@@ -1519,14 +1519,14 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 <thead>
 <tr class="header">
 <th>分野</th>
-<th>列（変数）</th>
+<th>変数</th>
 <th>群・時点</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>金融</td>
-<td>銘柄の値動き</td>
+<td>銘柄の収益率</td>
 <td>年・景気の局面</td>
 </tr>
 <tr class="even">
