@@ -31,7 +31,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/theme/quarto-9830a2e2a25575a0c882e2ebf3f73901.css">
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/theme/quarto-2c5835cdd91c5603eed819accf1e94ab.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
@@ -157,28 +157,28 @@
 <h1>第I部　理論</h1>
 
 </section>
-<section id="前回の答え何で割った数字か" class="slide level2" data-chapter="I-1">
-<h2>前回の答え：何で割った数字か</h2>
+<section id="前回の答え距離から地図へ" class="slide level2" data-chapter="I-1">
+<h2>前回の答え：距離から地図へ</h2>
 <p><span class="math display">
-d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
+\mathbf B=-\frac12\,\mathbf J\,\mathbf D^{(2)}\,\mathbf J=\mathbf V\boldsymbol\Lambda\mathbf V^\top
 </span></p>
-<p>残差は、推定に使われた分だけ縮む。縮んだ分で割り戻して、1マスのずれを ±2と比べた。</p>
+<p>距離の表を二重中心化して固有値分解し、地図を描いた。合わないときは、ストレスを毎回下げる反復で描いた。</p>
 </section>
 <section id="前回の問い行も列も同じ" class="slide level2" data-chapter="I-1">
 <h2>前回の問い：行も列も同じ</h2>
 <ul>
-<li>ここまでの表は、行と列が別のもの：飲み物 × 季節、サンプル × 変数</li>
-<li>行も列も同じものの表もある：駅 × 駅の乗り換えの人数、店 × 店の同じ日に寄った客の数</li>
+<li>前回の距離の表は、行も列も同じもの（店 × 店、色 × 色）だった</li>
+<li>セルが「つながり」の表もある：駅 × 駅の乗り換えの人数、店 × 店の同じ日に寄った客の数</li>
 </ul>
 <p>問い：行も列も同じものの、つながりの表から、何を読み、どう描くか？</p>
 </section>
 <section id="ノードとエッジ" class="slide level2" data-chapter="I-1">
 <h2>ノードとエッジ</h2>
-<div id="c1978531" class="cell" data-execution_count="2">
+<div id="afbb64bc" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
 </figure>
 </div>
 </div>
@@ -187,11 +187,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="向きと重み" class="slide level2" data-chapter="I-1">
 <h2>向きと重み</h2>
-<div id="37996a78" class="cell" data-execution_count="3">
+<div id="34060acb" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1066" height="264"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1066" height="264"></p>
 </figure>
 </div>
 </div>
@@ -200,11 +200,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="次数" class="slide level2" data-chapter="I-1">
 <h2>次数</h2>
-<div id="bb5918cc" class="cell" data-execution_count="4">
+<div id="e59ed06f" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
 </figure>
 </div>
 </div>
@@ -213,11 +213,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="ハブ" class="slide level2" data-chapter="I-1">
 <h2>ハブ</h2>
-<div id="b736e643" class="cell" data-execution_count="5">
+<div id="b2772807" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
 </figure>
 </div>
 </div>
@@ -226,11 +226,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="次数の分布" class="slide level2" data-chapter="I-1">
 <h2>次数の分布</h2>
-<div id="daa5ef5d" class="cell" data-execution_count="6">
+<div id="6d2b9021" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1061" height="305"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1061" height="305"></p>
 </figure>
 </div>
 </div>
@@ -239,11 +239,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="スケールフリー" class="slide level2" data-chapter="I-1">
 <h2>スケールフリー</h2>
-<div id="3ad2db3f" class="cell" data-execution_count="7">
+<div id="084ab290" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1063" height="305"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1063" height="305"></p>
 </figure>
 </div>
 </div>
@@ -295,11 +295,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="故障と攻撃への頑健性" class="slide level2" data-chapter="I-1">
 <h2>故障と攻撃への頑健性</h2>
-<div id="b8b8e2e4" class="cell" data-execution_count="8">
+<div id="64c36573" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="872" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="872" height="295"></p>
 </figure>
 </div>
 </div>
@@ -308,11 +308,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="スモールワールド" class="slide level2" data-chapter="I-1">
 <h2>スモールワールド</h2>
-<div id="67eadb1d" class="cell" data-execution_count="9">
+<div id="e9e11b36" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
 </figure>
 </div>
 </div>
@@ -321,11 +321,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="データ13ノードのグラフ" class="slide level2" data-chapter="I-1">
 <h2>データ：13ノードのグラフ</h2>
-<div id="9d8a2617" class="cell" data-execution_count="14">
+<div id="fdd90582" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
@@ -334,11 +334,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="隣接行列" class="slide level2" data-chapter="I-1">
 <h2>隣接行列</h2>
-<div id="47e59b38" class="cell" data-execution_count="15">
+<div id="bf3047c5" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
@@ -347,11 +347,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="困りごと①並べ方で見えない" class="slide level2" data-chapter="I-1">
 <h2>困りごと①：並べ方で見えない</h2>
-<div id="f12c134e" class="cell" data-execution_count="16">
+<div id="067b1d74" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
@@ -360,11 +360,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="困りごと②次数では" class="slide level2" data-chapter="I-1">
 <h2>困りごと②：次数では</h2>
-<div id="9863f1cb" class="cell" data-execution_count="17">
+<div id="99131dd6" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="945" height="285"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="945" height="285"></p>
 </figure>
 </div>
 </div>
@@ -373,11 +373,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="困りごと③1ノードだけ分離" class="slide level2" data-chapter="I-1">
 <h2>困りごと③：1ノードだけ分離</h2>
-<div id="061ae6d7" class="cell" data-execution_count="18">
+<div id="84eb7bfc" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="340" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="340" height="342"></p>
 </figure>
 </div>
 </div>
@@ -471,11 +471,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="目的関数①ノード数で割る" class="slide level2" data-chapter="I-3">
 <h2>目的関数①：ノード数で割る</h2>
-<div id="723de712" class="cell" data-execution_count="20">
+<div id="0c337965" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="804" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="804" height="330"></p>
 </figure>
 </div>
 </div>
@@ -541,11 +541,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <div class="column" style="width:45%;">
 <p>0/1の形の制約を外し、<span class="math inline">\mathbf H^\top\mathbf H=\mathbf I_k</span> だけを残す（緩和）。解は、<span class="math inline">\mathbf L</span> の小さい固有値に対応する <span class="math inline">k</span> 本の固有ベクトル <span class="math inline">\mathbf U_k</span>。その行を第7回のk-meansで分類する。図は <span class="math inline">k=4</span>。</p>
 </div><div class="column" style="width:55%;">
-<div id="2807a3b9" class="cell" data-execution_count="22">
+<div id="67a75588" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=02e67756" width="415" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=9d3e2444" width="415" height="295"></p>
 </figure>
 </div>
 </div>
@@ -573,11 +573,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="帰結①並べ替えるとブロック" class="slide level2" data-chapter="I-7">
 <h2>帰結①：並べ替えるとブロック</h2>
-<div id="6ba97b3d" class="cell" data-execution_count="27">
+<div id="17acd571" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
@@ -586,11 +586,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="困りごと①に戻る" class="slide level2" data-chapter="I-7">
 <h2>困りごと①に戻る</h2>
-<div id="2d8c5ab0" class="cell" data-execution_count="28">
+<div id="c29c9327" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
@@ -599,11 +599,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="帰結②固有値0と連結成分" class="slide level2" data-chapter="I-7">
 <h2>帰結②：固有値0と連結成分</h2>
-<div id="2e37504d" class="cell" data-execution_count="29">
+<div id="ee453571" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1063" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1063" height="294"></p>
 </figure>
 </div>
 </div>
@@ -648,11 +648,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="帰結③固有値ギャップでk" class="slide level2" data-chapter="I-7">
 <h2>帰結③：固有値ギャップでk</h2>
-<div id="dd2ef1af" class="cell" data-execution_count="30">
+<div id="2f89dfc1" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1071" height="230"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1071" height="230"></p>
 </figure>
 </div>
 </div>
@@ -661,11 +661,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </section>
 <section id="困りごと②に戻る" class="slide level2" data-chapter="I-7">
 <h2>困りごと②に戻る</h2>
-<div id="83da4d70" class="cell" data-execution_count="31">
+<div id="5d9eae34" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1063" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1063" height="295"></p>
 </figure>
 </div>
 </div>
@@ -682,11 +682,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 </ul>
 <p>次数の小さいノードを、軽く数えられないか。</p>
 </div><div class="column" style="width:55%;">
-<div id="74f5cd9a" class="cell" data-execution_count="34">
+<div id="6c7a1fd6" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=02e67756" width="415" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=9d3e2444" width="415" height="295"></p>
 </figure>
 </div>
 </div>
@@ -707,11 +707,11 @@ d_{ij}=\frac{o_{ij}-e_{ij}}{\sqrt{e_{ij}\,(1-r_i)(1-c_j)}}
 <p>同じく緩和して解くと、正規化グラフラプラシアン <span class="math inline">\mathbf L_{\mathrm{sym}}=\mathbf I-\mathbf D^{-1/2}\mathbf A\mathbf D^{-1/2}</span> の固有ベクトル <span class="math inline">\boldsymbol v_m</span> を <span class="math inline">\mathbf D^{-1/2}</span> 倍した <span class="math inline">\boldsymbol y_m</span> が解。</p>
 <p><span class="math inline">k=3</span> でk-meansにかけると、13は1〜4と同じ群に入る。</p>
 </div><div class="column" style="width:55%;">
-<div id="80abaaf2" class="cell" data-execution_count="35">
+<div id="f3990ce0" class="cell" data-execution_count="35">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=02e67756" width="415" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=9d3e2444" width="415" height="295"></p>
 </figure>
 </div>
 </div>
@@ -741,11 +741,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="データ8変数のデータ行列" class="slide level2" data-chapter="I-1">
 <h2>データ：8変数のデータ行列</h2>
-<div id="ba3c6e70" class="cell" data-execution_count="39">
+<div id="34231a96" class="cell" data-execution_count="39">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
 </figure>
 </div>
 </div>
@@ -754,11 +754,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="相関でエッジを引く" class="slide level2" data-chapter="I-1">
 <h2>相関でエッジを引く</h2>
-<div id="564fca13" class="cell" data-execution_count="40">
+<div id="c347e84e" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
 </figure>
 </div>
 </div>
@@ -767,11 +767,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="困りごと④間接的な相関" class="slide level2" data-chapter="I-1">
 <h2>困りごと④：間接的な相関</h2>
-<div id="b4b79523" class="cell" data-execution_count="41">
+<div id="dd50f06f" class="cell" data-execution_count="41">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
 </figure>
 </div>
 </div>
@@ -851,11 +851,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="たとえ傘と長靴" class="slide level2" data-chapter="I-2">
 <h2>たとえ：傘と長靴</h2>
-<div id="5081352a" class="cell" data-execution_count="44">
+<div id="4037c704" class="cell" data-execution_count="44">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1064" height="297"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1064" height="297"></p>
 </figure>
 </div>
 </div>
@@ -874,11 +874,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="図で見るs¹に0は出ない" class="slide level2" data-chapter="I-7">
 <h2>図で見る：S⁻¹に0は出ない</h2>
-<div id="b843839c" class="cell" data-execution_count="45">
+<div id="248bcf21" class="cell" data-execution_count="45">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="788" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="788" height="330"></p>
 </figure>
 </div>
 </div>
@@ -907,11 +907,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="図で見るブロック座標降下" class="slide level2" data-chapter="I-7">
 <h2>図で見る：ブロック座標降下</h2>
-<div id="c68c9ea7" class="cell" data-execution_count="48">
+<div id="8b05f9d8" class="cell" data-execution_count="48">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1078" height="298"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1078" height="298"></p>
 </figure>
 </div>
 </div>
@@ -939,11 +939,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="帰結①λとともにエッジが減る" class="slide level2" data-chapter="I-7">
 <h2>帰結①：λとともにエッジが減る</h2>
-<div id="5d245a53" class="cell" data-execution_count="49">
+<div id="76bd490d" class="cell" data-execution_count="49">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-50-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1110" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-50-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1110" height="306"></p>
 </figure>
 </div>
 </div>
@@ -952,11 +952,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="帰結②λをbicで選ぶ" class="slide level2" data-chapter="I-7">
 <h2>帰結②：λをBICで選ぶ</h2>
-<div id="79a94016" class="cell" data-execution_count="50">
+<div id="792e1123" class="cell" data-execution_count="50">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-51-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="873" height="292"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-51-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="873" height="292"></p>
 </figure>
 </div>
 </div>
@@ -965,11 +965,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="困りごと④に戻る" class="slide level2" data-chapter="I-7">
 <h2>困りごと④に戻る</h2>
-<div id="273fb9dd" class="cell" data-execution_count="51">
+<div id="a788e854" class="cell" data-execution_count="51">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-52-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="856" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-52-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="856" height="306"></p>
 </figure>
 </div>
 </div>
@@ -1024,11 +1024,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="帰結④推定したグラフを分割" class="slide level2" data-chapter="I-7">
 <h2>帰結④：推定したグラフを分割</h2>
-<div id="26a2026e" class="cell" data-execution_count="52">
+<div id="42cad582" class="cell" data-execution_count="52">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="949" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="949" height="294"></p>
 </figure>
 </div>
 </div>
@@ -1104,11 +1104,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="結果①相関はどの組も正" class="slide level2" data-chapter="II-3">
 <h2>結果①：相関はどの組も正</h2>
-<div id="0d0cd323" class="cell" data-execution_count="59">
+<div id="8265a6d6" class="cell" data-execution_count="59">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-60-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="872" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-60-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="872" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1117,11 +1117,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="結果②bicが選んだλ" class="slide level2" data-chapter="II-3">
 <h2>結果②：BICが選んだλ</h2>
-<div id="8369567c" class="cell" data-execution_count="60">
+<div id="6e2cd5c9" class="cell" data-execution_count="60">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-61-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="873" height="285"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-61-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="873" height="285"></p>
 </figure>
 </div>
 </div>
@@ -1130,11 +1130,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="結果③同じ業種内のエッジ" class="slide level2" data-chapter="II-3">
 <h2>結果③：同じ業種内のエッジ</h2>
-<div id="92baac32" class="cell" data-execution_count="61">
+<div id="79d541b8" class="cell" data-execution_count="61">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-62-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="556" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-62-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="556" height="342"></p>
 </figure>
 </div>
 </div>
@@ -1143,11 +1143,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="結果④固有値0の数" class="slide level2" data-chapter="II-4">
 <h2>結果④：固有値0の数</h2>
-<div id="0da112a1" class="cell" data-execution_count="62">
+<div id="d1ce53bf" class="cell" data-execution_count="62">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-63-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1087" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-63-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1087" height="294"></p>
 </figure>
 </div>
 </div>
@@ -1186,11 +1186,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="結果⑤最大連結成分を分割" class="slide level2" data-chapter="II-4">
 <h2>結果⑤：最大連結成分を分割</h2>
-<div id="efc03894" class="cell" data-execution_count="63">
+<div id="770867f4" class="cell" data-execution_count="63">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-64-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1087" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-64-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1087" height="294"></p>
 </figure>
 </div>
 </div>
@@ -1199,11 +1199,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="結果⑥群と業種" class="slide level2" data-chapter="II-3">
 <h2>結果⑥：群と業種</h2>
-<div id="e0c90335" class="cell" data-execution_count="64">
+<div id="29ce4e11" class="cell" data-execution_count="64">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-65-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="569" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-65-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="569" height="342"></p>
 </figure>
 </div>
 </div>
@@ -1318,11 +1318,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="まとめ①ネットワークの言葉" class="slide level2" data-chapter="締め">
 <h2>まとめ①：ネットワークの言葉</h2>
-<div id="d9722330" class="cell" data-execution_count="69">
+<div id="ee7b12bd" class="cell" data-execution_count="69">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-70-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1063" height="305"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-70-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1063" height="305"></p>
 </figure>
 </div>
 </div>
@@ -1331,11 +1331,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="まとめ②緩和と固有ベクトル" class="slide level2" data-chapter="締め">
 <h2>まとめ②：緩和と固有ベクトル</h2>
-<div id="07d0f51d" class="cell" data-execution_count="70">
+<div id="4cde8b97" class="cell" data-execution_count="70">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-71-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-71-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
 </figure>
 </div>
 </div>
@@ -1344,11 +1344,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="まとめ③エッジは精度行列の非零" class="slide level2" data-chapter="締め">
 <h2>まとめ③：エッジは精度行列の非零</h2>
-<div id="05f25a2d" class="cell" data-execution_count="71">
+<div id="29b2b8f9" class="cell" data-execution_count="71">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-72-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="856" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-72-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="856" height="306"></p>
 </figure>
 </div>
 </div>
@@ -1392,9 +1392,9 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 <td>第11回</td>
 </tr>
 <tr class="odd">
-<td>対応分析・独立のモデル</td>
-<td>第12回</td>
-<td>第13回</td>
+<td>対応分析 ／ 多次元尺度法</td>
+<td>第12回 ／ 第13回</td>
+<td>—</td>
 </tr>
 <tr class="even">
 <td>グラフ分割 ／ ガウシアングラフィカルモデル</td>
@@ -1448,13 +1448,19 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 <td><span class="math inline">\lVert\mathbf S-\mathbf Y\rVert_F^2</span>（重み付き）</td>
 </tr>
 <tr class="odd">
+<td>13</td>
+<td>似ていなさ <span class="math inline">\delta_{ij}</span></td>
+<td>地図の距離 <span class="math inline">d_{ij}</span></td>
+<td><span class="math inline">\sum_{i&lt;j}(\delta_{ij}-d_{ij})^2</span></td>
+</tr>
+<tr class="even">
 <td>14</td>
 <td>ノードの値 <span class="math inline">\boldsymbol x</span></td>
 <td>隣接ノードは同じ値</td>
 <td><span class="math inline">\boldsymbol x^\top\mathbf L\boldsymbol x</span></td>
 </tr>
-<tr class="even">
-<td>6・8・11・13・14</td>
+<tr class="odd">
+<td>6・8・11・14</td>
 <td>データ</td>
 <td>確率のモデル</td>
 <td><span class="math inline">-2\ell</span>（＋罰則）</td>
@@ -1474,11 +1480,11 @@ y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\m
 </section>
 <section id="発展年ごとに推定する" class="slide level2" data-chapter="発展">
 <h2>発展：年ごとに推定する</h2>
-<div id="2c2bc53b" class="cell" data-execution_count="73">
+<div id="ea6e1d4e" class="cell" data-execution_count="73">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-74-output-1.png?v=02e67756" class="quarto-figure quarto-figure-center" width="1111" height="315"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-74-output-1.png?v=9d3e2444" class="quarto-figure quarto-figure-center" width="1111" height="315"></p>
 </figure>
 </div>
 </div>

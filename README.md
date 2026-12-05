@@ -20,7 +20,7 @@
 | 10 | 主成分分析①（[読み物 PDF](10_pca/reading.pdf)・[スライド PDF](10_pca/slides.pdf)） |
 | 11 | 主成分分析②（[読み物 PDF](11_pca_fa/reading.pdf)・[スライド PDF](11_pca_fa/slides.pdf)） |
 | 12 | 対応分析（[読み物 PDF](12_correspondence/reading.pdf)・[スライド PDF](12_correspondence/slides.pdf)） |
-| 13 | 残差と多重対応分析（[読み物 PDF](13_residuals_mca/reading.pdf)・[スライド PDF](13_residuals_mca/slides.pdf)） |
+| 13 | 多次元尺度法（[読み物 PDF](13_mds/reading.pdf)・[スライド PDF](13_mds/slides.pdf)） |
 | 14 | ネットワーク分析（[読み物 PDF](14_network/reading.pdf)・[スライド PDF](14_network/slides.pdf)） |
 
 各回は「第I部 理論 → 第II部 実データ解析 → 締め」の順に組んであります。回帰・分類・クラスタリング・次元縮小・分割表・ネットワークの順に進みます。
