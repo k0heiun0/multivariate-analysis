@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多変量解析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a2e; --muted: #5a6472;
+    --line: #e2e6ea; --accent: #0066cc; --card: #f7f9fb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12151a; --fg: #e8ecf1; --muted: #9aa5b1;
+      --line: #262c35; --accent: #5aa9ff; --card: #1a1f27;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12151a; --fg: #e8ecf1; --muted: #9aa5b1;
+    --line: #262c35; --accent: #5aa9ff; --card: #1a1f27;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Noto Sans JP", system-ui, sans-serif;
+    line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 16px 80px; }
+  header { border-bottom: 2px solid var(--fg); padding-bottom: 20px; margin-bottom: 32px; }
+  h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: .02em; }
+  .lead { color: var(--muted); margin: 0; font-size: .95rem; }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  li { margin-bottom: 10px; }
+  li a {
+    display: block; padding: 14px 18px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 8px;
+    text-decoration: none; color: inherit; transition: border-color .15s, transform .15s;
+  }
+  li a:hover, li a:focus-visible { border-color: var(--accent); transform: translateX(2px); }
+  .t { display: block; font-weight: 700; color: var(--accent); }
+  .s { display: block; color: var(--muted); font-size: .88rem; margin-top: 2px; }
+  li a.pdf {
+    display: inline-block; margin: 4px 0 0 18px; padding: 0; background: none;
+    border: none; border-radius: 0; font-size: .85rem; color: var(--accent);
+  }
+  li a.pdf:hover, li a.pdf:focus-visible { transform: none; text-decoration: underline; }
+  h2.sec { font-size: 1.2rem; margin: 40px 0 12px; }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line);
+            color: var(--muted); font-size: .85rem; }
+  .hint { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 12px 16px; margin-bottom: 28px; font-size: .88rem; color: var(--muted); }
+  kbd { background: var(--bg); border: 1px solid var(--line); border-bottom-width: 2px;
+         border-radius: 4px; padding: 1px 6px; font-size: .85em; font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>多変量解析（試作版）</h1>
+    <p class="lead">第10〜14回を組み直した試作</p>
+  </header>
+
+  <p class="hint">
+    第10〜14回を、必須・標準・オマケの3つの部に組み直した試作版です。必須の部で手法を使って読み、標準の部で仲間の手法と広げ方を見て、オマケの部に数理（導出と証明）を置きました。実データの解析は、必須と標準のそれぞれの最後にあります。各部の後に、手を動かす問い（はしご）があります。
+    正式な講義資料は<a href="../">トップページ</a>にあります。
+  </p>
+
+  <ol>
+    <li>
+      <a href="10_pca/">
+        <span class="t">第10回 主成分分析①</span>
+        <span class="s">軸を読む → 特異値分解とつなぐ → オマケ（定式化と証明）</span>
+      </a>
+      <a class="pdf" href="10_pca/reading.pdf?v=cf9152d3" download="多変量解析_第10回_試作.pdf">読み物（PDF）</a>
+    </li>
+    <li>
+      <a href="11_pca_fa/">
+        <span class="t">第11回 主成分分析②</span>
+        <span class="s">因子を読む → 因子分析の仲間 → オマケ（数理）</span>
+      </a>
+      <a class="pdf" href="11_pca_fa/reading.pdf?v=089d59a2" download="多変量解析_第11回_試作.pdf">読み物（PDF）</a>
+    </li>
+    <li>
+      <a href="12_correspondence/">
+        <span class="t">第12回 対応分析</span>
+        <span class="s">布置図を描いて読む → 多重対応分析と数量化へ広げる → オマケ（数理）</span>
+      </a>
+      <a class="pdf" href="12_correspondence/reading.pdf?v=99217f63" download="多変量解析_第12回_試作.pdf">読み物（PDF）</a>
+    </li>
+    <li>
+      <a href="13_mds/">
+        <span class="t">第13回 多次元尺度法</span>
+        <span class="s">多次元尺度法を使う → 近さから描く埋め込み → オマケ（数理）</span>
+      </a>
+      <a class="pdf" href="13_mds/reading.pdf?v=396955df" download="多変量解析_第13回_試作.pdf">読み物（PDF）</a>
+    </li>
+    <li>
+      <a href="14_network/">
+        <span class="t">第14回 ネットワーク分析</span>
+        <span class="s">クラスターを読む → データからグラフを推定する → オマケ（数理）</span>
+      </a>
+      <a class="pdf" href="14_network/reading.pdf?v=e7f3d639" download="多変量解析_第14回_試作.pdf">読み物（PDF）</a>
+    </li>
+  </ol>
+
+  <footer>
+    <p>このページは試作版の確認用です。</p>
+  </footer>
+</div>
+</body>
+</html>
