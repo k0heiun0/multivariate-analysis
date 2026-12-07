@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slide_cmp_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slide_cmp_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slide_cmp_files/libs/quarto-html/popper.min.js"></script>
+<script src="slide_cmp_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slide_cmp_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slide_cmp_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slide_cmp_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <title>第14回 ネットワーク分析（試作・圧縮版）</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slide_cmp_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slide_cmp_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="slide_cmp_files/libs/revealjs/dist/theme/quarto-2c5835cdd91c5603eed819accf1e94ab.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+  <link href="slide_cmp_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slide_cmp_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slide_cmp_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slide_cmp_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">第14回 ネットワーク分析（試作・圧縮版）</h1>
+  <p class="subtitle">クラスターを読む → データからグラフを推定する → オマケ（数理）</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section>
+<section id="必須-ネットワーク分析を使う" class="title-slide slide level1 part center">
+<h1>必須　ネットワーク分析を使う</h1>
+
+</section>
+<section id="前回の問い行も列も同じ" class="slide level2" data-chapter="I-1">
+<h2>前回の問い：行も列も同じ</h2>
+<ul>
+<li>前回の距離の表は、行も列も同じもの（店 × 店、色 × 色）だった</li>
+<li>セルが「つながり」の表もある：駅 × 駅の乗り換えの人数、店 × 店の同じ日に寄った客の数</li>
+</ul>
+<p>問い：行も列も同じものの、つながりの表から、何を読み、どう描くか？</p>
+</section>
+<section id="ノードとエッジ" class="slide level2" data-chapter="I-1">
+<h2>ノードとエッジ</h2>
+<div id="622917e5" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-3-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>点をノード、点を結ぶ線をエッジと呼ぶ。全体をネットワーク（グラフ）と呼ぶ。例：駅と路線、論文と引用、タンパク質と結合。今回は向きの無い無向グラフを扱う。</p>
+</section>
+<section id="次数" class="slide level2" data-chapter="I-1">
+<h2>次数</h2>
+<div id="f44993c9" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-4-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\boldsymbol d=\mathbf A\mathbf 1_n</span>。ノードから出るエッジの数を次数と呼ぶ。隣接行列の行の和。1本のエッジは両端で数えるので、和はエッジ数の2倍。</p>
+</section>
+<section id="ハブ" class="slide level2" data-chapter="I-1">
+<h2>ハブ</h2>
+<div id="38745a77" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-5-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1104" height="288"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>どちらも60ノード。(b) の橙のように、次数がとびぬけて大きいノードをハブと呼ぶ。新しいノードを次数に比例した確率でつなぐと、ハブができる（優先的選択）。</p>
+</section>
+<section id="スケールフリー" class="slide level2" data-chapter="I-1">
+<h2>スケールフリー</h2>
+<div id="dfbe3b04" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-6-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1066" height="273"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>3000ノード、平均の次数4。<span class="math inline">\Pr(d)\propto d^{-\gamma}</span> なら、両対数の目盛りで直線（(b)）。次数を10倍すると割合は一定の倍率で減り、特徴的なスケールが無い。これをスケールフリーと呼ぶ。</p>
+</section>
+<section id="故障と攻撃への頑健性" class="slide level2" data-chapter="I-1">
+<h2>故障と攻撃への頑健性</h2>
+<div id="4a7f00de" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-7-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="872" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>ランダムに15%除去しても、84%が最大連結成分（エッジをたどって行き来できる最大のノードの集合）に残る。次数の大きい順に15%除去すると、7%になる。エッジの多くはハブに集まるからである。</p>
+</section>
+<section id="スモールワールド" class="slide level2" data-chapter="I-1">
+<h2>スモールワールド</h2>
+<div id="2051c043" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-8-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1104" height="336"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>距離は最短経路長（たどるエッジの最少の本数）。数本のエッジを付け替えるだけで、平均最短経路長は 10.4 から 5.1 に縮む。知人をたどれば、誰にでも数歩で届く。</p>
+</section>
+<section id="データ13ノードのグラフ" class="slide level2" data-chapter="I-1">
+<h2>データ：13ノードのグラフ</h2>
+<div id="a769fa80" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-10-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1104" height="366"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>どのノードどうしが1つのクラスターか？ 例は13ノード・24 エッジ（人工データ）。</p>
+</section>
+<section id="隣接行列" class="slide level2" data-chapter="I-1">
+<h2>隣接行列</h2>
+<div id="b248d2a4" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-11-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1104" height="324"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">a_{ij}=1</span>（<span class="math inline">i</span> と <span class="math inline">j</span> にエッジがある）、0（無い）。行も列も同じ13ノード。<span class="math inline">\mathbf A=\mathbf A^\top</span>、対角は0。眺めても、どのノードどうしが1つのクラスターか分からない。</p>
+</section>
+<section id="困りごと次数でもカットでも" class="slide level2" data-chapter="I-1">
+<h2>困りごと：次数でもカットでも</h2>
+<div id="a19b33ad" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-13-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="340" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>13以外の次数はどれも3〜5で、次数からは群が分からない。2群に分けて群間のエッジ（赤）の数を最小にすると、13だけが1本のエッジで分離される。</p>
+</section>
+<section id="今回の問い" class="slide level2" data-chapter="I-1">
+<h2>今回の問い</h2>
+<p>隣接行列から、クラスターをどう見つけて描くか？</p>
+<p>今回覚える用語</p>
+<ul>
+<li>ノード・エッジ・次数・ハブ・スケールフリー・スモールワールド</li>
+<li>グラフラプラシアン・レシオカット・正規化カット・スペクトルクラスタリング</li>
+<li>精度行列・偏相関・Graphical Lasso</li>
+</ul>
+</section>
+<section id="レシオカットノード数で割る" class="slide level2" data-chapter="I-3">
+<h2>レシオカット：ノード数で割る</h2>
+<div id="841c61ca" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-14-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="778" height="264"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>群から外へ出るエッジの数をカットと呼ぶ。<span class="math inline">\operatorname{RatioCut}=\sum_{q=1}^{k}\operatorname{cut}(C_q,\bar C_q)/|C_q|</span>。1ノードだけの群は重くなる。図は <span class="math inline">k=2</span>。</p>
+</section>
+<section id="計算は固有値分解1回" class="slide level2" data-chapter="I-6">
+<h2>計算は固有値分解1回</h2>
+<ol type="1">
+<li>次数を対角に並べた <span class="math inline">\mathbf D</span> から、<span class="math inline">\mathbf L=\mathbf D-\mathbf A</span> を作る（グラフラプラシアン）</li>
+<li><span class="math inline">\mathbf L</span> を1回固有値分解し、固有値を小さい順に並べる</li>
+<li>小さい方から <span class="math inline">k</span> 本の固有ベクトルの行を、第7回のk-meansで <span class="math inline">k</span> 群に分ける</li>
+</ol>
+<p>この手順をスペクトルクラスタリングと呼ぶ。なぜこれで分かれるかは、オマケの部で示す。</p>
+</section>
+<section id="図で見る固有ベクトルの座標" class="slide level2" data-chapter="I-6">
+<h2>図で見る：固有ベクトルの座標</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>2番目と3番目の固有ベクトルの値を、ノードの座標にした。2番目をフィードラーベクトルと呼ぶ。色は <span class="math inline">k=4</span> の群。</p>
+</div><div class="column" style="width:55%;">
+<div id="2b40374a" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-16-output-1.png?v=9a44c385" width="415" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="予想並べ替えると" class="slide level2" data-chapter="I-7">
+<h2>予想：並べ替えると</h2>
+<p>フィードラーベクトルの値の小さい順にノードを並べ替えると、隣接行列はどう見えるか。30秒考える。</p>
+</section>
+<section id="帰結①並べ替えるとブロック" class="slide level2" data-chapter="I-7">
+<h2>帰結①：並べ替えるとブロック</h2>
+<div id="a8c0e21f" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-19-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1104" height="324"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>同じ <span class="math inline">\mathbf A</span> を、<span class="math inline">\sqrt n\,u_{i2}</span> の小さい順に並べ替えた。対角に3つのブロックが現れる。<span class="math inline">13!</span> 通りの並べ方を試さなくても、固有値分解1回でクラスターの見える順序が決まる。</p>
+</section>
+<section id="帰結②固有値0と連結成分" class="slide level2" data-chapter="I-7">
+<h2>帰結②：固有値0と連結成分</h2>
+<div id="39f9f661" class="cell" data-execution_count="20">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-21-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1063" height="294"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>固有値0の固有ベクトルは、連結成分ごとに一定の値をとる。クリーク間の5本のエッジを除くと (a)、固有値0がちょうど3個。</p>
+</section>
+<section id="帰結③固有値ギャップでk" class="slide level2" data-chapter="I-7">
+<h2>帰結③：固有値ギャップでk</h2>
+<div id="f709d284" class="cell" data-execution_count="21">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-22-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1071" height="230"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>エッジを戻すと (b)、0のうち2個が小さな正の値になる。小さな固有値が4個（1.71 以下）並び、その後 4.00 へ大きく増える。この差を固有値ギャップと呼び、その手前までの数を <span class="math inline">k</span> にする（<span class="math inline">k=4</span>）。</p>
+</section>
+<section id="次数の困りごとに戻る" class="slide level2" data-chapter="I-7">
+<h2>次数の困りごとに戻る</h2>
+<div id="0231d733" class="cell" data-execution_count="22">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-23-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1063" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>次数は <span class="math inline">\mathbf L</span> の対角にしか入っていない。次数がほぼ同じでも、フィードラーベクトルはクリークごとにそろう。クラスターは、どのノードと隣接するかで決まる。</p>
+</section>
+<section id="次の問い1ノードの群が残る" class="slide level2" data-chapter="I-1">
+<h2>次の問い：1ノードの群が残る</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li><span class="math inline">k=3</span> にすると、13だけで1群。残りは1〜5と6〜12でクリークがくずれた</li>
+<li>エッジ1本だけのノードを1群と数えてよいか</li>
+</ul>
+<p>次数の小さいノードを、軽く数えられないか。</p>
+</div><div class="column" style="width:55%;">
+<div id="f80d1ed5" class="cell" data-execution_count="24">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-25-output-1.png?v=9a44c385" width="415" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="正規化カット" class="slide level2" data-chapter="I-7">
+<h2>正規化カット</h2>
+<p><span class="math display">
+\operatorname{Ncut}=\sum_{q=1}^{k}\frac{\operatorname{cut}(C_q,\bar C_q)}{\operatorname{vol}(C_q)},\qquad \operatorname{vol}(C_q)=\boldsymbol g_q^\top\boldsymbol d
+</span></p>
+<p>ノード数 <span class="math inline">|C_q|</span> の代わりに、次数の和（ボリューム）<span class="math inline">\operatorname{vol}(C_q)</span> で割る。次数の小さいノードは、群の大きさにわずかしか寄与しない。</p>
+</section>
+<section id="つのクリークに戻る" class="slide level2" data-chapter="I-7">
+<h2>3つのクリークに戻る</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>計算は、正規化グラフラプラシアン <span class="math inline">\mathbf L_{\mathrm{sym}}=\mathbf I-\mathbf D^{-1/2}\mathbf A\mathbf D^{-1/2}</span> の固有ベクトル <span class="math inline">\boldsymbol v_m</span> を <span class="math inline">\mathbf D^{-1/2}</span> 倍した <span class="math inline">\boldsymbol y_m</span> を使う。</p>
+<p><span class="math inline">k=3</span> でk-meansにかけると、13は1〜4と同じ群に入る。</p>
+</div><div class="column" style="width:55%;">
+<div id="bf61ecfc" class="cell" data-execution_count="25">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-26-output-1.png?v=9a44c385" width="415" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="標準-データからグラフを推定する" class="title-slide slide level1 part center">
+<h1>標準　データからグラフを推定する</h1>
+
+</section>
+<section id="次の問い隣接行列が無いなら" class="slide level2" data-chapter="I-1">
+<h2>次の問い：隣接行列が無いなら</h2>
+<p><span class="math display">
+\mathbf X\ (n\times p)\quad\longrightarrow\quad \mathbf A\ (p\times p)\ ?
+</span></p>
+<p>ここまでは、隣接行列 <span class="math inline">\mathbf A</span> が与えられていた。サンプル × 変数のデータ行列しか無いとき、変数間のグラフを推定できるか？</p>
+</section>
+<section id="データ8変数のデータ行列" class="slide level2" data-chapter="I-1">
+<h2>データ：8変数のデータ行列</h2>
+<div id="8d76e7ed" class="cell" data-execution_count="27">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-28-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1128" height="348"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>サンプル数 <span class="math inline">n</span> = 200、変数の数 <span class="math inline">p</span> = 8（人工データ）。変数間の相関を並べた。</p>
+</section>
+<section id="困りごと間接的な相関" class="slide level2" data-chapter="I-1">
+<h2>困りごと：間接的な相関</h2>
+<div id="ec46354f" class="cell" data-execution_count="28">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-29-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1128" height="300"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>相関の絶対値が 0.2 を超える組にエッジを引いた。真のグラフは2本のパス（灰色の太線）。1と3の間にエッジは無いのに、2を介して相関 0.30。しきい値をどこに置くかの根拠も無い。</p>
+</section>
+<section id="たとえ傘と長靴" class="slide level2" data-chapter="I-2">
+<h2>たとえ：傘と長靴</h2>
+<div id="1b31b011" class="cell" data-execution_count="29">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-30-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1064" height="297"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>傘と長靴の売上には正の相関がある。雨量を固定すると、偏相関はほぼ0になる。エッジを引くべきは「雨−傘」「雨−長靴」だけ。</p>
+</section>
+<section id="計算はgraphical-lasso" class="slide level2" data-chapter="I-6">
+<h2>計算はGraphical Lasso</h2>
+<ul>
+<li>偏相関：ほかの変数を固定したときの相関。0の組にはエッジを引かない</li>
+<li>相関行列 <span class="math inline">\mathbf S</span> をGraphical Lassoにかけ、0でない偏相関の組にエッジを引く</li>
+<li>罰則の強さ <span class="math inline">\lambda</span> が大きいほど、0になる偏相関が増え、エッジが減る</li>
+</ul>
+<p>なぜ罰則で偏相関がちょうど0になるかは、オマケの部で示す。</p>
+</section>
+<section id="帰結①λとともにエッジが減る" class="slide level2" data-chapter="I-7">
+<h2>帰結①：λとともにエッジが減る</h2>
+<div id="6dd0e175" class="cell" data-execution_count="31">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-32-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1110" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\lambda</span> を上げるほど、偏相関は0へ縮み、ちょうど0になった組からエッジが消える。偽のエッジが先に消える。</p>
+</section>
+<section id="帰結②λをbicで選ぶ" class="slide level2" data-chapter="I-7">
+<h2>帰結②：λをBICで選ぶ</h2>
+<div id="7a1dc1c2" class="cell" data-execution_count="32">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-33-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="873" height="292"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\lambda</span> ごとに決まるエッジの集合を1つのモデルとみて、第9回のBICで比べる。エッジを残す基準を、相関の大きさではなくBICで決める。</p>
+</section>
+<section id="間接的な相関に戻る" class="slide level2" data-chapter="I-7">
+<h2>間接的な相関に戻る</h2>
+<div id="572fc30a" class="cell" data-execution_count="33">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-34-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="856" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>BICで選んだ <span class="math inline">\lambda</span> = 0.25 で、残ったエッジは真のグラフと一致した。1と3のエッジは消えた。</p>
+</section>
+<section id="帰結③相関でブロックに分解" class="slide level2" data-chapter="I-7">
+<h2>帰結③：相関でブロックに分解</h2>
+<p><span class="math display">
+\begin{aligned}
+&amp;|s_{jk}|\le\lambda\quad(j\in C_1,\ k\in C_2\ \text{のすべて})\\
+&amp;\Longrightarrow\quad\text{2つのブロックの間の偏相関の推定値}=0
+\end{aligned}
+</span></p>
+<p>ブロック間の相関がどれも <span class="math inline">\lambda</span> 以下なら、ブロック間のエッジはすべて消える。ブロックごとに別々に解いて並べたものが解になる（証明はオマケの部）。</p>
+</section>
+<section id="帰結④推定したグラフを分割" class="slide level2" data-chapter="I-7">
+<h2>帰結④：推定したグラフを分割</h2>
+<div id="6ef5a605" class="cell" data-execution_count="34">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-35-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="949" height="294"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Graphical Lassoで推定した隣接行列 <span class="math inline">\hat{\mathbf A}</span> にも、必須の部の道具が使える。固有値0は2個で、真のグラフの連結成分の数（パス2本）と一致する。</p>
+</section>
+<section id="実データの予想sp-500の株価" class="slide level2 smaller" data-chapter="II-1">
+<h2>実データの予想：S&amp;P 500の株価</h2>
+<p>米国の大企業40銘柄（5業種×8）の、2007年の日次収益率。市場全体の動きを除いてGraphical Lassoをかけ、推定したグラフを分割する。実データは理論どおりにいくとは限らない。外れたら、理由を必須・標準の部の道具で考える。うまくいったら最高。</p>
+<ol type="1">
+<li>相関でエッジを引くと、ほとんどすべての組が結ばれる（市場全体という共通要因）</li>
+<li>市場要因を除いてGraphical Lassoをかけ、BICで <span class="math inline">\lambda</span> を選ぶと、同じ業種内のエッジが残る</li>
+<li>推定したグラフは業種ごとの連結成分に分かれ、ラプラシアンの固有値0は5個</li>
+<li>正規化カットで分割すると、群は業種に一致する</li>
+</ol>
+</section>
+<section id="結果推定したグラフと群" class="slide level2" data-chapter="II-3">
+<h2>結果：推定したグラフと群</h2>
+<div id="24f12f07" class="cell" data-execution_count="41">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-42-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="569" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>エッジ 74 本の 82%が同じ業種内（②どおり）。固有値0は 12 個（③は外れ）。最大連結成分を <span class="math inline">k</span> = 5 群に分けると、公益とエネルギーはほぼ1群ずつ。金融は2群に分かれた。</p>
+</section>
+<section id="なぜ外れたか" class="slide level2 smaller" data-chapter="II-5">
+<h2>なぜ外れたか</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>外れたこと</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>固有値0が 12 個</td>
+<td>孤立ノード（次数0）は1つで1つの連結成分。孤立した 10 銘柄のうち 6 がヘルスケアで、製薬・医療機器・卸が混ざり、共通の要因に反応しない</td>
+</tr>
+<tr class="even">
+<td>金融が2群</td>
+<td>保険（ACE・AIG・ALL）とカード（AXP）の群と、集合住宅の不動産投資信託（AIV・AVB）の群。反応する要因（保険金の支払い・家賃と金利）が違う</td>
+</tr>
+<tr class="odd">
+<td>別の業種の銘柄が入る</td>
+<td>ABT・AMGN・Aは、偏相関がほぼ0の弱いエッジ1〜2本だけ。0/1の隣接行列では1本と数え、隣接ノードの平均に引き寄せられる</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="このデータでわかったこと" class="slide level2 smaller" data-chapter="II-6">
+<h2>このデータでわかったこと</h2>
+<ul>
+<li>予想どおり：市場要因を除く前の相関はどの組も正。市場全体が共通要因</li>
+<li>予想どおり：市場要因を除いてGraphical Lasso、BICで選ぶと、エッジの大半は同じ業種内</li>
+<li>外れた：固有値0は 12 個。ヘルスケアの多くは孤立ノード</li>
+<li>予想どおり：正規化カットで、公益とエネルギーは1つずつの群</li>
+<li>外れた：金融は保険とREITに分かれ、ソフトウェアは2社で1群。業種より細かい群</li>
+<li>外れた：弱いエッジ1〜2本の銘柄は、隣接ノードの群に入った</li>
+</ul>
+</section>
+<section id="道筋レシオカットをlで書く" class="slide level2" data-chapter="I-5">
+<h2>道筋：レシオカットをLで書く</h2>
+<ul>
+<li>必須の部では、<span class="math inline">\mathbf L=\mathbf D-\mathbf A</span> を固有値分解する手順を、箱のまま使った</li>
+<li>なぜ <span class="math inline">\mathbf L</span> なのか。レシオカットが <span class="math inline">\mathbf L</span> の式で書けるから</li>
+<li>道筋：差の二乗和を次数でまとめる → 行列で書く → 群のベクトルを入れて足す</li>
+</ul>
+<p><span class="math display">
+\operatorname{RatioCut}=\operatorname{tr}(\mathbf H^\top\mathbf L\mathbf H)
+</span></p>
+</section>
+<section id="差の二乗和を次数でまとめる" class="slide level2" data-chapter="I-5">
+<h2>差の二乗和を次数でまとめる</h2>
+<p><span class="crumb"><span class="now">次数でまとめる</span> → 行列で書く → 群のベクトル</span></p>
+<p><span class="math display">
+\tfrac12\textstyle\sum_{i,j}a_{ij}(x_i-x_j)^2=\sum_{i}d_ix_i^2-\sum_{i,j}a_{ij}x_ix_j
+</span></p>
+<p>各項を <span class="math inline">(x_i-x_j)^2=x_i^2+x_j^2-2x_ix_j</span> と展開した。行の和 <span class="math inline">\sum_ja_{ij}</span> は次数 <span class="math inline">d_i</span>。<span class="math inline">\mathbf A</span> は対称なので、<span class="math inline">x_j^2</span> の項も <span class="math inline">\sum_jd_jx_j^2</span> になり、<span class="math inline">\frac12</span> と合わせて1つの和になる。</p>
+</section>
+<section id="行列で書く" class="slide level2" data-chapter="I-5">
+<h2>行列で書く</h2>
+<p><span class="crumb">次数でまとめる → <span class="now">行列で書く</span> → 群のベクトル</span></p>
+<p><span class="math display">
+=\boldsymbol x^\top\mathbf D\boldsymbol x-\boldsymbol x^\top\mathbf A\boldsymbol x=\boldsymbol x^\top\mathbf L\boldsymbol x
+</span></p>
+<p><span class="math inline">\mathbf D</span> は次数を対角に並べた行列なので <span class="math inline">\boldsymbol x^\top\mathbf D\boldsymbol x=\sum_id_ix_i^2</span>。<span class="math inline">\boldsymbol x^\top\mathbf A\boldsymbol x=\sum_{i,j}a_{ij}x_ix_j</span>。<span class="math inline">\boldsymbol x^\top\mathbf L\boldsymbol x</span> は、隣どうしの値の差の二乗和。</p>
+</section>
+<section id="群のベクトルを入れて足す" class="slide level2" data-chapter="I-5">
+<h2>群のベクトルを入れて足す</h2>
+<p><span class="crumb">次数でまとめる → 行列で書く → <span class="now">群のベクトル</span></span></p>
+<p><span class="math display">
+\begin{aligned}
+\operatorname{tr}(\mathbf H^\top\mathbf L\mathbf H)
+&amp;=\textstyle\sum_{q=1}^{k}\boldsymbol h_q^\top\mathbf L\boldsymbol h_q\\
+&amp;=\textstyle\sum_{q=1}^{k}\operatorname{cut}(C_q,\bar C_q)/|C_q|=\operatorname{RatioCut}
+\end{aligned}
+</span></p>
+<p><span class="math inline">\boldsymbol h_q</span> は、群 <span class="math inline">C_q</span> のノードで <span class="math inline">1/\sqrt{|C_q|}</span>、外で0のベクトル。両端が同じ群のエッジは差が0で、群をまたぐエッジだけが1本ごとに <span class="math inline">1/|C_q|</span> を数える。トレースは対角の和。この先（緩和して固有ベクトルで解く）は、読み物のオマケの部。</p>
+</section></section>
+<section>
+<section id="締め" class="title-slide slide level1 part center">
+<h1>締め</h1>
+
+</section>
+<section id="まとめ今回の3つの道具" class="slide level2" data-chapter="締め">
+<h2>まとめ：今回の3つの道具</h2>
+<ul>
+<li>ネットワークの言葉：次数・ハブ・スケールフリー・スモールワールド</li>
+<li>隣接行列があれば：ラプラシアンの小さい固有値の固有ベクトルの行を、k-meansで分ける。固有値0の数は連結成分の数</li>
+<li>隣接行列が無ければ：Graphical Lassoで小さな偏相関をちょうど0にしてエッジを決め、<span class="math inline">\lambda</span> はBICで選ぶ</li>
+</ul>
+</section>
+<section id="全14回の地図" class="slide level2 smaller" data-chapter="締め">
+<h2>全14回の地図</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 27%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>モデル ＼ 推定法</th>
+<th>最小二乗法</th>
+<th>最尤法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>線形回帰</td>
+<td>第1〜4回</td>
+<td>第6回</td>
+</tr>
+<tr class="even">
+<td>LDA ／ ロジスティック回帰</td>
+<td>第5回 ／ —</td>
+<td>第6回</td>
+</tr>
+<tr class="odd">
+<td>k-means ／ 混合正規分布</td>
+<td>第7回 ／ —</td>
+<td>— ／ 第8・9回</td>
+</tr>
+<tr class="even">
+<td>主成分分析 ／ 因子分析</td>
+<td>第10回 ／ —</td>
+<td>第11回</td>
+</tr>
+<tr class="odd">
+<td>対応分析 ／ 多次元尺度法</td>
+<td>第12回 ／ 第13回</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>グラフ分割 ／ ガウシアングラフィカルモデル</td>
+<td>第14回 ／ —</td>
+<td>— ／ 第14回</td>
+</tr>
+</tbody>
+</table>
+<p>罰則を足したのは第4回と第14回。どちらも <span class="math inline">\ell_1</span> 罰則で、スパースな推定値を得た。</p>
+</section>
+<section id="結び何を固定した数字か" class="slide level2" data-chapter="締め">
+<h2>結び：何を固定した数字か</h2>
+<p>相関か偏相関か：数字を読む前に、何を固定した数字かを確かめる。</p>
+<p>14回、お疲れさまでした。</p>
+</section></section>
+<section>
+<section id="オマケ" class="title-slide slide level1 part center">
+<h1>オマケ</h1>
+
+</section>
+<section id="次形式は隣どうしの差" class="slide level2" data-chapter="I-3">
+<h2>2次形式は隣どうしの差</h2>
+<div id="fc15eba0" class="cell" data-execution_count="46">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-47-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1104" height="288"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\boldsymbol x^\top\mathbf L\boldsymbol x=\frac12\sum_{i,j}a_{ij}(x_i-x_j)^2</span> は、エッジの両端の値（色）が違うほど大きい。クリークごとにそろうと小さい (a)。群のベクトルを入れると、群をまたぐエッジだけが数えられ、レシオカットになる。</p>
+</section>
+<section id="緩和して固有ベクトルの行を分ける" class="slide level2" data-chapter="I-5">
+<h2>緩和して固有ベクトルの行を分ける</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>0/1の形の制約を外し、<span class="math inline">\mathbf H^\top\mathbf H=\mathbf I_k</span> だけを残す（緩和）。解は、<span class="math inline">\mathbf L</span> の小さい固有値に対応する <span class="math inline">k</span> 本の固有ベクトル <span class="math inline">\mathbf U_k</span>。その行を第7回のk-meansで分類する。図は <span class="math inline">k=4</span>。</p>
+</div><div class="column" style="width:55%;">
+<div id="2c9350ba" class="cell" data-execution_count="47">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-48-output-1.png?v=9a44c385" width="415" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="固有値に重みを配る" class="slide level2" data-chapter="I-5">
+<h2>固有値に重みを配る</h2>
+<div id="4b2561b5" class="cell" data-execution_count="49">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-50-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1071" height="206"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>緩和した問題の値は、固有値に重み（各0〜1、合計 <span class="math inline">k</span>）を配った和。最小は、小さい方の <span class="math inline">k</span> 本に1ずつ置くとき (b) で、答えはその <span class="math inline">k</span> 本の固有ベクトル（Ky Fanの定理）。候補が増えた分、2群なら <span class="math inline">\lambda_2</span> はレシオカットの最小値の下限になる。</p>
+</section>
+<section id="隣接ノードの平均に寄る" class="slide level2" data-chapter="I-7">
+<h2>隣接ノードの平均に寄る</h2>
+<p><span class="math display">
+y_i=\frac{1}{1-\mu}\cdot\frac1{d_i}\sum_ja_{ij}y_j,\qquad y_{13}=\frac{y_1}{1-\mu_2}
+</span></p>
+<p>各ノードの値は、隣接ノードの値の平均の <span class="math inline">1/(1-\mu)</span> 倍。13の隣接ノードは1だけなので、13の値は1の値に引き寄せられる。</p>
+</section>
+<section id="aを分割表とみる" class="slide level2" data-chapter="I-7">
+<h2>Aを分割表とみる</h2>
+<p><span class="math display">
+\mathbf D^{-1/2}\mathbf A\mathbf D^{-1/2}=\mathbf I-\mathbf L_{\mathrm{sym}}
+</span></p>
+<p><span class="math inline">\mathbf A</span> を分割表とみると、行の周辺も列の周辺も次数の割合。第12回の対応分析の標準化残差は左辺から作られ、正規化カットと同じ固有ベクトルの組を使う。隣接ノードの平均の式は、第12回の遷移公式と同じ形。</p>
+</section>
+<section id="精度行列の0がエッジ" class="slide level2" data-chapter="I-2">
+<h2>精度行列の0がエッジ</h2>
+<p><span class="math display">
+\boldsymbol\Theta=\boldsymbol\Sigma^{-1},\qquad \rho_{jk\cdot\text{rest}}=-\frac{\theta_{jk}}{\sqrt{\theta_{jj}\theta_{kk}}}
+</span></p>
+<ul>
+<li>分散共分散行列の逆行列 <span class="math inline">\boldsymbol\Theta</span> を、精度行列と呼ぶ</li>
+<li>1つの変数を残りの変数で回帰した係数は、精度行列の列から読める。<span class="math inline">\theta_{jk}=0</span> なら、その係数も偏相関も0</li>
+<li>正規分布なら、精度行列の0の配置が条件付き独立の組を表し、そのまま隣接行列になる</li>
+</ul>
+</section>
+<section id="s¹に0は出ないので罰則を足す" class="slide level2" data-chapter="I-7">
+<h2>S⁻¹に0は出ないので罰則を足す</h2>
+<div id="bd602dbe" class="cell" data-execution_count="53">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-54-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="711" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>真の値が0の組も、<span class="math inline">\mathbf S^{-1}</span> では最大 0.14 の偏相関が残る。どの成分を0とみなすかは決められない。6サンプルだけなら逆行列も無い。そこで、対数尤度から第4回の <span class="math inline">\ell_1</span> 罰則 <span class="math inline">\lambda\lVert\boldsymbol\Theta\rVert_1</span> を引いて最大にする。これがGraphical Lasso。</p>
+</section>
+<section id="変数ごとのlassoで解く" class="slide level2" data-chapter="I-7">
+<h2>変数ごとのLassoで解く</h2>
+<div id="496eb115" class="cell" data-execution_count="55">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-56-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1030" height="231"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>最適性条件を1列ずつ見ると、その変数を残りの変数で回帰する第4回のLassoになる。変数ごとに順に解く（ブロック座標降下）。青の <span class="math inline">\mathbf W_{11}</span> を固定し、橙の列をLassoで解き、<span class="math inline">\boldsymbol w_{12}\leftarrow\mathbf W_{11}\hat{\boldsymbol\beta}</span> と書き換える。灰の対角は <span class="math inline">s_{jj}+\lambda</span> のまま動かない。</p>
+</section>
+<section id="練習問題任意" class="slide level2" data-chapter="オマケ">
+<h2>練習問題（任意）</h2>
+<p>手と電卓で解く問1〜15と、その解答を読み物の最後に載せた。解くかどうかは任意。</p>
+</section></section>
+<section>
+<section id="発展" class="title-slide slide level1 part center">
+<h1>発展</h1>
+
+</section>
+<section id="発展年ごとに推定する" class="slide level2" data-chapter="発展">
+<h2>発展：年ごとに推定する</h2>
+<div id="1faa0442" class="cell" data-execution_count="61">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_cmp_files/figure-revealjs/cell-62-output-1.png?v=9a44c385" class="quarto-figure quarto-figure-center" width="1115" height="277"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>同じ40銘柄・同じ <span class="math inline">\lambda</span> で、2003〜2007年の1年ずつ推定した。前年のエッジが残るのは 60〜82%。関係が本当に変わったのか、標本変動なのかは、別々に推定しただけでは区別できない。</p>
+</section>
+<section id="発展隣接年の差への罰則" class="slide level2" data-chapter="発展">
+<h2>発展：隣接年の差への罰則</h2>
+<p><span class="math display">
+\begin{aligned}
+\max_{\boldsymbol\Theta_1,\dots,\boldsymbol\Theta_T}\ &amp;\textstyle\sum_{t}\bigl(\log\det\boldsymbol\Theta_t-\operatorname{tr}(\mathbf S_t\boldsymbol\Theta_t)\bigr)\\
+&amp;-\lambda\textstyle\sum_t\lVert\boldsymbol\Theta_t\rVert_1-\lambda_2\sum_{t\ge2}\lVert\boldsymbol\Theta_t-\boldsymbol\Theta_{t-1}\rVert_1
+\end{aligned}
+</span></p>
+<p>2つ目の罰則で、隣接する時点の差をちょうど0にしやすくする。変化した成分だけが変わる（Time-Varying Graphical Lasso）。</p>
+</section>
+<section id="発展複数の群の同時推定" class="slide level2" data-chapter="発展">
+<h2>発展：複数の群の同時推定</h2>
+<p><span class="math display">
+\begin{aligned}
+&amp;-\lambda_2\textstyle\sum_{t&lt;t'}\lVert\boldsymbol\Theta_t-\boldsymbol\Theta_{t'}\rVert_1\\
+&amp;\text{または}\quad -\lambda_2\textstyle\sum_{j\ne k}\sqrt{\sum_t\theta_{t,jk}^2}
+\end{aligned}
+</span></p>
+<p>時間の順が無い群（病気の人と健康な人、国ごと）でも、群間の差に罰則を課して同時に推定できる（Joint Graphical Lasso）。</p>
+</section>
+<section id="発展使われている場所" class="slide level2 smaller" data-chapter="発展">
+<h2>発展：使われている場所</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>分野</th>
+<th>変数</th>
+<th>群・時点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>金融</td>
+<td>銘柄の収益率</td>
+<td>年・景気の局面</td>
+</tr>
+<tr class="even">
+<td>脳科学</td>
+<td>脳の領域の活動</td>
+<td>課題の前後・患者と健常者</td>
+</tr>
+<tr class="odd">
+<td>遺伝子</td>
+<td>遺伝子の発現量</td>
+<td>がんの種類</td>
+</tr>
+<tr class="even">
+<td>マーケティング</td>
+<td>商品の売上</td>
+<td>店・季節</td>
+</tr>
+</tbody>
+</table>
+<p>罰則で「何を簡単にしたいか」を書けば、目的関数になる。</p>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slide_cmp_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slide_cmp_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slide_cmp_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slide_cmp_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slide_cmp_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slide_cmp_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slide_cmp_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slide_cmp_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slide_cmp_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
