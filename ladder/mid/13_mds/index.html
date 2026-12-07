@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slide_mid_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/popper.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slide_mid_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slide_mid_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slide_mid_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <title>第13回 多次元尺度法（試作・中間版）</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/theme/quarto-2c5835cdd91c5603eed819accf1e94ab.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+  <link href="slide_mid_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">第13回 多次元尺度法（試作・中間版）</h1>
+  <p class="subtitle">多次元尺度法を使う → 近さから描く埋め込み → オマケ（数理）</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section>
+<section id="必須-多次元尺度法を使う" class="title-slide slide level1 part center">
+<h1>必須　多次元尺度法を使う</h1>
+
+</section>
+<section id="似ていなさしか測れない場面" class="slide level2" data-chapter="I-1">
+<h2>似ていなさしか測れない場面</h2>
+<ul>
+<li>これまでは、データ行列や分割表から地図を描いた</li>
+<li>2つずつ見比べて、違いの大きさを答えてもらう場面がある</li>
+<li>地点の間の、移動にかかる道のりだけがわかっている場面もある</li>
+</ul>
+<p>どれも、サンプルを測る変数が無い。あるのは、2つずつの似ていなさだけ。</p>
+</section>
+<section id="データ6つの対象の似ていなさ" class="slide level2" data-chapter="I-1">
+<h2>データ：6つの対象の似ていなさ</h2>
+<div id="67afdf09" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-3-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="750" height="294"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>6つの対象を2つずつ比べ、似ていなさを0〜10で答えてもらった（人工データ）。表の中身は、似ていなさだけ。</p>
+</section>
+<section id="似ていなさから描いた地図" class="slide level2" data-chapter="I-1">
+<h2>似ていなさから描いた地図</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>似ていない組ほど遠くに置いた</li>
+<li>横で1と2、縦で3・4と5・6が分かれる</li>
+<li>軸の意味は、描いた後で読む</li>
+</ul>
+<p>前回は言葉を先に用意して数えた。今回は似ていなさだけを尋ねる。</p>
+</div><div class="column" style="width:55%;">
+<div id="3a2b4bda" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-4-output-1.png?v=83d16e9f" width="511" height="510"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="データ池のまわりの8店" class="slide level2" data-chapter="I-1">
+<h2>データ：池のまわりの8店</h2>
+<div id="5f3b051d" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="606" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>8店のどの2店の間も、歩く道のり（m）だけがわかっている（人工データ）。この表から、近い店どうしを近くに置いた地図を描けるか。</p>
+</section>
+<section id="困りごとは3つ" class="slide level2" data-chapter="I-1">
+<h2>困りごとは3つ</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>① 座標が無い。あるのは店 × 店の距離の表 <span class="math inline">\mathbf D</span> だけ</li>
+<li>② 道のりは直線ではない。A から E は直線で 800 m、池を回ると 1257 m</li>
+<li>③ 何次元で描けばよいか、わからない</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="1266036c" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=83d16e9f" width="510" height="510"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="今回の問い" class="slide level2" data-chapter="I-1">
+<h2>今回の問い</h2>
+<p>距離（似ていなさ）の表だけから、どう低次元の地図を描くか？</p>
+<p>似ていないほど遠くに置いた点の配置を、低次元で描く。この手法を多次元尺度法と呼ぶ。</p>
+</section>
+<section id="埋め込み対象を点で表す" class="slide level2" data-chapter="I-1">
+<h2>埋め込み：対象を点で表す</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>対象の1つ1つに、点（数の並び）を割り当てる</li>
+<li>似た対象ほど近い点にする</li>
+</ul>
+<p>この割り当てを埋め込みと呼ぶ。主成分の得点も、対応分析の座標も埋め込み。</p>
+</div><div class="column" style="width:55%;">
+<div id="481ae0f8" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-9-output-1.png?v=83d16e9f" width="511" height="510"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="手を動かす3つの対象を置く" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：3つの対象を置く</h2>
+<div id="d3aa744e" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="759" height="219"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>約4分。対象1・2・4を、表の似ていなさのとおりに、定規とコンパスで紙に置く。</p>
+<ul>
+<li>描き方は1通りか</li>
+<li>違う描き方の地図どうしで、何が同じか</li>
+</ul>
+</section>
+<section id="計算は固有値分解1回" class="slide level2" data-chapter="I-6">
+<h2>計算は固有値分解1回</h2>
+<ul>
+<li>距離の表の成分を二乗し、行と列の両方で平均を引いて <span class="math inline">-\frac12</span> を掛ける。これが内積の行列 <span class="math inline">\mathbf B</span></li>
+<li><span class="math inline">\mathbf B</span> を固有値分解し、上位 <span class="math inline">Q</span> 本の固有ベクトルに固有値の平方根を掛けると、点の座標</li>
+<li>この手順を古典的多次元尺度法と呼ぶ。初期値も反復も無い</li>
+</ul>
+<p>なぜ内積の行列になるかは、オマケの部で示す。まずは使って、地図を読む。</p>
+</section>
+<section id="図で見る直線距離なら元の地図" class="slide level2" data-chapter="I-7">
+<h2>図で見る：直線距離なら元の地図</h2>
+<div id="9ba6ea96" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-12-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="787" height="378"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>直線距離の表なら、本当の位置を再現する。上下・左右の向きは違ってもよい（回転と裏返しは決まらない）。</p>
+</section>
+<section id="図で見る道のりなら負の固有値" class="slide level2" data-chapter="I-7">
+<h2>図で見る：道のりなら負の固有値</h2>
+<div id="24c72ec2" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-13-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1108" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>直線距離では、正の固有値は2つだけ。道のりでは、負の固有値（赤）が出る。負の和は正の和の 31%。</p>
+</section>
+<section id="負の固有値の意味" class="slide level2" data-chapter="I-7">
+<h2>負の固有値の意味</h2>
+<ul>
+<li>表が、どこかの次元の点の直線距離で再現できる</li>
+<li><span class="math inline">\mathbf B</span> の固有値が、すべて0以上</li>
+</ul>
+<p>この2つは同じこと（証明はオマケの部）。<span class="math inline">\mathbf X\mathbf X^\top</span> の固有値は負にならない。負の固有値が出たら、その表はどの次元の点の直線距離でも再現できない。</p>
+</section>
+<section id="次の問い距離を直接合わせると" class="slide level2" data-chapter="I-1">
+<h2>次の問い：距離を直接合わせると？</h2>
+<ul>
+<li>古典的多次元尺度法が合わせたのは、内積の行列</li>
+<li>知りたいのは、表の距離と地図の距離が近い地図</li>
+</ul>
+<p>問い：表の距離と地図の距離のずれを、直接最小にできるか？ 使いどころ：ユークリッドでない似ていなさから地図を描く。</p>
+</section>
+<section id="目的関数ストレス" class="slide level2" data-chapter="I-3">
+<h2>目的関数：ストレス</h2>
+<p><span class="math display">
+\sigma(\mathbf X)=\sum_{i&lt;j}\bigl(\delta_{ij}-d_{ij}(\mathbf X)\bigr)^2
+</span></p>
+<p><span class="math inline">d_{ij}(\mathbf X)=\lVert\boldsymbol x_i-\boldsymbol x_j\rVert_2</span> は地図の距離。表の距離 <span class="math inline">\delta_{ij}</span> と地図の距離 <span class="math inline">d_{ij}</span> のずれの二乗和を、ストレスと呼ぶ。<span class="math inline">d_{ij}</span> が根号を含むので、固有値分解1回では解けない。</p>
+</section>
+<section id="ストレスを基準化する" class="slide level2" data-chapter="I-3">
+<h2>ストレスを基準化する</h2>
+<p><span class="math display">
+\text{基準化したストレス}=\sqrt{\frac{\sigma(\mathbf X)}{\sum_{i&lt;j}\delta_{ij}^2}}
+</span></p>
+<p><span class="math inline">\sigma</span> は、距離の単位（mかkmか）で値が変わる。表の距離の二乗和で割って平方根をとると、単位によらず、ほかの表とも比べられる。0なら表の距離を完全に再現する。</p>
+</section>
+<section id="手を動かす3店のストレス" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：3店のストレス</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>A–B</th>
+<th>B–C</th>
+<th>A–C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>歩く道のり（m）</td>
+<td>314</td>
+<td>314</td>
+<td>628</td>
+</tr>
+<tr class="even">
+<td>本当の位置の直線距離（m）</td>
+<td>306</td>
+<td>306</td>
+<td>566</td>
+</tr>
+</tbody>
+</table>
+<p>約5分。表の距離は歩く道のり。3店を本当の位置に置いた地図で考える。</p>
+<ul>
+<li>ストレスと、基準化したストレスを求める</li>
+<li>距離をkmで書くと、2つの値はどう変わるか</li>
+<li>3店だけなら、ストレス0の地図は描けるか</li>
+</ul>
+</section>
+<section id="答え3店のストレス" class="slide level2" data-chapter="I-7">
+<h2>答え：3店のストレス</h2>
+<ul>
+<li>ずれは A–B と B–C が 8.0 m、A–C が 62.6 m。ストレスは二乗和で約 4,051</li>
+<li>道のりの二乗和は約 592,176。基準化したストレスは約 0.083</li>
+<li>kmで書くと、ストレスは <span class="math inline">1/1000^2</span> 倍。基準化したストレスは変わらない</li>
+<li>3店だけなら描ける。A–B と B–C の道のりの和が A–C なので、1本の直線に並べる</li>
+</ul>
+</section>
+<section id="計算はsmacofの反復" class="slide level2" data-chapter="I-6">
+<h2>計算はSMACOFの反復</h2>
+<ul>
+<li>SMACOFは、地図の点を少しずつ動かす反復</li>
+<li>ストレスは毎回下がる</li>
+<li>ただし、最も低い谷に着くとは限らない。初期値を変えて何度か解き、ストレスの最も小さい地図を選ぶ</li>
+</ul>
+<p>なぜ毎回下がるかは、オマケの部で示す。</p>
+</section>
+<section id="図で見る反復とストレス" class="slide level2" data-chapter="I-7">
+<h2>図で見る：反復とストレス</h2>
+<div id="6173d261" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-17-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="911" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>初期値の効き目を見るため、あえて無作為な配置から始めた。ストレスは毎回下がり、店は輪に並ぶ（0.139、古典的の地図では 0.187）。30通り試すと 2 通りは途中の谷で止まった。</p>
+</section>
+<section id="図で見る次元とストレス" class="slide level2" data-chapter="I-7">
+<h2>図で見る：次元とストレス</h2>
+<div id="c4aefde2" class="cell" data-execution_count="17">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-18-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="701" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>何次元で描くか（困りごと③）。直線距離は2次元でストレス0。道のりは2次元で 0.139 まで下がり、3次元・4次元でも下がらない。下がり方が止まる次元が目安。</p>
+</section>
+<section id="手を動かす何次元で描くか" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：何次元で描くか</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>1次元</th>
+<th>2次元</th>
+<th>3次元</th>
+<th>4次元</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>直線距離</td>
+<td>0.423</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.000</td>
+</tr>
+<tr class="even">
+<td>歩く道のり</td>
+<td>0.440</td>
+<td>0.139</td>
+<td>0.139</td>
+<td>0.139</td>
+</tr>
+</tbody>
+</table>
+<p>約3分。次元ごとの、基準化したストレスの最小値。</p>
+<ul>
+<li>それぞれの表で、何次元を選ぶか</li>
+<li>道のりのストレスが0にならないのはなぜか</li>
+</ul>
+</section>
+<section id="次の問い順序だけを信じるなら" class="slide level2" data-chapter="I-1">
+<h2>次の問い：順序だけを信じるなら？</h2>
+<ul>
+<li>人に「似ていなさ」を0〜4で答えてもらうと、数の間隔は人によって違う</li>
+<li>信じられるのは、どちらがより似ていないか、という順序だけ</li>
+</ul>
+<p>問い：似ていなさの順序だけを合わせる地図を描けるか？ 使いどころ：評定や順位で集めた似ていなさから地図を描く。</p>
+</section>
+<section id="非計量順序だけを合わせる" class="slide level2" data-chapter="I-3">
+<h2>非計量：順序だけを合わせる</h2>
+<p><span class="math display">
+\min_{\mathbf X,\ \hat d}\ \sum_{i&lt;j}\bigl(\hat d_{ij}-d_{ij}(\mathbf X)\bigr)^2,\qquad
+\delta_{ij}&lt;\delta_{kl}\ \Rightarrow\ \hat d_{ij}\le\hat d_{kl}
+</span></p>
+<p><span class="math inline">\delta</span> の代わりに、<span class="math inline">\delta</span> と同じ順に並ぶ数 <span class="math inline">\hat d</span> を合わせる。<span class="math inline">\hat d</span> も一緒に選ぶが、全点を1点に縮めないよう <span class="math inline">\sum\hat d_{ij}^2</span> は一定にそろえる。非計量多次元尺度法と呼ぶ。</p>
+</section>
+<section id="シェパード図" class="slide level2" data-chapter="I-7">
+<h2>シェパード図</h2>
+<div id="c22570e5" class="cell" data-execution_count="20">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-21-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="703" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>似ていなさ <span class="math inline">\delta</span> と地図の距離 <span class="math inline">d</span> を並べ、単調回帰 <span class="math inline">\hat d</span> を重ねた図をシェパード図と呼ぶ。<span class="math inline">\hat d</span> が直線なら、<span class="math inline">\delta</span> の間隔のまま合っている。</p>
+</section>
+<section id="データekmanの14色" class="slide level2 smaller" data-chapter="II-1">
+<h2>データ：Ekmanの14色</h2>
+<p>実データは、理論どおりにいくとは限らない。外れたら、その理由をここまでの道具で考える。うまくいったら最高。31人が、波長 434〜674 nm の 14 色を2つずつ見比べ、似ている度合いを評定した。その平均 <span class="math inline">s</span>（0〜1）から、似ていなさ <span class="math inline">\delta=1-s</span> を作る。</p>
+<div id="1c75b3b2" class="cell" data-execution_count="22">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-23-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="702" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="理論の予想" class="slide level2 smaller" data-chapter="II-1">
+<h2>理論の予想</h2>
+<ul>
+<li>予想①：人の評定から作った似ていなさは直線距離とは限らないので、負の固有値が出るはず</li>
+<li>予想②：色は波長の順に並ぶ1本の線なので、1次元の地図で足りるはず</li>
+<li>予想③：SMACOFは古典的の地図から始めて下げるので、ストレスは上がらない。どれだけ下がるか</li>
+<li>予想④：非計量は間隔を自由に変えられるので上がらない。評定の間隔が当てにならないなら、大きく下がり、シェパード図が曲がるはず</li>
+</ul>
+</section>
+<section id="結果①負の固有値は小さい" class="slide level2" data-chapter="II-3">
+<h2>結果①：負の固有値は小さい</h2>
+<div id="4d350cdc" class="cell" data-execution_count="25">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-26-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="823" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>負の固有値（赤）は出た。ただし負の和 0.074 は、正の和 4.45 の 1.7%。予想①どおりだが、ほぼユークリッド距離に近い。</p>
+</section>
+<section id="結果②1次元では足りない" class="slide level2" data-chapter="II-3">
+<h2>結果②：1次元では足りない</h2>
+<div id="4ad2c06c" class="cell" data-execution_count="26">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="701" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>SMACOFの基準化したストレスは、1次元 0.408、2次元 0.131。1次元では足りない。予想②は外れた。</p>
+</section>
+<section id="予想2次元の地図の両端" class="slide level2" data-chapter="II-1">
+<h2>予想：2次元の地図の両端</h2>
+<p>14色を2次元で描くと、軸1の両端と軸2の両端には、それぞれどの色が来るか。波長の両端の紫（434）と赤（674）は、軸の端に来るか。　30秒考える。</p>
+</section>
+<section id="なぜ外れたか色は輪" class="slide level2" data-chapter="II-5">
+<h2>なぜ外れたか：色は輪</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>表の隅で、両端の紫（434）と赤（674）が少し似ていた</li>
+<li>だから地図では両端が近づき、14色は輪を描く</li>
+<li>輪は1本の線に置けない（池の店と同じ）</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="4572c407" class="cell" data-execution_count="27">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-28-output-1.png?v=83d16e9f" width="486" height="486"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="軸は両端の色で読む" class="slide level2" data-chapter="II-3">
+<h2>軸は両端の色で読む</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>軸1の両端：青（465〜490）と橙・赤（610〜651）</li>
+<li>軸2の両端：紫（434〜445）と緑（537〜555）</li>
+<li>波長の両端の434と674は、軸2の同じ側</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="2ba174ba" class="cell" data-execution_count="29">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-30-output-1.png?v=83d16e9f" width="486" height="486"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="結果下がり方が止まらない" class="slide level2" data-chapter="II-3">
+<h2>結果：下がり方が止まらない</h2>
+<div id="f51e103b" class="cell" data-execution_count="30">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-31-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="701" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>3次元 0.073、4次元 0.036 と、足すたびに約半分。次元の数の節の目安（止まる次元）は効かなかった。1→2次元の下がりが最も大きく、輪が読める2次元で読む。</p>
+</section>
+<section id="結果③smacofで下がる" class="slide level2" data-chapter="II-4">
+<h2>結果③：SMACOFで下がる</h2>
+<div id="0d8903a7" class="cell" data-execution_count="33">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-34-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="701" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>2次元で、古典的 0.205 → SMACOF 0.131。下がるのは理論どおりで、下がった量は約 36%。</p>
+</section>
+<section id="結果④非計量でさらに下がる" class="slide level2" data-chapter="II-4">
+<h2>結果④：非計量でさらに下がる</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>2次元の非計量で 0.029</li>
+<li>単調回帰（赤）は直線ではなく、曲がった階段</li>
+<li>評定の数の間隔は、距離に比例していなかった</li>
+</ul>
+<p>予想④どおり。</p>
+</div><div class="column" style="width:55%;">
+<div id="df986594" class="cell" data-execution_count="34">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-35-output-1.png?v=83d16e9f" width="641" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="色でわかったこと" class="slide level2 smaller" data-chapter="II-6">
+<h2>14色でわかったこと</h2>
+<ul>
+<li>負の固有値は、正の和の 1.7% だけ。色の似ていなさはユークリッド距離に近い（予想①）</li>
+<li>波長は1本の線でも、人の感じる色は輪（色相環）。紫と赤が近づくので、2次元が要る（予想②は外れた）</li>
+<li>軸は両端の色で読む。軸1は青と橙・赤を、軸2は紫と緑を分ける</li>
+<li>ストレスは次元を足すたびに下がり、止まる次元は無かった。読める形（輪）で2次元を選んだ</li>
+<li>SMACOFは古典的より下がり、非計量はさらに下がった。評定の間隔は、距離に比例していなかった（予想③④）</li>
+</ul>
+</section></section>
+<section>
+<section id="標準-近さから描く埋め込み" class="title-slide slide level1 part center">
+<h1>標準　近さから描く埋め込み</h1>
+
+</section>
+<section id="つ組の比較から描くste" class="slide level2" data-chapter="I-6">
+<h2>3つ組の比較から描く：STE</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>「<span class="math inline">i</span> に似ているのは <span class="math inline">j</span> と <span class="math inline">k</span> のどちらか」だけを、一部の3つ組で聞く</li>
+<li>答えを確率で表し、答えが最も起こりやすい地図を探す</li>
+<li>この方法をSTEと呼ぶ</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="99b1469c" class="cell" data-execution_count="39">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-40-output-1.png?v=83d16e9f" width="510" height="510"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="図で見る答えの数と地図" class="slide level2" data-chapter="I-7">
+<h2>図で見る：答えの数と地図</h2>
+<div id="e8f4ca6c" class="cell" data-execution_count="41">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-42-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1134" height="330"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>答えの約 10% は本当の配置と逆（人工的に揺らした）。答えが 2,758 個（全部の3つ組の 13%）で、格子がほぼ戻る。</p>
+</section>
+<section id="isomap近い所をつないで測る" class="slide level2" data-chapter="I-6">
+<h2>Isomap：近い所をつないで測る</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>巻いた紙の点。赤の2点は、紙の上では遠いのに直線距離は近い</li>
+<li>近い8点へ線を引き、遠い組は線をたどる道（黒）で測り直す</li>
+<li>その表に古典的を当てる。Isomapと呼ぶ</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="f9589d62" class="cell" data-execution_count="44">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-45-output-1.png?v=83d16e9f" width="486" height="486"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="図で見る紙が広がる" class="slide level2" data-chapter="I-7">
+<h2>図で見る：紙が広がる</h2>
+<div id="9988e364" class="cell" data-execution_count="49">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-50-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1035" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>古典的では巻いたまま。<span class="math inline">k=8</span> で紙が広がり、<span class="math inline">k=40</span> では隣の層への近道ができて、また巻く。<span class="math inline">k</span> は近いと信じる範囲。</p>
+</section>
+<section id="手を動かす線をつないで測る" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：線をつないで測る</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>約4分。各店から両隣の2店だけに線を引く。線の長さは直線距離 306 m。</p>
+<ul>
+<li>A から C、A から E まで、線だけをたどる道のりは</li>
+<li>歩く道のりと直線距離の、どちらに近いか</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="b51a2561" class="cell" data-execution_count="50">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-51-output-1.png?v=83d16e9f" width="438" height="438"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="答え線をつないで測る" class="slide level2" data-chapter="I-7">
+<h2>答え：線をつないで測る</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>線をたどる（m）</th>
+<th>歩く道のり（m）</th>
+<th>直線距離（m）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A から C</td>
+<td>612</td>
+<td>628</td>
+<td>566</td>
+</tr>
+<tr class="even">
+<td>A から E</td>
+<td>1225</td>
+<td>1257</td>
+<td>800</td>
+</tr>
+</tbody>
+</table>
+<p>線をたどる道のりは、歩く道のりに近い。近い所の直線距離をつなぐと、池を横切らない道のりがほぼ戻る。Isomapが巻いた紙で行ったのも、これと同じ。</p>
+</section>
+<section id="t-sne近さの確率を写す" class="slide level2" data-chapter="I-6">
+<h2>t-SNE：近さの確率を写す</h2>
+<ul>
+<li>6つのかたまりが、6次元で互いに同じ距離にある。2次元の古典的の地図では重なる</li>
+<li>点 <span class="math inline">i</span> から見たほかの点の近さを、確率で表す。遠い点はほぼ0で、遠い距離の違いは捨てる</li>
+<li>近さの幅は点ごとに選び、実質の近傍の数（パープレキシティ）をそろえる</li>
+<li>地図の近さも確率で表し、2つが近くなるように点を動かす。この方法をt-SNEと呼ぶ</li>
+</ul>
+</section>
+<section id="図で見るかたまりが分かれる" class="slide level2" data-chapter="I-7">
+<h2>図で見る：かたまりが分かれる</h2>
+<div id="81b09e4d" class="cell" data-execution_count="55">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-56-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="942" height="378"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>古典的では重なった6つのかたまりが、t-SNEでは6つの島に分かれた。</p>
+</section>
+<section id="なぜt分布か混み合い" class="slide level2" data-chapter="I-3">
+<h2>なぜt分布か：混み合い</h2>
+<div id="9dbda9ca" class="cell" data-execution_count="56">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-57-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="879" height="243"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>6次元では6つのかたまりを同じ距離に置けたが、2次元には場所が足りない（混み合い問題）。t-SNEは地図の近さに裾の重い形（t分布）を使い、中くらいに遠い組を遠くに置いて、かたまりの間に隙間を作る。</p>
+</section>
+<section id="近傍の保存率" class="slide level2" data-chapter="I-4">
+<h2>近傍の保存率</h2>
+<div id="5a44f4da" class="cell" data-execution_count="57">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-58-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="755" height="253"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>元の空間で近い15点のうち、地図でも近い15点に入る割合の平均。近い所を守れたかを測る。</p>
+</section>
+<section id="読めないもの①大きさ" class="slide level2" data-chapter="I-7">
+<h2>読めないもの①：大きさ</h2>
+<div id="735a92fc" class="cell" data-execution_count="58">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-59-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1111" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>本当は小さい青と大きい赤が、地図ではほぼ同じ大きさ。混み具合を、点ごとの幅でそろえたから。</p>
+</section>
+<section id="読めないもの②間の距離" class="slide level2" data-chapter="I-7">
+<h2>読めないもの②：間の距離</h2>
+<div id="d58c63b3" class="cell" data-execution_count="59">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-60-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1111" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>本当は青と赤の間が10、赤と緑の間が30。地図ではほぼ同じ間隔。遠い距離の違いは捨てたから。</p>
+</section>
+<section id="手を動かす近傍の保存率" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：近傍の保存率</h2>
+<p>約3分。6つのかたまりのデータで、近傍の保存率（<span class="math inline">k=15</span>）は、古典的が 0.33、t-SNEが 0.58。</p>
+<ul>
+<li>1点あたり、近い15点のうち平均何点が、地図でも近い15点に入るか</li>
+<li>保存率が1に近い地図でも、読めないものは何か</li>
+</ul>
+</section>
+<section id="予想パープレキシティを変えると" class="slide level2" data-chapter="I-7">
+<h2>予想：パープレキシティを変えると</h2>
+<p>パープレキシティを5や100にすると、3つのかたまりの地図はどうなるか。　30秒考える。</p>
+</section>
+<section id="パープレキシティで形が変わる" class="slide level2" data-chapter="I-7">
+<h2>パープレキシティで形が変わる</h2>
+<div id="5a8ef8ff" class="cell" data-execution_count="60">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-61-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1111" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>5ではかたまりが細かく割れ、100では間の距離が少し戻る。1つの値の地図だけで読まない。</p>
+</section>
+<section id="umap近さのグラフを写す" class="slide level2" data-chapter="I-6">
+<h2>UMAP：近さのグラフを写す</h2>
+<ul>
+<li>近い <span class="math inline">k</span> 点だけを結んだグラフを地図に写す。UMAPと呼ぶ</li>
+<li>t-SNEより速い。大きさと間の距離は、やはり読めない</li>
+</ul>
+<div id="11ae6e70" class="cell" data-execution_count="62">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-63-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1119" height="243"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="位置づけ何を合わせるか" class="slide level2 smaller" data-chapter="I-1">
+<h2>位置づけ：何を合わせるか</h2>
+<div class="cm" style="font-size:0.8em">
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 30%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>方法</th>
+<th>入力</th>
+<th>合わせるもの</th>
+<th>解き方</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>主成分分析</td>
+<td>データ行列 <span class="math inline">\mathbf X</span></td>
+<td><span class="math inline">\mathbf X</span></td>
+<td>特異値分解1回</td>
+</tr>
+<tr class="even">
+<td>対応分析</td>
+<td>分割表</td>
+<td>標準化残差行列 <span class="math inline">\mathbf S</span></td>
+<td>特異値分解1回</td>
+</tr>
+<tr class="odd">
+<td>古典的多次元尺度法</td>
+<td>距離の表</td>
+<td>内積の行列 <span class="math inline">\mathbf B</span></td>
+<td>固有値分解1回</td>
+</tr>
+<tr class="even">
+<td>SMACOF</td>
+<td>距離の表</td>
+<td>すべての距離</td>
+<td>MM（ガットマン変換の反復）</td>
+</tr>
+<tr class="odd">
+<td>非計量多次元尺度法</td>
+<td>似ていなさの順序</td>
+<td>すべての順序</td>
+<td>単調回帰とMMの交互</td>
+</tr>
+<tr class="even">
+<td>STE</td>
+<td>3つ組の比較の答え</td>
+<td>答えの確率</td>
+<td>勾配法の反復</td>
+</tr>
+<tr class="odd">
+<td>Isomap</td>
+<td>近い所の距離</td>
+<td>つないだ道のり</td>
+<td>最短の道のりと固有値分解</td>
+</tr>
+<tr class="even">
+<td>t-SNE</td>
+<td>近い所の距離</td>
+<td>近さの確率</td>
+<td>勾配法の反復</td>
+</tr>
+<tr class="odd">
+<td>UMAP</td>
+<td>近い所の距離</td>
+<td>近さのグラフ</td>
+<td>確率的勾配法の反復</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>非計量まではすべての距離を、STEは一部の比較を、下の3つは近い所の距離だけを信じる。STEだけが答えの確率を仮定する。</p>
+</section>
+<section id="道筋距離から内積の行列へ" class="slide level2" data-chapter="I-1">
+<h2>道筋：距離から内積の行列へ</h2>
+<ul>
+<li>必須の部では、距離の二乗の表を二重中心化して、内積の行列 <span class="math inline">\mathbf B</span> を作った</li>
+<li>なぜ内積の行列になるのかを、3段で導く</li>
+</ul>
+<p><span class="math display">
+-\frac12\,\mathbf J\,\mathbf D^{(2)}\,\mathbf J=\mathbf X\mathbf X^\top\qquad(\mathbf X\text{ の重心が原点})
+</span></p>
+<p>道筋：距離を内積で書く → <span class="math inline">\mathbf J</span> で挟む → 重心を原点に置く</p>
+</section>
+<section id="段目距離を内積で書く" class="slide level2" data-chapter="I-5">
+<h2>1段目：距離を内積で書く</h2>
+<p><span class="crumb"><span class="now">内積で書く</span> → <span class="math inline">\mathbf J</span> で挟む → 重心を原点に</span></p>
+<p><span class="math display">
+d_{ij}^2=(\boldsymbol x_i-\boldsymbol x_j)^\top(\boldsymbol x_i-\boldsymbol x_j)=b_{ii}+b_{jj}-2b_{ij}
+</span></p>
+<p><span class="math display">
+\mathbf D^{(2)}=\boldsymbol b\,\mathbf 1^\top+\mathbf 1\,\boldsymbol b^\top-2\mathbf B,\qquad \boldsymbol b=(b_{11},\dots,b_{nn})^\top
+</span></p>
+<p>理由：かっこを展開した（<span class="math inline">b_{ij}=\boldsymbol x_i^\top\boldsymbol x_j</span> は内積）。すべての <span class="math inline">(i,j)</span> で並べると、<span class="math inline">\boldsymbol b\mathbf 1^\top</span> の成分は <span class="math inline">b_{ii}</span>、<span class="math inline">\mathbf 1\boldsymbol b^\top</span> の成分は <span class="math inline">b_{jj}</span> になる。</p>
+</section>
+<section id="段目jで両側から挟む" class="slide level2" data-chapter="I-5">
+<h2>2段目：Jで両側から挟む</h2>
+<p><span class="crumb">内積で書く → <span class="now"><span class="math inline">\mathbf J</span> で挟む</span> → 重心を原点に</span></p>
+<p><span class="math display">
+\mathbf J=\mathbf I_n-\frac1n\mathbf 1\mathbf 1^\top,\qquad
+\mathbf J\mathbf 1=\mathbf 1-\frac1n\mathbf 1(\mathbf 1^\top\mathbf 1)=\mathbf 0
+</span></p>
+<p><span class="math display">
+\mathbf J\mathbf D^{(2)}\mathbf J
+=\mathbf J\boldsymbol b\,(\mathbf 1^\top\mathbf J)+(\mathbf J\mathbf 1)\,\boldsymbol b^\top\mathbf J-2\,\mathbf J\mathbf B\mathbf J
+</span></p>
+<p><span class="math display">
+=-2\,\mathbf J\mathbf B\mathbf J
+</span></p>
+<p>理由：<span class="math inline">\mathbf J</span> は平均を引く行列（中心化行列）。<span class="math inline">\mathbf 1^\top\mathbf 1=n</span> から <span class="math inline">\mathbf J\mathbf 1=\mathbf 0</span>、転置して <span class="math inline">\mathbf 1^\top\mathbf J=\mathbf 0^\top</span>。はじめの2項が消える。</p>
+</section>
+<section id="段目重心を原点に置く" class="slide level2" data-chapter="I-5">
+<h2>3段目：重心を原点に置く</h2>
+<p><span class="crumb">内積で書く → <span class="math inline">\mathbf J</span> で挟む → <span class="now">重心を原点に</span></span></p>
+<p><span class="math display">
+-\frac12\,\mathbf J\mathbf D^{(2)}\mathbf J=\mathbf J\mathbf X\mathbf X^\top\mathbf J=(\mathbf J\mathbf X)(\mathbf J\mathbf X)^\top=\mathbf X\mathbf X^\top
+</span></p>
+<p>理由：2段目の両辺に <span class="math inline">-\frac12</span> を掛け、<span class="math inline">\mathbf B=\mathbf X\mathbf X^\top</span> を入れた。重心が原点なら <span class="math inline">\mathbf 1^\top\mathbf X=\mathbf 0^\top</span> なので、<span class="math inline">\mathbf J\mathbf X=\mathbf X</span>。</p>
+<p>距離の表だけから <span class="math inline">\mathbf B</span> が作れる。直線距離でない似ていなさでは、<span class="math inline">\mathbf B</span> は内積の行列にならず、負の固有値が出る。</p>
+</section>
+<section id="データ血液の細胞" class="slide level2 smaller" data-chapter="II-1">
+<h2>データ：血液の細胞</h2>
+<p>健康な人の血液の細胞 2638 個（公開データ PBMC 3k）。細胞ごとの遺伝子の発現を、50個の主成分の得点（50次元）に縮めた。k-平均法で8群に分け、群ごとに高い印の遺伝子で名付けた。</p>
+<div id="c5e542db" class="cell" data-execution_count="68">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-69-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1016" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="理論の予想細胞" class="slide level2 smaller" data-chapter="II-1">
+<h2>理論の予想：細胞</h2>
+<ul>
+<li>予想⑤：主成分分析の2次元は、大きなばらつき（遠い組の差）を優先して残すので近い所を守れず、近傍の保存率は低いはず</li>
+<li>予想⑥：t-SNE・UMAPは近い所だけを合わせるので保存率が上がり、8群がそれぞれ島に分かれるはず</li>
+<li>予想⑦：島の大きさは、元の50次元での広がりを表さないはず</li>
+</ul>
+</section>
+<section id="結果t-sneとumapの地図" class="slide level2" data-chapter="II-3">
+<h2>結果：t-SNEとUMAPの地図</h2>
+<div id="1d9b2e9b" class="cell" data-execution_count="73">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-74-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1113" height="297"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>保存率は主成分分析 0.05、t-SNE 0.23、UMAP 0.15（予想⑤どおり）。樹状細胞と血小板も島になった。T細胞CD8とNK細胞はつながったまま（予想⑥は一部外れた）。</p>
+</section>
+<section id="なぜ外れたかつながった細胞" class="slide level2" data-chapter="II-5">
+<h2>なぜ外れたか：つながった細胞</h2>
+<div id="dc4d0019" class="cell" data-execution_count="75">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-76-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="896" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>50次元で、CD4とNKの重心を結ぶ線に細胞を写した。CD8が間を埋め、谷が無い。隙間が元から無いので、t-SNEも隙間を作らない。</p>
+</section>
+<section id="なぜ保存率は低いか混み合い" class="slide level2" data-chapter="II-5">
+<h2>なぜ保存率は低いか：混み合い</h2>
+<ul>
+<li>50次元では、どの細胞の近くにも、ほぼ同じ距離の細胞が多い</li>
+<li>2次元の円の中には、それを全部近くに置く場所が無い</li>
+<li>t-SNEの節で見た混み合い問題。近い15点の順位までは守れない</li>
+</ul>
+<p>島の中の並びは細かく読まず、どの島に入るかを読む。</p>
+</section>
+<section id="結果⑧島の大きさ" class="slide level2" data-chapter="II-3">
+<h2>結果⑧：島の大きさ</h2>
+<div id="fbd3af00" class="cell" data-execution_count="76">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-77-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="941" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>50次元で最も広がっているのは血小板。t-SNEの地図では最も小さな島。予想⑦どおり、島の大きさは読めない。</p>
+</section>
+<section id="細胞でわかったこと" class="slide level2 smaller" data-chapter="II-6">
+<h2>細胞でわかったこと</h2>
+<ul>
+<li>t-SNE・UMAPは主成分分析より近い所を守り、数の少ない種類も島になる</li>
+<li>島にならない群は、元の空間でつながっている</li>
+<li>保存率は、最もよい地図でも半分に届かない（混み合い問題）。島の中の並びは細かく読まない</li>
+<li>50次元で最も広がった血小板が、t-SNEでは最も小さな島。島の大きさは読めない（予想⑦どおり）</li>
+</ul>
+</section></section>
+<section>
+<section id="締め" class="title-slide slide level1 part center">
+<h1>締め</h1>
+
+</section>
+<section id="まとめ①距離の表から地図へ" class="slide level2" data-chapter="締め">
+<h2>まとめ①：距離の表から地図へ</h2>
+<div id="4aa40391" class="cell" data-execution_count="82">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-83-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1112" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>二重中心化と固有値分解1回で地図を描く。負の固有値が出たら、直線距離では再現できない。ずれはストレスで測ってSMACOFで下げ、順序だけなら非計量にする。</p>
+</section>
+<section id="まとめ②近い所だけを信じる" class="slide level2" data-chapter="締め">
+<h2>まとめ②：近い所だけを信じる</h2>
+<div id="f5fdb86f" class="cell" data-execution_count="86">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-87-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1113" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>3つ組の比較だけならSTE。遠い距離を信じないときは、近い所だけを使う（Isomap・t-SNE・UMAP）。t-SNE・UMAPのかたまりは分かれて見えるが、大きさと間の距離は読めない。</p>
+</section>
+<section id="次回予告つながりの表" class="slide level2" data-chapter="締め">
+<h2>次回予告：つながりの表</h2>
+<ul>
+<li>距離の表は、行も列も同じもの（店 × 店）の表だった</li>
+<li>セルが「つながり」の表もある：駅 × 駅の乗り換えの人数、店 × 店の同じ日に寄った客の数</li>
+</ul>
+<p>問い：行も列も同じものの、つながりの表から、何を読み、どう描くか？</p>
+</section></section>
+<section>
+<section id="オマケ" class="title-slide slide level1 part center">
+<h1>オマケ</h1>
+
+</section>
+<section id="固有値分解で座標を出す" class="slide level2" data-chapter="I-5">
+<h2>固有値分解で座標を出す</h2>
+<p><span class="math display">
+\mathbf B=\mathbf V\boldsymbol\Lambda\mathbf V^\top,\qquad
+\hat{\mathbf X}=\mathbf V_Q\boldsymbol\Lambda_Q^{1/2}
+</span></p>
+<ul>
+<li>上位 <span class="math inline">Q</span> 本の固有ベクトルに固有値の平方根を掛けると、<span class="math inline">\hat{\mathbf X}\hat{\mathbf X}^\top</span> が <span class="math inline">\mathbf B</span> を近似する</li>
+<li>回転と裏返しは決まらない。回しても、点どうしの内積と距離は変わらない</li>
+<li>距離がデータ行列の行どうしのユークリッド距離なら、座標は主成分分析の得点と一致する。違うのは入力だけ</li>
+</ul>
+</section>
+<section id="負の固有値は何を示すか" class="slide level2" data-chapter="I-5">
+<h2>負の固有値は何を示すか</h2>
+<ul>
+<li>座標があれば <span class="math inline">\mathbf B=\mathbf X\mathbf X^\top</span> で、固有値は負にならない。負の固有値が出た表は、何次元でも直線距離では再現できない（Schoenberg の定理）</li>
+<li>それでも、正の上位 <span class="math inline">Q</span> 本が内積の行列を最もよく近似する。残るのは捨てた固有値の二乗和（第10回の Eckart–Young と同じ形）</li>
+</ul>
+<p><span class="math display">
+\min_{\mathbf X\,:\,n\times Q}\ \bigl\lVert\mathbf B-\mathbf X\mathbf X^\top\bigr\rVert_F^2=\sum_{m&gt;Q}\lambda_m^2
+</span></p>
+</section>
+<section id="mmアルゴリズム押さえて下げる" class="slide level2" data-chapter="I-4">
+<h2>MMアルゴリズム：押さえて下げる</h2>
+<div id="d9093b6a" class="cell" data-execution_count="91">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-92-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="754" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>最小にしにくい <span class="math inline">f</span> を、今の点で接して上から押さえる2次式（優関数）に置き換え、その底へ移る。繰り返しても <span class="math inline">f</span> は増えない。SMACOFは、ストレスに当てたMMアルゴリズム。第8回のEMは、向きが逆のMM。</p>
+</section>
+<section id="ストレスの優関数を作る" class="slide level2" data-chapter="I-5">
+<h2>ストレスの優関数を作る</h2>
+<div id="e3801077" class="cell" data-execution_count="98">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-99-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="759" height="183"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>根号を含む項を、コーシー・シュワルツ（内積は長さの積以下）で押さえる。ストレスを上から押さえる2次式 <span class="math inline">\tau</span> ができる</li>
+<li><span class="math inline">\tau</span> の底がガットマン変換。移るたびに、ストレスは増えない</li>
+</ul>
+</section>
+<section id="単調回帰下がる所をまとめて平均" class="slide level2" data-chapter="I-5">
+<h2>単調回帰：下がる所をまとめて平均</h2>
+<div id="3c40a07a" class="cell" data-execution_count="101">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-102-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="705" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\delta</span> の小さい順に <span class="math inline">d</span> を並べ、下がる所をまとめて平均でならす。<span class="math inline">\hat d</span> は、<span class="math inline">\delta</span> の順に増える数のうち、<span class="math inline">d</span> に最も近い。非計量は、この単調回帰とガットマン変換を交互に繰り返す。</p>
+</section>
+<section id="steの計算寄せて離す" class="slide level2" data-chapter="I-5">
+<h2>STEの計算：寄せて離す</h2>
+<div id="43d5cebf" class="cell" data-execution_count="104">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-105-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="783" height="147"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>目的関数は、得られた答えの対数尤度 <span class="math inline">\sum\log p_{ijk}</span>（第6回と同じ最尤法）</li>
+<li>勾配を上ると、近いと答えた <span class="math inline">j</span> を <span class="math inline">i</span> へ寄せ、<span class="math inline">k</span> を離す</li>
+<li>今の地図で説明しにくい答え（<span class="math inline">p_{ijk}</span> が小さい）ほど、強く直す</li>
+</ul>
+</section>
+<section id="アルゴリズムisomap" class="slide level2" data-chapter="I-6">
+<h2>アルゴリズム：Isomap</h2>
+<ol type="1">
+<li>各点から近い <span class="math inline">k</span> 点を結んだグラフを作る。辺の長さは直線距離</li>
+<li>グラフの上の最短の道のり <span class="math inline">\delta^{G}_{ij}</span> を、すべての組で求める</li>
+<li>道のりの表 <span class="math inline">\delta^{G}</span> に、古典的多次元尺度法を当てる</li>
+</ol>
+<p>近い所の距離だけを信じ、遠い所はそれをつないで測り直す。</p>
+</section>
+<section id="t-sneの計算引き寄せと押しのけ" class="slide level2" data-chapter="I-5">
+<h2>t-SNEの計算：引き寄せと押しのけ</h2>
+<div id="6771401e" class="cell" data-execution_count="108">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-109-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="783" height="171"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>目的関数はKLダイバージェンス。近い組を離して描くと大きな損で、遠い組を近くに描く損は小さい</li>
+<li>勾配は、離しすぎた組を引き寄せ、近すぎた組を押しのける。ばねの網のように動く</li>
+</ul>
+</section>
+<section id="t-sneとumap引き寄せの強さ" class="slide level2" data-chapter="I-7">
+<h2>t-SNEとUMAP：引き寄せの強さ</h2>
+<div id="634d6e04" class="cell" data-execution_count="110">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-111-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1143" height="219"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>UMAPは近さのグラフを交差エントロピーで写し、押しのけを少数の点で済ませる。t-SNEの引き寄せを <span class="math inline">\rho</span> 倍に強めると、UMAPに似る（Böhm ほか, 2022）。</p>
+</section>
+<section id="生まれは心理学" class="slide level2" data-chapter="I-1">
+<h2>生まれは心理学</h2>
+<div id="7b40226b" class="cell" data-execution_count="112">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-113-output-1.png?v=83d16e9f" class="quarto-figure quarto-figure-center" width="1041" height="285"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>人の感じ方の「似ている・似ていない」を地図にしたい。心理学のこの問いから生まれた。前回の数量化IV類も、同じ問いを立てた。</p>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slide_mid_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slide_mid_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slide_mid_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
