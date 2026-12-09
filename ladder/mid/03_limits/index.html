@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slide_mid_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/popper.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slide_mid_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slide_mid_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slide_mid_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <title>第3回 係数の不安定性と最小二乗法の限界（試作・中間版）</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/theme/quarto-2c5835cdd91c5603eed819accf1e94ab.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+  <link href="slide_mid_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">第3回 係数の不安定性と最小二乗法の限界（試作・中間版）</h1>
+  <p class="subtitle">標準誤差とVIFを使う → 射影とつなぐ → オマケ（残りの導出）</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section>
+<section id="必須-標準誤差とvifを使う" class="title-slide slide level1 part center">
+<h1>必須　標準誤差とVIFを使う</h1>
+
+</section>
+<section id="前回はŷ今回はβ" class="slide level2" data-chapter="I-1">
+<h2>前回はŷ、今回はβ̂</h2>
+<p><span class="math display">
+\underbrace{\hat{\boldsymbol y}}_{\text{前回}}=\mathbf X\,\underbrace{\textcolor{e63946}{\hat{\boldsymbol\beta}}}_{\text{今回}}
+</span></p>
+<p>前回は、訓練・テストへの分け方を変えるだけで、テスト誤差がばらついた。今回は右辺の係数 <span class="math inline">\hat{\boldsymbol\beta}</span> そのものを見る。データはカリフォルニアの住宅価格と8変数。</p>
+</section>
+<section id="場面分け方を20通り変える" class="slide level2" data-chapter="I-1">
+<h2>場面：分け方を20通り変える</h2>
+<div id="953daa3d" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-3-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1003" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>訓練7割・テスト3割への分け方を20通り変え、8変数の線形回帰を当てはめる。所得の係数はほとんど動かない。寝室数の係数は、標準偏差で約 4 倍ばらつく。</p>
+</section>
+<section id="母集団と標本" class="slide level2" data-chapter="I-1">
+<h2>母集団と標本</h2>
+<div id="4b9a15dc" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-4-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1018" height="319"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>データを生むしくみを母集団、取り出したデータを標本、標本から計算した係数を推定値と呼ぶ。取り直すと、推定値は分布をつくる。手元の推定値は、そのうちの1つ。</p>
+</section>
+<section id="困りごと符号が逆になる" class="slide level2" data-chapter="I-1">
+<h2>困りごと：符号が逆になる</h2>
+<div id="d8032bb2" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1007" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>人工データ。似た2変数（相関0.98）、12サンプル。<span class="math inline">\mathbf X</span> を固定し <span class="math inline">\boldsymbol y</span> だけを20回取り直すと、変数1の係数は 7 回負になる（真の値は1）。</p>
+</section>
+<section id="今回の問い" class="slide level2" data-chapter="I-1">
+<h2>今回の問い</h2>
+<p>係数の揺れは、何で決まるか。</p>
+<p>4本の式で答える。</p>
+<ul>
+<li>答えの式：係数の求め方</li>
+<li>揺れの式：係数の揺れの大きさ</li>
+<li>VIFの式：似た変数による揺れの膨らみ</li>
+<li>射影の式：予測値は <span class="math inline">\boldsymbol y</span> の影</li>
+</ul>
+</section>
+<section id="答えの式1変数なら" class="slide level2" data-chapter="I-2">
+<h2>答えの式：1変数なら</h2>
+<p><span class="crumb"><span class="now">答えの式</span>　揺れの式　VIFの式　射影の式</span></p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div style="font-size: 85%;">
+<p><span class="math inline">\boldsymbol x=[1,2,3]^\top</span></p>
+<p><span class="math inline">\boldsymbol y=[950,1100,2450]^\top</span></p>
+<p><span class="math display">
+\hat\beta=\frac{\sum_ix_iy_i}{\sum_ix_i^2}
+</span></p>
+<p><span class="math inline">10500/14=750</span>。原点を通る直線の傾き（第1回）。</p>
+</div>
+</div><div class="column" style="width:55%;">
+<div id="c7730c5e" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-9-output-1.png?v=a6a3246b" width="388" height="366"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="答えの式行列で" class="slide level2" data-chapter="I-3">
+<h2>答えの式：行列で</h2>
+<p><span class="crumb"><span class="now">答えの式</span>　揺れの式　VIFの式　射影の式</span></p>
+<p><span class="math display">
+\hat{\boldsymbol\beta}=(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\boldsymbol y
+</span></p>
+<ul>
+<li>第1回の正規方程式 <span class="math inline">\mathbf X^\top\mathbf X\hat{\boldsymbol\beta}=\mathbf X^\top\boldsymbol y</span> の解。<span class="math inline">\mathbf X</span> は <span class="math inline">n\times p</span> で、列は1次独立</li>
+<li>1変数なら <span class="math inline">\mathbf X^\top\mathbf X=\sum_ix_i^2</span>、<span class="math inline">\mathbf X^\top\boldsymbol y=\sum_ix_iy_i</span> で、前の枚の式になる</li>
+<li><span class="math inline">\boldsymbol y</span> に、<span class="math inline">\mathbf X</span> だけで決まる行列を掛けたもの。<span class="math inline">\boldsymbol y</span> が揺れれば、<span class="math inline">\hat{\boldsymbol\beta}</span> も揺れる</li>
+</ul>
+</section>
+<section id="モデル揺れるのは誤差だけ" class="slide level2" data-chapter="I-2">
+<h2>モデル：揺れるのは誤差だけ</h2>
+<p><span class="math display">
+\boldsymbol y^{(r)}=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon^{(r)},\qquad r=1,\dots,R
+</span></p>
+<p><span class="math inline">\mathbf X</span> と真の係数 <span class="math inline">\boldsymbol\beta</span> は固定する。<span class="math inline">r</span> 回目の取り直しで変わるのは、誤差 <span class="math inline">\boldsymbol\varepsilon^{(r)}</span> だけ。誤差には3つを仮定する。</p>
+<ul>
+<li>仮定①：平均すれば0</li>
+<li>仮定②：二乗の平均は、どのサンプルも同じ <span class="math inline">\sigma^2</span></li>
+<li>仮定③：別のサンプルの誤差どうしは無関係</li>
+</ul>
+</section>
+<section id="期待値と分散山の中心と幅" class="slide level2" data-chapter="I-2">
+<h2>期待値と分散：山の中心と幅</h2>
+<div id="dbc7cb0e" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-11-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1018" height="319"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>取り直しの平均の行き先が期待値 <span class="math inline">\mathbb E[\cdot]</span>。<span class="math inline">\mathbb E[(\hat\beta_j-\beta_j)^2]</span> が分散。山の中心は真の値 <span class="math inline">\boldsymbol\beta</span>（不偏性）。</p>
+</section>
+<section id="予想xの散らばりと揺れ" class="slide level2" data-chapter="I-2">
+<h2>予想：xの散らばりと揺れ</h2>
+<div id="acf59af4" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-12-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1181" height="330"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>真の直線は <span class="math inline">y=x</span>、20サンプル。(a) は <span class="math inline">x</span> を狭く、(b) は広く置く。<span class="math inline">y</span> だけを30回取り直して原点を通る直線を引くと、どちらが大きく揺れるか。30秒考える。</p>
+</section>
+<section id="揺れの式1変数なら" class="slide level2" data-chapter="I-2">
+<h2>揺れの式：1変数なら</h2>
+<p><span class="crumb">答えの式　<span class="now">揺れの式</span>　VIFの式　射影の式</span></p>
+<p><span class="math display">
+\operatorname{\mathbb{V}ar}(\hat\beta)=\frac{\sigma^2}{\sum_ix_i^2}
+</span></p>
+<div id="2d7bb68f" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-13-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1191" height="231"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>傾きの標準偏差は、式で 0.46 と 0.11。</p>
+</section>
+<section id="揺れの式行列で" class="slide level2" data-chapter="I-3">
+<h2>揺れの式：行列で</h2>
+<p><span class="crumb">答えの式　<span class="now">揺れの式</span>　VIFの式　射影の式</span></p>
+<p><span class="math display">
+\operatorname{\mathbb{V}ar}(\hat\beta_j)=\sigma^2\bigl[(\mathbf X^\top\mathbf X)^{-1}\bigr]_{jj}
+</span></p>
+<ul>
+<li><span class="math inline">\sigma^2</span> は誤差の大きさ。<span class="math inline">[\;]_{jj}</span> は行列の <span class="math inline">(j,j)</span> 成分</li>
+<li>1変数なら <span class="math inline">(\mathbf X^\top\mathbf X)^{-1}=1/\sum_ix_i^2</span> で、前の枚の式になる</li>
+<li>答えの式と同じ <span class="math inline">(\mathbf X^\top\mathbf X)^{-1}</span> が、揺れも決める。導出は標準の部</li>
+</ul>
+</section>
+<section id="手を動かす散らばりとサンプル数" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：散らばりとサンプル数</h2>
+<p>約3分、揺れの式（1変数）で答える。<span class="math inline">\sigma=1</span> とする。</p>
+<ul>
+<li>前の図の (a) は <span class="math inline">\sum_ix_i^2=</span> 4.7、(b) は 77.5。傾きの標準偏差は、それぞれいくつか</li>
+<li><ol type="a">
+<li>と同じ置き方で、サンプルを4倍の80にする。標準偏差は何倍になるか</li>
+</ol></li>
+</ul>
+</section>
+<section id="答え散らばりとサンプル数" class="slide level2" data-chapter="I-7">
+<h2>答え：散らばりとサンプル数</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\sum_ix_i^2</span></th>
+<th style="text-align: center;">標準偏差 <span class="math inline">\sigma/\sqrt{\sum_ix_i^2}</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(a) 20サンプル</td>
+<td style="text-align: center;">4.7</td>
+<td style="text-align: center;">0.46</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(b) 20サンプル</td>
+<td style="text-align: center;">77.5</td>
+<td style="text-align: center;">0.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(a) の置き方で80サンプル</td>
+<td style="text-align: center;">約 18.7</td>
+<td style="text-align: center;">約 0.23</td>
+</tr>
+</tbody>
+</table>
+<p>二乗和はサンプル数に比例して増える。サンプルを4倍にすると、標準偏差は <span class="math inline">1/\sqrt4=1/2</span> 倍になる。</p>
+</section>
+<section id="σ²を残差で見積もる" class="slide level2" data-chapter="I-3">
+<h2>σ²を残差で見積もる</h2>
+<p><span class="math display">
+\hat\sigma^2=\frac{\lVert\boldsymbol y-\mathbf X\hat{\boldsymbol\beta}\rVert_2^2}{n-p}
+</span></p>
+<div id="c2e1076a" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-15-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1011" height="194"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>RSSを <span class="math inline">n</span> で割ると小さく出る（赤）。<span class="math inline">n-p</span> なら平均して <span class="math inline">\sigma^2</span>（青）。</p>
+</section>
+<section id="標準誤差帯が0をまたぐか" class="slide level2" data-chapter="I-3">
+<h2>標準誤差：帯が0をまたぐか</h2>
+<p><span class="crumb">答えの式　<span class="now">揺れの式</span>　VIFの式　射影の式</span></p>
+<p><span class="math display">
+\text{標準誤差}=\hat\sigma\sqrt{\bigl[(\mathbf X^\top\mathbf X)^{-1}\bigr]_{jj}}
+</span></p>
+<div id="6f6d5f0e" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-16-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1016" height="207"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>推定値の約95%は、真の値 ± 2×標準偏差の帯（青）に入る。困りごとの変数1では、帯が0をまたぐ。</p>
+</section>
+<section id="手を動かす標準誤差を計算する" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：標準誤差を計算する</h2>
+<p>約5分、手で計算する。答えの式の例（<span class="math inline">\boldsymbol x=[1,2,3]^\top</span>、<span class="math inline">\boldsymbol y=[950,1100,2450]^\top</span>、<span class="math inline">\hat\beta=750</span>）を使う。</p>
+<ol type="1">
+<li>予測値 <span class="math inline">\hat y_i=750x_i</span> と残差を求める</li>
+<li><span class="math inline">\hat\sigma^2=\text{RSS}/(n-p)</span> を求める（<span class="math inline">n=3</span>、<span class="math inline">p=1</span>）</li>
+<li>標準誤差 <span class="math inline">\hat\sigma/\sqrt{\sum_ix_i^2}</span> を求め、<span class="math inline">\hat\beta\pm2\times</span>標準誤差が0をまたぐか答える</li>
+</ol>
+</section>
+<section id="答え標準誤差を計算する" class="slide level2" data-chapter="I-7">
+<h2>答え：標準誤差を計算する</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div style="font-size: 85%;">
+<p>予測値 <span class="math inline">[750,1500,2250]^\top</span></p>
+<p>残差 <span class="math inline">[200,-400,200]^\top</span>、RSS <span class="math inline">=240000</span></p>
+<p><span class="math inline">\hat\sigma^2=240000/2=120000</span>、<span class="math inline">\hat\sigma\approx</span> 346</p>
+<p>標準誤差 <span class="math inline">=</span> 346 <span class="math inline">/\sqrt{14}\approx</span> 92.6</p>
+<p><span class="math inline">750\pm</span> 185 は0をまたがない。</p>
+</div>
+</div><div class="column" style="width:55%;">
+<div id="de3b8c65" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-17-output-1.png?v=a6a3246b" width="388" height="366"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="似た2変数係数が斜めに伸びる" class="slide level2" data-chapter="I-7">
+<h2>似た2変数：係数が斜めに伸びる</h2>
+<div id="b672ace8" class="cell" data-execution_count="19">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-20-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="727" height="283"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\boldsymbol y</span> を300回取り直した係数（★は真の値）。相関0.9では斜めに伸びる。和は決まり、内訳は決まらない。これを多重共線性と呼ぶ。</p>
+</section>
+<section id="たとえいつも2人で押す車" class="slide level2" data-chapter="I-7">
+<h2>たとえ：いつも2人で押す車</h2>
+<div id="19faf32a" class="cell" data-execution_count="20">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-21-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1014" height="327"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>AさんとBさんは、いつも2人そろって押す。車の進み方から合計の力はわかるが、1人ずつの力はわからない。1人で押す日があれば分けられる。</p>
+</section>
+<section id="vifの式2変数なら" class="slide level2" data-chapter="I-3">
+<h2>VIFの式：2変数なら</h2>
+<p><span class="crumb">答えの式　揺れの式　<span class="now">VIFの式</span>　射影の式</span></p>
+<p><span class="math display">
+\operatorname{\mathbb{V}ar}(\hat\beta_1)=\frac{\sigma^2}{S}\times\frac{1}{1-r_{12}^2}
+</span></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>相関 <span class="math inline">r_{12}</span></th>
+<th>0</th>
+<th>0.5</th>
+<th>0.9</th>
+<th>0.99</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>分散の倍率 <span class="math inline">1/(1-r_{12}^2)</span></td>
+<td>1</td>
+<td>1.33</td>
+<td>5.3</td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<p>2変数とも平均0、二乗和 <span class="math inline">S</span>、相関 <span class="math inline">r_{12}</span>。<span class="math inline">\sigma^2/S</span> は変数1だけのときの揺れの式。似た変数があると、<span class="math inline">1/(1-r_{12}^2)</span> 倍に膨らむ。</p>
+</section>
+<section id="vifの式何変数でも" class="slide level2 smaller" data-chapter="I-3">
+<h2>VIFの式：何変数でも</h2>
+<p><span class="crumb">答えの式　揺れの式　<span class="now">VIFの式</span>　射影の式</span></p>
+<p><span class="math display">
+\operatorname{\mathbb{V}ar}(\hat\beta_j)=\frac{\sigma^2}{S_j}\times\frac{1}{1-R_j^2},\qquad\mathrm{VIF}_j=\frac{1}{1-R_j^2}
+</span></p>
+<ul>
+<li><span class="math inline">S_j=\sum_i(x_{ij}-\bar x_j)^2</span> は変数 <span class="math inline">j</span> の変動</li>
+<li><span class="math inline">R_j^2</span> は、変数 <span class="math inline">j</span> を残りの変数（と切片）で回帰した決定係数（第1回）</li>
+<li>VIFは分散拡大係数。2変数なら <span class="math inline">R_1^2=r_{12}^2</span> で、前の枚の式になる</li>
+<li><span class="math inline">x_3\approx x_1+x_2</span> のような3本以上の関係も、<span class="math inline">R_j^2</span> が捕まえる</li>
+</ul>
+</section>
+<section id="vifを計算する" class="slide level2" data-chapter="I-6">
+<h2>VIFを計算する</h2>
+<p><span class="crumb">答えの式　揺れの式　<span class="now">VIFの式</span>　射影の式</span></p>
+<ol type="1">
+<li>切片を除く各変数から平均を引き、<span class="math inline">\sqrt{S_j}</span> で割って <span class="math inline">\mathbf Z</span> を作る</li>
+<li>相関行列 <span class="math inline">\mathbf C=\mathbf Z^\top\mathbf Z</span> を作る</li>
+<li><span class="math inline">\mathbf C^{-1}</span> の対角を並べる：<span class="math inline">\mathrm{VIF}_j=[\mathbf C^{-1}]_{jj}</span></li>
+</ol>
+<p>VIFは <span class="math inline">\mathbf X</span> だけで決まる。<span class="math inline">\boldsymbol y</span> を集める前に、似た変数の組がわかる。変数ごとに回帰して <span class="math inline">1/(1-R_j^2)</span> を求めても同じ値。</p>
+</section>
+<section id="vifを桁で読む" class="slide level2" data-chapter="I-7">
+<h2>VIFを桁で読む</h2>
+<p><span class="crumb">答えの式　揺れの式　<span class="now">VIFの式</span>　射影の式</span></p>
+<div id="c6572294" class="cell" data-execution_count="21">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-22-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="951" height="230"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">R_j^2=0.5</span> でも2。0.9で10、0.99で100。桁で読む。VIFは倍率なので、サンプルが多ければ係数は安定しうる。</p>
+</section>
+<section id="手を動かすvifを読む" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：VIFを読む</h2>
+<p>約3分、VIFの式で答える。</p>
+<ul>
+<li>2変数の相関が <span class="math inline">r_{12}=0.95</span>。VIFと、標準誤差の倍率 <span class="math inline">\sqrt{\mathrm{VIF}}</span> はいくつか</li>
+<li>変数3を足したら、変数1を残りで回帰した <span class="math inline">R_1^2</span> が0.99になった。VIFと標準誤差の倍率はいくつか</li>
+<li>VIFが100でも係数が安定するのは、どんなときか</li>
+</ul>
+</section>
+<section id="答えvifを読む" class="slide level2" data-chapter="I-7">
+<h2>答え：VIFを読む</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">R_1^2</span></th>
+<th style="text-align: center;">VIF</th>
+<th style="text-align: center;">標準誤差の倍率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2変数、<span class="math inline">r_{12}=0.95</span></td>
+<td style="text-align: center;">0.9025</td>
+<td style="text-align: center;">約 10.3</td>
+<td style="text-align: center;">約 3.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">変数3を足す</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">10</td>
+</tr>
+</tbody>
+</table>
+<p>VIFの式の <span class="math inline">\sigma^2/S_j</span> が十分小さければ、つまりサンプルが多く変数が広く散らばっていれば、100倍に膨らんでも係数は安定しうる。</p>
+</section>
+<section id="相関1谷底が線になる" class="slide level2" data-chapter="I-7">
+<h2>相関1：谷底が線になる</h2>
+<div id="f31158fc" class="cell" data-execution_count="25">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-26-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="752" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>誤差の無い <span class="math inline">\boldsymbol y</span> で描いた目的関数の等高線。相関0.9では底は1点。相関1では底が直線（赤）になり、<span class="math inline">\mathbf X^\top\mathbf X</span> に逆行列が無い。予測値は1つでも、変数への内訳は無数にある。</p>
+</section>
+<section id="変数がサンプルより多いとき" class="slide level2" data-chapter="I-7">
+<h2>変数がサンプルより多いとき</h2>
+<div id="a83e3b9b" class="cell" data-execution_count="26">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1017" height="285"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>伝票がサンプル（<span class="math inline">n=2</span>）、品目が変数（<span class="math inline">p=3</span>）、単品の値段が係数。どの候補も2枚にぴったり合う。<span class="math inline">p&gt;n</span> なら、変数の中身によらず逆行列は無い。</p>
+</section>
+<section id="データカリフォルニア住宅" class="slide level2 smaller" data-chapter="II-1">
+<h2>データ：カリフォルニア住宅</h2>
+<p>実データは理論どおりにいくとは限らない。外れたら、理由をこの回の道具で考える。うまくいったら最高。</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>サンプル</td>
+<td>地区 20,640（1990年の米国国勢調査、数百世帯ずつの区画）</td>
+</tr>
+<tr class="even">
+<td>変数</td>
+<td>所得・築年数・部屋数・寝室数・人口・世帯人数・緯度・経度（元の単位のまま）</td>
+</tr>
+<tr class="odd">
+<td>目的変数</td>
+<td>地区の住宅価格の中央値（10万ドル単位）</td>
+</tr>
+<tr class="even">
+<td>手続き</td>
+<td>相関行列の逆行列の対角でVIFを求める。地区を重ならない 20 組（1,032 地区ずつ）に分け、組ごとに当てはめて係数を比べる</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="予想どの係数が膨らむか" class="slide level2" data-chapter="II-1">
+<h2>予想：どの係数が膨らむか</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>8変数どうしの相関行列。</p>
+<p>VIFが大きくなるのは、どの変数か。</p>
+<p>その係数は、20組でどう揺れるか。</p>
+<p>30秒考える。</p>
+</div><div class="column" style="width:55%;">
+<div id="58993ce6" class="cell" data-execution_count="29">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-30-output-1.png?v=a6a3246b" width="535" height="434"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="結果①vifは4変数で79" class="slide level2" data-chapter="II-3">
+<h2>結果①：VIFは4変数で7〜9</h2>
+<div id="1fef42a3" class="cell" data-execution_count="31">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1004" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>部屋数と寝室数（相関 0.85）、緯度と経度（-0.92）の4変数は7〜9。標準誤差で約3倍に膨らむ。ほかは1〜3。相関行列の逆行列と変数ごとの回帰の2通りで一致した。</p>
+</section>
+<section id="結果②似た2変数は斜めに伸びる" class="slide level2" data-chapter="II-3">
+<h2>結果②：似た2変数は斜めに伸びる</h2>
+<div id="ad54e9dd" class="cell" data-execution_count="32">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-33-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="827" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>20 組の係数（★は全地区の値）。所得と築年数は小さくまとまる。部屋数と寝室数は斜めに伸び、2つの係数の相関は -0.85。それでも、どの組でも符号は変わらない。</p>
+</section>
+<section id="結果③40地区なら符号が変わる" class="slide level2" data-chapter="II-3">
+<h2>結果③：40地区なら符号が変わる</h2>
+<div id="a65004eb" class="cell" data-execution_count="33">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-34-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="797" height="335"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>40地区を20回選ぶ。部屋数の係数の標準偏差は、1,032 地区で 0.11、40地区で 0.55。20回のうち 4 回は符号が逆。</p>
+</section>
+<section id="このデータでわかったこと使う側" class="slide level2" data-chapter="II-6">
+<h2>このデータでわかったこと（使う側）</h2>
+<ul>
+<li>似た変数の組は、相関行列とVIFで先に見つかる。<span class="math inline">\boldsymbol y</span> を見なくてよい</li>
+<li>似た2変数の係数は、片方が大きく出ればもう片方が小さく出る。合わせた効き目はよく決まり、内訳が揺れる</li>
+<li>VIFは倍率。1,000地区あれば膨らんでも符号は読める。40地区では読めない</li>
+</ul>
+</section></section>
+<section>
+<section id="標準-射影とつなぐ" class="title-slide slide level1 part center">
+<h1>標準　射影とつなぐ</h1>
+
+</section>
+<section id="変数xᵀxは内積の表" class="slide level2" data-chapter="I-5">
+<h2>2変数：XᵀXは内積の表</h2>
+<p><span class="crumb">答えの式　<span class="now">揺れの式</span>　VIFの式　射影の式</span></p>
+<p><span class="math display">
+\mathbf X^\top\mathbf X=
+\begin{bmatrix}\boldsymbol x_1^\top\boldsymbol x_1&amp;\boldsymbol x_1^\top\boldsymbol x_2\\ \boldsymbol x_2^\top\boldsymbol x_1&amp;\boldsymbol x_2^\top\boldsymbol x_2\end{bmatrix}
+=S\begin{bmatrix}1&amp;r_{12}\\ r_{12}&amp;1\end{bmatrix}
+</span></p>
+<p>必須の部の揺れの式 <span class="math inline">\sigma^2[(\mathbf X^\top\mathbf X)^{-1}]_{jj}</span> に、2変数を入れる。2変数とも平均0、二乗和 <span class="math inline">S</span>、相関 <span class="math inline">r_{12}</span> とし、切片は入れない。相関係数の定義（第1回）から <span class="math inline">\boldsymbol x_1^\top\boldsymbol x_2=r_{12}S</span>。</p>
+</section>
+<section id="変数逆行列の対角" class="slide level2" data-chapter="I-5">
+<h2>2変数：逆行列の対角</h2>
+<p><span class="crumb">答えの式　揺れの式　<span class="now">VIFの式</span>　射影の式</span></p>
+<p><span class="math display">
+\begin{aligned}
+\begin{bmatrix}a&amp;b\\ c&amp;d\end{bmatrix}^{-1}&amp;=\frac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\ -c&amp;a\end{bmatrix}\\
+\bigl[(\mathbf X^\top\mathbf X)^{-1}\bigr]_{11}&amp;=\frac{S}{S^2(1-r_{12}^2)}=\frac{1}{S}\times\frac{1}{1-r_{12}^2}
+\end{aligned}
+</span></p>
+<p><span class="math inline">a=d=S</span>、<span class="math inline">b=c=r_{12}S</span> を入れた。<span class="math inline">\sigma^2</span> を掛けると、必須の部のVIFの式（2変数）がそのまま出る。<span class="math inline">r_{12}=\pm1</span> なら <span class="math inline">ad-bc=0</span> で、逆行列が無い。</p>
+</section>
+<section id="手を動かす22の逆行列" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：2×2の逆行列</h2>
+<p>約4分、手で計算する。<span class="math inline">S=10</span>、<span class="math inline">r_{12}=0.8</span>、<span class="math inline">\sigma=1</span> とする。</p>
+<ol type="1">
+<li><span class="math inline">\mathbf X^\top\mathbf X</span> を書き、<span class="math inline">ad-bc</span> を求める</li>
+<li><span class="math inline">(\mathbf X^\top\mathbf X)^{-1}</span> の <span class="math inline">(1,1)</span> 成分から、<span class="math inline">\operatorname{\mathbb{V}ar}(\hat\beta_1)</span> を求める</li>
+<li>変数1だけのとき（<span class="math inline">\sigma^2/S</span>）の何倍か。<span class="math inline">1/(1-r_{12}^2)</span> と比べる</li>
+</ol>
+</section>
+<section id="答え22の逆行列" class="slide level2" data-chapter="I-7">
+<h2>答え：2×2の逆行列</h2>
+<p><span class="math display">
+\mathbf X^\top\mathbf X=\begin{bmatrix}10&amp;8\\ 8&amp;10\end{bmatrix},\qquad ad-bc=100-64=36
+</span></p>
+<ul>
+<li><span class="math inline">(1,1)</span> 成分は <span class="math inline">10/36\approx0.278</span>。<span class="math inline">\operatorname{\mathbb{V}ar}(\hat\beta_1)\approx0.278</span></li>
+<li>変数1だけなら <span class="math inline">1/10=0.1</span>。比は約2.78</li>
+<li><span class="math inline">1/(1-0.64)=2.78</span> と一致する</li>
+</ul>
+</section>
+<section id="残る部分ほかで説明できない部分" class="slide level2" data-chapter="I-7">
+<h2>残る部分：ほかで説明できない部分</h2>
+<div id="69a1c901" class="cell" data-execution_count="38">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-39-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="801" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>変数2を変数1（と切片）で回帰した残差を <span class="math inline">\tilde{\boldsymbol x}_2</span>（赤）と書き、残る部分と呼ぶ。変数1では説明できない部分で、似た変数ではわずかしか残らない。</p>
+</section>
+<section id="vifの式残る部分で割る" class="slide level2" data-chapter="I-5">
+<h2>VIFの式：残る部分で割る</h2>
+<p><span class="crumb">答えの式　揺れの式　<span class="now">VIFの式</span>　射影の式</span></p>
+<p><span class="math display">
+\operatorname{\mathbb{V}ar}(\hat\beta_j)=\frac{\sigma^2}{\tilde{\boldsymbol x}_j^\top\tilde{\boldsymbol x}_j},\qquad
+\tilde{\boldsymbol x}_j^\top\tilde{\boldsymbol x}_j=S_j(1-R_j^2)
+</span></p>
+<div id="f53b1c4d" class="cell" data-execution_count="39">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-40-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1051" height="270"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vifの式相関行列の逆行列" class="slide level2 smaller" data-chapter="I-5">
+<h2>VIFの式：相関行列の逆行列</h2>
+<p><span class="crumb">答えの式　揺れの式　<span class="now">VIFの式</span>　射影の式</span></p>
+<p><span class="math display">
+\begin{aligned}
+\bigl[(\mathbf X^\top\mathbf X)^{-1}\bigr]_{jj}&amp;=\frac{1}{\tilde{\boldsymbol x}_j^\top\tilde{\boldsymbol x}_j}\\
+[\mathbf C^{-1}]_{jj}&amp;=\frac{1}{1-R_j^2}=\mathrm{VIF}_j
+\end{aligned}
+</span></p>
+<ul>
+<li>同じ揺れを、揺れの式と残る部分の2通りに書いた。だから等しい</li>
+<li>平均0・変動1にした <span class="math inline">\mathbf Z</span> では、<span class="math inline">\mathbf Z^\top\mathbf Z=\mathbf C</span>、残る部分の二乗和は <span class="math inline">1-R_j^2</span></li>
+<li>必須の部で、相関行列の逆行列の対角をVIFとした理由</li>
+</ul>
+</section>
+<section id="射影の式1変数なら" class="slide level2" data-chapter="I-5">
+<h2>射影の式：1変数なら</h2>
+<p><span class="crumb">答えの式　揺れの式　VIFの式　<span class="now">射影の式</span></span></p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div style="font-size: 85%;">
+<p>答えの式の例で <span class="math inline">\mathbf H=\boldsymbol x\boldsymbol x^\top/14</span>。</p>
+<p><span class="math display">
+\mathbf H=\frac1{14}\begin{bmatrix}1&amp;2&amp;3\\2&amp;4&amp;6\\3&amp;6&amp;9\end{bmatrix}
+</span></p>
+<p><span class="math inline">\mathbf H\boldsymbol y=[750,1500,2250]^\top</span></p>
+<p><span class="math inline">\boldsymbol y</span> に掛けると、直線の上の予測値（○）になる。</p>
+</div>
+</div><div class="column" style="width:55%;">
+<div id="f5ffa980" class="cell" data-execution_count="42">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-43-output-1.png?v=a6a3246b" width="388" height="366"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="射影の式行列で" class="slide level2" data-chapter="I-5">
+<h2>射影の式：行列で</h2>
+<p><span class="crumb">答えの式　揺れの式　VIFの式　<span class="now">射影の式</span></span></p>
+<p><span class="math display">
+\hat{\boldsymbol y}=\mathbf X\hat{\boldsymbol\beta}=\underbrace{\mathbf X(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top}_{\mathbf H}\boldsymbol y=\mathbf H\boldsymbol y
+</span></p>
+<div id="2e894a0d" class="cell" data-execution_count="43">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-44-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="426" height="172"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">n\times n</span> の <span class="math inline">\mathbf H</span> は <span class="math inline">\mathbf X</span> だけで決まる。射影行列と呼ぶ。</p>
+</section>
+<section id="射影yの影がŷ" class="slide level2" data-chapter="I-5">
+<h2>射影：yの影がŷ</h2>
+<p><span class="crumb">答えの式　揺れの式　VIFの式　<span class="now">射影の式</span></span></p>
+<div id="f4b31011" class="cell" data-execution_count="44">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-45-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="725" height="261"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\mathbf X\boldsymbol\beta</span> は列が張る平面（列空間）の上を動く。<span class="math inline">\boldsymbol y</span> に最も近い点は垂線の足 <span class="math inline">\mathbf H\boldsymbol y</span>。残差はどの列とも直角（正規方程式）。</p>
+</section>
+<section id="射影yを2つに分ける" class="slide level2" data-chapter="I-5">
+<h2>射影：yを2つに分ける</h2>
+<p><span class="crumb">答えの式　揺れの式　VIFの式　<span class="now">射影の式</span></span></p>
+<div id="05a409af" class="cell" data-execution_count="45">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-46-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="725" height="261"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\boldsymbol y=\mathbf H\boldsymbol y+(\mathbf I_n-\mathbf H)\boldsymbol y</span>。列空間と直角な向きの全体が直交補空間（点線）。残差はその <span class="math inline">n-p</span> 次元に閉じ込められる。</p>
+</section>
+<section id="npで割る理由" class="slide level2 smaller" data-chapter="I-5">
+<h2>n−pで割る理由</h2>
+<p><span class="crumb">答えの式　揺れの式　VIFの式　<span class="now">射影の式</span></span></p>
+<p><span class="math display">
+\mathbb E[\text{RSS}]=\sigma^2\operatorname{tr}(\mathbf I_n-\mathbf H)=\sigma^2(n-p)
+</span></p>
+<ul>
+<li>誤差は <span class="math inline">n</span> 本の向きに <span class="math inline">\sigma^2</span> ずつ散らばる。残差に残るのは、直交補空間の <span class="math inline">n-p</span> 本ぶん</li>
+<li><span class="math inline">\operatorname{tr}</span> は対角の和（トレース）で、<span class="math inline">\operatorname{tr}\mathbf H=p</span></li>
+<li>1変数の例：<span class="math inline">\mathbf H</span> の対角は <span class="math inline">1/14,\,4/14,\,9/14</span> で、和は <span class="math inline">p=1</span></li>
+<li>必須の部の <span class="math inline">\hat\sigma^2=\text{RSS}/(n-p)</span> はここから出る。展開はオマケ</li>
+</ul>
+</section>
+<section id="てこ比hの対角" class="slide level2" data-chapter="I-5">
+<h2>てこ比：Hの対角</h2>
+<p><span class="crumb">答えの式　揺れの式　VIFの式　<span class="now">射影の式</span></span></p>
+<p><span class="math display">
+\hat y_i=\sum_{i'=1}^{n}h_{ii'}\,y_{i'},\qquad h_{ii}=[\mathbf H]_{ii},\qquad\sum_{i=1}^{n}h_{ii}=p
+</span></p>
+<ul>
+<li><span class="math inline">h_{ii}</span> は、サンプル <span class="math inline">i</span> の観測が自分の予測値をどれだけ引き寄せるか。てこ比と呼ぶ</li>
+<li>平均は <span class="math inline">p/n</span>。ほかのサンプルから離れた <span class="math inline">\boldsymbol x_i</span> ほど大きい</li>
+<li>1変数の例：<span class="math inline">x=3</span> のサンプルは <span class="math inline">9/14</span>。和1の3分の2近くを1点が持つ</li>
+</ul>
+</section>
+<section id="手を動かすてこ比" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：てこ比</h2>
+<p>約3分、手で計算する。原点を通る直線、1変数・4サンプルで <span class="math inline">\boldsymbol x=[1,1,1,5]^\top</span> とする。</p>
+<ul>
+<li><span class="math inline">\mathbf H=\boldsymbol x\boldsymbol x^\top/\sum_ix_i^2</span> の対角 <span class="math inline">h_{ii}</span> を求める</li>
+<li>和が <span class="math inline">p=1</span> になることを確かめる</li>
+<li>4番目のサンプルの <span class="math inline">y</span> を10増やすと、その予測値はどれだけ動くか</li>
+</ul>
+</section>
+<section id="答えてこ比" class="slide level2" data-chapter="I-7">
+<h2>答え：てこ比</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">サンプル</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">和</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">x_i</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">h_{ii}=x_i^2/28</span></td>
+<td style="text-align: center;">1/28</td>
+<td style="text-align: center;">1/28</td>
+<td style="text-align: center;">1/28</td>
+<td style="text-align: center;">25/28</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\sum_ix_i^2=28</span>。4番目の予測値は <span class="math inline">\frac{25}{28}\times10\approx8.9</span> 動く。離れた1点が、直線の傾きをほぼ決めている。</p>
+</section>
+<section id="道筋揺れの式を導く" class="slide level2 smaller" data-chapter="I-5">
+<h2>道筋：揺れの式を導く</h2>
+<p><span class="crumb">答えの式　<span class="now">揺れの式</span>　VIFの式　射影の式</span></p>
+<p>目標：必須の部の揺れの式 <span class="math inline">\operatorname{\mathbb{V}ar}(\hat\beta_j)=\sigma^2[(\mathbf X^\top\mathbf X)^{-1}]_{jj}</span>。記号は必須の部と同じ。</p>
+<p>前提：<span class="math inline">\boldsymbol y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon</span>、<span class="math inline">\mathbf X</span> は固定で列は1次独立。誤差は <span class="math inline">\mathbb E[\varepsilon_i]=0</span>、<span class="math inline">\mathbb E[\varepsilon_i^2]=\sigma^2</span>、<span class="math inline">\mathbb E[\varepsilon_i\varepsilon_{i'}]=0</span>（<span class="math inline">i\ne i'</span>）。必須の部の仮定①〜③を式で書いたもの。</p>
+<ol type="1">
+<li>答えの式を <span class="math inline">\hat{\boldsymbol\beta}=\mathbf A\boldsymbol y</span> と書き、真の値と揺れに分ける</li>
+<li><span class="math inline">j</span> 番目の揺れの二乗の期待値をとる</li>
+<li><span class="math inline">\mathbf A\mathbf A^\top=(\mathbf X^\top\mathbf X)^{-1}</span> を示す</li>
+</ol>
+</section>
+<section id="真の値と揺れに分ける" class="slide level2" data-chapter="I-5">
+<h2>①：真の値と揺れに分ける</h2>
+<p><span class="crumb"><span class="now">①真の値＋揺れ</span>　②揺れの二乗　③逆行列</span></p>
+<p><span class="math display">
+\begin{aligned}
+\hat{\boldsymbol\beta}&amp;=\mathbf A\boldsymbol y,\qquad\mathbf A=(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top,\qquad\mathbf A\mathbf X=\mathbf I_p\\
+\hat{\boldsymbol\beta}&amp;=\mathbf A(\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon)=\boldsymbol\beta+\mathbf A\boldsymbol\varepsilon
+\end{aligned}
+</span></p>
+<p>理由：<span class="math inline">\mathbf A</span> は <span class="math inline">\mathbf X</span> だけで決まり、取り直しても変わらない。期待値をとると <span class="math inline">\mathbb E[\mathbf A\boldsymbol\varepsilon]=\mathbf A\,\mathbb E[\boldsymbol\varepsilon]=\boldsymbol 0</span> なので <span class="math inline">\mathbb E[\hat{\boldsymbol\beta}]=\boldsymbol\beta</span>（不偏性）。</p>
+</section>
+<section id="交差項は打ち消し合う" class="slide level2" data-chapter="I-5">
+<h2>②：交差項は打ち消し合う</h2>
+<p><span class="crumb">①真の値＋揺れ　<span class="now">②揺れの二乗</span>　③逆行列</span></p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div style="font-size: 85%;">
+<p><span class="math display">
+\hat\beta_j-\beta_j=\textstyle\sum_ia_{ji}\varepsilon_i
+</span></p>
+<p><span class="math display">
+\mathbb E\bigl[(\hat\beta_j-\beta_j)^2\bigr]=\sigma^2\boldsymbol a_j^\top\boldsymbol a_j
+</span></p>
+<p><span class="math inline">\boldsymbol a_j^\top</span> は <span class="math inline">\mathbf A</span> の <span class="math inline">j</span> 行目。二乗を展開すると、別のサンプルの積 <span class="math inline">\varepsilon_i\varepsilon_{i'}</span> は正（赤）と負（青）で打ち消し合う（仮定③）。</p>
+</div>
+</div><div class="column" style="width:55%;">
+<div style="width: 78%; margin: 0 auto;">
+<div id="7f5ece53" class="cell" data-execution_count="48">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-49-output-1.png?v=a6a3246b" width="414" height="413"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="aaᵀは逆行列" class="slide level2" data-chapter="I-5">
+<h2>③：AAᵀは逆行列</h2>
+<p><span class="crumb">①真の値＋揺れ　②揺れの二乗　<span class="now">③逆行列</span></span></p>
+<p><span class="math display">
+\begin{aligned}
+\boldsymbol a_j^\top\boldsymbol a_j&amp;=[\mathbf A\mathbf A^\top]_{jj}\\
+\mathbf A\mathbf A^\top&amp;=(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\mathbf X(\mathbf X^\top\mathbf X)^{-1}=(\mathbf X^\top\mathbf X)^{-1}\\
+\operatorname{\mathbb{V}ar}(\hat\beta_j)&amp;=\sigma^2\bigl[(\mathbf X^\top\mathbf X)^{-1}\bigr]_{jj}
+\end{aligned}
+</span></p>
+<p>必須の部の揺れの式が出た。記号も必須の部と同じ。<span class="math inline">(\mathbf X^\top\mathbf X)^{-1}</span> は対称なので、<span class="math inline">\mathbf A^\top=\mathbf X(\mathbf X^\top\mathbf X)^{-1}</span> となる。</p>
+</section>
+<section id="予想式の標準誤差は当たるか" class="slide level2" data-chapter="II-1">
+<h2>予想：式の標準誤差は当たるか</h2>
+<div id="82063b51" class="cell" data-execution_count="50">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-51-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1005" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>全地区で1回当てはめ、揺れの式と <span class="math inline">\hat\sigma</span> から標準誤差を出した。20組の係数の実際の揺れと比べる。式が正しければ、比は1のあたり。どの変数で外れそうか、30秒考える。</p>
+</section>
+<section id="計算の確認前提どおりなら重なる" class="slide level2" data-chapter="II-3">
+<h2>計算の確認：前提どおりなら重なる</h2>
+<div id="2e1593bd" class="cell" data-execution_count="51">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-52-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1002" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\mathbf X</span> を固定し、<span class="math inline">\mathbf X\hat{\boldsymbol\beta}</span> に正規分布の誤差を足した <span class="math inline">\boldsymbol y</span> を1000回作り直す。8変数すべてで重なる（差は最大 3%）。計算は正しい。ただし前提は確かめていない。</p>
+</section>
+<section id="結果半分の変数で外れた" class="slide level2" data-chapter="II-3">
+<h2>結果：半分の変数で外れた</h2>
+<div id="c3417f73" class="cell" data-execution_count="52">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-53-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1004" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>実際の揺れを式の標準誤差で割る。緯度・経度は式どおり。世帯人数は約 7 倍、寝室数は約 2.3 倍で、式は揺れを小さく見積もった。</p>
+</section>
+<section id="ずれの理由①てこ比の大きい地区" class="slide level2" data-chapter="II-4">
+<h2>ずれの理由①：てこ比の大きい地区</h2>
+<div id="3d4a9634" class="cell" data-execution_count="53">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-54-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1042" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>赤は上位1%の地区（対数目盛）。部屋数・寝室数・世帯人数のどれかが上位1%の 442 地区（2%）が、てこ比の合計 <span class="math inline">p=</span> 9 の 27% を持つ。1地区あたり平均 <span class="math inline">p/n</span> の約 13 倍。</p>
+</section>
+<section id="ずれの理由②前提が崩れる" class="slide level2" data-chapter="II-4">
+<h2>ずれの理由②：前提が崩れる</h2>
+<ul>
+<li>揺れの式は <span class="math inline">\mathbf X</span> を固定して導いた。組ごとに <span class="math inline">\mathbf X</span> が変わり、てこ比の大きい地区が入ったり抜けたりする揺れは数えない</li>
+<li>仮定②「どのサンプルも同じ <span class="math inline">\sigma^2</span>」も崩れる。残差の二乗の平均は、極端な地区で 1.10、ほかの地区で 0.51</li>
+</ul>
+</section>
+<section id="確かめる極端な地区を除く" class="slide level2" data-chapter="II-4">
+<h2>確かめる：極端な地区を除く</h2>
+<div id="9082cca7" class="cell" data-execution_count="54">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-55-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="1004" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>442 地区を除くと、比は 0.9〜1.3 に下がる。ずれの大部分は、この2%ほどの地区から来ていた。</p>
+</section>
+<section id="このデータでわかったこと理屈から" class="slide level2" data-chapter="II-6">
+<h2>このデータでわかったこと（理屈から）</h2>
+<ul>
+<li>揺れの式は、前提（<span class="math inline">\mathbf X</span> を固定・同じ <span class="math inline">\sigma^2</span>）の下で正しい。前提どおりのデータでは重なった</li>
+<li>実データでは、てこ比の大きい少数の地区が前提を崩し、半分の変数で式は揺れを小さく見積もった</li>
+<li>VIFによる膨らみ（緯度・経度）は、実データでも式どおりに起きた</li>
+<li>式を使う前に、てこ比や変数の分布で極端なサンプルを確かめる</li>
+</ul>
+</section></section>
+<section>
+<section id="締め" class="title-slide slide level1 part center">
+<h1>締め</h1>
+
+</section>
+<section id="まとめ①4本の式" class="slide level2 smaller" data-chapter="締め">
+<h2>まとめ①：4本の式</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">名前</th>
+<th style="text-align: left;">式</th>
+<th style="text-align: left;">1変数・2変数では</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">答えの式</td>
+<td style="text-align: left;"><span class="math inline">\hat{\boldsymbol\beta}=(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\boldsymbol y</span></td>
+<td style="text-align: left;"><span class="math inline">\hat\beta=\sum_ix_iy_i/\sum_ix_i^2</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">揺れの式</td>
+<td style="text-align: left;"><span class="math inline">\operatorname{\mathbb{V}ar}(\hat\beta_j)=\sigma^2[(\mathbf X^\top\mathbf X)^{-1}]_{jj}</span></td>
+<td style="text-align: left;"><span class="math inline">\sigma^2/\sum_ix_i^2</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VIFの式</td>
+<td style="text-align: left;"><span class="math inline">\operatorname{\mathbb{V}ar}(\hat\beta_j)=\frac{\sigma^2}{S_j}\cdot\frac{1}{1-R_j^2}</span></td>
+<td style="text-align: left;"><span class="math inline">\frac{\sigma^2}{S}\cdot\frac{1}{1-r_{12}^2}</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">射影の式</td>
+<td style="text-align: left;"><span class="math inline">\hat{\boldsymbol y}=\mathbf H\boldsymbol y,\ \mathbf H=\mathbf X(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf H=\boldsymbol x\boldsymbol x^\top/\sum_ix_i^2</span></td>
+</tr>
+</tbody>
+</table>
+<p>4本とも <span class="math inline">(\mathbf X^\top\mathbf X)^{-1}</span> を含む。どれも1変数・2変数の小さな例から始めた。</p>
+</section>
+<section id="まとめ②揺れを読む手順" class="slide level2" data-chapter="締め">
+<h2>まとめ②：揺れを読む手順</h2>
+<ol type="1">
+<li>標準誤差で係数に ± を付ける。帯が0をまたげば、符号は読めない</li>
+<li>相関行列の逆行列の対角（VIF）で、似た変数の組を探す。桁で読む</li>
+<li>てこ比の大きいサンプルや極端な値を確かめる。前提が崩れると、式は揺れを小さく見積もる</li>
+<li>逆行列が無い（相関1、<span class="math inline">p&gt;n</span>）なら、係数は1つに決まらない</li>
+</ol>
+</section>
+<section id="次回予告1つを選ぶには" class="slide level2" data-chapter="締め">
+<h2>次回予告：1つを選ぶには</h2>
+<div id="e98addf5" class="cell" data-execution_count="59">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-60-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="696" height="263"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>当てはまりだけでは、谷底の候補から1つを選べない。</p>
+<p>問い：係数が非常に不安定、あるいは1つに決まらないとき、どうするか？</p>
+</section></section>
+<section>
+<section id="オマケ" class="title-slide slide level1 part center">
+<h1>オマケ</h1>
+
+</section>
+<section id="答えの式を導く" class="slide level2 smaller" data-chapter="I-5">
+<h2>答えの式を導く</h2>
+<p><span class="crumb"><span class="now">答えの式</span>　揺れの式　VIFの式　射影の式</span></p>
+<p><span class="math display">
+\frac{\partial}{\partial\boldsymbol\beta}\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2=2\bigl(\mathbf X^\top\mathbf X\boldsymbol\beta-\mathbf X^\top\boldsymbol y\bigr)=\boldsymbol 0
+</span></p>
+<ul>
+<li>第1回の導出：目的関数を内積で展開し、勾配を0とおくと正規方程式。逆行列を掛けて答えの式</li>
+<li>最小の確認：<span class="math inline">f(\hat{\boldsymbol\beta}+\boldsymbol v)=f(\hat{\boldsymbol\beta})+\lVert\mathbf X\boldsymbol v\rVert_2^2</span>。どの向きに動かしても小さくならない</li>
+<li>要は <span class="math inline">\mathbf X^\top\boldsymbol e=\boldsymbol 0</span>。射影の式で見た「残差は列と直角」と同じ条件</li>
+</ul>
+</section>
+<section id="hの性質対称冪等列は動かない" class="slide level2 smaller" data-chapter="I-5">
+<h2>Hの性質：対称・冪等・列は動かない</h2>
+<p><span class="crumb">答えの式　揺れの式　VIFの式　<span class="now">射影の式</span></span></p>
+<p><span class="math display">
+\mathbf H^\top=\mathbf H,\qquad\mathbf H\mathbf H=\mathbf H,\qquad\mathbf H\mathbf X=\mathbf X
+</span></p>
+<ul>
+<li>冪等：影をもう一度落としても動かない</li>
+<li><span class="math inline">\mathbf H\mathbf X=\mathbf X</span>：列はもともと列空間の中にある</li>
+<li><span class="math inline">\mathbf I_n-\mathbf H</span> も対称で冪等。直交補空間への射影行列</li>
+<li>どれも、真ん中に <span class="math inline">\mathbf X^\top\mathbf X(\mathbf X^\top\mathbf X)^{-1}=\mathbf I_p</span> が出て消える</li>
+</ul>
+</section>
+<section id="rssの期待値対角だけが残る" class="slide level2 smaller" data-chapter="I-5">
+<h2>RSSの期待値：対角だけが残る</h2>
+<p><span class="math display">
+\begin{aligned}
+\boldsymbol e&amp;=(\mathbf I_n-\mathbf H)\boldsymbol\varepsilon=\mathbf M\boldsymbol\varepsilon\\
+\mathbb E[\text{RSS}]&amp;=\mathbb E\bigl[\boldsymbol\varepsilon^\top\mathbf M\boldsymbol\varepsilon\bigr]=\sigma^2\textstyle\sum_im_{ii}
+\end{aligned}
+</span></p>
+<ul>
+<li><span class="math inline">\mathbf M=\mathbf I_n-\mathbf H</span>。<span class="math inline">\mathbf X\boldsymbol\beta</span> は直交補空間への影で消え、残差は誤差だけで書ける</li>
+<li>二重和に展開すると、揺れの式の導出の②と同じく交差項が消える（仮定③）</li>
+<li>残るのは <span class="math inline">\mathbf M</span> の対角の和</li>
+</ul>
+</section>
+<section id="tr-hp掛ける順を入れ替える" class="slide level2 smaller" data-chapter="I-5">
+<h2>tr H＝p：掛ける順を入れ替える</h2>
+<p><span class="math display">
+\begin{aligned}
+\operatorname{tr}(\mathbf U\mathbf V)&amp;=\operatorname{tr}(\mathbf V\mathbf U)\\
+\operatorname{tr}\mathbf H&amp;=\operatorname{tr}\bigl((\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\mathbf X\bigr)=\operatorname{tr}\mathbf I_p=p
+\end{aligned}
+</span></p>
+<ul>
+<li><span class="math inline">n\times n</span> の <span class="math inline">\mathbf H</span> の対角の和が、<span class="math inline">p\times p</span> の単位行列の対角の和に変わる</li>
+<li>よって <span class="math inline">\mathbb E[\text{RSS}]=\sigma^2(n-p)</span>。<span class="math inline">n</span> で割ると <span class="math inline">\sigma^2</span> を小さく見積もる</li>
+<li>1変数の例：<span class="math inline">1/14+4/14+9/14=1</span></li>
+</ul>
+</section>
+<section id="係数は残る部分だけで決まる" class="slide level2" data-chapter="I-5">
+<h2>係数は残る部分だけで決まる</h2>
+<p><span class="math display">
+\hat\beta_j=\frac{\tilde{\boldsymbol x}_j^\top\boldsymbol y}{\tilde{\boldsymbol x}_j^\top\tilde{\boldsymbol x}_j}
+</span></p>
+<ul>
+<li>残る部分 <span class="math inline">\tilde{\boldsymbol x}_j</span> は回帰の残差なので、残りの列と直角</li>
+<li><span class="math inline">\boldsymbol y=\sum_k\hat\beta_k\boldsymbol x_k+\boldsymbol e</span> と <span class="math inline">\tilde{\boldsymbol x}_j</span> の内積をとると、<span class="math inline">k\ne j</span> の項と残差の項が消える</li>
+<li>変数 <span class="math inline">j</span> の係数は、ほかの変数で説明できない部分だけで決まる</li>
+</ul>
+</section>
+<section id="残る部分からvifの式へ" class="slide level2" data-chapter="I-5">
+<h2>残る部分からVIFの式へ</h2>
+<p><span class="crumb">答えの式　揺れの式　<span class="now">VIFの式</span>　射影の式</span></p>
+<p><span class="math display">
+\operatorname{\mathbb{V}ar}(\hat\beta_j)=\frac{\sigma^2}{\tilde{\boldsymbol x}_j^\top\tilde{\boldsymbol x}_j},\qquad
+R_j^2=1-\frac{\tilde{\boldsymbol x}_j^\top\tilde{\boldsymbol x}_j}{S_j}
+</span></p>
+<ul>
+<li>前の枚の式を <span class="math inline">\hat\beta_j=\boldsymbol w^\top\boldsymbol y</span> とみて、揺れの式の導出の②と同じ計算をする</li>
+<li>残る部分の二乗和は、変数 <span class="math inline">j</span> を目的変数とした回帰の残差平方和。決定係数の定義で書くと <span class="math inline">S_j(1-R_j^2)</span></li>
+<li>2つを合わせると、VIFの式</li>
+</ul>
+</section>
+<section id="完全な多重共線性変数3変数1変数2" class="slide level2" data-chapter="I-7">
+<h2>完全な多重共線性：変数3＝変数1＋変数2</h2>
+<p><span class="math display">
+\boldsymbol x_3=\boldsymbol x_1+\boldsymbol x_2,\qquad
+\boldsymbol v=\begin{bmatrix}1\\ 1\\ -1\end{bmatrix}
+\quad\Longrightarrow\quad
+\mathbf X\boldsymbol v=\boldsymbol 0
+</span></p>
+<p>係数に <span class="math inline">\boldsymbol v</span> の何倍を足しても、予測は変わらない。よくある例は、カテゴリを0/1の変数に展開し、切片も入れたとき。0/1の変数の和が切片の列と一致する。</p>
+</section>
+<section id="pnなら逆行列は必ず無い" class="slide level2" data-chapter="I-7">
+<h2>p＞nなら逆行列は必ず無い</h2>
+<p><span class="math display">
+\mathbf X=\begin{bmatrix}1&amp;1&amp;0\\ 1&amp;0&amp;1\end{bmatrix},\quad
+\boldsymbol v=\begin{bmatrix}-100\\ 100\\ 100\end{bmatrix},\quad
+\mathbf X\boldsymbol v=\begin{bmatrix}0\\ 0\end{bmatrix}
+</span></p>
+<ul>
+<li>式が <span class="math inline">n</span> 本で未知数が <span class="math inline">p</span> 個（<span class="math inline">p&gt;n</span>）なら、<span class="math inline">\mathbf X\boldsymbol v=\boldsymbol 0</span> に <span class="math inline">\boldsymbol 0</span> でない解がある。伝票の2つの候補の値段の差がその例</li>
+<li>その <span class="math inline">\boldsymbol v</span> では <span class="math inline">\mathbf X^\top\mathbf X\boldsymbol v=\boldsymbol 0</span></li>
+<li>逆行列があれば <span class="math inline">\boldsymbol v=(\mathbf X^\top\mathbf X)^{-1}\boldsymbol 0=\boldsymbol 0</span> となり矛盾する</li>
+</ul>
+</section></section>
+<section>
+<section id="発展" class="title-slide slide level1 part center">
+<h1>発展</h1>
+
+</section>
+<section id="発展同じくらい当たるモデル" class="slide level2" data-chapter="発展">
+<h2>発展：同じくらい当たるモデル</h2>
+<div id="c31b5926" class="cell" data-execution_count="60">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-61-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="923" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>似た2変数の人工データ。訓練の二乗誤差が最小（★）から5%以内の係数の組を塗る。これを羅生門集合と呼ぶ。</p>
+</section>
+<section id="変数が似るほど伸びる" class="slide level2" data-chapter="発展">
+<h2>変数が似るほど伸びる</h2>
+<div id="c20f1d86" class="cell" data-execution_count="61">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-62-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="923" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>相関0.99では、羅生門集合が細長く伸び、軸をまたぐ。当てはまりのほぼ同じモデルが、これだけある。</p>
+</section>
+<section id="変数1だけ変数2だけ" class="slide level2" data-chapter="発展">
+<h2>変数1だけ、変数2だけ</h2>
+<div id="9af81d64" class="cell" data-execution_count="62">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-63-output-1.png?v=a6a3246b" class="quarto-figure quarto-figure-center" width="891" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Aは変数1だけ、Bは変数2だけを使うモデル。誤差の差は数%なのに、「効くのはどちらの変数か」という説明は正反対。</p>
+</section>
+<section id="羅生門効果" class="slide level2" data-chapter="発展">
+<h2>羅生門効果</h2>
+<ul>
+<li>同じくらい当たるモデルが多数あることを、羅生門効果と呼ぶ</li>
+<li>Breiman（2001, Statistical Science）が名付けた</li>
+<li>変数の重要度や説明は、選んだ1つのモデルしだいで変わりうる</li>
+<li>Rudin ら（2024, ICML）は、1つを選ばずに羅生門集合の全体を調べることを提案した</li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slide_mid_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slide_mid_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slide_mid_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
