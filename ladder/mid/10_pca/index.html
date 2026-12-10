@@ -157,30 +157,34 @@
 <table class="caption-top">
 <colgroup>
 <col style="width: 12%">
-<col style="width: 88%">
+<col style="width: 48%">
+<col style="width: 40%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">部</th>
 <th style="text-align: left;">中身</th>
+<th style="text-align: left;">求めること</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">必須</td>
-<td style="text-align: left;">ガラスの成分で、近似・誤差・答えの式と、軸の数・得点・負荷量を読む</td>
+<td style="text-align: left;">ガラスの成分で、軸の数・得点・負荷量を読む</td>
+<td style="text-align: left;">覚える</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">標準</td>
-<td style="text-align: left;">なぜ特異値分解で解けるか。バイプロットと画像のデータ</td>
+<td style="text-align: left;">なぜ特異値分解で解けるか。バイプロット、画像</td>
+<td style="text-align: left;">筋道を追えればよい</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">発展</td>
-<td style="text-align: left;">式の補足と別の定式化（式を確かめたい人）</td>
+<td style="text-align: left;">式の補足と別の定式化</td>
+<td style="text-align: left;">導けなくてよい</td>
 </tr>
 </tbody>
 </table>
-<p>授業は必須と標準。締めのあとの発展は読み物で。</p>
 </section>
 <section>
 <section id="必須-主成分分析を使う" class="title-slide slide level1 part center">
@@ -272,11 +276,11 @@
 <p>8変数は、1枚の散布図には描けない。</p>
 <p>2変数ずつ描くと28枚になる。1枚ずつ見ても、全体の様子はつかみにくい。</p>
 </div><div class="column" style="width:55%;">
-<div id="2d538114" class="cell" data-execution_count="4">
+<div id="e88da0cd" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=509737b0" width="530" height="530"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=d1545224" width="530" height="530"></p>
 </figure>
 </div>
 </div>
@@ -288,9 +292,9 @@
 <p><span class="math inline">\mathbf X</span> 自身を少数の軸で近似するとき、軸の方向と、軸の上の座標をどう求めるか？</p>
 <p>そのとき、何を残し、何を捨てたことになるのか？</p>
 </section>
-<section id="近似の式2つの行列の積" class="slide level2" data-chapter="I-3">
-<h2>近似の式：2つの行列の積</h2>
-<p><span class="crumb"><span class="now">近似の式</span>　誤差の式　答えの式　分け方の式</span></p>
+<section id="つの行列の積で近似する" class="slide level2" data-chapter="I-3">
+<h2>2つの行列の積で近似する</h2>
+<p><span class="crumb"><span class="now">近似</span>　目的関数　解　平方和の分解</span></p>
 <div class="columns">
 <div class="column" style="width:45%;">
 <p><span class="math display">
@@ -298,11 +302,11 @@
 </span></p>
 <p>データ行列 <span class="math inline">\mathbf X</span>（<span class="math inline">n\times p</span>）を、細長い2つの行列の積で近似する。<span class="math inline">Q</span> は軸の数で、<span class="math inline">p</span> より小さい。</p>
 </div><div class="column" style="width:55%;">
-<div id="637f7699" class="cell" data-execution_count="6">
+<div id="88ef905b" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-7-output-1.png?v=509737b0" width="462" height="279"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-7-output-1.png?v=d1545224" width="462" height="279"></p>
 </figure>
 </div>
 </div>
@@ -319,11 +323,11 @@
 </ul>
 <p>ガラスで2本なら、<span class="math inline">214\times8</span> を <span class="math inline">214\times2</span> と <span class="math inline">2\times8</span> で表す。</p>
 </div><div class="column" style="width:55%;">
-<div id="f6bb7c36" class="cell" data-execution_count="7">
+<div id="74808666" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=509737b0" width="462" height="279"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=d1545224" width="462" height="279"></p>
 </figure>
 </div>
 </div>
@@ -332,11 +336,11 @@
 </section>
 <section id="図で描く主成分から変数へ" class="slide level2" data-chapter="I-3">
 <h2>図で描く：主成分から変数へ</h2>
-<div id="c3925e2e" class="cell" data-execution_count="9">
+<div id="73d861dd" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="770" height="384"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="770" height="384"></p>
 </figure>
 </div>
 </div>
@@ -374,13 +378,13 @@
 </tbody>
 </table>
 <ul>
-<li>各成分から、その平均を引いてから近似する（中心化）。近似の式には定数の項が無いから</li>
+<li>各成分から、その平均を引いてから近似する（中心化）。<span class="math inline">\mathbf F\mathbf A^\top</span> には定数の項が無いから</li>
 <li>成分はどれも%で、単位がそろっている。標準化はせず、%のまま使う</li>
 </ul>
 </section>
-<section id="誤差の式ずれの二乗和を最小に" class="slide level2" data-chapter="I-3">
-<h2>誤差の式：ずれの二乗和を最小に</h2>
-<p><span class="crumb">近似の式　<span class="now">誤差の式</span>　答えの式　分け方の式</span></p>
+<section id="目的関数ずれの二乗和を最小に" class="slide level2" data-chapter="I-3">
+<h2>目的関数：ずれの二乗和を最小に</h2>
+<p><span class="crumb">近似　<span class="now">目的関数</span>　解　平方和の分解</span></p>
 <p><span class="math display">
 \min_{\mathbf F,\mathbf A}\ \lVert\mathbf X-\mathbf F\mathbf A^\top\rVert_F^2
 \qquad\text{ただし}\ \mathbf A^\top\mathbf A=\mathbf I_Q
@@ -405,9 +409,9 @@
 </ul>
 <p>制約が無いと、<span class="math inline">\mathbf F</span> を2倍、<span class="math inline">\mathbf A</span> を <span class="math inline">1/2</span> 倍しても積は同じ。答えが1つに決まらない。</p>
 </section>
-<section id="答えの式特異値分解で計算できる" class="slide level2" data-chapter="I-6">
-<h2>答えの式：特異値分解で計算できる</h2>
-<p><span class="crumb">近似の式　誤差の式　<span class="now">答えの式</span>　分け方の式</span></p>
+<section id="解特異値分解で計算できる" class="slide level2" data-chapter="I-6">
+<h2>解：特異値分解で計算できる</h2>
+<p><span class="crumb">近似　目的関数　<span class="now">解</span>　平方和の分解</span></p>
 <p><span class="math inline">\mathbf A</span> は、平均を引いた <span class="math inline">\mathbf X</span> を特異値分解すれば計算できる（中身は標準の部）。得点は次の式で出る。</p>
 <p><span class="math display">
 \mathbf F=\mathbf X\mathbf A
@@ -416,11 +420,11 @@
 </section>
 <section id="軸ごとの得点の分散" class="slide level2" data-chapter="I-7">
 <h2>軸ごとの得点の分散</h2>
-<div id="2fd523bf" class="cell" data-execution_count="12">
+<div id="b06caf6d" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-13-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="822" height="342"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-13-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="822" height="342"></p>
 </figure>
 </div>
 </div>
@@ -429,11 +433,11 @@
 </section>
 <section id="エルボー急に小さくなる手前" class="slide level2" data-chapter="I-7">
 <h2>エルボー：急に小さくなる手前</h2>
-<div id="3c36e6e9" class="cell" data-execution_count="13">
+<div id="f5de9688" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-14-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="822" height="342"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-14-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="822" height="342"></p>
 </figure>
 </div>
 </div>
@@ -442,11 +446,11 @@
 </section>
 <section id="寄与率全体の何割を表すか" class="slide level2" data-chapter="I-7">
 <h2>寄与率：全体の何割を表すか</h2>
-<div id="bf3ec26d" class="cell" data-execution_count="14">
+<div id="e0b02947" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-15-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="822" height="342"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-15-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="822" height="342"></p>
 </figure>
 </div>
 </div>
@@ -460,11 +464,11 @@
 <p>214 個のガラスの得点1と得点2。1点が1つのガラス。</p>
 <p>色は種類。種類は計算に使っていない。</p>
 </div><div class="column" style="width:55%;">
-<div id="36958e05" class="cell" data-execution_count="16">
+<div id="5d7320ca" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-17-output-1.png?v=509737b0" width="450" height="352"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-17-output-1.png?v=d1545224" width="450" height="352"></p>
 </figure>
 </div>
 </div>
@@ -482,11 +486,11 @@
 </ul>
 <p>8成分を2つの数に縮めても、種類の違いが見える。</p>
 </div><div class="column" style="width:55%;">
-<div id="a0cfde6b" class="cell" data-execution_count="17">
+<div id="357dc792" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-18-output-1.png?v=509737b0" width="450" height="352"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-18-output-1.png?v=d1545224" width="450" height="352"></p>
 </figure>
 </div>
 </div>
@@ -495,11 +499,11 @@
 </section>
 <section id="軸1の負荷量" class="slide level2" data-chapter="I-7">
 <h2>軸1の負荷量</h2>
-<div id="372ec335" class="cell" data-execution_count="19">
+<div id="3e808245" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-20-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="984" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-20-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="984" height="336"></p>
 </figure>
 </div>
 </div>
@@ -508,11 +512,11 @@
 </section>
 <section id="軸2の負荷量" class="slide level2" data-chapter="I-7">
 <h2>軸2の負荷量</h2>
-<div id="162cfa8f" class="cell" data-execution_count="20">
+<div id="f33ce2bc" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-21-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="984" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-21-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="984" height="336"></p>
 </figure>
 </div>
 </div>
@@ -570,11 +574,11 @@
 <li>ヘッドランプはバリウムとナトリウムが多い → 得点2が大きい</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="896923e4" class="cell" data-execution_count="22">
+<div id="2c8f1dca" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-23-output-1.png?v=509737b0" width="450" height="352"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-23-output-1.png?v=d1545224" width="450" height="352"></p>
 </figure>
 </div>
 </div>
@@ -620,11 +624,11 @@
 </section>
 <section id="答え軸の数を選ぶ" class="slide level2" data-chapter="I-7">
 <h2>答え：軸の数を選ぶ</h2>
-<div id="db629289" class="cell" data-execution_count="24">
+<div id="45d75c8c" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-25-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="821" height="330"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-25-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="821" height="330"></p>
 </figure>
 </div>
 </div>
@@ -693,48 +697,50 @@
 <p>得点1は約 -1.77、得点2は約 2.72。左上で、ヘッドランプの集まりの中。</p>
 <p>マグネシウムが平均より 2.68 少なく（0%）、得点1が小さい。バリウムが 1.46 多く、得点2が大きい。</p>
 </div><div class="column" style="width:55%;">
-<div id="e73b0b3d" class="cell" data-execution_count="26">
+<div id="7274059b" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=509737b0" width="450" height="352"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=d1545224" width="450" height="352"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="必須のまとめ" class="slide level2" data-chapter="I-7">
-<h2>必須のまとめ</h2>
+<section id="覚えること必須の5つ" class="slide level2" data-chapter="I-7">
+<h2>覚えること：必須の5つ</h2>
 <ul>
-<li>近似の式 <span class="math inline">\mathbf X\approx\mathbf F\mathbf A^\top</span>：得点と負荷量の積で近似する</li>
-<li>誤差の式：ずれの二乗和を、<span class="math inline">\mathbf A^\top\mathbf A=\mathbf I_Q</span> のもとで最小にする</li>
-<li>答えの式 <span class="math inline">\mathbf F=\mathbf X\mathbf A</span>：<span class="math inline">\mathbf A</span> は特異値分解で計算できる</li>
-<li>軸の数はエルボーと寄与率で選び、軸の意味は負荷量で読む</li>
+<li><span class="math inline">\mathbf X\approx\mathbf F\mathbf A^\top</span>：得点と負荷量の積で近似する</li>
+<li>大きさ1で直交する軸で、誤差の二乗和を最小にする</li>
+<li>得点は <span class="math inline">\mathbf F=\mathbf X\mathbf A</span>。<span class="math inline">\mathbf A</span> は特異値分解で計算できる</li>
+<li>軸の数は、エルボーと寄与率で選ぶ</li>
+<li>軸の意味は、負荷量の符号と大きさで読む</li>
 </ul>
+<p>ここから先の標準と発展は、導けなくてよい。</p>
 </section></section>
 <section>
 <section id="標準-特異値分解とつなぐ" class="title-slide slide level1 part center">
 <h1>標準　特異値分解とつなぐ</h1>
 
 </section>
-<section id="誤差の式垂線の二乗和" class="slide level2" data-chapter="I-2">
-<h2>誤差の式：垂線の二乗和</h2>
-<p><span class="crumb">近似の式　<span class="now">誤差の式</span>　答えの式　分け方の式</span></p>
-<div id="7fde326f" class="cell" data-execution_count="30">
+<section id="目的関数垂線の二乗和" class="slide level2" data-chapter="I-2">
+<h2>目的関数：垂線の二乗和</h2>
+<p><span class="crumb">近似　<span class="now">目的関数</span>　解　平方和の分解</span></p>
+<div id="5be6fccb" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-31-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="638" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-31-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="638" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>2変数・軸1本なら、誤差の式は <span class="math inline">J=\sum_i\lVert\tilde{\boldsymbol x}_i-f_i\boldsymbol a\rVert_2^2</span>。垂線 (a) の二乗和で、回帰 (b) と違い2変数を対等に扱う。</p>
+<p>2変数・軸1本なら、目的関数は <span class="math inline">J=\sum_i\lVert\tilde{\boldsymbol x}_i-f_i\boldsymbol a\rVert_2^2</span>。垂線 (a) の二乗和で、回帰 (b) と違い2変数を対等に扱う。</p>
 </section>
-<section id="分け方の式全体得点j" class="slide level2" data-chapter="I-2">
-<h2>分け方の式：全体＝得点＋J</h2>
-<p><span class="crumb">近似の式　誤差の式　答えの式　<span class="now">分け方の式</span></span></p>
+<section id="平方和の分解全体得点j" class="slide level2" data-chapter="I-2">
+<h2>平方和の分解：全体＝得点＋J</h2>
+<p><span class="crumb">近似　目的関数　解　<span class="now">平方和の分解</span></span></p>
 <p><span class="math display">
 \sum_{i=1}^{n}\lVert\tilde{\boldsymbol x}_i\rVert_2^2=\sum_{i=1}^{n}f_i^2+J
 </span></p>
@@ -782,11 +788,11 @@
 </ul>
 <p>続きは練習問題 問2・問3。</p>
 </div><div class="column" style="width:55%;">
-<div id="7056527a" class="cell" data-execution_count="31">
+<div id="b8eaf0fe" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=509737b0" width="487" height="486"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=d1545224" width="487" height="486"></p>
 </figure>
 </div>
 </div>
@@ -819,13 +825,13 @@
 </tr>
 </tbody>
 </table>
-<p>全体はどちらも40。分け方の式のとおりに分かれる。<span class="math inline">(1,1)/\sqrt2</span> では誤差が垂線（青）になり、<span class="math inline">J</span> が小さい。</p>
+<p>全体はどちらも40。平方和の分解のとおりに分かれる。<span class="math inline">(1,1)/\sqrt2</span> では誤差が垂線（青）になり、<span class="math inline">J</span> が小さい。</p>
 </div><div class="column" style="width:55%;">
-<div id="ef3c5958" class="cell" data-execution_count="32">
+<div id="17c6226a" class="cell" data-execution_count="32">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-33-output-1.png?v=509737b0" width="487" height="486"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-33-output-1.png?v=d1545224" width="487" height="486"></p>
 </figure>
 </div>
 </div>
@@ -834,11 +840,11 @@
 </section>
 <section id="未知が2つの積" class="slide level2" data-chapter="I-1">
 <h2>未知が2つの積</h2>
-<div id="847e6ef7" class="cell" data-execution_count="33">
+<div id="4484041b" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-34-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="489" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-34-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="489" height="295"></p>
 </figure>
 </div>
 </div>
@@ -852,11 +858,11 @@
 \mathbf K^\top\mathbf K=\mathbf I_p,\quad
 \mathbf L^\top\mathbf L=\mathbf I_p
 </span></p>
-<div id="092b1446" class="cell" data-execution_count="35">
+<div id="70bad499" class="cell" data-execution_count="35">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-36-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="437" height="194"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-36-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="437" height="194"></p>
 </figure>
 </div>
 </div>
@@ -865,11 +871,11 @@
 </section>
 <section id="上位q項と残りに分ける" class="slide level2" data-chapter="I-5">
 <h2>上位Q項と残りに分ける</h2>
-<div id="0f851fd9" class="cell" data-execution_count="39">
+<div id="38534d66" class="cell" data-execution_count="39">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-40-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="1014" height="306"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-40-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="1014" height="306"></p>
 </figure>
 </div>
 </div>
@@ -883,11 +889,11 @@
 <p>2変数の人工データ（40×2）を特異値分解する。<span class="math inline">\mathbf L=[\boldsymbol l_1,\boldsymbol l_2]</span> は正規直交で、<span class="math inline">\boldsymbol l_1</span> は分散が最大の方向。</p>
 <p><span class="math inline">\mathbf X\mathbf L=\mathbf K\boldsymbol\Delta</span> は、<span class="math inline">\boldsymbol l_1</span> と <span class="math inline">\boldsymbol l_2</span> を座標軸にした各点の座標。</p>
 </div><div class="column" style="width:55%;">
-<div id="edbc037f" class="cell" data-execution_count="44">
+<div id="62e5fde8" class="cell" data-execution_count="44">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-45-output-1.png?v=509737b0" width="367" height="366"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-45-output-1.png?v=d1545224" width="367" height="366"></p>
 </figure>
 </div>
 </div>
@@ -899,34 +905,34 @@
 <div class="columns">
 <div class="column" style="width:45%;">
 <p><span class="math inline">\boldsymbol l_1</span> の座標だけを残すと、直線の上の近似（青）になる。捨てた <span class="math inline">\boldsymbol l_2</span> の座標が、そのまま誤差（紫）。</p>
-<p>誤差の式（垂線の二乗和）は <span class="math inline">J=\delta_2^2</span> = 6.98。</p>
+<p>垂線の二乗和は <span class="math inline">J=\delta_2^2</span> = 6.98。</p>
 </div><div class="column" style="width:55%;">
-<div id="2ae6546a" class="cell" data-execution_count="48">
+<div id="faac803c" class="cell" data-execution_count="48">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-49-output-1.png?v=509737b0" width="367" height="366"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-49-output-1.png?v=d1545224" width="367" height="366"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="手を動かす答えの式で分解する" class="slide level2 smaller" data-chapter="I-2">
-<h2>手を動かす：答えの式で分解する</h2>
+<section id="手を動かす特異値分解で解く" class="slide level2 smaller" data-chapter="I-2">
+<h2>手を動かす：特異値分解で解く</h2>
 <p>約5分、手と電卓で答える。4点で誤差を測った <span class="math inline">\mathbf X</span> を特異値分解すると、<span class="math inline">\delta_1^2=32</span>、<span class="math inline">\delta_2^2=8</span> で、</p>
 <p><span class="math display">
 \mathbf L=[\boldsymbol l_1,\boldsymbol l_2]=\frac{1}{\sqrt2}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}
 </span></p>
 <ul>
-<li>答えの式で、得点 <span class="math inline">\mathbf F=\mathbf X\mathbf L</span> を求める</li>
+<li>特異値分解の解で、得点 <span class="math inline">\mathbf F=\mathbf X\mathbf L</span> を求める</li>
 <li>各列の二乗和が <span class="math inline">\delta_1^2</span>、<span class="math inline">\delta_2^2</span> になるか確かめる</li>
 <li><span class="math inline">Q=1</span> の <span class="math inline">J</span> と累積寄与率を求める</li>
 </ul>
 <p>続きは読み物の練習問題 問4。</p>
 </section>
-<section id="答え答えの式で分解する" class="slide level2" data-chapter="I-2">
-<h2>答え：答えの式で分解する</h2>
+<section id="答え特異値分解で解く" class="slide level2" data-chapter="I-2">
+<h2>答え：特異値分解で解く</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
 <p><span class="math display">
@@ -942,11 +948,11 @@
 </section>
 <section id="道具直交行列を掛けても二乗和は同じ" class="slide level2" data-chapter="I-4">
 <h2>道具：直交行列を掛けても二乗和は同じ</h2>
-<div id="41084d14" class="cell" data-execution_count="51">
+<div id="1deb5eb1" class="cell" data-execution_count="51">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-52-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="638" height="212"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-52-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="638" height="212"></p>
 </figure>
 </div>
 </div>
@@ -956,30 +962,30 @@
 \mathbf K^\top\mathbf K=\mathbf I\quad\Longrightarrow\quad\lVert\mathbf K\mathbf M\rVert_F^2=\lVert\mathbf M\rVert_F^2
 </span></p>
 </section>
-<section id="道筋答えの式と分け方の式を導く" class="slide level2 smaller" data-chapter="I-5">
-<h2>道筋：答えの式と分け方の式を導く</h2>
-<p><span class="crumb">①答えの式 ②残りを外す ③分け方の式</span></p>
-<p>目標：必須の部の答えの式 <span class="math inline">\mathbf A=\mathbf L_1</span>、<span class="math inline">\mathbf F=\mathbf X\mathbf A</span> と、分け方の式を <span class="math inline">Q</span> 本の軸に広げた <span class="math inline">\lVert\mathbf X\rVert_F^2=\sum_{m\le Q}\delta_m^2+J</span> を、特異値分解から出す。</p>
+<section id="道筋解と平方和の分解を導く" class="slide level2 smaller" data-chapter="I-5">
+<h2>道筋：解と平方和の分解を導く</h2>
+<p><span class="crumb">①解 ②残りを外す ③平方和の分解</span></p>
+<p>目標：必須の部の解 <span class="math inline">\mathbf A=\mathbf L_1</span>、<span class="math inline">\mathbf F=\mathbf X\mathbf A</span> と、平方和の分解を <span class="math inline">Q</span> 本の軸に広げた <span class="math inline">\lVert\mathbf X\rVert_F^2=\sum_{m\le Q}\delta_m^2+J</span> を、特異値分解から出す。</p>
 <ol type="1">
 <li>上位 <span class="math inline">Q</span> 項 <span class="math inline">\mathbf K_1\boldsymbol\Delta_1\mathbf L_1^\top</span> を <span class="math inline">\mathbf F\mathbf A^\top</span> と読む</li>
 <li>残り <span class="math inline">\mathbf K_2\boldsymbol\Delta_2\mathbf L_2^\top</span> が誤差。<span class="math inline">\mathbf K_2</span> と <span class="math inline">\mathbf L_2</span> は二乗和から外れる</li>
 <li>対角を足すと、<span class="math inline">J</span> は捨てた <span class="math inline">\delta_m^2</span> の和になる</li>
 </ol>
 </section>
-<section id="上位q項は答えの式" class="slide level2" data-chapter="I-5">
-<h2>①：上位Q項は答えの式</h2>
-<p><span class="crumb"><span class="now">①答えの式</span> ②残りを外す ③分け方の式</span></p>
+<section id="上位q項が解になる" class="slide level2" data-chapter="I-5">
+<h2>①：上位Q項が解になる</h2>
+<p><span class="crumb"><span class="now">①解</span> ②残りを外す ③平方和の分解</span></p>
 <p><span class="math display">
 \begin{aligned}
 \mathbf K_1\boldsymbol\Delta_1\mathbf L_1^\top&amp;=\mathbf F\mathbf A^\top\\
 \mathbf A=\mathbf L_1,\quad \mathbf F&amp;=\mathbf K_1\boldsymbol\Delta_1=\mathbf X\mathbf L_1
 \end{aligned}
 </span></p>
-<p>理由：<span class="math inline">\mathbf X\mathbf L=\mathbf K\boldsymbol\Delta</span> の左 <span class="math inline">Q</span> 列をとった。必須の部の答えの式が出た。<span class="math inline">\mathbf F</span> の第 <span class="math inline">m</span> 列 <span class="math inline">\delta_m\boldsymbol k_m</span> の二乗和は <span class="math inline">\delta_m^2</span>。<span class="math inline">n</span> で割ると、必須の部の得点の分散。</p>
+<p>理由：<span class="math inline">\mathbf X\mathbf L=\mathbf K\boldsymbol\Delta</span> の左 <span class="math inline">Q</span> 列をとった。必須の部の解が出た。<span class="math inline">\mathbf F</span> の第 <span class="math inline">m</span> 列 <span class="math inline">\delta_m\boldsymbol k_m</span> の二乗和は <span class="math inline">\delta_m^2</span>。<span class="math inline">n</span> で割ると、必須の部の得点の分散。</p>
 </section>
 <section id="残りの二乗和" class="slide level2" data-chapter="I-5">
 <h2>②：残りの二乗和</h2>
-<p><span class="crumb">①答えの式 <span class="now">②残りを外す</span> ③分け方の式</span></p>
+<p><span class="crumb">①解 <span class="now">②残りを外す</span> ③平方和の分解</span></p>
 <p><span class="math display">
 \begin{aligned}
 J=\lVert\mathbf X-\mathbf F\mathbf A^\top\rVert_F^2
@@ -989,9 +995,9 @@ J=\lVert\mathbf X-\mathbf F\mathbf A^\top\rVert_F^2
 </span></p>
 <p>理由：上位 <span class="math inline">Q</span> 項を引くと、残りの項だけになる。<span class="math inline">\mathbf K_2</span> と <span class="math inline">\mathbf L_2</span> は列が正規直交なので、道具の枚のとおり二乗和から外れる。</p>
 </section>
-<section id="分け方の式になる" class="slide level2" data-chapter="I-5">
-<h2>③：分け方の式になる</h2>
-<p><span class="crumb">①答えの式 ②残りを外す <span class="now">③分け方の式</span></span></p>
+<section id="平方和の分解になる" class="slide level2" data-chapter="I-5">
+<h2>③：平方和の分解になる</h2>
+<p><span class="crumb">①解 ②残りを外す <span class="now">③平方和の分解</span></span></p>
 <div style="font-size: 85%;">
 <p><span class="math display">
 \begin{aligned}
@@ -1000,7 +1006,7 @@ J&amp;=\sum_{m=Q+1}^{p}\delta_m^2\\
 \end{aligned}
 </span></p>
 </div>
-<p>理由：<span class="math inline">\boldsymbol\Delta</span> は対角。2変数の分け方の式（全体＝得点＋<span class="math inline">J</span>）が、<span class="math inline">Q</span> 本の軸と特異値で書けた。2変数（<span class="math inline">p=2</span>、<span class="math inline">Q=1</span>）なら <span class="math inline">J=\delta_2^2</span> = 7.0。</p>
+<p>理由：<span class="math inline">\boldsymbol\Delta</span> は対角。2変数の平方和の分解（全体＝得点＋<span class="math inline">J</span>）が、<span class="math inline">Q</span> 本の軸と特異値で書けた。2変数（<span class="math inline">p=2</span>、<span class="math inline">Q=1</span>）なら <span class="math inline">J=\delta_2^2</span> = 7.0。</p>
 </section>
 <section id="寄与率は特異値の二乗の割合" class="slide level2" data-chapter="I-5">
 <h2>寄与率は特異値の二乗の割合</h2>
@@ -1019,7 +1025,7 @@ J&amp;=\sum_{m=Q+1}^{p}\delta_m^2\\
 \quad\Longleftrightarrow\quad
 \mathbf Y=\mathbf F\mathbf A^\top,\quad \mathbf A^\top\mathbf A=\mathbf I_Q
 </span></p>
-<p>0でない特異値の個数をランクと呼ぶ。ランク <span class="math inline">Q</span> 以下の行列は、どの行も <span class="math inline">Q</span> 本の方向ベクトルの線形結合で書ける。近似の式の <span class="math inline">\mathbf F\mathbf A^\top</span> は、まさにこの形。</p>
+<p>0でない特異値の個数をランクと呼ぶ。ランク <span class="math inline">Q</span> 以下の行列は、どの行も <span class="math inline">Q</span> 本の方向ベクトルの線形結合で書ける。近似の <span class="math inline">\mathbf F\mathbf A^\top</span> は、まさにこの形。</p>
 </section>
 <section id="しかもこれが最良eckartyoung" class="slide level2" data-chapter="I-5">
 <h2>しかもこれが最良：Eckart–Young</h2>
@@ -1030,11 +1036,11 @@ J&amp;=\sum_{m=Q+1}^{p}\delta_m^2\\
 \hat{\mathbf Y}=\mathbf K_1\boldsymbol\Delta_1\mathbf L_1^\top
 </span></p>
 </div>
-<div id="e8a2f4dd" class="cell" data-execution_count="53">
+<div id="0e690283" class="cell" data-execution_count="53">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-54-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="823" height="171"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-54-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="823" height="171"></p>
 </figure>
 </div>
 </div>
@@ -1043,11 +1049,11 @@ J&amp;=\sum_{m=Q+1}^{p}\delta_m^2\\
 </section>
 <section id="エルボーは模様の数" class="slide level2" data-chapter="I-7">
 <h2>エルボーは模様の数</h2>
-<div id="f067dda7" class="cell" data-execution_count="57">
+<div id="d4067a1c" class="cell" data-execution_count="57">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-58-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="824" height="274"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-58-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="824" height="274"></p>
 </figure>
 </div>
 </div>
@@ -1056,16 +1062,16 @@ J&amp;=\sum_{m=Q+1}^{p}\delta_m^2\\
 </section>
 <section id="小さい成分はノイズ" class="slide level2" data-chapter="I-7">
 <h2>小さい成分はノイズ</h2>
-<div id="2070c231" class="cell" data-execution_count="61">
+<div id="467dc507" class="cell" data-execution_count="61">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-62-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="831" height="231"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-62-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="831" height="231"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>10変数の人工データに戻る。分け方の式の <span class="math inline">J</span> は単調に減少するが、真の信号との誤差は <span class="math inline">Q</span> = 2 で最小。それより多く残すと、測定誤差まで当てはめてしまう。今回の問いの後半への答え：捨てるのは特異値の小さい成分（ノイズ）。</p>
+<p>10変数の人工データに戻る。誤差の二乗和 <span class="math inline">J</span> は単調に減少するが、真の信号との誤差は <span class="math inline">Q</span> = 2 で最小。それより多く残すと、測定誤差まで当てはめてしまう。今回の問いの後半への答え：捨てるのは特異値の小さい成分（ノイズ）。</p>
 </section>
 <section id="符号は決まらない" class="slide level2" data-chapter="I-7">
 <h2>符号は決まらない</h2>
@@ -1081,11 +1087,11 @@ J&amp;=\sum_{m=Q+1}^{p}\delta_m^2\\
 <p>ガラスの得点の散布図に、各成分と得点の相関係数を矢印で重ねた。この図をバイプロットと呼ぶ。</p>
 <p>矢印の横の成分は得点1と、縦の成分は得点2との相関係数。</p>
 </div><div class="column" style="width:55%;">
-<div id="77efe5bc" class="cell" data-execution_count="63">
+<div id="99bcf861" class="cell" data-execution_count="63">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-64-output-1.png?v=509737b0" width="451" height="348"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-64-output-1.png?v=d1545224" width="451" height="348"></p>
 </figure>
 </div>
 </div>
@@ -1103,11 +1109,11 @@ J&amp;=\sum_{m=Q+1}^{p}\delta_m^2\\
 </ul>
 <p>散布図の点の位置を、成分の言葉で読める。</p>
 </div><div class="column" style="width:55%;">
-<div id="4c351726" class="cell" data-execution_count="64">
+<div id="f7e02a65" class="cell" data-execution_count="64">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-65-output-1.png?v=509737b0" width="451" height="348"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-65-output-1.png?v=d1545224" width="451" height="348"></p>
 </figure>
 </div>
 </div>
@@ -1169,11 +1175,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 </section>
 <section id="データ服の画像1000枚" class="slide level2" data-chapter="II-1">
 <h2>データ：服の画像1000枚</h2>
-<div id="678e1404" class="cell" data-execution_count="70">
+<div id="eb7bc1ef" class="cell" data-execution_count="70">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-71-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="843" height="241"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-71-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="843" height="241"></p>
 </figure>
 </div>
 </div>
@@ -1182,11 +1188,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 </section>
 <section id="服の画像エルボーは出るか" class="slide level2 smaller" data-chapter="II-3">
 <h2>服の画像：エルボーは出るか</h2>
-<div id="c087574b" class="cell" data-execution_count="71">
+<div id="5eeb7a0d" class="cell" data-execution_count="71">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-72-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="830" height="243"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-72-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="830" height="243"></p>
 </figure>
 </div>
 </div>
@@ -1199,11 +1205,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 </section>
 <section id="近似を画像に戻す" class="slide level2" data-chapter="II-5">
 <h2>近似を画像に戻す</h2>
-<div id="a6cd065c" class="cell" data-execution_count="74">
+<div id="3ec5868a" class="cell" data-execution_count="74">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-75-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="642" height="330"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-75-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="642" height="330"></p>
 </figure>
 </div>
 </div>
@@ -1212,11 +1218,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 </section>
 <section id="軸を画像に戻す" class="slide level2" data-chapter="II-4">
 <h2>軸を画像に戻す</h2>
-<div id="4dd62d3a" class="cell" data-execution_count="75">
+<div id="c8648553" class="cell" data-execution_count="75">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-76-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="951" height="220"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-76-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="951" height="220"></p>
 </figure>
 </div>
 </div>
@@ -1234,11 +1240,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 <p>1枚が1点。種類ごとに色を付け、名前を得点の平均の位置に置いた（種類は計算に使っていない）。</p>
 <p>靴は左、ズボンとドレスは下、ブーツとバッグは上。軸の画像の読み方と合う。</p>
 </div><div class="column" style="width:55%;">
-<div id="e49e67e7" class="cell" data-execution_count="76">
+<div id="b213fc8b" class="cell" data-execution_count="76">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-77-output-1.png?v=509737b0" width="438" height="369"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-77-output-1.png?v=d1545224" width="438" height="369"></p>
 </figure>
 </div>
 </div>
@@ -1247,11 +1253,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 </section>
 <section id="データと予想手書き数字" class="slide level2" data-chapter="II-1">
 <h2>データと予想：手書き数字</h2>
-<div id="ea033813" class="cell" data-execution_count="81">
+<div id="9d641477" class="cell" data-execution_count="81">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-82-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="951" height="102"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-82-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="951" height="102"></p>
 </figure>
 </div>
 </div>
@@ -1269,11 +1275,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 <p>1字が1点。0・4・6は離れた所に集まった（予想①どおり）。5と8は中ほどで重なる。</p>
 <p>2本の累積寄与率は 28.5%。散布図は、残り7割を捨てた射影だから。</p>
 </div><div class="column" style="width:55%;">
-<div id="18b9ba2c" class="cell" data-execution_count="83">
+<div id="06e60a9e" class="cell" data-execution_count="83">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-84-output-1.png?v=509737b0" width="414" height="380"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-84-output-1.png?v=d1545224" width="414" height="380"></p>
 </figure>
 </div>
 </div>
@@ -1282,11 +1288,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 </section>
 <section id="結果②ノイズを落とす" class="slide level2" data-chapter="II-3">
 <h2>結果②：ノイズを落とす</h2>
-<div id="59e30af9" class="cell" data-execution_count="84">
+<div id="8459cf14" class="cell" data-execution_count="84">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-85-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="660" height="290"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-85-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="660" height="290"></p>
 </figure>
 </div>
 </div>
@@ -1311,30 +1317,30 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th style="text-align: left;">名前</th>
+<th style="text-align: left;">役割</th>
 <th style="text-align: left;">式</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">近似の式</td>
+<td style="text-align: left;">近似</td>
 <td style="text-align: left;"><span class="math inline">\mathbf X\approx\mathbf F\mathbf A^\top</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">誤差の式</td>
+<td style="text-align: left;">目的関数</td>
 <td style="text-align: left;"><span class="math inline">J=\lVert\mathbf X-\mathbf F\mathbf A^\top\rVert_F^2</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">答えの式</td>
+<td style="text-align: left;">解</td>
 <td style="text-align: left;"><span class="math inline">\mathbf A=\mathbf L_1,\ \mathbf F=\mathbf X\mathbf A</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">分け方の式</td>
+<td style="text-align: left;">平方和の分解</td>
 <td style="text-align: left;"><span class="math inline">\lVert\mathbf X\rVert_F^2=\sum_{m\le Q}\delta_m^2+J</span></td>
 </tr>
 </tbody>
 </table>
-<p>必須の部は近似・誤差・答えの式でガラスの軸を読み、標準の部で分け方の式を導いた。寄与率・エルボー・小さい成分はノイズは、どれも分け方の式から読む。</p>
+<p>必須の部は上の3本でガラスの軸を読み、標準の部で平方和の分解を導いた。寄与率・エルボー・小さい成分はノイズは、どれも平方和の分解から読む。</p>
 </section>
 <section id="まとめ②軸を読む" class="slide level2" data-chapter="締め">
 <h2>まとめ②：軸を読む</h2>
@@ -1346,11 +1352,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 <li>ガラスは単位がそろうので%のまま。まちまちなら標準化して解く</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="3fedf4af" class="cell" data-execution_count="88">
+<div id="4108d19c" class="cell" data-execution_count="88">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-89-output-1.png?v=509737b0" width="451" height="348"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-89-output-1.png?v=d1545224" width="451" height="348"></p>
 </figure>
 </div>
 </div>
@@ -1400,7 +1406,7 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 </tr>
 </tbody>
 </table>
-<p>どれも同じ答え <span class="math inline">\mathbf A=\mathbf L_1</span> を与える。②は①に <span class="math inline">\hat{\mathbf F}=\mathbf X\mathbf A</span> を代入した形、③は分け方の式で②を裏返した形。式の展開は読み物。</p>
+<p>どれも同じ答え <span class="math inline">\mathbf A=\mathbf L_1</span> を与える。②は①に <span class="math inline">\hat{\mathbf F}=\mathbf X\mathbf A</span> を代入した形、③は平方和の分解で②を裏返した形。式の展開は読み物。</p>
 </section>
 <section id="別の道sの固有ベクトル" class="slide level2" data-chapter="発展">
 <h2>別の道：Sの固有ベクトル</h2>
@@ -1411,11 +1417,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 </span></p>
 <p>分散共分散行列 <span class="math inline">\mathbf S=\frac1n\mathbf X^\top\mathbf X</span> を掛けても方向が変わらず、<span class="math inline">\lambda</span> 倍されるだけのベクトル <span class="math inline">\boldsymbol l</span> を固有ベクトル、<span class="math inline">\lambda</span> を固有値と呼ぶ。</p>
 </div><div class="column" style="width:55%;">
-<div id="8c93e9fe" class="cell" data-execution_count="91">
+<div id="c36fb330" class="cell" data-execution_count="91">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-92-output-1.png?v=509737b0" width="359" height="342"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-92-output-1.png?v=d1545224" width="359" height="342"></p>
 </figure>
 </div>
 </div>
@@ -1431,11 +1437,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 </section>
 <section id="単位と標準化" class="slide level2" data-chapter="発展">
 <h2>単位と標準化</h2>
-<div id="1449f1a9" class="cell" data-execution_count="94">
+<div id="8fce7f6d" class="cell" data-execution_count="94">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-95-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="984" height="288"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-95-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="984" height="288"></p>
 </figure>
 </div>
 </div>
@@ -1444,11 +1450,11 @@ r_{jm}=\frac{a_{jm}\sqrt{v_m}}{s_j}
 </section>
 <section id="ガラスを標準化すると" class="slide level2" data-chapter="発展">
 <h2>ガラスを標準化すると</h2>
-<div id="4c05b83f" class="cell" data-execution_count="95">
+<div id="0563a1b1" class="cell" data-execution_count="95">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-96-output-1.png?v=509737b0" class="quarto-figure quarto-figure-center" width="984" height="300"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-96-output-1.png?v=d1545224" class="quarto-figure quarto-figure-center" width="984" height="300"></p>
 </figure>
 </div>
 </div>
