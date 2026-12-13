@@ -191,62 +191,8 @@
 <h1>必須　名前のデータを解析する</h1>
 
 </section>
-<section id="前回の問い数えた表なら" class="slide level2" data-chapter="I-1">
+<section id="前回の問い数えた表なら" class="slide level2 smaller" data-chapter="I-1">
 <h2>前回の問い：数えた表なら</h2>
-<ul>
-<li>第11回までの変数は、g・mg・kcalのような量だった</li>
-<li>選んだ選択肢のように、名前で記録する変数もある</li>
-<li>名前を数えると、行も列もカテゴリの表になる</li>
-</ul>
-</section>
-<section id="尺度の4つの水準" class="slide level2 smaller" data-chapter="I-1">
-<h2>尺度の4つの水準</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">尺度</th>
-<th style="text-align: left;">値の意味</th>
-<th style="text-align: left;">できること</th>
-<th style="text-align: left;">例</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">名義</td>
-<td style="text-align: left;">区別のための名前</td>
-<td style="text-align: left;">同じか違うか、度数を数える</td>
-<td style="text-align: left;">選んだ選択肢、商品の種類</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">順序</td>
-<td style="text-align: left;">順番</td>
-<td style="text-align: left;">大小を比べる</td>
-<td style="text-align: left;">満足度（悪・並・良）、順位</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">間隔</td>
-<td style="text-align: left;">差に意味がある</td>
-<td style="text-align: left;">足し引き、平均</td>
-<td style="text-align: left;">温度（℃）</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">比</td>
-<td style="text-align: left;">0と比にも意味がある</td>
-<td style="text-align: left;">掛け算・割り算も</td>
-<td style="text-align: left;">重さ、長さ</td>
-</tr>
-</tbody>
-</table>
-<p>第11回までのデータは、間隔・比の尺度の連続量だった。今回は、名義・順序の尺度のデータを解析する。順序尺度も、今回は順番を使わず名義と同じに扱う。</p>
-</section>
-<section id="名前は足し引きできない" class="slide level2 smaller" data-chapter="I-1">
-<h2>名前は足し引きできない</h2>
 <div class="cm">
 <table class="caption-top">
 <thead>
@@ -297,15 +243,61 @@
 </tbody>
 </table>
 </div>
-<p>サンプルごとに、3つの変数をカテゴリ（名前）で記録した（人工データ）。「行Aと行Cの平均」は無い。平均を引いて分散共分散行列を作る、これまでの道具はそのままでは使えない。</p>
+<p>第11回までの変数は、g・mg・kcalのような量だった。今回は、サンプルごとの値を名前（カテゴリ）で記録したデータ（人工データ）。名前を数えると、行も列もカテゴリの表になる。</p>
+</section>
+<section id="尺度の4つの水準" class="slide level2 smaller" data-chapter="I-1">
+<h2>尺度の4つの水準</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">尺度</th>
+<th style="text-align: left;">値の意味</th>
+<th style="text-align: left;">できること</th>
+<th style="text-align: left;">例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">名義</td>
+<td style="text-align: left;">区別のための名前</td>
+<td style="text-align: left;">同じか違うか、度数を数える</td>
+<td style="text-align: left;">選んだ選択肢、商品の種類</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">順序</td>
+<td style="text-align: left;">順番</td>
+<td style="text-align: left;">大小を比べる</td>
+<td style="text-align: left;">満足度（悪・並・良）、順位</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">間隔</td>
+<td style="text-align: left;">差に意味がある</td>
+<td style="text-align: left;">足し引き、平均</td>
+<td style="text-align: left;">温度（℃）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">比</td>
+<td style="text-align: left;">0と比にも意味がある</td>
+<td style="text-align: left;">掛け算・割り算も</td>
+<td style="text-align: left;">重さ、長さ</td>
+</tr>
+</tbody>
+</table>
+<p>第11回までは、間隔・比の尺度の連続量だった。名義・順序の値は足し引きできない（「行Aと行Cの平均」は無い）。平均を引いて分散共分散行列を作る道具は、そのままでは使えない。順序尺度も、今回は順番を使わず名義と同じに扱う。</p>
 </section>
 <section id="データ度数の表" class="slide level2" data-chapter="I-1">
 <h2>データ：度数の表</h2>
-<div id="0fc77350" class="cell" data-execution_count="4">
+<div id="97e3a591" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
 </figure>
 </div>
 </div>
@@ -362,11 +354,11 @@
 </section>
 <section id="予想態度が良いほど再犯しないか" class="slide level2" data-chapter="I-1">
 <h2>予想：態度が良いほど再犯しないか</h2>
-<div id="84409e97" class="cell" data-execution_count="6">
+<div id="3ddaa93f" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-7-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="895" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-7-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="900" height="263"></p>
 </figure>
 </div>
 </div>
@@ -375,16 +367,16 @@
 </section>
 <section id="数量化の誕生関係はv字" class="slide level2" data-chapter="I-1">
 <h2>数量化の誕生：関係はV字</h2>
-<div id="1aa76646" class="cell" data-execution_count="7">
+<div id="f4331866" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="895" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="900" height="263"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>実際は、態度が良すぎても再犯した（刑務所の生活に馴染みすぎた）。関係はV字で、番号1・2・3の直線では「関係ない」に見える。カテゴリごとに数を推定すれば、V字を表せる。</p>
+<p>実際は、態度が良すぎても再犯した。関係はV字で、番号1・2・3の直線では「関係ない」に見える。林は、カテゴリの数をデータから決めることを思いついた（数量化の始まり）。</p>
 </section>
 <section id="今回の問い" class="slide level2" data-chapter="I-1">
 <h2>今回の問い</h2>
@@ -392,7 +384,8 @@
 <ul>
 <li>1つ目の道：数えて分割表にし、表を分解する（対応分析）</li>
 <li>2つ目の道：カテゴリに、目的に合う数を付ける（数量化）</li>
-<li>2つの道は、同じ答えに着く</li>
+<li>目的が予測なら、予測が当たる数（標準の部）。今回は、行と列の相関が最大になる数</li>
+<li>この数で、2つの道は同じ答えに着く</li>
 </ul>
 </section>
 <section id="ポジショニングマップ" class="slide level2" data-chapter="I-1">
@@ -405,11 +398,11 @@
 </ul>
 <p>1つ目の道で描く地図。この地図を描くのが対応分析。</p>
 </div><div class="column" style="width:55%;">
-<div id="47f5b8b3" class="cell" data-execution_count="9">
+<div id="f59d3bcb" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=533c103e" width="581" height="400"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=2241e8a1" width="581" height="400"></p>
 </figure>
 </div>
 </div>
@@ -418,11 +411,11 @@
 </section>
 <section id="そのまま分解する" class="slide level2" data-chapter="I-1">
 <h2>そのまま分解する</h2>
-<div id="01e4e8c9" class="cell" data-execution_count="10">
+<div id="1ad65505" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-11-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-11-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
 </figure>
 </div>
 </div>
@@ -435,11 +428,11 @@
 </section>
 <section id="困りごと①第1成分は周辺" class="slide level2" data-chapter="I-1">
 <h2>困りごと①：第1成分は周辺</h2>
-<div id="2004565f" class="cell" data-execution_count="11">
+<div id="6f86552f" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-12-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-12-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
 </figure>
 </div>
 </div>
@@ -484,11 +477,11 @@
 </section>
 <section id="比率の表と周辺" class="slide level2" data-chapter="I-4">
 <h2>比率の表と周辺</h2>
-<div id="0afe084a" class="cell" data-execution_count="17">
+<div id="9b406bd8" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-18-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="816" height="384"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-18-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="816" height="384"></p>
 </figure>
 </div>
 </div>
@@ -497,11 +490,11 @@
 </section>
 <section id="行プロファイルと平均" class="slide level2" data-chapter="I-4">
 <h2>行プロファイルと平均</h2>
-<div id="17e938af" class="cell" data-execution_count="18">
+<div id="3c99d764" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-19-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="821" height="306"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-19-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="821" height="306"></p>
 </figure>
 </div>
 </div>
@@ -510,11 +503,11 @@
 </section>
 <section id="独立のモデル" class="slide level2" data-chapter="I-2">
 <h2>独立のモデル</h2>
-<div id="192a2b68" class="cell" data-execution_count="22">
+<div id="28b22b74" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-23-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1109" height="342"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-23-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1109" height="342"></p>
 </figure>
 </div>
 </div>
@@ -532,11 +525,11 @@
 <section id="比観測度数と期待度数" class="slide level2" data-chapter="I-2">
 <h2>比：観測度数と期待度数</h2>
 <p><span class="crumb"><span class="now">比</span>　近似　主座標　総慣性の分解</span></p>
-<div id="a78e401e" class="cell" data-execution_count="24">
+<div id="f85df8f4" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-25-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="252"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-25-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1152" height="252"></p>
 </figure>
 </div>
 </div>
@@ -551,11 +544,11 @@ b_{ij}=\frac{o_{ij}}{e_{ij}}-1
 </section>
 <section id="たとえ電車の5人" class="slide level2" data-chapter="I-3">
 <h2>たとえ：電車の5人</h2>
-<div id="1fa57d33" class="cell" data-execution_count="25">
+<div id="f9951cc8" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-26-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1013" height="330"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-26-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1013" height="330"></p>
 </figure>
 </div>
 </div>
@@ -644,11 +637,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 \frac{o_{ij}}{e_{ij}}-1\approx\sum_{m=1}^{Q}\delta_m\,\varphi_{im}\,\gamma_{jm}
 </span></p>
 </div>
-<div id="0648074a" class="cell" data-execution_count="26">
+<div id="943241a8" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="904" height="206"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="904" height="206"></p>
 </figure>
 </div>
 </div>
@@ -678,11 +671,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 \end{aligned}
 </span></p>
 </div>
-<div id="38f24a36" class="cell" data-execution_count="27">
+<div id="06e89e5b" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-28-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="735" height="201"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-28-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="735" height="201"></p>
 </figure>
 </div>
 </div>
@@ -698,11 +691,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 =\underbrace{\sum_{m\le Q}\delta_m^2}_{\text{布置図}}+\underbrace{\sum_{m&gt;Q}\delta_m^2}_{\text{残る誤差}}
 </span></p>
 </div>
-<div id="d6ab3de0" class="cell" data-execution_count="31">
+<div id="725b16a3" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="712" height="171"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="712" height="171"></p>
 </figure>
 </div>
 </div>
@@ -715,11 +708,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <div class="column" style="width:45%;">
 <p>行の主座標 <span class="math inline">\boldsymbol f_i</span> を布置した。原点は平均プロファイル。すべての次元を使えば、点の距離は行プロファイルのχ²距離（行Cと行Dは 0.988）。</p>
 </div><div class="column" style="width:55%;">
-<div id="6f7514ac" class="cell" data-execution_count="34">
+<div id="af3f1ae4" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-35-output-1.png?v=533c103e" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-35-output-1.png?v=2241e8a1" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -733,11 +726,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <p>列の主座標 <span class="math inline">\boldsymbol g_j</span>（赤の三角）を重ねた。行Dと列4は、原点から見て同じ向き。</p>
 <p>行D × 列4の度数は、期待度数より多いか、少ないか。30秒考える。</p>
 </div><div class="column" style="width:55%;">
-<div id="124f45b7" class="cell" data-execution_count="35">
+<div id="b51d0fb5" class="cell" data-execution_count="35">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-36-output-1.png?v=533c103e" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-36-output-1.png?v=2241e8a1" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -757,11 +750,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <p>近似を、主座標で主座標に書き直した形。</p>
 <p>原点から見て同じ向きで、遠いほど期待度数より多い。</p>
 </div><div class="column" style="width:55%;">
-<div id="fb3b6c63" class="cell" data-execution_count="36">
+<div id="f10004c5" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-37-output-1.png?v=533c103e" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-37-output-1.png?v=2241e8a1" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -831,11 +824,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <p>行Bから列2・列3は、どちらも距離約 0.6。</p>
 <p>列2は直交で <span class="math inline">o/e</span> = 1.00、列3は逆向きで 0.75。距離では読まない。</p>
 </div><div class="column" style="width:55%;">
-<div id="bbc484ad" class="cell" data-execution_count="39">
+<div id="4abb52ce" class="cell" data-execution_count="39">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-40-output-1.png?v=533c103e" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-40-output-1.png?v=2241e8a1" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -852,11 +845,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </ul>
 <p>対象と項目は、距離ではなく向きで読む。</p>
 </div><div class="column" style="width:55%;">
-<div id="b37d0303" class="cell" data-execution_count="41">
+<div id="ab10f67c" class="cell" data-execution_count="41">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-42-output-1.png?v=533c103e" width="581" height="400"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-42-output-1.png?v=2241e8a1" width="581" height="400"></p>
 </figure>
 </div>
 </div>
@@ -865,24 +858,24 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="つ目の道行と列に数を付ける" class="slide level2" data-chapter="I-7">
 <h2>2つ目の道：行と列に数を付ける</h2>
-<div id="e04778a1" class="cell" data-execution_count="45">
+<div id="7139ccc6" class="cell" data-execution_count="45">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-46-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-46-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1152" height="300"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>行に得点 <span class="math inline">x_i</span>、列に得点 <span class="math inline">y_j</span> を付ける（平均0・分散1）。サンプルごとの組 <span class="math inline">(x_i,y_j)</span> の相関を、最大にしたい。表の順の番号では 0.141。</p>
+<p>2つ目の道に戻る。予測したいものは置かず、行の得点 <span class="math inline">x_i</span> と列の得点 <span class="math inline">y_j</span>（平均0・分散1）の相関を最大にしたい。表の順の番号では 0.141。</p>
 </section>
 <section id="合流最大の相関はδ₁" class="slide level2" data-chapter="I-7">
 <h2>合流：最大の相関はδ₁</h2>
-<div id="396bf42b" class="cell" data-execution_count="46">
+<div id="97705a4f" class="cell" data-execution_count="46">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-47-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-47-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1152" height="300"></p>
 </figure>
 </div>
 </div>
@@ -891,11 +884,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="同じ計算に3か所で行き着いた" class="slide level2" data-chapter="I-1">
 <h2>同じ計算に、3か所で行き着いた</h2>
-<div id="e43526de" class="cell" data-execution_count="47">
+<div id="c05a695c" class="cell" data-execution_count="47">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-48-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1021" height="253"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-48-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1021" height="253"></p>
 </figure>
 </div>
 </div>
@@ -904,11 +897,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="実データコガモの足環" class="slide level2" data-chapter="II-1">
 <h2>実データ：コガモの足環</h2>
-<div id="07ddac65" class="cell" data-execution_count="49">
+<div id="30535aa2" class="cell" data-execution_count="49">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-50-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1113" height="284"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-50-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1113" height="284"></p>
 </figure>
 </div>
 </div>
@@ -925,11 +918,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="結果①そのまま分解すると" class="slide level2" data-chapter="II-3">
 <h2>結果①：そのまま分解すると</h2>
-<div id="d9e0f604" class="cell" data-execution_count="51">
+<div id="4296d1a7" class="cell" data-execution_count="51">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-52-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1135" height="274"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-52-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1135" height="274"></p>
 </figure>
 </div>
 </div>
@@ -946,11 +939,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <li>月は第1次元を往復しない。予想③は外れた</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="84a28595" class="cell" data-execution_count="53">
+<div id="3130a908" class="cell" data-execution_count="53">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-54-output-1.png?v=533c103e" width="699" height="466"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-54-output-1.png?v=2241e8a1" width="699" height="466"></p>
 </figure>
 </div>
 </div>
@@ -1029,11 +1022,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <section id="だから布置図は最良の近似" class="slide level2" data-chapter="I-5">
 <h2>だから布置図は最良の近似</h2>
 <p><span class="crumb">比　<span class="now">近似</span>　主座標　<span class="now">総慣性の分解</span></span></p>
-<div id="325ca4e2" class="cell" data-execution_count="62">
+<div id="28549686" class="cell" data-execution_count="62">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-63-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="712" height="231"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-63-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="712" height="231"></p>
 </figure>
 </div>
 </div>
@@ -1085,11 +1078,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 \boldsymbol f_i=\sum_{j}a_{ij}\,\boldsymbol\gamma_j=\boldsymbol\Delta_1^{-1}\sum_{j}a_{ij}\,\boldsymbol g_j
 </span></p>
 </div>
-<div id="18ea5886" class="cell" data-execution_count="65">
+<div id="e7da84be" class="cell" data-execution_count="65">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-66-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1023" height="207"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-66-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1023" height="207"></p>
 </figure>
 </div>
 </div>
@@ -1098,11 +1091,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="補助点後から布置する" class="slide level2" data-chapter="I-7">
 <h2>補助点：後から布置する</h2>
-<div id="ced79322" class="cell" data-execution_count="67">
+<div id="b96cabf1" class="cell" data-execution_count="67">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-68-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-68-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
 </figure>
 </div>
 </div>
@@ -1111,11 +1104,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="足して作り直すと次元が動く" class="slide level2" data-chapter="I-7">
 <h2>足して作り直すと次元が動く</h2>
-<div id="a6da78d2" class="cell" data-execution_count="68">
+<div id="fe154f7c" class="cell" data-execution_count="68">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-69-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-69-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
 </figure>
 </div>
 </div>
@@ -1124,11 +1117,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="分布の等価性分けても同じ" class="slide level2" data-chapter="I-7">
 <h2>分布の等価性：分けても同じ</h2>
-<div id="e89e7866" class="cell" data-execution_count="69">
+<div id="f40c4b66" class="cell" data-execution_count="69">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-70-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-70-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
 </figure>
 </div>
 </div>
@@ -1137,11 +1130,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="指示行列01で書く" class="slide level2" data-chapter="I-4">
 <h2>指示行列：0/1で書く</h2>
-<div id="49689794" class="cell" data-execution_count="73">
+<div id="8ecbffb6" class="cell" data-execution_count="73">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-74-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="990" height="329"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-74-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="990" height="329"></p>
 </figure>
 </div>
 </div>
@@ -1158,11 +1151,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <li>これを多重対応分析と呼ぶ</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="efe685b2" class="cell" data-execution_count="74">
+<div id="cad87810" class="cell" data-execution_count="74">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-75-output-1.png?v=533c103e" width="562" height="514"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-75-output-1.png?v=2241e8a1" width="562" height="514"></p>
 </figure>
 </div>
 </div>
@@ -1184,11 +1177,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <section id="寄与率は低く出る" class="slide level2" data-chapter="I-7">
 <h2>寄与率は低く出る</h2>
 <p><span class="crumb">比　近似　主座標　<span class="now">総慣性の分解</span></span></p>
-<div id="1ac66a26" class="cell" data-execution_count="75">
+<div id="f2db7737" class="cell" data-execution_count="75">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-76-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1108" height="231"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-76-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1108" height="231"></p>
 </figure>
 </div>
 </div>
@@ -1280,11 +1273,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="i類指示行列で回帰" class="slide level2" data-chapter="I-7">
 <h2>I類：指示行列で回帰</h2>
-<div id="ccd49dcf" class="cell" data-execution_count="81">
+<div id="0a9cd418" class="cell" data-execution_count="81">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-82-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1134" height="329"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-82-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1134" height="329"></p>
 </figure>
 </div>
 </div>
@@ -1293,11 +1286,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="iii類外的基準が無いとき" class="slide level2" data-chapter="I-2">
 <h2>III類：外的基準が無いとき</h2>
-<div id="ac8f83a8" class="cell" data-execution_count="82">
+<div id="d10227e6" class="cell" data-execution_count="82">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-83-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-83-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
 </figure>
 </div>
 </div>
@@ -1306,11 +1299,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="iii類並べ替えると対角" class="slide level2" data-chapter="I-7">
 <h2>III類：並べ替えると対角</h2>
-<div id="0787195c" class="cell" data-execution_count="83">
+<div id="ca3ba13b" class="cell" data-execution_count="83">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-84-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-84-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
 </figure>
 </div>
 </div>
@@ -1349,11 +1342,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="結果④寄与率は補正で上がる" class="slide level2" data-chapter="II-4">
 <h2>結果④：寄与率は補正で上がる</h2>
-<div id="19c14740" class="cell" data-execution_count="86">
+<div id="447908f1" class="cell" data-execution_count="86">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-87-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1112" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-87-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1112" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1370,11 +1363,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </ul>
 <p>予想⑤は外れた。</p>
 </div><div class="column" style="width:55%;">
-<div id="7a54b2c7" class="cell" data-execution_count="87">
+<div id="a42bb93f" class="cell" data-execution_count="87">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-88-output-1.png?v=533c103e" width="571" height="534"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-88-output-1.png?v=2241e8a1" width="571" height="534"></p>
 </figure>
 </div>
 </div>
@@ -1383,11 +1376,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="なぜ外れたか工業地の側へ" class="slide level2" data-chapter="II-5">
 <h2>なぜ外れたか：工業地の側へ</h2>
-<div id="e81ecf37" class="cell" data-execution_count="90">
+<div id="b6ddd29a" class="cell" data-execution_count="90">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-91-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1002" height="219"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-91-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1002" height="219"></p>
 </figure>
 </div>
 </div>
@@ -1436,11 +1429,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="まとめ②多重対応分析と数量化" class="slide level2" data-chapter="締め">
 <h2>まとめ②：多重対応分析と数量化</h2>
-<div id="6e4cd66e" class="cell" data-execution_count="95">
+<div id="7e470ddf" class="cell" data-execution_count="95">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-96-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1176" height="324"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-96-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1176" height="324"></p>
 </figure>
 </div>
 </div>
@@ -1491,11 +1484,11 @@ p=2\ \text{なら、指示行列の次元の慣性は}\ \ \frac{1\pm\delta_m}{2}
 </section>
 <section id="発展単語-文脈の表" class="slide level2" data-chapter="発展">
 <h2>発展：単語 × 文脈の表</h2>
-<div id="8a4e33e5" class="cell" data-execution_count="100">
+<div id="ce908249" class="cell" data-execution_count="100">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-101-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1056" height="324"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-101-output-1.png?v=2241e8a1" class="quarto-figure quarto-figure-center" width="1056" height="324"></p>
 </figure>
 </div>
 </div>
