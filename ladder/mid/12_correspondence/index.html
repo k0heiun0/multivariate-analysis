@@ -9,7 +9,7 @@
 <link href="slide_mid_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.9.38">
 
-  <title>第12回 対応分析</title>
+  <title>第12回 対応分析と数量化</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -145,8 +145,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">第12回 対応分析</h1>
-  <p class="subtitle">布置図を描いて読む → 多重対応分析と数量化へ広げる → 発展（証明と計算の中身）</p>
+  <h1 class="title">第12回 対応分析と数量化</h1>
+  <p class="subtitle">名前で記録したデータ：表を分解する道と、数を付ける道 → 多重対応分析と数量化の型 → 発展（証明と計算の中身）</p>
 
 <div class="quarto-title-authors">
 </div>
@@ -170,12 +170,12 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">必須</td>
-<td style="text-align: left;">期待度数との比を分解し、布置図と慣性を読む</td>
+<td style="text-align: left;">名前のデータの2つの道。期待度数との比を分解し、布置図と慣性を読む</td>
 <td style="text-align: left;">覚える</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">標準</td>
-<td style="text-align: left;">表現の質、多重対応分析、数量化。近似の導出</td>
+<td style="text-align: left;">近似の導出、表現の質、多重対応分析、数量化の4つの型</td>
 <td style="text-align: left;">筋道を追えればよい</td>
 </tr>
 <tr class="odd">
@@ -187,37 +187,63 @@
 </table>
 </section>
 <section>
-<section id="必須-対応分析を使う" class="title-slide slide level1 part center">
-<h1>必須　対応分析を使う</h1>
+<section id="必須-名前のデータを解析する" class="title-slide slide level1 part center">
+<h1>必須　名前のデータを解析する</h1>
 
 </section>
 <section id="前回の問い数えた表なら" class="slide level2" data-chapter="I-1">
 <h2>前回の問い：数えた表なら</h2>
 <ul>
 <li>第11回までの変数は、g・mg・kcalのような量だった</li>
-<li>行も列もカテゴリで、セルに「何回あったか」を数えた表もある</li>
+<li>選んだ選択肢のように、名前で記録する変数もある</li>
+<li>名前を数えると、行も列もカテゴリの表になる</li>
 </ul>
 </section>
-<section id="ポジショニングマップ" class="slide level2" data-chapter="I-1">
-<h2>ポジショニングマップ</h2>
-<div class="columns">
-<div class="column" style="width:45%;">
-<ul>
-<li>対象6つ × 項目7つの度数の表（人工データ）</li>
-<li>対象と項目を、同じ平面に描く</li>
-</ul>
-<p>この地図を描くのが、今回の対応分析。</p>
-</div><div class="column" style="width:55%;">
-<div id="dc6121d2" class="cell" data-execution_count="3">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-4-output-1.png?v=4f41fbad" width="581" height="400"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
+<section id="尺度の4つの水準" class="slide level2 smaller" data-chapter="I-1">
+<h2>尺度の4つの水準</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">尺度</th>
+<th style="text-align: left;">値の意味</th>
+<th style="text-align: left;">できること</th>
+<th style="text-align: left;">例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">名義</td>
+<td style="text-align: left;">区別のための名前</td>
+<td style="text-align: left;">同じか違うか、度数を数える</td>
+<td style="text-align: left;">選んだ選択肢、商品の種類</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">順序</td>
+<td style="text-align: left;">順番</td>
+<td style="text-align: left;">大小を比べる</td>
+<td style="text-align: left;">満足度（悪・並・良）、順位</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">間隔</td>
+<td style="text-align: left;">差に意味がある</td>
+<td style="text-align: left;">足し引き、平均</td>
+<td style="text-align: left;">温度（℃）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">比</td>
+<td style="text-align: left;">0と比にも意味がある</td>
+<td style="text-align: left;">掛け算・割り算も</td>
+<td style="text-align: left;">重さ、長さ</td>
+</tr>
+</tbody>
+</table>
+<p>第11回までのデータは、間隔・比の尺度の連続量だった。今回は、名義・順序の尺度のデータを解析する。順序尺度も、今回は順番を使わず名義と同じに扱う。</p>
 </section>
 <section id="名前は足し引きできない" class="slide level2 smaller" data-chapter="I-1">
 <h2>名前は足し引きできない</h2>
@@ -275,24 +301,128 @@
 </section>
 <section id="データ度数の表" class="slide level2" data-chapter="I-1">
 <h2>データ：度数の表</h2>
-<div id="bf1e999d" class="cell" data-execution_count="5">
+<div id="0fc77350" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-6-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>行A〜行E × 列1〜列4 の度数の分割表（人工データ、総数 1,210）。行Dは列4に多いのか。知りたいのは、関連の構造。</p>
+<p>行A〜行E × 列1〜列4 の度数の分割表（人工データ、総数 1,210）。2つの変数の名前の組み合わせを数えた。知りたいのは、行と列の関連の構造。</p>
 </section>
-<section id="そのまま分解する" class="slide level2" data-chapter="I-1">
-<h2>そのまま分解する</h2>
-<div id="78a3cd9e" class="cell" data-execution_count="6">
+<section id="番号を振ると答えが変わる" class="slide level2" data-chapter="I-1">
+<h2>番号を振ると答えが変わる</h2>
+<div class="cm">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>振り方</th>
+<th style="text-align: center;">行A</th>
+<th style="text-align: center;">行B</th>
+<th style="text-align: center;">行C</th>
+<th style="text-align: center;">行D</th>
+<th style="text-align: center;">行E</th>
+<th style="text-align: center;">列の番号との相関</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>表の順</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">+0.14</td>
+</tr>
+<tr class="even">
+<td>振り方A</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">-0.46</td>
+</tr>
+<tr class="odd">
+<td>振り方B</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+0.46</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>列は列1〜列4に1〜4を振ったまま。行の番号を振り直すだけで、相関は -0.46 から +0.46 まで動く。番号の振り方に左右されない方法がほしい。</p>
+</section>
+<section id="予想態度が良いほど再犯しないか" class="slide level2" data-chapter="I-1">
+<h2>予想：態度が良いほど再犯しないか</h2>
+<div id="84409e97" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-7-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-7-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="895" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>1947年、林知己夫は仮釈放の予測を相談された。手がかりは、刑務所での態度（悪・並・良）という名前の記録。態度が良い人ほど再犯しない、と初めは考えられていた。本当か。</p>
+</section>
+<section id="数量化の誕生関係はv字" class="slide level2" data-chapter="I-1">
+<h2>数量化の誕生：関係はV字</h2>
+<div id="1aa76646" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="895" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>実際は、態度が良すぎても再犯した（刑務所の生活に馴染みすぎた）。関係はV字で、番号1・2・3の直線では「関係ない」に見える。カテゴリごとに数を推定すれば、V字を表せる。</p>
+</section>
+<section id="今回の問い" class="slide level2" data-chapter="I-1">
+<h2>今回の問い</h2>
+<p>名前で記録したデータ（名義・順序の尺度）を、どう解析するか？</p>
+<ul>
+<li>1つ目の道：数えて分割表にし、表を分解する（対応分析）</li>
+<li>2つ目の道：カテゴリに、目的に合う数を付ける（数量化）</li>
+<li>2つの道は、同じ答えに着く</li>
+</ul>
+</section>
+<section id="ポジショニングマップ" class="slide level2" data-chapter="I-1">
+<h2>ポジショニングマップ</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>対象6つ × 項目7つの度数の表（人工データ）</li>
+<li>対象と項目を、同じ平面に描く</li>
+</ul>
+<p>1つ目の道で描く地図。この地図を描くのが対応分析。</p>
+</div><div class="column" style="width:55%;">
+<div id="47f5b8b3" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=533c103e" width="581" height="400"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="そのまま分解する" class="slide level2" data-chapter="I-1">
+<h2>そのまま分解する</h2>
+<div id="01e4e8c9" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-11-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
 </figure>
 </div>
 </div>
@@ -305,11 +435,11 @@
 </section>
 <section id="困りごと①第1成分は周辺" class="slide level2" data-chapter="I-1">
 <h2>困りごと①：第1成分は周辺</h2>
-<div id="9452f620" class="cell" data-execution_count="7">
+<div id="2004565f" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-12-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
 </figure>
 </div>
 </div>
@@ -347,18 +477,18 @@
 <li>困りごと③：行は列の割合で、列は行の割合で表す。中身の違う2種類の点を、同じ平面に布置できるか</li>
 </ul>
 </section>
-<section id="今回の問い" class="slide level2" data-chapter="I-1">
-<h2>今回の問い</h2>
-<p>行も列もカテゴリの分割表を、どう低次元の図に表すか？</p>
+<section id="つ目の道分割表を図にする" class="slide level2" data-chapter="I-1">
+<h2>1つ目の道：分割表を図にする</h2>
+<p>1つ目の道の問い：行も列もカテゴリの分割表を、どう低次元の図に表すか？</p>
 <p>表の行と列を、同じ平面上の点として描く。この図を同時布置図、この手法を対応分析と呼ぶ。後半では、3つ以上のカテゴリカル変数へ広げる。</p>
 </section>
 <section id="比率の表と周辺" class="slide level2" data-chapter="I-4">
 <h2>比率の表と周辺</h2>
-<div id="121d3c2d" class="cell" data-execution_count="13">
+<div id="0afe084a" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-14-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="816" height="384"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-18-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="816" height="384"></p>
 </figure>
 </div>
 </div>
@@ -367,11 +497,11 @@
 </section>
 <section id="行プロファイルと平均" class="slide level2" data-chapter="I-4">
 <h2>行プロファイルと平均</h2>
-<div id="304b218b" class="cell" data-execution_count="14">
+<div id="17e938af" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-15-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="821" height="306"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-19-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="821" height="306"></p>
 </figure>
 </div>
 </div>
@@ -380,11 +510,11 @@
 </section>
 <section id="独立のモデル" class="slide level2" data-chapter="I-2">
 <h2>独立のモデル</h2>
-<div id="2c33c4c8" class="cell" data-execution_count="18">
+<div id="192a2b68" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-19-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1109" height="342"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-23-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1109" height="342"></p>
 </figure>
 </div>
 </div>
@@ -402,11 +532,11 @@
 <section id="比観測度数と期待度数" class="slide level2" data-chapter="I-2">
 <h2>比：観測度数と期待度数</h2>
 <p><span class="crumb"><span class="now">比</span>　近似　主座標　総慣性の分解</span></p>
-<div id="e2a9fa99" class="cell" data-execution_count="20">
+<div id="a78e401e" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-21-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1152" height="252"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-25-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="252"></p>
 </figure>
 </div>
 </div>
@@ -421,11 +551,11 @@ b_{ij}=\frac{o_{ij}}{e_{ij}}-1
 </section>
 <section id="たとえ電車の5人" class="slide level2" data-chapter="I-3">
 <h2>たとえ：電車の5人</h2>
-<div id="770166ce" class="cell" data-execution_count="21">
+<div id="1fa57d33" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-22-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1013" height="330"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-26-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1013" height="330"></p>
 </figure>
 </div>
 </div>
@@ -514,11 +644,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 \frac{o_{ij}}{e_{ij}}-1\approx\sum_{m=1}^{Q}\delta_m\,\varphi_{im}\,\gamma_{jm}
 </span></p>
 </div>
-<div id="dd9245fb" class="cell" data-execution_count="22">
+<div id="0648074a" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-23-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="904" height="206"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="904" height="206"></p>
 </figure>
 </div>
 </div>
@@ -548,11 +678,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 \end{aligned}
 </span></p>
 </div>
-<div id="67917d77" class="cell" data-execution_count="23">
+<div id="38f24a36" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-24-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="735" height="201"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-28-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="735" height="201"></p>
 </figure>
 </div>
 </div>
@@ -568,11 +698,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 =\underbrace{\sum_{m\le Q}\delta_m^2}_{\text{布置図}}+\underbrace{\sum_{m&gt;Q}\delta_m^2}_{\text{残る誤差}}
 </span></p>
 </div>
-<div id="37c06363" class="cell" data-execution_count="27">
+<div id="d6ab3de0" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-28-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="712" height="171"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="712" height="171"></p>
 </figure>
 </div>
 </div>
@@ -585,11 +715,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <div class="column" style="width:45%;">
 <p>行の主座標 <span class="math inline">\boldsymbol f_i</span> を布置した。原点は平均プロファイル。すべての次元を使えば、点の距離は行プロファイルのχ²距離（行Cと行Dは 0.988）。</p>
 </div><div class="column" style="width:55%;">
-<div id="8880b619" class="cell" data-execution_count="30">
+<div id="6f7514ac" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-31-output-1.png?v=4f41fbad" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-35-output-1.png?v=533c103e" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -603,11 +733,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <p>列の主座標 <span class="math inline">\boldsymbol g_j</span>（赤の三角）を重ねた。行Dと列4は、原点から見て同じ向き。</p>
 <p>行D × 列4の度数は、期待度数より多いか、少ないか。30秒考える。</p>
 </div><div class="column" style="width:55%;">
-<div id="8a21a1b6" class="cell" data-execution_count="31">
+<div id="124f45b7" class="cell" data-execution_count="35">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=4f41fbad" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-36-output-1.png?v=533c103e" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -627,11 +757,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <p>近似を、主座標で主座標に書き直した形。</p>
 <p>原点から見て同じ向きで、遠いほど期待度数より多い。</p>
 </div><div class="column" style="width:55%;">
-<div id="a3c78162" class="cell" data-execution_count="32">
+<div id="fb3b6c63" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-33-output-1.png?v=4f41fbad" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-37-output-1.png?v=533c103e" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -701,11 +831,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <p>行Bから列2・列3は、どちらも距離約 0.6。</p>
 <p>列2は直交で <span class="math inline">o/e</span> = 1.00、列3は逆向きで 0.75。距離では読まない。</p>
 </div><div class="column" style="width:55%;">
-<div id="fb46668f" class="cell" data-execution_count="35">
+<div id="bbc484ad" class="cell" data-execution_count="39">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-36-output-1.png?v=4f41fbad" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-40-output-1.png?v=533c103e" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -722,24 +852,63 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </ul>
 <p>対象と項目は、距離ではなく向きで読む。</p>
 </div><div class="column" style="width:55%;">
-<div id="a7173459" class="cell" data-execution_count="37">
+<div id="b37d0303" class="cell" data-execution_count="41">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-38-output-1.png?v=4f41fbad" width="581" height="400"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-42-output-1.png?v=533c103e" width="581" height="400"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="実データコガモの足環" class="slide level2" data-chapter="II-1">
-<h2>実データ：コガモの足環</h2>
-<div id="949feea8" class="cell" data-execution_count="39">
+<section id="つ目の道行と列に数を付ける" class="slide level2" data-chapter="I-7">
+<h2>2つ目の道：行と列に数を付ける</h2>
+<div id="e04778a1" class="cell" data-execution_count="45">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-40-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1113" height="284"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-46-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>行に得点 <span class="math inline">x_i</span>、列に得点 <span class="math inline">y_j</span> を付ける（平均0・分散1）。サンプルごとの組 <span class="math inline">(x_i,y_j)</span> の相関を、最大にしたい。表の順の番号では 0.141。</p>
+</section>
+<section id="合流最大の相関はδ₁" class="slide level2" data-chapter="I-7">
+<h2>合流：最大の相関はδ₁</h2>
+<div id="396bf42b" class="cell" data-execution_count="46">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-47-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>布置図の第1次元の得点（標準座標）では 0.487 ＝ <span class="math inline">\delta_1</span>。どんな得点でも、相関は <span class="math inline">\delta_1</span> を超えない（証明は発展の部）。2つの道は、同じ答えに着いた。</p>
+</section>
+<section id="同じ計算に3か所で行き着いた" class="slide level2" data-chapter="I-1">
+<h2>同じ計算に、3か所で行き着いた</h2>
+<div id="e43526de" class="cell" data-execution_count="47">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-48-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1021" height="253"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>米国の Guttman は尺度を作る方法として、日本の林知己夫は数量化として、フランスの Benzécri は対応分析として、同じ計算に行き着いた。</p>
+</section>
+<section id="実データコガモの足環" class="slide level2" data-chapter="II-1">
+<h2>実データ：コガモの足環</h2>
+<div id="07ddac65" class="cell" data-execution_count="49">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-50-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1113" height="284"></p>
 </figure>
 </div>
 </div>
@@ -756,11 +925,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="結果①そのまま分解すると" class="slide level2" data-chapter="II-3">
 <h2>結果①：そのまま分解すると</h2>
-<div id="31fa1c6a" class="cell" data-execution_count="41">
+<div id="d9e0f604" class="cell" data-execution_count="51">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-42-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1135" height="274"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-52-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1135" height="274"></p>
 </figure>
 </div>
 </div>
@@ -777,11 +946,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <li>月は第1次元を往復しない。予想③は外れた</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="d973f57c" class="cell" data-execution_count="43">
+<div id="84a28595" class="cell" data-execution_count="53">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-44-output-1.png?v=4f41fbad" width="699" height="466"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-54-output-1.png?v=533c103e" width="699" height="466"></p>
 </figure>
 </div>
 </div>
@@ -799,12 +968,12 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <section id="覚えること必須の6つ" class="slide level2" data-chapter="I-7">
 <h2>覚えること：必須の6つ</h2>
 <ul>
-<li>期待度数との比 <span class="math inline">o/e-1</span> を分解する</li>
-<li>期待度数＝行の合計×列の合計÷総数（関連が無いとき）</li>
-<li>残差は期待度数で割って重み付け（χ²距離）</li>
+<li>名前は足し引きできない。番号の振り方で答えが変わる</li>
+<li>2つの道：数えて表を分解する／カテゴリに数を付ける</li>
+<li>期待度数との比 <span class="math inline">o/e-1</span> を、期待度数で重み付け（χ²距離）</li>
 <li>特異値分解1回で低ランク近似し、同じ図に描く</li>
 <li>行どうしは距離、行と列は向き（内積）で読む</li>
-<li>寄与率は、総慣性に対する <span class="math inline">\delta_m^2</span> の割合</li>
+<li>相関を最大にする数は第1次元の得点。最大は <span class="math inline">\delta_1</span></li>
 </ul>
 <p>ここから先の標準と発展は、導けなくてよい。</p>
 </section></section>
@@ -812,370 +981,6 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <section id="標準-対応分析を広げる" class="title-slide slide level1 part center">
 <h1>標準　対応分析を広げる</h1>
 
-</section>
-<section id="表現の質2次元で描けた割合" class="slide level2" data-chapter="I-7">
-<h2>表現の質：2次元で描けた割合</h2>
-<p><span class="math display">
-\frac{f_{i1}^2+f_{i2}^2}{\lVert\boldsymbol f_i\rVert_2^2}
-</span></p>
-<p>行の主座標の長さの二乗 <span class="math inline">\lVert\boldsymbol f_i\rVert_2^2</span> のうち、布置図の2次元が表す割合。1に近いほど、布置図の位置を信じてよい。行ごとに計算できる。</p>
-</section>
-<section id="手を動かす位置を信じてよいか" class="slide level2" data-chapter="I-7">
-<h2>手を動かす：位置を信じてよいか</h2>
-<p>約3分で考える。人工データの5行の表現の質は次のとおり。</p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th></th>
-<th>行A</th>
-<th>行B</th>
-<th>行C</th>
-<th>行D</th>
-<th>行E</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>表現の質</td>
-<td>0.95</td>
-<td>0.99</td>
-<td>0.38</td>
-<td>0.88</td>
-<td>0.99</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>布置図の上の位置を、最も信じにくい行はどれか</li>
-<li>この表の次元は3本まで。その行の違いの多くは、どの次元に入っているか</li>
-</ul>
-</section>
-<section id="遷移公式行は列の重心" class="slide level2" data-chapter="I-7">
-<h2>遷移公式：行は列の重心</h2>
-<p><span class="crumb">比　近似　<span class="now">主座標</span>　総慣性の分解</span></p>
-<div style="font-size: 65%;">
-<p><span class="math display">
-\boldsymbol f_i=\sum_{j}a_{ij}\,\boldsymbol\gamma_j=\boldsymbol\Delta_1^{-1}\sum_{j}a_{ij}\,\boldsymbol g_j
-</span></p>
-</div>
-<div id="788e24b6" class="cell" data-execution_count="52">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-53-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1023" height="207"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>主座標の別の書き方（遷移公式）。行Dの重りの重心（0.377）の <span class="math inline">1/\delta_1</span> 倍が、行Dの主座標（0.773）。</p>
-</section>
-<section id="補助点後から布置する" class="slide level2" data-chapter="I-7">
-<h2>補助点：後から布置する</h2>
-<div id="e1d2afe3" class="cell" data-execution_count="54">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-55-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>後から得た行Fを、遷移公式で布置する。推定に使わない点を補助点と呼ぶ。</p>
-</section>
-<section id="足して作り直すと次元が動く" class="slide level2" data-chapter="I-7">
-<h2>足して作り直すと次元が動く</h2>
-<div id="e284383c" class="cell" data-execution_count="55">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-56-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>表に足して推定し直すと、次元が変わり、行Cは 0.37 動く。補助点なら、元の座標系のまま比べられる。</p>
-</section>
-<section id="分布の等価性分けても同じ" class="slide level2" data-chapter="I-7">
-<h2>分布の等価性：分けても同じ</h2>
-<div id="bd5451ca" class="cell" data-execution_count="56">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-57-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>行Aを行A1と行A2に2:1で分けた。行プロファイルが同じ2行は同じ点に重なり、ほかの点も変わらない。これを分布の等価性と呼ぶ。</p>
-</section>
-<section id="指示行列01で書く" class="slide level2" data-chapter="I-4">
-<h2>指示行列：0/1で書く</h2>
-<div id="f1770deb" class="cell" data-execution_count="60">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-61-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="990" height="329"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>サンプルごとに、各変数のどのカテゴリかを0/1で書き、横に並べる。<span class="math inline">\mathbf Z=[\mathbf Z_1\ \mathbf Z_2\ \mathbf Z_3]</span> を指示行列と呼ぶ。どの行も、和は変数の数 <span class="math inline">p=3</span>。</p>
-</section>
-<section id="多重対応分析同じ計算" class="slide level2" data-chapter="I-6">
-<h2>多重対応分析：同じ計算</h2>
-<div class="columns">
-<div class="column" style="width:45%;">
-<ul>
-<li>指示行列 <span class="math inline">\mathbf Z</span> を分割表とみる</li>
-<li>比・近似・主座標・総慣性の分解を、そのまま当てる（特異値分解を1回）</li>
-<li>これを多重対応分析と呼ぶ</li>
-</ul>
-</div><div class="column" style="width:55%;">
-<div id="68db58db" class="cell" data-execution_count="61">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-62-output-1.png?v=4f41fbad" width="562" height="514"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-</section>
-<section id="バート行列2変数ずつの表" class="slide level2" data-chapter="I-7">
-<h2>バート行列：2変数ずつの表</h2>
-<p><span class="math display">
-\mathbf Z^\top\mathbf Z=
-\begin{bmatrix}
-\mathbf Z_1^\top\mathbf Z_1&amp;\mathbf Z_1^\top\mathbf Z_2&amp;\mathbf Z_1^\top\mathbf Z_3\\
-\mathbf Z_2^\top\mathbf Z_1&amp;\mathbf Z_2^\top\mathbf Z_2&amp;\mathbf Z_2^\top\mathbf Z_3\\
-\mathbf Z_3^\top\mathbf Z_1&amp;\mathbf Z_3^\top\mathbf Z_2&amp;\mathbf Z_3^\top\mathbf Z_3
-\end{bmatrix}
-</span></p>
-<p>バート行列の対角は各カテゴリの度数、対角の外は2変数ずつの分割表。布置図は、2変数ずつの分割表の関連からできる。</p>
-</section>
-<section id="寄与率は低く出る" class="slide level2" data-chapter="I-7">
-<h2>寄与率は低く出る</h2>
-<p><span class="crumb">比　近似　主座標　<span class="now">総慣性の分解</span></span></p>
-<div id="b716ade7" class="cell" data-execution_count="62">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-63-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1108" height="231"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>総慣性の分解を <span class="math inline">\mathbf Z</span> に当てると、総慣性は <span class="math inline">\sum_m\delta_m^2=J/p-1</span> で、中身によらない。第1次元は対応分析で 58%、多重対応分析で 21%。関連によらない <span class="math inline">1/p</span> を引くのが Benzécri の補正。</p>
-</section>
-<section id="手を動かす多重対応分析の総慣性" class="slide level2" data-chapter="I-7">
-<h2>手を動かす：多重対応分析の総慣性</h2>
-<p>約3分で解く。<span class="math inline">J</span> はカテゴリの数、<span class="math inline">p</span> は変数の数。指示行列の総慣性の分解では、総慣性は <span class="math inline">J/p-1</span>。</p>
-<ul>
-<li>変数1・変数2・変数3（カテゴリは合わせて12）の総慣性を求める</li>
-<li>変数1と変数2の2つ（カテゴリは9）ではどうか</li>
-<li>同じ5 × 4 の表の対応分析の総慣性 0.4121 と比べる</li>
-</ul>
-</section>
-<section id="答え総慣性は中身によらない" class="slide level2" data-chapter="I-7">
-<h2>答え：総慣性は中身によらない</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>分析</th>
-<th style="text-align: center;">総慣性</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>多重対応分析（3つの変数、<span class="math inline">J=12</span>）</td>
-<td style="text-align: center;"><span class="math inline">12/3-1=3</span></td>
-</tr>
-<tr class="even">
-<td>多重対応分析（2つの変数、<span class="math inline">J=9</span>）</td>
-<td style="text-align: center;"><span class="math inline">9/2-1=3.5</span></td>
-</tr>
-<tr class="odd">
-<td>対応分析（5 × 4 の表）</td>
-<td style="text-align: center;">0.4121</td>
-</tr>
-</tbody>
-</table>
-<p>多重対応分析の総慣性は、カテゴリと変数の数だけで決まる。その大部分は、関連によらない分。</p>
-</section>
-<section id="番号を振ると答えが変わる" class="slide level2" data-chapter="I-1">
-<h2>番号を振ると答えが変わる</h2>
-<div class="cm">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>振り方</th>
-<th style="text-align: center;">行A</th>
-<th style="text-align: center;">行B</th>
-<th style="text-align: center;">行C</th>
-<th style="text-align: center;">行D</th>
-<th style="text-align: center;">行E</th>
-<th style="text-align: center;">列の番号との相関</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>表の順</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">+0.14</td>
-</tr>
-<tr class="even">
-<td>振り方A</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">-0.46</td>
-</tr>
-<tr class="odd">
-<td>振り方B</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">+0.46</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>列は列1〜列4に1〜4を振ったまま。行の番号を振り直すだけで、相関は -0.46 から +0.46 まで動く。番号の振り方に左右されない方法がほしい。</p>
-</section>
-<section id="予想態度が良いほど再犯しないか" class="slide level2" data-chapter="I-1">
-<h2>予想：態度が良いほど再犯しないか</h2>
-<div id="03e09975" class="cell" data-execution_count="71">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-72-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="895" height="295"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>1947年、林知己夫は仮釈放の予測を相談された。手がかりは、刑務所での態度（悪・並・良）という名前の記録。態度が良い人ほど再犯しない、と初めは考えられていた。本当か。</p>
-</section>
-<section id="数量化の誕生関係はv字" class="slide level2" data-chapter="I-1">
-<h2>数量化の誕生：関係はV字</h2>
-<div id="d1dd9d7b" class="cell" data-execution_count="72">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-73-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="895" height="295"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>実際は、態度が良すぎても再犯した（刑務所の生活に馴染みすぎた）。関係はV字で、番号1・2・3の直線では「関係ない」に見える。カテゴリごとに数を推定すれば、V字を表せる。</p>
-</section>
-<section id="数量化理論4つの型" class="slide level2 smaller" data-chapter="I-1">
-<h2>数量化理論：4つの型</h2>
-<div class="cm" style="font-size:0.9em">
-<table class="caption-top" style="width:100%;">
-<colgroup>
-<col style="width: 8%">
-<col style="width: 27%">
-<col style="width: 37%">
-<col style="width: 27%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>型</th>
-<th>予測したいもの</th>
-<th>数の選び方</th>
-<th>当てる方法</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>I類</td>
-<td>量</td>
-<td>予測の二乗誤差を最小に</td>
-<td>線形回帰（第1回）</td>
-</tr>
-<tr class="even">
-<td>II類</td>
-<td>群</td>
-<td>群間分散÷群内分散を最大に</td>
-<td>判別分析（第5回）</td>
-</tr>
-<tr class="odd">
-<td>III類</td>
-<td>無い（0/1の反応）</td>
-<td>得点の相関を最大に</td>
-<td>多重対応分析（今回）</td>
-</tr>
-<tr class="even">
-<td>IV類</td>
-<td>無い（サンプルの近さ）</td>
-<td>近い組ほど近い座標に</td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>目的に合わせてカテゴリの数を選ぶことを、数量化と呼ぶ。予測したいものを外的基準と呼ぶ。I〜III類は、指示行列 <span class="math inline">\mathbf Z</span> にこれまでの方法を当てたもの。</p>
-</section>
-<section id="i類指示行列で回帰" class="slide level2" data-chapter="I-7">
-<h2>I類：指示行列で回帰</h2>
-<div id="40ee1d12" class="cell" data-execution_count="73">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-74-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1134" height="329"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>サンプルごとの量 <span class="math inline">y_i</span>（外的基準）を、指示行列の0/1の列で回帰する。回帰係数がカテゴリの数量。数量の最大と最小の差（レンジ）が、その変数の効き方の大きさ。</p>
-</section>
-<section id="iii類外的基準が無いとき" class="slide level2" data-chapter="I-2">
-<h2>III類：外的基準が無いとき</h2>
-<div id="270a28c9" class="cell" data-execution_count="74">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-75-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>予測したいものは無い。サンプルに得点 <span class="math inline">x_i</span>、カテゴリに得点 <span class="math inline">y_j</span> を付け、1のセルの組 <span class="math inline">(x_i,y_j)</span> の相関を最大にする。</p>
-</section>
-<section id="iii類並べ替えると対角" class="slide level2" data-chapter="I-7">
-<h2>III類：並べ替えると対角</h2>
-<div id="5690ec6d" class="cell" data-execution_count="75">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-76-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>得点の順に行と列を並べ替えると、1が対角に集まる。似たサンプルが近くに、一緒に選ばれるカテゴリが近くに並ぶ。答えは多重対応分析の第1次元の標準座標。</p>
-</section>
-<section id="なぜ第1次元か相関の最大はδ₁" class="slide level2" data-chapter="I-5">
-<h2>なぜ第1次元か：相関の最大はδ₁</h2>
-<div id="0edd8d8a" class="cell" data-execution_count="76">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-77-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1152" height="282"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>5 × 4 の表で確かめる。(a) 表の順の番号では相関 0.141。(b) 第1次元の標準座標 <span class="math inline">\varphi_{i1}</span>・<span class="math inline">\gamma_{j1}</span> を得点にすると 0.487 ＝ <span class="math inline">\delta_1</span>。どんな得点でも、相関は <span class="math inline">\delta_1</span> を超えない（証明は発展の部）。</p>
 </section>
 <section id="導くなぜ特異値分解1回か" class="slide level2" data-chapter="I-1">
 <h2>導く：なぜ特異値分解1回か</h2>
@@ -1224,16 +1029,293 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <section id="だから布置図は最良の近似" class="slide level2" data-chapter="I-5">
 <h2>だから布置図は最良の近似</h2>
 <p><span class="crumb">比　<span class="now">近似</span>　主座標　<span class="now">総慣性の分解</span></span></p>
-<div id="be6f7a13" class="cell" data-execution_count="82">
+<div id="325ca4e2" class="cell" data-execution_count="62">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-83-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="712" height="231"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-63-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="712" height="231"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>ランク <span class="math inline">Q</span> 以下のどの <span class="math inline">\mathbf B</span> よりも、近似がχ²の重みで測った誤差を小さくする。残る誤差は、総慣性の分解の <span class="math inline">\sum_{m&gt;Q}\delta_m^2</span>。だから寄与率で、布置図の確かさを読める。人工データの2次元では、残るのは総慣性の 17.9%。</p>
+</section>
+<section id="表現の質2次元で描けた割合" class="slide level2" data-chapter="I-7">
+<h2>表現の質：2次元で描けた割合</h2>
+<p><span class="math display">
+\frac{f_{i1}^2+f_{i2}^2}{\lVert\boldsymbol f_i\rVert_2^2}
+</span></p>
+<p>行の主座標の長さの二乗 <span class="math inline">\lVert\boldsymbol f_i\rVert_2^2</span> のうち、布置図の2次元が表す割合。1に近いほど、布置図の位置を信じてよい。行ごとに計算できる。</p>
+</section>
+<section id="手を動かす位置を信じてよいか" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：位置を信じてよいか</h2>
+<p>約3分で考える。人工データの5行の表現の質は次のとおり。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>行A</th>
+<th>行B</th>
+<th>行C</th>
+<th>行D</th>
+<th>行E</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>表現の質</td>
+<td>0.95</td>
+<td>0.99</td>
+<td>0.38</td>
+<td>0.88</td>
+<td>0.99</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>布置図の上の位置を、最も信じにくい行はどれか</li>
+<li>この表の次元は3本まで。その行の違いの多くは、どの次元に入っているか</li>
+</ul>
+</section>
+<section id="遷移公式行は列の重心" class="slide level2" data-chapter="I-7">
+<h2>遷移公式：行は列の重心</h2>
+<p><span class="crumb">比　近似　<span class="now">主座標</span>　総慣性の分解</span></p>
+<div style="font-size: 65%;">
+<p><span class="math display">
+\boldsymbol f_i=\sum_{j}a_{ij}\,\boldsymbol\gamma_j=\boldsymbol\Delta_1^{-1}\sum_{j}a_{ij}\,\boldsymbol g_j
+</span></p>
+</div>
+<div id="18ea5886" class="cell" data-execution_count="65">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-66-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1023" height="207"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>主座標の別の書き方（遷移公式）。行Dの重りの重心（0.377）の <span class="math inline">1/\delta_1</span> 倍が、行Dの主座標（0.773）。</p>
+</section>
+<section id="補助点後から布置する" class="slide level2" data-chapter="I-7">
+<h2>補助点：後から布置する</h2>
+<div id="ced79322" class="cell" data-execution_count="67">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-68-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>後から得た行Fを、遷移公式で布置する。推定に使わない点を補助点と呼ぶ。</p>
+</section>
+<section id="足して作り直すと次元が動く" class="slide level2" data-chapter="I-7">
+<h2>足して作り直すと次元が動く</h2>
+<div id="a6da78d2" class="cell" data-execution_count="68">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-69-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>表に足して推定し直すと、次元が変わり、行Cは 0.37 動く。補助点なら、元の座標系のまま比べられる。</p>
+</section>
+<section id="分布の等価性分けても同じ" class="slide level2" data-chapter="I-7">
+<h2>分布の等価性：分けても同じ</h2>
+<div id="e89e7866" class="cell" data-execution_count="69">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-70-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>行Aを行A1と行A2に2:1で分けた。行プロファイルが同じ2行は同じ点に重なり、ほかの点も変わらない。これを分布の等価性と呼ぶ。</p>
+</section>
+<section id="指示行列01で書く" class="slide level2" data-chapter="I-4">
+<h2>指示行列：0/1で書く</h2>
+<div id="49689794" class="cell" data-execution_count="73">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-74-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="990" height="329"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>サンプルごとに、各変数のどのカテゴリかを0/1で書き、横に並べる。<span class="math inline">\mathbf Z=[\mathbf Z_1\ \mathbf Z_2\ \mathbf Z_3]</span> を指示行列と呼ぶ。どの行も、和は変数の数 <span class="math inline">p=3</span>。</p>
+</section>
+<section id="多重対応分析同じ計算" class="slide level2" data-chapter="I-6">
+<h2>多重対応分析：同じ計算</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>指示行列 <span class="math inline">\mathbf Z</span> を分割表とみる</li>
+<li>比・近似・主座標・総慣性の分解を、そのまま当てる（特異値分解を1回）</li>
+<li>これを多重対応分析と呼ぶ</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="efe685b2" class="cell" data-execution_count="74">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-75-output-1.png?v=533c103e" width="562" height="514"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="バート行列2変数ずつの表" class="slide level2" data-chapter="I-7">
+<h2>バート行列：2変数ずつの表</h2>
+<p><span class="math display">
+\mathbf Z^\top\mathbf Z=
+\begin{bmatrix}
+\mathbf Z_1^\top\mathbf Z_1&amp;\mathbf Z_1^\top\mathbf Z_2&amp;\mathbf Z_1^\top\mathbf Z_3\\
+\mathbf Z_2^\top\mathbf Z_1&amp;\mathbf Z_2^\top\mathbf Z_2&amp;\mathbf Z_2^\top\mathbf Z_3\\
+\mathbf Z_3^\top\mathbf Z_1&amp;\mathbf Z_3^\top\mathbf Z_2&amp;\mathbf Z_3^\top\mathbf Z_3
+\end{bmatrix}
+</span></p>
+<p>バート行列の対角は各カテゴリの度数、対角の外は2変数ずつの分割表。布置図は、2変数ずつの分割表の関連からできる。</p>
+</section>
+<section id="寄与率は低く出る" class="slide level2" data-chapter="I-7">
+<h2>寄与率は低く出る</h2>
+<p><span class="crumb">比　近似　主座標　<span class="now">総慣性の分解</span></span></p>
+<div id="1ac66a26" class="cell" data-execution_count="75">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-76-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1108" height="231"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>総慣性の分解を <span class="math inline">\mathbf Z</span> に当てると、総慣性は <span class="math inline">\sum_m\delta_m^2=J/p-1</span> で、中身によらない。第1次元は対応分析で 58%、多重対応分析で 21%。関連によらない <span class="math inline">1/p</span> を引くのが Benzécri の補正。</p>
+</section>
+<section id="手を動かす多重対応分析の総慣性" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：多重対応分析の総慣性</h2>
+<p>約3分で解く。<span class="math inline">J</span> はカテゴリの数、<span class="math inline">p</span> は変数の数。指示行列の総慣性の分解では、総慣性は <span class="math inline">J/p-1</span>。</p>
+<ul>
+<li>変数1・変数2・変数3（カテゴリは合わせて12）の総慣性を求める</li>
+<li>変数1と変数2の2つ（カテゴリは9）ではどうか</li>
+<li>同じ5 × 4 の表の対応分析の総慣性 0.4121 と比べる</li>
+</ul>
+</section>
+<section id="答え総慣性は中身によらない" class="slide level2" data-chapter="I-7">
+<h2>答え：総慣性は中身によらない</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>分析</th>
+<th style="text-align: center;">総慣性</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>多重対応分析（3つの変数、<span class="math inline">J=12</span>）</td>
+<td style="text-align: center;"><span class="math inline">12/3-1=3</span></td>
+</tr>
+<tr class="even">
+<td>多重対応分析（2つの変数、<span class="math inline">J=9</span>）</td>
+<td style="text-align: center;"><span class="math inline">9/2-1=3.5</span></td>
+</tr>
+<tr class="odd">
+<td>対応分析（5 × 4 の表）</td>
+<td style="text-align: center;">0.4121</td>
+</tr>
+</tbody>
+</table>
+<p>多重対応分析の総慣性は、カテゴリと変数の数だけで決まる。その大部分は、関連によらない分。</p>
+</section>
+<section id="数量化理論4つの型" class="slide level2 smaller" data-chapter="I-1">
+<h2>数量化理論：4つの型</h2>
+<div class="cm" style="font-size:0.9em">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 27%">
+<col style="width: 37%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>型</th>
+<th>予測したいもの</th>
+<th>数の選び方</th>
+<th>当てる方法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I類</td>
+<td>量</td>
+<td>予測の二乗誤差を最小に</td>
+<td>線形回帰（第1回）</td>
+</tr>
+<tr class="even">
+<td>II類</td>
+<td>群</td>
+<td>群間分散÷群内分散を最大に</td>
+<td>判別分析（第5回）</td>
+</tr>
+<tr class="odd">
+<td>III類</td>
+<td>無い（0/1の反応）</td>
+<td>得点の相関を最大に</td>
+<td>多重対応分析（今回）</td>
+</tr>
+<tr class="even">
+<td>IV類</td>
+<td>無い（サンプルの近さ）</td>
+<td>近い組ほど近い座標に</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>数量化は、予測したいもの（外的基準）で4つの型に分かれる。I〜III類は、指示行列 <span class="math inline">\mathbf Z</span> にこれまでの方法を当てたもの。</p>
+</section>
+<section id="i類指示行列で回帰" class="slide level2" data-chapter="I-7">
+<h2>I類：指示行列で回帰</h2>
+<div id="ccd49dcf" class="cell" data-execution_count="81">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-82-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1134" height="329"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>サンプルごとの量 <span class="math inline">y_i</span>（外的基準）を、指示行列の0/1の列で回帰する。回帰係数がカテゴリの数量。数量の最大と最小の差（レンジ）が、その変数が <span class="math inline">y</span> に寄与する大きさ。</p>
+</section>
+<section id="iii類外的基準が無いとき" class="slide level2" data-chapter="I-2">
+<h2>III類：外的基準が無いとき</h2>
+<div id="ac8f83a8" class="cell" data-execution_count="82">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-83-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>予測したいものは無い。サンプルに得点 <span class="math inline">x_i</span>、カテゴリに得点 <span class="math inline">y_j</span> を付け、1のセルの組 <span class="math inline">(x_i,y_j)</span> の相関を最大にする。</p>
+</section>
+<section id="iii類並べ替えると対角" class="slide level2" data-chapter="I-7">
+<h2>III類：並べ替えると対角</h2>
+<div id="0787195c" class="cell" data-execution_count="83">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-84-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>得点の順に行と列を並べ替えると、1が対角に集まる。似たサンプルが近くに、一緒に選ばれるカテゴリが近くに並ぶ。答えは多重対応分析の第1次元の標準座標。</p>
 </section>
 <section id="実データ都市化の51地点" class="slide level2 smaller" data-chapter="II-1">
 <h2>実データ：都市化の51地点</h2>
@@ -1267,11 +1349,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="結果④寄与率は補正で上がる" class="slide level2" data-chapter="II-4">
 <h2>結果④：寄与率は補正で上がる</h2>
-<div id="0546b1b5" class="cell" data-execution_count="83">
+<div id="19c14740" class="cell" data-execution_count="86">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-84-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1112" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-87-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1112" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1288,11 +1370,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </ul>
 <p>予想⑤は外れた。</p>
 </div><div class="column" style="width:55%;">
-<div id="8c76277a" class="cell" data-execution_count="84">
+<div id="7a54b2c7" class="cell" data-execution_count="87">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-85-output-1.png?v=4f41fbad" width="571" height="534"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-88-output-1.png?v=533c103e" width="571" height="534"></p>
 </figure>
 </div>
 </div>
@@ -1301,11 +1383,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="なぜ外れたか工業地の側へ" class="slide level2" data-chapter="II-5">
 <h2>なぜ外れたか：工業地の側へ</h2>
-<div id="d27d9cf6" class="cell" data-execution_count="87">
+<div id="e81ecf37" class="cell" data-execution_count="90">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-88-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1002" height="219"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-91-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1002" height="219"></p>
 </figure>
 </div>
 </div>
@@ -1354,11 +1436,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="まとめ②多重対応分析と数量化" class="slide level2" data-chapter="締め">
 <h2>まとめ②：多重対応分析と数量化</h2>
-<div id="5c135537" class="cell" data-execution_count="92">
+<div id="6e4cd66e" class="cell" data-execution_count="95">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-93-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1176" height="324"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-96-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1176" height="324"></p>
 </figure>
 </div>
 </div>
@@ -1392,7 +1474,7 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <h2>定理：相関の最大はδ₁</h2>
 <ul>
 <li><span class="math inline">\delta_m</span> は相関なので、<span class="math inline">1\ge\delta_1\ge\delta_2\ge\dots\ge0</span>。1になるのは、並べ替えるとブロック対角になる表</li>
-<li>最大を与える得点は、必須の部の標準座標 <span class="math inline">\boldsymbol\varphi</span>・<span class="math inline">\boldsymbol\gamma</span>。主座標は、その <span class="math inline">\delta_m</span> 倍（主座標）</li>
+<li>最大を与える得点は、必須の部の標準座標 <span class="math inline">\boldsymbol\varphi</span>・<span class="math inline">\boldsymbol\gamma</span>。主座標は、その <span class="math inline">\delta_m</span> 倍</li>
 <li>第2次元以降は、前の得点と相関0の中での最大</li>
 </ul>
 <p>第1次元は「行と列を最もよく並べる数」。標準の部のIII類は、この定理を指示行列に当てたもの。</p>
@@ -1409,11 +1491,11 @@ p=2\ \text{なら、指示行列の次元の慣性は}\ \ \frac{1\pm\delta_m}{2}
 </section>
 <section id="発展単語-文脈の表" class="slide level2" data-chapter="発展">
 <h2>発展：単語 × 文脈の表</h2>
-<div id="684c5714" class="cell" data-execution_count="98">
+<div id="8a4e33e5" class="cell" data-execution_count="100">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-99-output-1.png?v=4f41fbad" class="quarto-figure quarto-figure-center" width="1056" height="324"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-101-output-1.png?v=533c103e" class="quarto-figure quarto-figure-center" width="1056" height="324"></p>
 </figure>
 </div>
 </div>
