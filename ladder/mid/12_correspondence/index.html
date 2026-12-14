@@ -31,7 +31,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/theme/quarto-2c5835cdd91c5603eed819accf1e94ab.css">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/theme/quarto-4b4ed1902c9083ab2484a62710a0696f.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
@@ -243,7 +243,11 @@
 </tbody>
 </table>
 </div>
-<p>第11回までの変数は、g・mg・kcalのような量だった。今回は、サンプルごとの値がカテゴリのデータ（カテゴリカルデータ、人工データ）。度数を集計すると、行も列もカテゴリの分割表になる。</p>
+<ul>
+<li>第11回までの変数は、g・mg・kcal のような量だった</li>
+<li>今回は、値がカテゴリのデータ（カテゴリカルデータ、人工データ）</li>
+<li>度数を集計すると、行も列もカテゴリの分割表になる</li>
+</ul>
 </section>
 <section id="尺度の4つの水準" class="slide level2 smaller" data-chapter="I-1">
 <h2>尺度の4つの水準</h2>
@@ -289,20 +293,30 @@
 </tr>
 </tbody>
 </table>
-<p>第11回までは、間隔・比の尺度の連続量だった。名義尺度・順序尺度の値には加減算が定義されない（「行Aと行Cの平均」は無い）。平均を引いて分散共分散行列を作る道具は、そのままでは使えない。順序尺度も、今回は順序の情報を使わず名義尺度と同じに扱う。</p>
+<ul>
+<li>第11回までは、間隔・比の尺度の連続量だった</li>
+<li>名義・順序尺度の値は加減算できない（「行Aと行Cの平均」は無い）</li>
+<li>平均を引いて分散共分散行列を作る道具は、そのままでは使えない</li>
+<li>順序尺度も、今回は名義尺度と同じに扱う</li>
+</ul>
 </section>
 <section id="データ度数の表" class="slide level2" data-chapter="I-1">
 <h2>データ：度数の表</h2>
-<div id="91384671" class="cell" data-execution_count="4">
+<div class="figw" style="width:92%;margin:0 auto;">
+<div id="fed0c7b1" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>行A〜行E × 列1〜列4 の度数の分割表（人工データ、総数 1,210）。2つの変数のカテゴリの組み合わせごとに度数を集計した。知りたいのは、行と列の関連の構造。</p>
+</div>
+<ul>
+<li>行A〜行E × 列1〜列4 の度数の分割表（人工データ、総数 1,210）</li>
+<li>知りたいのは、行と列の関連の構造</li>
+</ul>
 </section>
 <section id="数値の割り当て方で相関が変わる" class="slide level2" data-chapter="I-1">
 <h2>数値の割り当て方で相関が変わる</h2>
@@ -350,41 +364,61 @@
 </tbody>
 </table>
 </div>
-<p>列には1〜4を割り当てたまま、行への割り当てだけを変えると、相関は -0.46 から +0.46 まで変わる。割り当て方に依存しない方法が要る。</p>
+<ul>
+<li>列は1〜4のまま、行への割り当てだけを変える</li>
+<li>相関は -0.46 から +0.46 まで変わる</li>
+<li>割り当て方に依存しない方法が要る</li>
+</ul>
 </section>
 <section id="予想態度が良いほど再犯しないか" class="slide level2" data-chapter="I-1">
 <h2>予想：態度が良いほど再犯しないか</h2>
-<div id="403b790c" class="cell" data-execution_count="6">
+<div class="figw" style="width:78%;margin:0 auto;">
+<div style="width:65%;margin:0 auto;">
+<div id="95c61d4b" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-7-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="900" height="263"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-7-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="900" height="263"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>1947年、林知己夫は仮釈放の予測を相談された。手がかりは、刑務所での態度（悪・並・良）という名前の記録。態度が良い人ほど再犯しない、と初めは考えられていた。本当か。</p>
+</div>
+</div>
+<ul>
+<li>1947年、林知己夫は仮釈放の予測を相談された</li>
+<li>手がかりは、刑務所での態度（悪・並・良）という名前の記録</li>
+<li>態度が良い人ほど再犯しない、と初めは考えられていた。本当か</li>
+</ul>
 </section>
 <section id="数量化の誕生関係はv字" class="slide level2" data-chapter="I-1">
 <h2>数量化の誕生：関係はV字</h2>
-<div id="de6d61fb" class="cell" data-execution_count="7">
+<div class="figw" style="width:95%;margin:0 auto;">
+<div style="width:86%;margin:0 auto;">
+<div id="c54aa4a5" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="900" height="263"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="900" height="263"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>実際は、態度が良すぎても再犯した。関係はV字で、整数値1・2・3を割り当てた直線では「関係ない」に見える。林は、カテゴリの数量をデータから推定することを考えた（数量化の始まり）。</p>
+</div>
+</div>
+<ul>
+<li>実際は、態度が良すぎても再犯した。関係はV字</li>
+<li>整数値1・2・3の直線では「関係ない」に見える</li>
+<li>林は、カテゴリの数量をデータから推定した（数量化の始まり）</li>
+</ul>
 </section>
 <section id="今回の問い" class="slide level2" data-chapter="I-1">
 <h2>今回の問い</h2>
 <p>名義尺度・順序尺度のカテゴリカルデータを、どう解析するか？</p>
 <ul>
-<li>アプローチ①：度数を集計した分割表を分解する（対応分析）</li>
-<li>アプローチ②：分析の目的に合う数量を、カテゴリに与える（数量化）</li>
-<li>目的が予測なら、予測誤差が最小になる数量（標準の部）。今回は、行と列の相関が最大になる数量</li>
+<li>アプローチ①：分割表を分解する（対応分析）</li>
+<li>アプローチ②：目的に合う数量を、カテゴリに与える（数量化）</li>
+<li>今回の目的は、行と列の相関を最大にする数量（予測が目的なら標準の部）</li>
 <li>この数量で、2つのアプローチの解は一致する</li>
 </ul>
 </section>
@@ -398,11 +432,11 @@
 </ul>
 <p>アプローチ①で描く地図。この地図を描く方法が対応分析。</p>
 </div><div class="column" style="width:55%;">
-<div id="54b81de1" class="cell" data-execution_count="9">
+<div id="49ec2df9" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=acb51b97" width="581" height="400"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=603dabe3" width="581" height="400"></p>
 </figure>
 </div>
 </div>
@@ -411,11 +445,11 @@
 </section>
 <section id="そのまま分解する" class="slide level2" data-chapter="I-1">
 <h2>そのまま分解する</h2>
-<div id="0e980a73" class="cell" data-execution_count="10">
+<div id="c02667d1" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-11-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-11-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
 </figure>
 </div>
 </div>
@@ -424,18 +458,23 @@
 </section>
 <section id="困りごと①第1成分は周辺" class="slide level2" data-chapter="I-1">
 <h2>困りごと①：第1成分は周辺</h2>
-<div id="a075ddf6" class="cell" data-execution_count="11">
+<div class="figw" style="width:93%;margin:0 auto;">
+<div id="b406a0fb" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-12-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-12-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>(b) は (c) とほぼ同じ（差は最大 17.1）。(c) は行と列の合計だけから作った表で、関連を表していない。</p>
+</div>
+<ul>
+<li>表 (b) は表 (c) とほぼ同じ（差は最大 17.1）</li>
+<li>表 (c) は行と列の合計だけから作った表。関連を表していない</li>
+</ul>
 </section>
-<section id="困りごと②③重みと1枚の図" class="slide level2 smaller" data-chapter="I-1">
+<section id="困りごと②③重みと1枚の図" class="slide level2" data-chapter="I-1">
 <h2>困りごと②③：重みと、1枚の図</h2>
 <table class="caption-top">
 <thead>
@@ -462,62 +501,82 @@
 </tbody>
 </table>
 <ul>
-<li>困りごと②：期待度数 <span class="math inline">e</span> は、(c) の値。残差はどちらも5。同じ重みで足してよいか</li>
-<li>困りごと③：行は列の割合で、列は行の割合で表す。中身の違う2種類の点を、同じ平面に布置できるか</li>
+<li>困りごと②：期待度数 <span class="math inline">e</span> の違うセルで、残差はどちらも5。同じ重みで足してよいか</li>
+<li>困りごと③：行は列の割合、列は行の割合で表す。中身の違う点を、同じ平面に描けるか</li>
 </ul>
 </section>
 <section id="アプローチ①分割表を分解する" class="slide level2" data-chapter="I-1">
 <h2>アプローチ①：分割表を分解する</h2>
 <p>アプローチ①の問い：行も列もカテゴリの分割表を、どう低次元の図に表すか？</p>
-<p>表の行と列を、同じ平面上の点として描く。この図を同時布置図、この手法を対応分析と呼ぶ。後半では、3つ以上のカテゴリカル変数へ広げる。</p>
+<ul>
+<li>行と列を、同じ平面上の点として描く：同時布置図</li>
+<li>この手法を、対応分析と呼ぶ</li>
+<li>後半では、3つ以上の変数へ広げる</li>
+</ul>
 </section>
-<section id="比率の表と周辺" class="slide level2" data-chapter="I-4">
+<section id="比率の表と周辺" class="slide level2 smaller" data-chapter="I-4">
 <h2>比率の表と周辺</h2>
-<div id="c69321c8" class="cell" data-execution_count="17">
+<div class="figw" style="width:66%;margin:0 auto;">
+<div style="width:92%;margin:0 auto;">
+<div id="0dc24ec1" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-18-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="816" height="384"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-18-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="816" height="384"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>各セルを総数で割った比率 <span class="math inline">p_{ij}=o_{ij}/n</span>（和は1）。行ごとに足すと行の周辺 <span class="math inline">r_i</span>、列ごとに足すと列の周辺 <span class="math inline">c_j</span>。</p>
+</div>
+</div>
+<ul>
+<li>各セルを総数で割った比率 <span class="math inline">p_{ij}=o_{ij}/n</span>（和は1）</li>
+<li>行ごとに足すと行の周辺 <span class="math inline">r_i</span>、列ごとに足すと列の周辺 <span class="math inline">c_j</span></li>
+</ul>
 </section>
 <section id="行プロファイルと平均" class="slide level2" data-chapter="I-4">
 <h2>行プロファイルと平均</h2>
-<div id="68ecaae7" class="cell" data-execution_count="18">
+<div id="fe86d040" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-19-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="821" height="306"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-19-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="821" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>行 <span class="math inline">i</span> を <span class="math inline">r_i</span> で割った構成比が、行プロファイル <span class="math inline">\boldsymbol a_i</span>。<span class="math inline">r_i</span> で重み付けた平均は列の周辺 <span class="math inline">\boldsymbol c</span>（平均プロファイル）。</p>
+<ul>
+<li>行 <span class="math inline">i</span> を <span class="math inline">r_i</span> で割った構成比：行プロファイル <span class="math inline">\boldsymbol a_i</span></li>
+<li><span class="math inline">r_i</span> で重み付けた平均は、列の周辺 <span class="math inline">\boldsymbol c</span>（平均プロファイル）</li>
+</ul>
 </section>
 <section id="独立のモデル" class="slide level2" data-chapter="I-2">
 <h2>独立のモデル</h2>
-<div id="bd4943a8" class="cell" data-execution_count="22">
+<div class="figw" style="width:75%;margin:0 auto;">
+<div id="4c44362c" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-23-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1109" height="342"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-23-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1109" height="342"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>関連が無ければ、どの行も全体と同じ割合で各列に出る（<span class="math inline">\boldsymbol a_i=\boldsymbol c</span>）。このとき <span class="math inline">\mathbf P=\boldsymbol r\boldsymbol c^\top</span> でランク1。<span class="math inline">e_{ij}=nr_ic_j</span> を期待度数と呼ぶ。冒頭の (c) がこの表。</p>
+</div>
+<ul>
+<li>関連が無ければ、どの行も全体と同じ割合（<span class="math inline">\boldsymbol a_i=\boldsymbol c</span>）</li>
+<li>このとき <span class="math inline">\mathbf P=\boldsymbol r\boldsymbol c^\top</span> でランク1</li>
+<li><span class="math inline">e_{ij}=nr_ic_j</span> を期待度数と呼ぶ。冒頭の (c) がこの表</li>
+</ul>
 </section>
 <section id="比観測度数と期待度数" class="slide level2" data-chapter="I-2">
 <h2>比：観測度数と期待度数</h2>
 <p><span class="crumb"><span class="now">比</span>　近似　主座標　総慣性の分解</span></p>
-<div id="8004c290" class="cell" data-execution_count="24">
+<div id="54bfd7fc" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-25-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1152" height="252"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-25-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1152" height="252"></p>
 </figure>
 </div>
 </div>
@@ -532,16 +591,22 @@ b_{ij}=\frac{o_{ij}}{e_{ij}}-1
 </section>
 <section id="たとえ電車の5人" class="slide level2" data-chapter="I-3">
 <h2>たとえ：電車の5人</h2>
-<div id="95c2170b" class="cell" data-execution_count="25">
+<div class="figw" style="width:85%;margin:0 auto;">
+<div id="44af95fa" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-26-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1013" height="330"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-26-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1013" height="330"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>いつも100人の車両に5人増えても気づかない。いつも10人の車両に5人増えると、すぐわかる。目立ち方は、いつもの人数で決まる。</p>
+</div>
+<ul>
+<li>いつも100人の車両に5人増えても、気づかない</li>
+<li>いつも10人の車両なら、すぐわかる</li>
+<li>目立ち方は、いつもの人数で決まる</li>
+</ul>
 </section>
 <section id="期待度数で割って足す" class="slide level2 smaller" data-chapter="I-3">
 <h2>期待度数で割って足す</h2>
@@ -575,24 +640,29 @@ b_{ij}=\frac{o_{ij}}{e_{ij}}-1
 </tr>
 </tbody>
 </table>
-<p>差の二乗を、期待度数で割ってから全セルで足す（重み <span class="math inline">1/(r_ic_j)</span> の重み付き最小二乗）。同じ残差5でも、期待度数の小さいセルに10倍の重みが付く。</p>
+<ul>
+<li>差の二乗を期待度数で割り、全セルで足す（重み <span class="math inline">1/(r_ic_j)</span> の重み付き最小二乗）</li>
+<li>同じ残差5でも、期待度数の小さいセルに10倍の重みが付く</li>
+</ul>
 </section>
 <section id="χ²距離とは" class="slide level2" data-chapter="I-3">
 <h2>χ²距離とは</h2>
 <p><span class="math display">
 d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </span></p>
-<p>2つのプロファイルの差の二乗を、列ごとに平均プロファイルの成分 <span class="math inline">c_j</span> で割って足す。これをχ²距離と呼ぶ。</p>
+<ul>
+<li>2つのプロファイルの差の二乗を、列ごとに <span class="math inline">c_j</span> で割って足す</li>
+<li>これをχ²距離と呼ぶ</li>
+</ul>
 </section>
 <section id="計算は特異値分解1回" class="slide level2" data-chapter="I-6">
 <h2>計算は特異値分解1回</h2>
 <ul>
 <li>比 <span class="math inline">b_{ij}</span> に <span class="math inline">\sqrt{r_ic_j}</span> を掛けた表を <span class="math inline">\mathbf S</span> とする（標準化残差）</li>
-<li><span class="math inline">\mathbf S</span> を、特異値分解に1回かける：<span class="math inline">\mathbf S=\mathbf K\boldsymbol\Delta\mathbf L^\top</span></li>
-<li>主成分分析（第10回）と同じ計算。特異値 <span class="math inline">\delta_1\ge\delta_2\ge\cdots</span> と、特異ベクトルが出る</li>
-<li>出たものを、近似・主座標・総慣性の分解の3つで読む</li>
+<li><span class="math inline">\mathbf S</span> を、特異値分解に1回かける：<span class="math inline">\mathbf S=\mathbf K\boldsymbol\Delta\mathbf L^\top</span>（第10回と同じ計算）</li>
+<li>近似・主座標・総慣性の分解の3つで読む</li>
 </ul>
-<p>なぜこれで重み付きの誤差が最小になるかは、標準の部の最初で導く。</p>
+<p>なぜこれでよいかは、標準の部で導く。</p>
 </section>
 <section id="近似上位q次元で比を表す" class="slide level2" data-chapter="I-5">
 <h2>近似：上位Q次元で比を表す</h2>
@@ -602,16 +672,23 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 \frac{o_{ij}}{e_{ij}}-1\approx\sum_{m=1}^{Q}\delta_m\,\varphi_{im}\,\gamma_{jm}
 </span></p>
 </div>
-<div id="b32e623e" class="cell" data-execution_count="26">
+<div class="figw" style="width:88%;margin:0 auto;">
+<div style="width:76%;margin:0 auto;">
+<div id="02ac3e48" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="904" height="206"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="904" height="206"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>比の <span class="math inline">b_{ij}</span> を、次元ごとの積の和で表す。<span class="math inline">\varphi_{im}</span>・<span class="math inline">\gamma_{jm}</span> を、行と列の標準座標と呼ぶ。</p>
+</div>
+</div>
+<ul>
+<li>比 <span class="math inline">b_{ij}</span> を、次元ごとの積の和で表す</li>
+<li><span class="math inline">\varphi_{im}</span>・<span class="math inline">\gamma_{jm}</span> を、行と列の標準座標と呼ぶ</li>
+</ul>
 </section>
 <section id="主座標布置図に描く点" class="slide level2" data-chapter="I-5">
 <h2>主座標：布置図に描く点</h2>
@@ -624,16 +701,19 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 \end{aligned}
 </span></p>
 </div>
-<div id="aca761b9" class="cell" data-execution_count="27">
+<div id="dec43ad0" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-28-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="735" height="201"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-28-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="735" height="201"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>標準座標を <span class="math inline">\delta_m</span> 倍に縮めた <span class="math inline">\boldsymbol f_i</span>・<span class="math inline">\boldsymbol g_j</span> を、行と列の主座標と呼ぶ。布置図には主座標を描く。</p>
+<ul>
+<li>標準座標を <span class="math inline">\delta_m</span> 倍に縮めた <span class="math inline">\boldsymbol f_i</span>・<span class="math inline">\boldsymbol g_j</span>：行と列の主座標</li>
+<li>布置図には主座標を描く</li>
+</ul>
 </section>
 <section id="総慣性の分解次元ごとの慣性" class="slide level2" data-chapter="I-7">
 <h2>総慣性の分解：次元ごとの慣性</h2>
@@ -644,28 +724,38 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 =\underbrace{\sum_{m\le Q}\delta_m^2}_{\text{布置図}}+\underbrace{\sum_{m&gt;Q}\delta_m^2}_{\text{残る誤差}}
 </span></p>
 </div>
-<div id="9c6bf5e6" class="cell" data-execution_count="31">
+<div class="figw" style="width:88%;margin:0 auto;">
+<div style="width:62%;margin:0 auto;">
+<div id="e76c4c42" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="712" height="171"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="712" height="171"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>総慣性 <span class="math inline">\lVert\mathbf S\rVert_F^2</span> を、第 <span class="math inline">m</span> 次元 の慣性 <span class="math inline">\delta_m^2</span> に分ける。寄与率は <span class="math inline">\delta_m^2/\sum\delta^2</span>。2次元で 82.1%。</p>
+</div>
+</div>
+<ul>
+<li>総慣性 <span class="math inline">\lVert\mathbf S\rVert_F^2</span> を、次元ごとの慣性 <span class="math inline">\delta_m^2</span> に分ける</li>
+<li>寄与率は <span class="math inline">\delta_m^2/\sum\delta^2</span>。2次元で 82.1%</li>
+</ul>
 </section>
 <section id="行の点の距離はχ²距離" class="slide level2" data-chapter="I-7">
 <h2>行の点の距離はχ²距離</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>行の主座標 <span class="math inline">\boldsymbol f_i</span> を布置した。原点は平均プロファイル。すべての次元を使えば、点の距離は行プロファイルのχ²距離（行Cと行Dは 0.988）。</p>
+<ul>
+<li>行の主座標 <span class="math inline">\boldsymbol f_i</span> を描いた。原点は平均プロファイル</li>
+<li>全次元なら、点の距離は行プロファイルのχ²距離（行Cと行Dは 0.988）</li>
+</ul>
 </div><div class="column" style="width:55%;">
-<div id="de6b6bc8" class="cell" data-execution_count="34">
+<div id="ef939e73" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-35-output-1.png?v=acb51b97" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-35-output-1.png?v=603dabe3" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -676,14 +766,17 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <h2>予想：行Dと列4は多いか</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>列の主座標 <span class="math inline">\boldsymbol g_j</span>（赤の三角）を重ねた。行Dと列4は、原点から見て同じ向き。</p>
+<ul>
+<li>列の主座標 <span class="math inline">\boldsymbol g_j</span>（赤の三角）を重ねた</li>
+<li>行Dと列4は、原点から見て同じ向き</li>
+</ul>
 <p>行D × 列4の度数は、期待度数より多いか、少ないか。30秒考える。</p>
 </div><div class="column" style="width:55%;">
-<div id="619a57ce" class="cell" data-execution_count="35">
+<div id="140e1f13" class="cell" data-execution_count="35">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-36-output-1.png?v=acb51b97" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-36-output-1.png?v=603dabe3" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -700,14 +793,16 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 \frac{o_{ij}}{e_{ij}}-1\approx\sum_{m=1}^{Q}\frac{f_{im}\,g_{jm}}{\delta_m}
 </span></p>
 </div>
-<p>近似を、主座標で主座標に書き直した形。</p>
-<p>原点から見て同じ向きで、遠いほど期待度数より多い。</p>
+<ul>
+<li><p>近似を、主座標で書き直した</p></li>
+<li><p>原点から見て同じ向きで、遠いほど期待度数より多い</p></li>
+</ul>
 </div><div class="column" style="width:55%;">
-<div id="dd4379fd" class="cell" data-execution_count="36">
+<div id="5f645697" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-37-output-1.png?v=acb51b97" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-37-output-1.png?v=603dabe3" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -718,14 +813,17 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <h2>行と列の距離は読まない</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>行Bから列2・列3は、どちらも距離約 0.6。</p>
-<p>列2は直交で <span class="math inline">o/e</span> = 1.00、列3は逆向きで 0.75。距離では読まない。</p>
+<ul>
+<li><p>行Bから列2・列3は、どちらも距離約 0.6</p></li>
+<li><p>列2は直交で <span class="math inline">o/e</span> = 1.00、列3は逆向きで 0.75</p></li>
+<li><p>距離では読まない</p></li>
+</ul>
 </div><div class="column" style="width:55%;">
-<div id="8d1f8c33" class="cell" data-execution_count="38">
+<div id="2a5ebe14" class="cell" data-execution_count="38">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-39-output-1.png?v=acb51b97" width="534" height="403"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-39-output-1.png?v=603dabe3" width="534" height="403"></p>
 </figure>
 </div>
 </div>
@@ -742,11 +840,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </ul>
 <p>対象と項目は、距離ではなく向きで読む。</p>
 </div><div class="column" style="width:55%;">
-<div id="be1459ca" class="cell" data-execution_count="40">
+<div id="5fd779d0" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-41-output-1.png?v=acb51b97" width="581" height="400"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-41-output-1.png?v=603dabe3" width="581" height="400"></p>
 </figure>
 </div>
 </div>
@@ -755,78 +853,101 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="アプローチ②数量を与える" class="slide level2" data-chapter="I-7">
 <h2>アプローチ②：数量を与える</h2>
-<div id="11bb3d4b" class="cell" data-execution_count="44">
+<div class="figw" style="width:78%;margin:0 auto;">
+<div id="ebdfceea" class="cell" data-execution_count="44">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-45-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1152" height="300"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-45-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1152" height="300"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>予測の対象は置かず、行の得点 <span class="math inline">x_i</span> と列の得点 <span class="math inline">y_j</span>（平均0・分散1）の相関を最大にする。並び順の整数値では 0.141。</p>
+</div>
+<ul>
+<li>予測の対象は置かない</li>
+<li>行の得点 <span class="math inline">x_i</span> と列の得点 <span class="math inline">y_j</span>（平均0・分散1）の相関を最大にする</li>
+<li>並び順の整数値では 0.141</li>
+</ul>
 </section>
 <section id="解の一致最大の相関はδ₁" class="slide level2" data-chapter="I-7">
 <h2>解の一致：最大の相関はδ₁</h2>
-<div id="5f29526a" class="cell" data-execution_count="45">
+<div class="figw" style="width:76%;margin:0 auto;">
+<div id="f75fb1f6" class="cell" data-execution_count="45">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-46-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1152" height="300"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-46-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1152" height="300"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>布置図の第1次元の得点（標準座標）では 0.487 ＝ <span class="math inline">\delta_1</span>。どんな得点でも、相関は <span class="math inline">\delta_1</span> を超えない（証明は発展の部）。2つのアプローチの解は一致した。</p>
+</div>
+<ul>
+<li>第1次元の得点（標準座標）では 0.487 ＝ <span class="math inline">\delta_1</span></li>
+<li>どんな得点でも、相関は <span class="math inline">\delta_1</span> を超えない（証明は発展の部）</li>
+<li>2つのアプローチの解は一致した</li>
+</ul>
 </section>
 <section id="つの独立な発見" class="slide level2" data-chapter="I-1">
 <h2>3つの独立な発見</h2>
-<div id="b1321021" class="cell" data-execution_count="46">
+<div id="74f5d3ea" class="cell" data-execution_count="46">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-47-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1021" height="253"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-47-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1021" height="253"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>米国の Guttman は尺度構成法として、日本の林知己夫は数量化として、フランスの Benzécri は対応分析として、同じ解を独立に導いた。</p>
+<ul>
+<li>3つの国で、同じ解が別々の名前で導かれた</li>
+</ul>
 </section>
 <section id="実データコガモの足環" class="slide level2" data-chapter="II-1">
 <h2>実データ：コガモの足環</h2>
-<div id="ee310360" class="cell" data-execution_count="48">
+<div class="figw" style="width:70%;margin:0 auto;">
+<div id="53ea5ec3" class="cell" data-execution_count="48">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-49-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1113" height="284"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-49-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1113" height="284"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>実データは、理論どおりにいくとは限らない。外れたら、その理由を考える。うまくいったら最高。南フランスで冬に足環を付けたコガモ 3,049 羽が、どの地域で何月に回収されたかの度数の表（Lebreton 1973）。</p>
+</div>
+<p>実データは理論どおりとは限らない。外れたら理由を考える。うまくいったら最高。</p>
+<ul>
+<li>南フランスで冬に足環を付けたコガモ 3,049 羽</li>
+<li>どの地域で何月に回収されたかの度数の表（Lebreton 1973）</li>
+</ul>
 </section>
 <section id="予想コガモはどう渡るか" class="slide level2" data-chapter="II-1">
 <h2>予想：コガモはどう渡るか</h2>
 <ul>
-<li>予想①：表をそのまま分解すると、第1成分は期待度数の表とほぼ同じになるはず</li>
-<li>予想②：冬に南で、夏に北で回収されるなら、第1次元は冬の月と南の地域、夏の月と北の地域を同じ方向に並べるはず</li>
+<li>予想①：そのまま分解すると、第1成分は期待度数の表とほぼ同じはず</li>
+<li>予想②：冬は南、夏は北で回収されるなら、第1次元は冬の月と南の地域、夏の月と北の地域を同じ向きに並べるはず</li>
 <li>予想③：秋に下った道を春にそのまま戻るなら、月は第1次元の上を往復するだけのはず</li>
 </ul>
 </section>
 <section id="結果①そのまま分解すると" class="slide level2" data-chapter="II-3">
 <h2>結果①：そのまま分解すると</h2>
-<div id="fd3bab93" class="cell" data-execution_count="50">
+<div id="10964828" class="cell" data-execution_count="50">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-51-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1135" height="274"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-51-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1135" height="274"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>第1成分は度数の大きい仏・地中海と2月に集中し、期待度数の表と違う。予想①は外れた。総慣性 1.03（人工データは 0.41）と関連が強く、大きい残差が混ざった。</p>
+<ul>
+<li>第1成分は、度数の大きい仏・地中海と2月に集中。期待度数の表と違う。予想①は外れた</li>
+<li>総慣性 1.03（人工データは 0.41）。関連が強く、大きい残差が混ざった</li>
+</ul>
 </section>
-<section id="結果②③渡りと往き帰りの道" class="slide level2 smaller" data-chapter="II-4">
+<section id="結果②③渡りと往き帰りの道" class="slide level2" data-chapter="II-4">
 <h2>結果②③：渡りと、往き帰りの道</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
@@ -836,23 +957,23 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <li>月は第1次元を往復しない。予想③は外れた</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="852917ea" class="cell" data-execution_count="52">
+<div id="c2429402" class="cell" data-execution_count="52">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-53-output-1.png?v=acb51b97" width="699" height="466"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-53-output-1.png?v=603dabe3" width="699" height="466"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="コガモの足環でわかったこと" class="slide level2 smaller" data-chapter="II-6">
+<section id="コガモの足環でわかったこと" class="slide level2" data-chapter="II-6">
 <h2>コガモの足環でわかったこと</h2>
 <ul>
-<li>そのまま分解した第1成分は、度数の大きいセル（2月の仏・地中海）に集中する。重みで割ってから分解する理由が、実データで見えた</li>
-<li>第1次元は渡り（冬は南西、夏は北東）。行と列は近似（内積）で読み、<span class="math inline">o/e</span> で確かめられる</li>
-<li>秋は中欧の西、春は北イタリアを通る。往きと帰りの道が違うと、2つ目・3つ目の次元が要る</li>
+<li>そのまま分解すると、度数の大きいセルに集中する。重みで割る理由が見えた</li>
+<li>第1次元は渡り（冬は南西、夏は北東）。行と列は内積で読み、<span class="math inline">o/e</span> で確かめられる</li>
+<li>秋は中欧の西、春は北イタリア。往き帰りの道が違うと、2つ目・3つ目の次元が要る</li>
 </ul>
 </section>
 <section id="覚えること必須の6つ" class="slide level2" data-chapter="I-7">
@@ -875,9 +996,9 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <section id="導くなぜ特異値分解1回か" class="slide level2" data-chapter="I-1">
 <h2>導く：なぜ特異値分解1回か</h2>
 <ul>
-<li>必須の部では、比の <span class="math inline">\mathbf S</span> を特異値分解にかけ、近似・主座標・総慣性の分解で読んだ</li>
-<li>その理由を3段で導く</li>
-<li>準備として、比と近似を行列で書く。道筋：モデルと目的関数 → 割ると重みが消える → 低ランク近似で解く</li>
+<li>必須の部では、<span class="math inline">\mathbf S</span> を特異値分解にかけて読んだ</li>
+<li>その理由を3段で導く：モデルと目的関数 → 割ると重みが消える → 低ランク近似で解く</li>
+<li>準備として、比と近似を行列で書く</li>
 </ul>
 <p>問い：重み付きの誤差を最小にするのは、なぜ近似の <span class="math inline">\boldsymbol\Phi\boldsymbol\Delta_1\boldsymbol\Gamma^\top</span> か？</p>
 </section>
@@ -901,7 +1022,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 &amp;\mathbf S=\mathbf D_r^{1/2}\mathbf B\,\mathbf D_c^{1/2}
 \end{aligned}
 </span></p>
-<p>比の <span class="math inline">b_{ij}</span> を並べた行列が <span class="math inline">\mathbf B</span>。<span class="math inline">\mathbf S</span> のセルは <span class="math inline">s_{ij}=\sqrt{r_ic_j}\,b_{ij}=(o_{ij}-e_{ij})/\sqrt{ne_{ij}}</span>（標準化残差）。二乗して足すと、割って足した重み付き誤差 <span class="math inline">\chi^2/n</span> になる。</p>
+<ul>
+<li>比 <span class="math inline">b_{ij}</span> を並べた行列が <span class="math inline">\mathbf B</span></li>
+<li><span class="math inline">\mathbf S</span> のセル <span class="math inline">s_{ij}=\sqrt{r_ic_j}\,b_{ij}=(o_{ij}-e_{ij})/\sqrt{ne_{ij}}</span>：標準化残差</li>
+<li>二乗して足すと <span class="math inline">\chi^2/n</span></li>
+</ul>
 </section>
 <section id="準備近似を行列で書く" class="slide level2" data-chapter="I-5">
 <h2>準備：近似を行列で書く</h2>
@@ -912,7 +1037,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 \boldsymbol\Phi=\mathbf D_r^{-1/2}\mathbf K_1,\ \ \boldsymbol\Gamma=\mathbf D_c^{-1/2}\mathbf L_1
 \end{aligned}
 </span></p>
-<p>1行目は、上位 <span class="math inline">Q</span> 本で <span class="math inline">\mathbf S</span> を近似する、主成分分析と同じ低ランク近似。<span class="math inline">\mathbf K_1</span>・<span class="math inline">\mathbf L_1</span> は上位 <span class="math inline">Q</span> 列、<span class="math inline">\boldsymbol\Delta_1</span> は上位 <span class="math inline">Q</span> 個の特異値の対角行列。比で <span class="math inline">\mathbf B</span> に戻すと2行目。<span class="math inline">\boldsymbol\Phi</span>・<span class="math inline">\boldsymbol\Gamma</span> の成分が標準座標 <span class="math inline">\varphi_{im}</span>・<span class="math inline">\gamma_{jm}</span>。</p>
+<ul>
+<li>1行目：上位 <span class="math inline">Q</span> 本で <span class="math inline">\mathbf S</span> を近似する（主成分分析と同じ低ランク近似）</li>
+<li>2行目：比の <span class="math inline">\mathbf B</span> に戻した形</li>
+<li><span class="math inline">\boldsymbol\Phi</span>・<span class="math inline">\boldsymbol\Gamma</span> の成分が、標準座標 <span class="math inline">\varphi_{im}</span>・<span class="math inline">\gamma_{jm}</span></li>
+</ul>
 </section>
 <section id="モデルと目的関数" class="slide level2" data-chapter="I-3">
 <h2>モデルと目的関数</h2>
@@ -923,7 +1052,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 &amp;\mathcal E(\mathbf B)=\bigl\lVert\mathbf D_r^{-1/2}\bigl(\mathbf P-\hat{\mathbf P}\bigr)\mathbf D_c^{-1/2}\bigr\rVert_F^2
 \end{aligned}
 </span></p>
-<p><span class="math inline">\mathbf B</span> は比の行列で、セルで読めば <span class="math inline">\hat p_{ij}=r_ic_j(1+b_{ij})</span>。そのランクを <span class="math inline">Q</span> 以下に制限するのがモデル。差をセルごとに <span class="math inline">\sqrt{r_ic_j}</span> で割り、二乗和をとる。</p>
+<ul>
+<li><span class="math inline">\mathbf B</span> は比の行列。セルで読めば <span class="math inline">\hat p_{ij}=r_ic_j(1+b_{ij})</span></li>
+<li>モデル：<span class="math inline">\mathbf B</span> のランクを <span class="math inline">Q</span> 以下に制限する</li>
+<li>目的関数：差をセルごとに <span class="math inline">\sqrt{r_ic_j}</span> で割り、二乗和をとる</li>
+</ul>
 </section>
 <section id="割ると重みが消える" class="slide level2" data-chapter="I-5">
 <h2>割ると重みが消える</h2>
@@ -935,7 +1068,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 &amp;\mathbf S=\mathbf D_r^{-1/2}\bigl(\mathbf P-\boldsymbol r\boldsymbol c^\top\bigr)\mathbf D_c^{-1/2}
 \end{aligned}
 </span></p>
-<p>根拠：<span class="math inline">\hat{\mathbf P}</span> を代入すると、重みは <span class="math inline">\mathbf S</span> と <span class="math inline">\mathbf Y</span> の中に入る。<span class="math inline">\mathbf S</span> は必須の部の比の <span class="math inline">\mathbf S</span>（観測の比から作る）。<span class="math inline">\mathbf Y</span> もランク <span class="math inline">Q</span> 以下（正則な対角行列を掛けてもランクは同じ）。重みの無い低ランク近似になった。</p>
+<ul>
+<li><span class="math inline">\hat{\mathbf P}</span> を代入すると、重みは <span class="math inline">\mathbf S</span> と <span class="math inline">\mathbf Y</span> の中に入る</li>
+<li><span class="math inline">\mathbf S</span> は必須の部の比の <span class="math inline">\mathbf S</span>。<span class="math inline">\mathbf Y</span> もランク <span class="math inline">Q</span> 以下</li>
+<li>重みの無い低ランク近似になった</li>
+</ul>
 </section>
 <section id="低ランク近似で解く" class="slide level2" data-chapter="I-5">
 <h2>低ランク近似で解く</h2>
@@ -947,7 +1084,10 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 &amp;\min_{\operatorname{rank}\mathbf B\le Q}\mathcal E(\mathbf B)=\sum_{m&gt;Q}\delta_m^2
 \end{aligned}
 </span></p>
-<p>根拠：ランク <span class="math inline">Q</span> の最良の近似は、上位 <span class="math inline">Q</span> 本の特異値分解（第10回の Eckart–Young の定理）。<span class="math inline">\hat{\mathbf B}=\mathbf D_r^{-1/2}\hat{\mathbf Y}\mathbf D_c^{-1/2}</span> に戻すと、必須の部の近似そのもの。<span class="math inline">\boldsymbol\Phi</span>・<span class="math inline">\boldsymbol\Gamma</span>・<span class="math inline">\boldsymbol\Delta_1</span> も必須の部と同じ記号。</p>
+<ul>
+<li>ランク <span class="math inline">Q</span> の最良の近似は、上位 <span class="math inline">Q</span> 本の特異値分解（第10回の Eckart–Young の定理）</li>
+<li><span class="math inline">\hat{\mathbf B}</span> に戻すと、必須の部の近似そのもの</li>
+</ul>
 </section>
 <section id="二乗和をトレースで測る" class="slide level2" data-chapter="I-5">
 <h2>二乗和をトレースで測る</h2>
@@ -967,19 +1107,27 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <li>3行目：<span class="math inline">\mathbf K_2,\boldsymbol\Delta_2,\mathbf L_2</span> は捨てた次元。同じ計算</li>
 </ul>
 </section>
-<section id="だから布置図は最良の近似" class="slide level2" data-chapter="I-5">
+<section id="だから布置図は最良の近似" class="slide level2 smaller" data-chapter="I-5">
 <h2>だから布置図は最良の近似</h2>
 <p><span class="crumb">比　<span class="now">近似</span>　主座標　<span class="now">総慣性の分解</span></span></p>
-<div id="a91a280f" class="cell" data-execution_count="61">
+<div class="figw" style="width:62%;margin:0 auto;">
+<div style="width:80%;margin:0 auto;">
+<div id="bc23f448" class="cell" data-execution_count="61">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-62-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="712" height="231"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-62-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="712" height="231"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>ランク <span class="math inline">Q</span> 以下のどの <span class="math inline">\mathbf B</span> よりも、近似がχ²の重みで測った誤差を小さくする。残る誤差は、総慣性の分解の <span class="math inline">\sum_{m&gt;Q}\delta_m^2</span>。だから寄与率で、布置図の確かさを読める。人工データの2次元では、残るのは総慣性の 17.9%。</p>
+</div>
+</div>
+<ul>
+<li>ランク <span class="math inline">Q</span> 以下のどの <span class="math inline">\mathbf B</span> よりも、χ²の重みで測った誤差が小さい</li>
+<li>残る誤差は <span class="math inline">\sum_{m&gt;Q}\delta_m^2</span>。だから寄与率で、布置図の確かさを読める</li>
+<li>人工データの2次元では、残るのは総慣性の 17.9%</li>
+</ul>
 </section>
 <section id="目的関数を行で読む" class="slide level2" data-chapter="I-3">
 <h2>目的関数を行で読む</h2>
@@ -988,7 +1136,7 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </span></p>
 <ul>
 <li>行 <span class="math inline">i</span> の差は <span class="math inline">p_{ij}-\hat p_{ij}=r_i(a_{ij}-\hat a_{ij})</span>。代入して <span class="math inline">r_i</span> を約分した</li>
-<li>行プロファイルの点を、質量 <span class="math inline">r_i</span> 付きで低次元に近似している。だから布置図の距離はχ²距離</li>
+<li>行プロファイルを、質量 <span class="math inline">r_i</span> 付きで低次元に近似している。だから距離はχ²距離</li>
 </ul>
 </section>
 <section id="表現の質2次元で描けた割合" class="slide level2" data-chapter="I-7">
@@ -996,7 +1144,10 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <p><span class="math display">
 \frac{f_{i1}^2+f_{i2}^2}{\lVert\boldsymbol f_i\rVert_2^2}
 </span></p>
-<p>行の主座標の長さの二乗 <span class="math inline">\lVert\boldsymbol f_i\rVert_2^2</span> のうち、布置図の2次元が表す割合。1に近いほど、布置図の位置を信じてよい。行ごとに計算できる。</p>
+<ul>
+<li>行の主座標の長さの二乗 <span class="math inline">\lVert\boldsymbol f_i\rVert_2^2</span> のうち、2次元が表す割合</li>
+<li>1に近いほど、布置図の位置を信じてよい</li>
+</ul>
 </section>
 <section id="手を動かす位置を信じてよいか" class="slide level2" data-chapter="I-7">
 <h2>手を動かす：位置を信じてよいか</h2>
@@ -1036,68 +1187,95 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 \boldsymbol f_i=\sum_{j}a_{ij}\,\boldsymbol\gamma_j=\boldsymbol\Delta_1^{-1}\sum_{j}a_{ij}\,\boldsymbol g_j
 </span></p>
 </div>
-<div id="93c1b621" class="cell" data-execution_count="65">
+<div class="figw" style="width:80%;margin:0 auto;">
+<div style="width:76%;margin:0 auto;">
+<div id="6798a0ed" class="cell" data-execution_count="65">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-66-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1023" height="207"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-66-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1023" height="207"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>主座標の別の書き方（遷移公式）。行Dの重りの重心（0.377）の <span class="math inline">1/\delta_1</span> 倍が、行Dの主座標（0.773）。</p>
+</div>
+</div>
+<ul>
+<li>主座標の別の書き方：遷移公式</li>
+<li>行Dの重りの重心（0.377）の <span class="math inline">1/\delta_1</span> 倍が、行Dの主座標（0.773）</li>
+</ul>
 </section>
 <section id="補助点後から布置する" class="slide level2" data-chapter="I-7">
 <h2>補助点：後から布置する</h2>
-<div id="a689327b" class="cell" data-execution_count="67">
+<div id="6594e4c4" class="cell" data-execution_count="67">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-68-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-68-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>後から得た行Fを、遷移公式で布置する。推定に使わない点を補助点と呼ぶ。</p>
+<ul>
+<li>後から得た行Fを、遷移公式で布置する</li>
+<li>推定に使わない点を、補助点と呼ぶ</li>
+</ul>
 </section>
 <section id="足して作り直すと次元が動く" class="slide level2" data-chapter="I-7">
 <h2>足して作り直すと次元が動く</h2>
-<div id="2d336d96" class="cell" data-execution_count="68">
+<div id="01960181" class="cell" data-execution_count="68">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-69-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-69-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1152" height="324"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>表に足して推定し直すと、次元が変わり、行Cは 0.37 動く。補助点なら、元の座標系のまま比べられる。</p>
+<ul>
+<li>表に足して推定し直すと、次元が変わり、行Cは 0.37 動く</li>
+<li>補助点なら、元の座標系のまま比べられる</li>
+</ul>
 </section>
 <section id="分布の等価性分けても同じ" class="slide level2" data-chapter="I-7">
 <h2>分布の等価性：分けても同じ</h2>
-<div id="80341777" class="cell" data-execution_count="69">
+<div class="figw" style="width:70%;margin:0 auto;">
+<div id="aff75310" class="cell" data-execution_count="69">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-70-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-70-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1152" height="336"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>行Aを行A1と行A2に2:1で分けた。行プロファイルが同じ2行は同じ点に重なり、ほかの点も変わらない。これを分布の等価性と呼ぶ。</p>
+</div>
+<ul>
+<li>行Aを、行A1と行A2に2:1で分けた</li>
+<li>行プロファイルが同じ2行は同じ点に重なり、ほかの点も変わらない</li>
+<li>これを分布の等価性と呼ぶ</li>
+</ul>
 </section>
 <section id="指示行列01で書く" class="slide level2" data-chapter="I-4">
 <h2>指示行列：0/1で書く</h2>
-<div id="1d226fee" class="cell" data-execution_count="73">
+<div class="figw" style="width:70%;margin:0 auto;">
+<div style="width:66%;margin:0 auto;">
+<div id="17afc642" class="cell" data-execution_count="73">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-74-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="990" height="329"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-74-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="990" height="329"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>サンプルごとに、各変数のどのカテゴリかを0/1で書き、横に並べる。<span class="math inline">\mathbf Z=[\mathbf Z_1\ \mathbf Z_2\ \mathbf Z_3]</span> を指示行列と呼ぶ。どの行も、和は変数の数 <span class="math inline">p=3</span>。</p>
+</div>
+</div>
+<ul>
+<li>サンプルごとに、各変数のどのカテゴリかを0/1で書き、横に並べる</li>
+<li><span class="math inline">\mathbf Z=[\mathbf Z_1\ \mathbf Z_2\ \mathbf Z_3]</span> を指示行列と呼ぶ</li>
+<li>どの行も、和は変数の数 <span class="math inline">p=3</span></li>
+</ul>
 </section>
 <section id="多重対応分析同じ計算" class="slide level2" data-chapter="I-6">
 <h2>多重対応分析：同じ計算</h2>
@@ -1109,11 +1287,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <li>これを多重対応分析と呼ぶ</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="03f4efe0" class="cell" data-execution_count="74">
+<div id="a2266ff1" class="cell" data-execution_count="74">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-75-output-1.png?v=acb51b97" width="562" height="514"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-75-output-1.png?v=603dabe3" width="562" height="514"></p>
 </figure>
 </div>
 </div>
@@ -1130,7 +1308,10 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 \mathbf Z_3^\top\mathbf Z_1&amp;\mathbf Z_3^\top\mathbf Z_2&amp;\mathbf Z_3^\top\mathbf Z_3
 \end{bmatrix}
 </span></p>
-<p>バート行列の対角は各カテゴリの度数、対角の外は2変数ずつの分割表。布置図は、2変数ずつの分割表の関連からできる。</p>
+<ul>
+<li>対角は各カテゴリの度数、対角の外は2変数ずつの分割表：バート行列</li>
+<li>布置図は、2変数ずつの分割表の関連からできる</li>
+</ul>
 </section>
 <section id="式で見るバート行列を分解する" class="slide level2" data-chapter="I-5">
 <h2>式で見る：バート行列を分解する</h2>
@@ -1162,16 +1343,20 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 <section id="寄与率は低く出る" class="slide level2" data-chapter="I-7">
 <h2>寄与率は低く出る</h2>
 <p><span class="crumb">比　近似　主座標　<span class="now">総慣性の分解</span></span></p>
-<div id="e6506376" class="cell" data-execution_count="75">
+<div id="e794b3be" class="cell" data-execution_count="75">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-76-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1108" height="231"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-76-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1108" height="231"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>総慣性の分解を <span class="math inline">\mathbf Z</span> に当てると、総慣性は <span class="math inline">\sum_m\delta_m^2=J/p-1</span> で、中身によらない。第1次元は対応分析で 58%、多重対応分析で 21%。関連によらない <span class="math inline">1/p</span> を引くのが Benzécri の補正。</p>
+<ul>
+<li>総慣性は <span class="math inline">\sum_m\delta_m^2=J/p-1</span> で、中身によらない</li>
+<li>第1次元は、対応分析で 58%、多重対応分析で 21%</li>
+<li>関連によらない <span class="math inline">1/p</span> を引くのが、Benzécri の補正</li>
+</ul>
 </section>
 <section id="手を動かす多重対応分析の総慣性" class="slide level2" data-chapter="I-7">
 <h2>手を動かす：多重対応分析の総慣性</h2>
@@ -1254,46 +1439,64 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </tbody>
 </table>
 </div>
-<p>数量化は、予測したいもの（外的基準）で4つの型に分かれる。I〜III類は、指示行列 <span class="math inline">\mathbf Z</span> にこれまでの方法を当てたもの。</p>
+<p>予測したいもの（外的基準）で4つの型に分かれる。I〜III類は、指示行列 <span class="math inline">\mathbf Z</span> にこれまでの方法を当てたもの。</p>
 </section>
 <section id="i類指示行列で回帰" class="slide level2" data-chapter="I-7">
 <h2>I類：指示行列で回帰</h2>
-<div id="6884b742" class="cell" data-execution_count="81">
+<div class="figw" style="width:55%;margin:0 auto;">
+<div id="93967217" class="cell" data-execution_count="81">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-82-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1134" height="329"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-82-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1134" height="329"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>サンプルごとの量 <span class="math inline">y_i</span>（外的基準）を、指示行列の0/1の列で回帰する。回帰係数がカテゴリの数量。数量の最大と最小の差（レンジ）が、その変数が <span class="math inline">y</span> に寄与する大きさ。</p>
+</div>
+<ul>
+<li>サンプルごとの量 <span class="math inline">y_i</span>（外的基準）を、指示行列の0/1の列で回帰する</li>
+<li>回帰係数が、カテゴリの数量</li>
+<li>数量の最大と最小の差（レンジ）：その変数が <span class="math inline">y</span> に寄与する大きさ</li>
+</ul>
 </section>
 <section id="iii類外的基準が無いとき" class="slide level2" data-chapter="I-2">
 <h2>III類：外的基準が無いとき</h2>
-<div id="1f44fa0d" class="cell" data-execution_count="82">
+<div class="figw" style="width:75%;margin:0 auto;">
+<div id="37f6e60c" class="cell" data-execution_count="82">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-83-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-83-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>予測したいものは無い。サンプルに得点 <span class="math inline">x_i</span>、カテゴリに得点 <span class="math inline">y_j</span> を付け、1のセルの組 <span class="math inline">(x_i,y_j)</span> の相関を最大にする。</p>
+</div>
+<ul>
+<li>予測したいものは無い</li>
+<li>サンプルに得点 <span class="math inline">x_i</span>、カテゴリに得点 <span class="math inline">y_j</span> を付ける</li>
+<li>1のセルの組 <span class="math inline">(x_i,y_j)</span> の相関を最大にする</li>
+</ul>
 </section>
 <section id="iii類並べ替えると対角" class="slide level2" data-chapter="I-7">
 <h2>III類：並べ替えると対角</h2>
-<div id="f2a6ef8e" class="cell" data-execution_count="83">
+<div class="figw" style="width:85%;margin:0 auto;">
+<div id="6ca81655" class="cell" data-execution_count="83">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-84-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-84-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1176" height="336"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>得点の順に行と列を並べ替えると、1が対角に集まる。似たサンプルが近くに、一緒に選ばれるカテゴリが近くに並ぶ。答えは多重対応分析の第1次元の標準座標。</p>
+</div>
+<ul>
+<li>得点の順に並べ替えると、1が対角に集まる</li>
+<li>似たサンプル、一緒に選ばれるカテゴリが近くに並ぶ</li>
+<li>答えは、多重対応分析の第1次元の標準座標</li>
+</ul>
 </section>
 <section id="実データ都市化の51地点" class="slide level2 smaller" data-chapter="II-1">
 <h2>実データ：都市化の51地点</h2>
@@ -1327,16 +1530,19 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="結果④寄与率は補正で上がる" class="slide level2" data-chapter="II-4">
 <h2>結果④：寄与率は補正で上がる</h2>
-<div id="a0eb66f7" class="cell" data-execution_count="86">
+<div id="5b083fd6" class="cell" data-execution_count="86">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-87-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1112" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-87-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1112" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>総慣性は <span class="math inline">J/p-1</span> = 1.55。第1次元はそのままで 18%、補正で 61%。予想④どおり。</p>
+<ul>
+<li>総慣性は <span class="math inline">J/p-1</span> = 1.55</li>
+<li>第1次元は、そのままで 18%、補正で 61%。予想④どおり</li>
+</ul>
 </section>
 <section id="結果⑤被度は順に並ばない" class="slide level2" data-chapter="II-4">
 <h2>結果⑤：被度は順に並ばない</h2>
@@ -1348,11 +1554,11 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </ul>
 <p>予想⑤は外れた。</p>
 </div><div class="column" style="width:55%;">
-<div id="67c1e4ae" class="cell" data-execution_count="87">
+<div id="2ed0805f" class="cell" data-execution_count="87">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-88-output-1.png?v=acb51b97" width="571" height="534"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-88-output-1.png?v=603dabe3" width="571" height="534"></p>
 </figure>
 </div>
 </div>
@@ -1361,16 +1567,23 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="なぜ外れたか工業地の側へ" class="slide level2" data-chapter="II-5">
 <h2>なぜ外れたか：工業地の側へ</h2>
-<div id="22ca0139" class="cell" data-execution_count="90">
+<div class="figw" style="width:85%;margin:0 auto;">
+<div style="width:80%;margin:0 auto;">
+<div id="21919456" class="cell" data-execution_count="90">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-91-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1002" height="219"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-91-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1002" height="219"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>被度5の 8 地点のうち 7 地点が工業地（全体では 24%）。布置図は2変数ずつの表から作られるので、被度5は工業地の方へ引かれる。</p>
+</div>
+</div>
+<ul>
+<li>被度5の 8 地点のうち 7 地点が工業地（全体では 24%）</li>
+<li>布置図は2変数ずつの表から作られる。被度5は工業地の方へ引かれる</li>
+</ul>
 <p>わかったこと：順序のあるカテゴリも、順に並ぶとは限らない。</p>
 </section></section>
 <section>
@@ -1414,16 +1627,21 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 </section>
 <section id="まとめ②多重対応分析と数量化" class="slide level2" data-chapter="締め">
 <h2>まとめ②：多重対応分析と数量化</h2>
-<div id="e9c88aeb" class="cell" data-execution_count="95">
+<div class="figw" style="width:95%;margin:0 auto;">
+<div id="81cce599" class="cell" data-execution_count="95">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-96-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1176" height="324"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-96-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1176" height="324"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>指示行列に同じ計算を当てると多重対応分析（総慣性は <span class="math inline">J/p-1</span>）。数量化III類の得点は、その第1次元の標準座標。</p>
+</div>
+<ul>
+<li>指示行列に同じ計算を当てると、多重対応分析（総慣性は <span class="math inline">J/p-1</span>）</li>
+<li>数量化III類の得点は、その第1次元の標準座標</li>
+</ul>
 </section>
 <section id="次回予告距離しか無いなら" class="slide level2" data-chapter="締め">
 <h2>次回予告：距離しか無いなら</h2>
@@ -1453,28 +1671,37 @@ d_\chi^2(\boldsymbol x,\boldsymbol y)=\sum_{j=1}^{J}\frac{(x_j-y_j)^2}{c_j}
 p=2\ \text{なら、指示行列の次元の慣性は}\ \ \frac{1\pm\delta_m}{2}
 </span></p>
 <ul>
-<li>示すこと：<span class="math inline">\delta_m</span> は、同じ2変数の分割表を対応分析にかけたときの特異値。関連が0（<span class="math inline">\delta_m=0</span>）でも、次元の慣性は <span class="math inline">1/2</span> ある</li>
-<li>意味：多重対応分析の寄与率が低く出るのは、関連によらない <span class="math inline">1/p</span> の分があるから。Benzécri の補正は、この分を引く</li>
+<li><span class="math inline">\delta_m</span>：同じ2変数の分割表を、対応分析にかけたときの特異値</li>
+<li>関連が0（<span class="math inline">\delta_m=0</span>）でも、次元の慣性は <span class="math inline">1/2</span> ある</li>
+<li>寄与率が低く出るのは、関連によらない <span class="math inline">1/p</span> の分のため。Benzécri の補正は、この分を引く</li>
 </ul>
 </section>
 <section id="発展単語-文脈の表" class="slide level2" data-chapter="発展">
 <h2>発展：単語 × 文脈の表</h2>
-<div id="5b5578aa" class="cell" data-execution_count="99">
+<div class="figw" style="width:72%;margin:0 auto;">
+<div id="44efb0be" class="cell" data-execution_count="99">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-100-output-1.png?v=acb51b97" class="quarto-figure quarto-figure-center" width="1056" height="324"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-100-output-1.png?v=603dabe3" class="quarto-figure quarto-figure-center" width="1056" height="324"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>ある単語の前後数語に出た単語を数える（共起）と、本章と同じ形式の分割表になる。<span class="math inline">\log(o_{ij}/e_{ij})</span> を自己相互情報量（PMI）と呼ぶ。対応分析の <span class="math inline">o/e-1</span> の対数版。</p>
+</div>
+<ul>
+<li>単語の前後数語に出た単語を数える（共起）と、同じ形の分割表になる</li>
+<li><span class="math inline">\log(o_{ij}/e_{ij})</span> を自己相互情報量（PMI）と呼ぶ。<span class="math inline">o/e-1</span> の対数版</li>
+</ul>
 </section>
 <section id="文書-単語lsaと対応分析" class="slide level2" data-chapter="発展">
 <h2>文書 × 単語：LSAと対応分析</h2>
 
 <img data-src="papers/qi2024_fig1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:78.0%"><p><span class="credit">出典：Qi, Hessen &amp; van der Heijden (2024) J. Intell. Inf. Syst. 62: 209–230, Fig. 1（元は Qi ほか (2024) Nat. Lang. Eng. 30(4): 722–752、どちらも CC BY 4.0）</span></p>
-<p>左は表をそのまま特異値分解（潜在意味解析、LSA）。困りごと①と同じく第1次元は周辺度数に支配される。右の対応分析では、猫と車の両方の意味を持つ jaguar が間に出る。</p>
+<ul>
+<li>左：表をそのまま特異値分解（潜在意味解析、LSA）。第1次元は周辺度数に支配される（困りごと①と同じ）</li>
+<li>右：対応分析では、猫と車の両方の意味を持つ jaguar が間に出る</li>
+</ul>
 </section>
 <section id="単語ベクトルは低ランク近似" class="slide level2 smaller" data-chapter="発展">
 <h2>単語ベクトルは低ランク近似</h2>
@@ -1509,13 +1736,19 @@ p=2\ \text{なら、指示行列の次元の慣性は}\ \ \frac{1\pm\delta_m}{2}
 </tr>
 </tbody>
 </table>
-<p>単語の行の主座標が「単語ベクトル」。word2vec も、比 <span class="math inline">o/e</span> の対数を暗に低ランク近似していた（Levy &amp; Goldberg 2014）。</p>
+<ul>
+<li>単語の行の主座標が「単語ベクトル」</li>
+<li>word2vec も、<span class="math inline">o/e</span> の対数を暗に低ランク近似していた（Levy &amp; Goldberg 2014）</li>
+</ul>
 </section>
 <section id="言葉の意味の移り変わり" class="slide level2" data-chapter="発展">
 <h2>言葉の意味の移り変わり</h2>
 
 <img data-src="papers/hamilton2016_fig1bc.png" class="quarto-figure quarto-figure-center r-stretch" style="width:74.0%"><p><span class="credit">出典：Hamilton, Leskovec &amp; Jurafsky (2016) Proc. ACL 2016: 1489–1501, Fig. 1 の b・c を切り出し（CC BY 4.0）</span></p>
-<p>10年ごとの文章で単語ベクトルを作り、回転で座標軸を合わせて重ねる。broadcast は「種をまく」から「放送」へ、awful は「畏れ多い」から「ひどい」へ動いた。</p>
+<ul>
+<li>10年ごとの文章で単語ベクトルを作り、回転で座標軸を合わせて重ねる</li>
+<li>broadcast は「種をまく」から「放送」へ、awful は「畏れ多い」から「ひどい」へ動いた</li>
+</ul>
 
 </section></section>
     </div>
