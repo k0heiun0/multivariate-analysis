@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多変量解析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a2e; --muted: #5a6472;
+    --line: #e2e6ea; --accent: #0066cc; --card: #f7f9fb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12151a; --fg: #e8ecf1; --muted: #9aa5b1;
+      --line: #262c35; --accent: #5aa9ff; --card: #1a1f27;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12151a; --fg: #e8ecf1; --muted: #9aa5b1;
+    --line: #262c35; --accent: #5aa9ff; --card: #1a1f27;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Noto Sans JP", system-ui, sans-serif;
+    line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 16px 80px; }
+  header { border-bottom: 2px solid var(--fg); padding-bottom: 20px; margin-bottom: 32px; }
+  h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: .02em; }
+  .lead { color: var(--muted); margin: 0; font-size: .95rem; }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  li { margin-bottom: 10px; }
+  li a {
+    display: block; padding: 14px 18px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 8px;
+    text-decoration: none; color: inherit; transition: border-color .15s, transform .15s;
+  }
+  li a:hover, li a:focus-visible { border-color: var(--accent); transform: translateX(2px); }
+  .t { display: block; font-weight: 700; color: var(--accent); }
+  .s { display: block; color: var(--muted); font-size: .88rem; margin-top: 2px; }
+  li a.pdf {
+    display: inline-block; margin: 4px 0 0 18px; padding: 0; background: none;
+    border: none; border-radius: 0; font-size: .85rem; color: var(--accent);
+  }
+  li a.pdf:hover, li a.pdf:focus-visible { transform: none; text-decoration: underline; }
+  h2.sec { font-size: 1.2rem; margin: 40px 0 12px; }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line);
+            color: var(--muted); font-size: .85rem; }
+  .hint { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 12px 16px; margin-bottom: 28px; font-size: .88rem; color: var(--muted); }
+  kbd { background: var(--bg); border: 1px solid var(--line); border-bottom-width: 2px;
+         border-radius: 4px; padding: 1px 6px; font-size: .85em; font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>多変量解析（2027年度版・試作）</h1>
+    <p class="lead">2027年度に向けて作り直している版。できた回から置く</p>
+  </header>
+
+  <p class="hint">
+    各回は、必須・標準・付録（発展）の部に分かれています。必須は全員が読み、覚える部分、標準は式を導いて手で解く部分、付録は授業では扱わない導出です。授業中に手を動かす問いと、その解答は、読み物（PDF）の最後の「練習問題と解答」にまとめてあります。
+    いま使っている講義資料は<a href="../">トップページ</a>にあります。
+  </p>
+
+  <ol>
+    <li>
+      <a href="01_regression_calc/">
+        <span class="t">第1回 回帰の計算</span>
+        <span class="s">スライド 81 枚</span>
+      </a>
+      <a class="pdf" href="01_regression_calc/reading.pdf?v=02b3ba63" download="多変量解析_2027_第1回.pdf">読み物（PDF）</a>
+      <a class="pdf" href="01_regression_calc/slides.pdf?v=70d2c7db" download="多変量解析_2027_第1回_スライド.pdf">スライド（PDF）</a>
+    </li>
+    <li>
+      <a href="05_variability/">
+        <span class="t">第5回 係数の揺れ</span>
+        <span class="s">スライド 45 枚</span>
+      </a>
+      <a class="pdf" href="05_variability/reading.pdf?v=405b2b96" download="多変量解析_2027_第5回.pdf">読み物（PDF）</a>
+      <a class="pdf" href="05_variability/slides.pdf?v=8ddfd257" download="多変量解析_2027_第5回_スライド.pdf">スライド（PDF）</a>
+    </li>
+  </ol>
+</div>
+</body>
+</html>
