@@ -9,7 +9,7 @@
 <link href="slide_mid_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.9.38">
 
-  <title>第13回 多次元尺度法</title>
+  <title>第13回 埋め込み：多次元尺度法とt-SNE・UMAP</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -31,7 +31,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/theme/quarto-2c5835cdd91c5603eed819accf1e94ab.css">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/theme/quarto-4b4ed1902c9083ab2484a62710a0696f.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
@@ -145,8 +145,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">第13回 多次元尺度法</h1>
-  <p class="subtitle">多次元尺度法を使う → 近さから描く埋め込み → 発展（証明と計算の中身）</p>
+  <h1 class="title">第13回 埋め込み：多次元尺度法とt-SNE・UMAP</h1>
+  <p class="subtitle">埋め込み：対象を低次元に配置する → 多次元尺度法 → 近傍を保存するt-SNE・UMAP → 発展（証明と計算の中身）</p>
 
 <div class="quarto-title-authors">
 </div>
@@ -170,65 +170,65 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">必須</td>
-<td style="text-align: left;">似ていなさの表から地図を描き、ストレスで測る</td>
+<td style="text-align: left;">非類似度の表から布置図を描き、ストレスで測る</td>
 <td style="text-align: left;">覚える</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">標準</td>
-<td style="text-align: left;">t-SNE・UMAP。二重中心化の導出</td>
+<td style="text-align: left;">では、遠い距離が当てにならないなら？ t-SNE・UMAP</td>
 <td style="text-align: left;">筋道を追えればよい</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">発展</td>
-<td style="text-align: left;">証明と計算の中身、多次元尺度法の歩み</td>
+<td style="text-align: left;">二重中心化の導出、証明と計算の中身、多次元尺度法の歩み</td>
 <td style="text-align: left;">導けなくてよい</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section>
-<section id="必須-多次元尺度法を使う" class="title-slide slide level1 part center">
-<h1>必須　多次元尺度法を使う</h1>
+<section id="必須-多次元尺度法で埋め込む" class="title-slide slide level1 part center">
+<h1>必須　多次元尺度法で埋め込む</h1>
 
 </section>
-<section id="似ていなさしか測れない場面" class="slide level2" data-chapter="I-1">
-<h2>似ていなさしか測れない場面</h2>
+<section id="非類似度しか測れない場面" class="slide level2" data-chapter="I-1">
+<h2>非類似度しか測れない場面</h2>
 <ul>
-<li>これまでは、データ行列や分割表から地図を描いた</li>
+<li>これまでは、データ行列や分割表から布置図を描いた</li>
 <li>2つずつ見比べて、違いの大きさを答えてもらう場面がある</li>
-<li>地点の間の、移動にかかる道のりだけがわかっている場面もある</li>
+<li>地点の間の経路長だけがわかっている場面もある</li>
 </ul>
-<p>どれも、サンプルを測る変数が無い。あるのは、2つずつの似ていなさだけ。</p>
+<p>どれも、サンプルを測る変数が無い。あるのは、2つずつの非類似度だけ。</p>
 </section>
-<section id="データ6つの対象の似ていなさ" class="slide level2" data-chapter="I-1">
-<h2>データ：6つの対象の似ていなさ</h2>
-<div id="ebf5631d" class="cell" data-execution_count="2">
+<section id="データ6つの対象の非類似度" class="slide level2" data-chapter="I-1">
+<h2>データ：6つの対象の非類似度</h2>
+<div id="2b4ed2e5" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-3-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="750" height="294"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-3-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="750" height="294"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>6つの対象を2つずつ比べ、似ていなさを0〜10で答えてもらった（人工データ）。表の中身は、似ていなさだけ。</p>
+<p>6つの対象を2つずつ比べ、非類似度を0〜10で答えてもらった（人工データ）。表の中身は、非類似度だけ。</p>
 </section>
-<section id="似ていなさから描いた地図" class="slide level2" data-chapter="I-1">
-<h2>似ていなさから描いた地図</h2>
+<section id="非類似度から描いた布置図" class="slide level2" data-chapter="I-1">
+<h2>非類似度から描いた布置図</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
 <ul>
-<li>似ていない組ほど遠くに置いた</li>
+<li>非類似度が大きい組ほど遠くに置いた</li>
 <li>横で1と2、縦で3・4と5・6が分かれる</li>
 <li>次元の意味は、描いた後で読む</li>
 </ul>
-<p>前回は言葉を先に用意して数えた。今回は似ていなさだけを尋ねる。</p>
+<p>前回は言葉を先に用意して数えた。今回は非類似度だけを尋ねる。</p>
 </div><div class="column" style="width:55%;">
-<div id="518f078a" class="cell" data-execution_count="3">
+<div id="3f7b300a" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-4-output-1.png?v=b3a06b69" width="511" height="510"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-4-output-1.png?v=94bc2251" width="511" height="510"></p>
 </figure>
 </div>
 </div>
@@ -237,16 +237,16 @@
 </section>
 <section id="データ池のまわりの8店" class="slide level2" data-chapter="I-1">
 <h2>データ：池のまわりの8店</h2>
-<div id="7c32b8af" class="cell" data-execution_count="4">
+<div id="fed4041a" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="606" height="342"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="606" height="342"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>8店のどの2店の間も、歩く道のり（m）だけがわかっている（人工データ）。この表から、近い店どうしを近くに置いた地図を描けるか。</p>
+<p>8店のどの2店の間も、経路長（m）だけがわかっている（人工データ）。この表から、近い店どうしを近くに置いた布置図を描けるか。</p>
 </section>
 <section id="困りごとは3つ" class="slide level2" data-chapter="I-1">
 <h2>困りごとは3つ</h2>
@@ -254,15 +254,36 @@
 <div class="column" style="width:45%;">
 <ul>
 <li>① 座標が無い。あるのは店 × 店の距離の表 <span class="math inline">\mathbf D</span> だけ</li>
-<li>② 道のりは直線ではない。A から E は直線で 800 m、池を回ると 1257 m</li>
+<li>② 経路長は直線距離ではない。A から E は直線で 800 m、池を回ると 1257 m</li>
 <li>③ 何次元で描けばよいか、わからない</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="07b3e8b4" class="cell" data-execution_count="7">
+<div id="be384df1" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=b3a06b69" width="510" height="510"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=94bc2251" width="510" height="510"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="埋め込み対象を点で表す" class="slide level2" data-chapter="I-1">
+<h2>埋め込み：対象を点で表す</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>対象の1つ1つを、低次元の点（数値のベクトル）に配置する</li>
+<li>類似した対象ほど、近い点にする</li>
+</ul>
+<p>この配置を埋め込みと呼ぶ。今回の主題。主成分の得点も、対応分析の座標も埋め込み。</p>
+</div><div class="column" style="width:55%;">
+<div id="a37f20d2" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-9-output-1.png?v=94bc2251" width="511" height="510"></p>
 </figure>
 </div>
 </div>
@@ -271,45 +292,64 @@
 </section>
 <section id="今回の問い" class="slide level2" data-chapter="I-1">
 <h2>今回の問い</h2>
-<p>距離（似ていなさ）の表だけから、どう低次元の地図を描くか？</p>
-<p>似ていないほど遠くに置いた点の配置を、低次元で描く。この手法を多次元尺度法と呼ぶ。</p>
+<p>非類似度の表だけから、対象を低次元にどう埋め込むか？</p>
+<p>非類似度が大きいほど遠くに点を置く埋め込みを、多次元尺度法と呼ぶ。</p>
 </section>
-<section id="埋め込み対象を点で表す" class="slide level2" data-chapter="I-1">
-<h2>埋め込み：対象を点で表す</h2>
-<div class="columns">
-<div class="column" style="width:45%;">
-<ul>
-<li>対象の1つ1つに、点（数の並び）を割り当てる</li>
-<li>似た対象ほど近い点にする</li>
-</ul>
-<p>この割り当てを埋め込みと呼ぶ。主成分の得点も、対応分析の座標も埋め込み。</p>
-</div><div class="column" style="width:55%;">
-<div id="8c28b653" class="cell" data-execution_count="8">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-9-output-1.png?v=b3a06b69" width="511" height="510"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
+<section id="埋め込みは何を保つか" class="slide level2" data-chapter="I-1">
+<h2>埋め込みは何を保つか</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 60%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">保つもの</th>
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">部</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">内積</td>
+<td style="text-align: left;">古典的多次元尺度法</td>
+<td style="text-align: left;">必須</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">すべての距離</td>
+<td style="text-align: left;">ストレスの最小化（SMACOF）</td>
+<td style="text-align: left;">必須</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">距離の順序</td>
+<td style="text-align: left;">非計量多次元尺度法</td>
+<td style="text-align: left;">必須</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">近傍の関係</td>
+<td style="text-align: left;">t-SNE・UMAP</td>
+<td style="text-align: left;">標準</td>
+</tr>
+</tbody>
+</table>
+<p>保つものを決めると、方法が決まる。</p>
 </section>
-<section id="地図の距離2点の直線距離" class="slide level2" data-chapter="I-3">
-<h2>地図の距離：2点の直線距離</h2>
-<p><span class="crumb"><span class="now">地図の距離</span>　ストレス　固有値分解の解　KLダイバージェンス</span></p>
+<section id="布置の距離2点の直線距離" class="slide level2" data-chapter="I-3">
+<h2>布置の距離：2点の直線距離</h2>
+<p><span class="crumb"><span class="now">布置の距離</span>　ストレス　固有値分解の解　KLダイバージェンス</span></p>
 <div class="columns">
 <div class="column" style="width:45%;">
 <p><span class="math display">
 d_{ij}(\mathbf X)=\lVert\boldsymbol x_i-\boldsymbol x_j\rVert_2
 </span></p>
-<p>地図 <span class="math inline">\mathbf X</span> の点 <span class="math inline">\boldsymbol x_i</span> と <span class="math inline">\boldsymbol x_j</span> の距離。これを表の似ていなさ <span class="math inline">\delta_{ij}</span> に合わせる。今回のどの方法も、この枠で描く。</p>
+<p>布置 <span class="math inline">\mathbf X</span> の点 <span class="math inline">\boldsymbol x_i</span> と <span class="math inline">\boldsymbol x_j</span> の距離。これを表の非類似度 <span class="math inline">\delta_{ij}</span> に合わせる。今回のどの方法も、この枠で描く。</p>
 </div><div class="column" style="width:55%;">
-<div id="d2c54e01" class="cell" data-execution_count="9">
+<div id="af3026d9" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=b3a06b69" width="582" height="410"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=94bc2251" width="582" height="410"></p>
 </figure>
 </div>
 </div>
@@ -318,24 +358,24 @@ d_{ij}(\mathbf X)=\lVert\boldsymbol x_i-\boldsymbol x_j\rVert_2
 </section>
 <section id="手を動かす3つの対象を置く" class="slide level2" data-chapter="I-7">
 <h2>手を動かす：3つの対象を置く</h2>
-<div id="5bd1e635" class="cell" data-execution_count="10">
+<div id="c3d1addb" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-11-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="759" height="219"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-11-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="759" height="219"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>約4分。対象1・2・4を、表の似ていなさのとおりに、定規とコンパスで紙に置く。</p>
+<p>約4分。対象1・2・4を、表の非類似度のとおりに、定規とコンパスで紙に置く。</p>
 <ul>
 <li>描き方は1通りか</li>
-<li>違う描き方の地図どうしで、何が同じか</li>
+<li>違う描き方の布置図どうしで、何が同じか</li>
 </ul>
 </section>
 <section id="二乗すると内積が出る" class="slide level2" data-chapter="I-2">
 <h2>二乗すると内積が出る</h2>
-<p><span class="crumb"><span class="now">地図の距離</span>　ストレス　固有値分解の解　KLダイバージェンス</span></p>
+<p><span class="crumb"><span class="now">布置の距離</span>　ストレス　固有値分解の解　KLダイバージェンス</span></p>
 <div class="columns">
 <div class="column" style="width:45%;">
 <div style="font-size: 75%;">
@@ -348,20 +388,20 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 </div>
 <p>原点（重心）と2点の三角形（余弦定理）。長さの二乗（青）は、表の行と列の平均を引くと消える。残るのは内積。</p>
 </div><div class="column" style="width:55%;">
-<div id="994e0ea3" class="cell" data-execution_count="12">
+<div id="2928f905" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-13-output-1.png?v=b3a06b69" width="582" height="410"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-13-output-1.png?v=94bc2251" width="582" height="410"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="古典的多次元尺度法固有値分解1回" class="slide level2" data-chapter="I-6">
-<h2>古典的多次元尺度法：固有値分解1回</h2>
-<p><span class="crumb">地図の距離　ストレス　<span class="now">固有値分解の解</span>　KLダイバージェンス</span></p>
+<section id="古典的多次元尺度法固有値分解" class="slide level2" data-chapter="I-6">
+<h2>古典的多次元尺度法：固有値分解</h2>
+<p><span class="crumb">布置の距離　ストレス　<span class="now">固有値分解の解</span>　KLダイバージェンス</span></p>
 <p><span class="math display">
 \mathbf B=-\frac12\,\mathbf J\mathbf D^{(2)}\mathbf J,\qquad \hat{\mathbf X}=\mathbf V_Q\boldsymbol\Lambda_Q^{1/2}
 </span></p>
@@ -369,11 +409,11 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 <li><span class="math inline">\mathbf D^{(2)}</span>：表の成分を二乗。<span class="math inline">\mathbf J=\mathbf I_n-\frac1n\mathbf 1\mathbf 1^\top</span> で挟み、行と列の平均を引く</li>
 <li><span class="math inline">\mathbf B=\mathbf V\boldsymbol\Lambda\mathbf V^\top</span> の上位 <span class="math inline">Q</span> 本で座標。古典的多次元尺度法</li>
 </ul>
-<p><span class="math inline">\mathbf B=\mathbf X\mathbf X^\top</span> になる理由は、標準の部で導く。</p>
+<p><span class="math inline">\mathbf B=\mathbf X\mathbf X^\top</span> になる理由は、発展の部で導く。</p>
 </section>
 <section id="λの中身大きい順の固有値" class="slide level2" data-chapter="I-6">
 <h2>Λの中身：大きい順の固有値</h2>
-<p><span class="crumb">地図の距離　ストレス　<span class="now">固有値分解の解</span>　KLダイバージェンス</span></p>
+<p><span class="crumb">布置の距離　ストレス　<span class="now">固有値分解の解</span>　KLダイバージェンス</span></p>
 <p><span class="math display">
 \boldsymbol\Lambda=\begin{pmatrix}\lambda_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n\end{pmatrix},\qquad \lambda_1\ge\dots\ge\lambda_n
 </span></p>
@@ -383,31 +423,31 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 <li>小さい固有値は捨てる。負の固有値は末尾で使えない</li>
 </ul>
 </section>
-<section id="図で見る直線距離なら元の地図" class="slide level2" data-chapter="I-7">
-<h2>図で見る：直線距離なら元の地図</h2>
-<div id="ba2cc699" class="cell" data-execution_count="13">
+<section id="図で見る直線距離なら元の布置図" class="slide level2" data-chapter="I-7">
+<h2>図で見る：直線距離なら元の布置図</h2>
+<div id="d6e176a1" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-14-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="787" height="378"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-14-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="787" height="378"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>直線距離の表なら、本当の位置を再現する。上下・左右の向きは違ってもよい（回転と裏返しは決まらない）。</p>
 </section>
-<section id="図で見る道のりなら負の固有値" class="slide level2" data-chapter="I-7">
-<h2>図で見る：道のりなら負の固有値</h2>
-<div id="57349bcc" class="cell" data-execution_count="14">
+<section id="図で見る経路長なら負の固有値" class="slide level2" data-chapter="I-7">
+<h2>図で見る：経路長なら負の固有値</h2>
+<div id="37228b0f" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-15-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="1108" height="306"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-15-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="1108" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>直線距離では、正の固有値は2つだけ。道のりでは、負の固有値（赤）が出る。負の和は正の和の 31%。</p>
+<p>直線距離では、正の固有値は2つだけ。経路長では、負の固有値（赤）が出る。負の和は正の和の 31%。</p>
 </section>
 <section id="負の固有値の意味" class="slide level2" data-chapter="I-7">
 <h2>負の固有値の意味</h2>
@@ -421,17 +461,17 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 <h2>次の問い：距離を直接合わせると？</h2>
 <ul>
 <li>古典的多次元尺度法が合わせたのは、内積の行列 <span class="math inline">\mathbf B</span></li>
-<li>知りたいのは、表の距離と地図の距離が近い地図</li>
+<li>知りたいのは、表の距離と布置の距離が近い布置図</li>
 </ul>
-<p>問い：表の距離と地図の距離のずれを、直接最小にできるか？ 使いどころ：ユークリッドでない似ていなさから地図を描く。</p>
+<p>問い：表の距離と布置の距離のずれを、直接最小にできるか？ 使いどころ：ユークリッドでない非類似度から布置図を描く。</p>
 </section>
 <section id="ストレス距離のずれの二乗和" class="slide level2" data-chapter="I-3">
 <h2>ストレス：距離のずれの二乗和</h2>
-<p><span class="crumb">地図の距離　<span class="now">ストレス</span>　固有値分解の解　KLダイバージェンス</span></p>
+<p><span class="crumb">布置の距離　<span class="now">ストレス</span>　固有値分解の解　KLダイバージェンス</span></p>
 <p><span class="math display">
 \sigma(\mathbf X)=\sum_{i&lt;j}\bigl(\delta_{ij}-d_{ij}(\mathbf X)\bigr)^2
 </span></p>
-<p>表の似ていなさ <span class="math inline">\delta_{ij}</span> と、地図の距離 <span class="math inline">d_{ij}(\mathbf X)</span> のずれを二乗し、すべての組で足す。これをストレスと呼ぶ。1組なら <span class="math inline">(\delta_{ij}-d_{ij})^2</span> だけ。<span class="math inline">d_{ij}</span> が根号を含むので、固有値分解1回では解けない。</p>
+<p>表の非類似度 <span class="math inline">\delta_{ij}</span> と、布置の距離 <span class="math inline">d_{ij}(\mathbf X)</span> のずれを二乗し、すべての組で足す。これをストレスと呼ぶ。1組なら <span class="math inline">(\delta_{ij}-d_{ij})^2</span> だけ。<span class="math inline">d_{ij}</span> が根号を含むので、固有値分解1回では解けない。</p>
 </section>
 <section id="ストレスを基準化する" class="slide level2" data-chapter="I-3">
 <h2>ストレスを基準化する</h2>
@@ -440,86 +480,31 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 </span></p>
 <p><span class="math inline">\sigma</span> は、距離の単位（mかkmか）で値が変わる。表の距離の二乗和で割って平方根をとると、単位によらず、ほかの表とも比べられる。0なら表の距離を完全に再現する。</p>
 </section>
-<section id="手を動かす3店のストレス" class="slide level2" data-chapter="I-7">
-<h2>手を動かす：3店のストレス</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th></th>
-<th>A–B</th>
-<th>B–C</th>
-<th>A–C</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>歩く道のり（m）</td>
-<td>314</td>
-<td>314</td>
-<td>628</td>
-</tr>
-<tr class="even">
-<td>本当の位置の直線距離（m）</td>
-<td>306</td>
-<td>306</td>
-<td>566</td>
-</tr>
-</tbody>
-</table>
-<p>約5分。表の距離は歩く道のり。3店を本当の位置に置いた地図で考える。</p>
-<ul>
-<li>ストレスと、基準化したストレスを求める</li>
-<li>距離をkmで書くと、2つの値はどう変わるか</li>
-<li>3店だけなら、ストレス0の地図は描けるか</li>
-</ul>
-</section>
-<section id="答え3店のストレス" class="slide level2" data-chapter="I-7">
-<h2>答え：3店のストレス</h2>
-<ul>
-<li>ずれは A–B と B–C が 8.0 m、A–C が 62.6 m。ストレスは二乗和で約 4,051</li>
-<li>道のりの二乗和は約 592,176。基準化したストレスは約 0.08</li>
-<li>kmで書くと、ストレスは <span class="math inline">1/1000^2</span> 倍。基準化したストレスは変わらない</li>
-<li>3店だけなら描ける。A–B と B–C の道のりの和が A–C なので、1本の直線に並べる</li>
-</ul>
-</section>
-<section id="計算はsmacofの反復" class="slide level2" data-chapter="I-6">
-<h2>計算はSMACOFの反復</h2>
-<div id="432f6228" class="cell" data-execution_count="18">
+<section id="smacof反復でストレスを下げる" class="slide level2" data-chapter="I-7">
+<h2>SMACOF：反復でストレスを下げる</h2>
+<div id="1f927bec" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-19-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="759" height="231"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-17-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="891" height="242"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>今の地図でストレスに接し、上から押さえる2次式（赤）を作って、その底へ移る。接して上にあるので、ストレスは毎回増えない。この反復をSMACOFと呼ぶ。ただし、最も低い谷に着くとは限らない。初期値を変えて何度か解く。</p>
-</section>
-<section id="図で見る反復とストレス" class="slide level2" data-chapter="I-7">
-<h2>図で見る：反復とストレス</h2>
-<div id="021cc994" class="cell" data-execution_count="19">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-20-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="911" height="284"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>初期値の効き目を見るため、あえて無作為な配置から始めた。ストレスは毎回下がり、店は輪に並ぶ（0.139、古典的の地図では 0.187）。30通り試すと 2 通りは途中の谷で止まった。</p>
+<p>ストレスを最小にする布置は、点を少しずつ動かす反復計算（SMACOF）で求める。無作為な配置から始めても、ストレスは毎回下がり、店は輪に並ぶ（0.139、古典的の布置図では 0.187）。30通り試すと 2 通りは途中の谷で止まったので、初期値を変えて何度か解く。</p>
 </section>
 <section id="図で見る次元とストレス" class="slide level2" data-chapter="I-7">
 <h2>図で見る：次元とストレス</h2>
-<div id="42316cfb" class="cell" data-execution_count="20">
+<div id="4dd40874" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-21-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="701" height="306"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-18-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="701" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>何次元で描くか（困りごと③）。直線距離は2次元でストレス0。道のりは2次元で 0.139 まで下がり、3次元・4次元でも下がらない。下がり方が止まる次元が目安。</p>
+<p>何次元で描くか（困りごと③）。直線距離は2次元でストレス0。経路長は2次元で 0.139 まで下がり、3次元・4次元でも下がらない。下がり方が止まる次元が目安。</p>
 </section>
 <section id="手を動かす何次元で描くか" class="slide level2" data-chapter="I-7">
 <h2>手を動かす：何次元で描くか</h2>
@@ -542,7 +527,7 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 <td>0.000</td>
 </tr>
 <tr class="even">
-<td>歩く道のり</td>
+<td>経路長</td>
 <td>0.440</td>
 <td>0.139</td>
 <td>0.139</td>
@@ -553,47 +538,47 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 <p>約3分。次元ごとの、基準化したストレスの最小値。</p>
 <ul>
 <li>それぞれの表で、何次元を選ぶか</li>
-<li>道のりのストレスが0にならないのはなぜか</li>
+<li>経路長のストレスが0にならないのはなぜか</li>
 </ul>
 </section>
-<section id="次の問い順序だけを信じるなら" class="slide level2" data-chapter="I-1">
-<h2>次の問い：順序だけを信じるなら？</h2>
+<section id="次の問い順序だけを使うなら" class="slide level2" data-chapter="I-1">
+<h2>次の問い：順序だけを使うなら？</h2>
 <ul>
-<li>人に「似ていなさ」を0〜4で答えてもらうと、数の間隔は人によって違う</li>
-<li>信じられるのは、どちらがより似ていないか、という順序だけ</li>
+<li>人に非類似度を0〜4で答えてもらうと、数の間隔は人によって違う</li>
+<li>信頼できるのは、どちらがより似ていないか、という順序だけ</li>
 </ul>
-<p>問い：似ていなさの順序だけを合わせる地図を描けるか？ 使いどころ：評定や順位で集めた似ていなさから地図を描く。</p>
+<p>問い：非類似度の順序だけを合わせる布置図を描けるか？ 使いどころ：評定や順位で集めた非類似度から布置図を描く。</p>
 </section>
 <section id="非計量順序だけを合わせる" class="slide level2" data-chapter="I-3">
 <h2>非計量：順序だけを合わせる</h2>
-<p><span class="crumb">地図の距離　<span class="now">ストレス</span>　固有値分解の解　KLダイバージェンス</span></p>
-<p><span class="math display">
-\min_{\mathbf X,\ \hat d}\ \sum_{i&lt;j}\bigl(\hat d_{ij}-d_{ij}(\mathbf X)\bigr)^2,\qquad
-\delta_{ij}&lt;\delta_{kl}\ \Rightarrow\ \hat d_{ij}\le\hat d_{kl}
-</span></p>
-<p>ストレスの <span class="math inline">\delta</span> を、<span class="math inline">\delta</span> と同じ順に並ぶ数 <span class="math inline">\hat d</span> に替えた。<span class="math inline">\hat d</span> も一緒に選ぶが、全点を1点に縮めないよう <span class="math inline">\sum\hat d_{ij}^2</span> は一定にそろえる。非計量多次元尺度法と呼ぶ。</p>
+<p><span class="crumb">布置の距離　<span class="now">ストレス</span>　固有値分解の解　KLダイバージェンス</span></p>
+<ul>
+<li>非類似度の順序だけを、布置の距離の順序に合わせる</li>
+<li>合い方は、順序に合わせてならした距離 <span class="math inline">\hat d</span> とのストレスで測る</li>
+</ul>
+<p>この方法を非計量多次元尺度法と呼ぶ。</p>
 </section>
 <section id="シェパード図" class="slide level2" data-chapter="I-7">
 <h2>シェパード図</h2>
-<div id="58318a7c" class="cell" data-execution_count="23">
+<div id="a2e790e8" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-24-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="703" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-21-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="703" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>似ていなさ <span class="math inline">\delta</span> と地図の距離 <span class="math inline">d</span> を並べ、単調回帰 <span class="math inline">\hat d</span> を重ねた図をシェパード図と呼ぶ。<span class="math inline">\hat d</span> が原点を通る直線なら、<span class="math inline">\delta</span> の間隔のまま合っている。</p>
+<p>非類似度 <span class="math inline">\delta</span> と布置の距離 <span class="math inline">d</span> を並べ、単調回帰 <span class="math inline">\hat d</span> を重ねた図をシェパード図と呼ぶ。<span class="math inline">\hat d</span> が原点を通る直線なら、<span class="math inline">\delta</span> の間隔のまま合っている。</p>
 </section>
 <section id="データekmanの14色" class="slide level2 smaller" data-chapter="II-1">
 <h2>データ：Ekmanの14色</h2>
-<p>実データは、理論どおりにいくとは限らない。外れたら、その理由をここまでの道具で考える。うまくいったら最高。31人が、波長 434〜674 nm の 14 色を2つずつ見比べ、似ている度合いを評定した。その平均 <span class="math inline">s</span>（0〜1）から、似ていなさ <span class="math inline">\delta=1-s</span> を作る。</p>
-<div id="e9fe780c" class="cell" data-execution_count="25">
+<p>実データは、理論どおりにいくとは限らない。外れたら、その理由をここまでの道具で考える。うまくいったら最高。31人が、波長 434〜674 nm の 14 色を2つずつ見比べ、似ている度合いを評定した。その平均 <span class="math inline">s</span>（0〜1）から、非類似度 <span class="math inline">\delta=1-s</span> を作る。</p>
+<div id="d9fa4397" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-26-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="702" height="342"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-23-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="702" height="342"></p>
 </figure>
 </div>
 </div>
@@ -602,19 +587,19 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 <section id="理論の予想" class="slide level2 smaller" data-chapter="II-1">
 <h2>理論の予想</h2>
 <ul>
-<li>予想①：人の評定から作った似ていなさは直線距離とは限らないので、負の固有値が出るはず</li>
-<li>予想②：色は波長の順に並ぶ1本の線なので、1次元の地図で足りるはず</li>
-<li>予想③：SMACOFは古典的の地図から始めて下げるので、ストレスは上がらない。どれだけ下がるか</li>
+<li>予想①：人の評定から作った非類似度は直線距離とは限らないので、負の固有値が出るはず</li>
+<li>予想②：色は波長の順に並ぶ1本の線なので、1次元の布置図で足りるはず</li>
+<li>予想③：SMACOFは古典的の布置図から始めて下げるので、ストレスは上がらない。どれだけ下がるか</li>
 <li>予想④：非計量は間隔を自由に変えられるので上がらない。評定の間隔が当てにならないなら、大きく下がり、シェパード図が曲がるはず</li>
 </ul>
 </section>
 <section id="結果①負の固有値は小さい" class="slide level2" data-chapter="II-3">
 <h2>結果①：負の固有値は小さい</h2>
-<div id="1695236b" class="cell" data-execution_count="28">
+<div id="7b904a13" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-29-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="823" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-26-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="823" height="295"></p>
 </figure>
 </div>
 </div>
@@ -623,19 +608,19 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 </section>
 <section id="結果②1次元では足りない" class="slide level2" data-chapter="II-3">
 <h2>結果②：1次元では足りない</h2>
-<div id="07d75753" class="cell" data-execution_count="29">
+<div id="db4ee72b" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-30-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="701" height="318"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="701" height="318"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>SMACOFの基準化したストレスは、1次元 0.408、2次元 0.131。1次元では足りない。予想②は外れた。</p>
 </section>
-<section id="予想2次元の地図の両端" class="slide level2" data-chapter="II-1">
-<h2>予想：2次元の地図の両端</h2>
+<section id="予想2次元の布置図の両端" class="slide level2" data-chapter="II-1">
+<h2>予想：2次元の布置図の両端</h2>
 <p>14色を2次元で描くと、第1次元の両端と第2次元の両端には、それぞれどの色が来るか。波長の両端の紫（434）と赤（674）は、次元の端に来るか。　30秒考える。</p>
 </section>
 <section id="なぜ外れたか色は輪" class="slide level2" data-chapter="II-5">
@@ -644,15 +629,15 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 <div class="column" style="width:45%;">
 <ul>
 <li>表の隅で、両端の紫（434）と赤（674）が少し似ていた</li>
-<li>だから地図では両端が近づき、14色は輪を描く</li>
+<li>だから布置図では両端が近づき、14色は輪を描く</li>
 <li>輪は1本の線に置けない（池の店と同じ）</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="89e648d0" class="cell" data-execution_count="30">
+<div id="0a55c4ee" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-31-output-1.png?v=b3a06b69" width="486" height="486"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-28-output-1.png?v=94bc2251" width="486" height="486"></p>
 </figure>
 </div>
 </div>
@@ -669,11 +654,11 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 <li>波長の両端の434と674は、第2次元の同じ側</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="7821ca5f" class="cell" data-execution_count="32">
+<div id="3f237a70" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-33-output-1.png?v=b3a06b69" width="486" height="486"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-30-output-1.png?v=94bc2251" width="486" height="486"></p>
 </figure>
 </div>
 </div>
@@ -682,24 +667,24 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 </section>
 <section id="結果下がり方が止まらない" class="slide level2" data-chapter="II-3">
 <h2>結果：下がり方が止まらない</h2>
-<div id="2c793657" class="cell" data-execution_count="33">
+<div id="177ea06f" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-34-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="701" height="318"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-31-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="701" height="318"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>3次元 0.073、4次元 0.036 と、足すたびに約半分。次元の数の節の目安（止まる次元）は効かなかった。1→2次元の下がりが最も大きく、輪が読める2次元で読む。</p>
+<p>3次元 0.073、4次元 0.036 と、足すたびに約半分。止まる次元の目安は使えなかった。1→2次元の下がりが最も大きく、輪が解釈できる2次元で読む。</p>
 </section>
 <section id="結果③smacofで下がる" class="slide level2" data-chapter="II-4">
 <h2>結果③：SMACOFで下がる</h2>
-<div id="f0bd04fc" class="cell" data-execution_count="36">
+<div id="9c8be909" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-37-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="701" height="318"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-34-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="701" height="318"></p>
 </figure>
 </div>
 </div>
@@ -717,11 +702,11 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 </ul>
 <p>予想④どおり。</p>
 </div><div class="column" style="width:55%;">
-<div id="c8137e86" class="cell" data-execution_count="37">
+<div id="b9fa6636" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-38-output-1.png?v=b3a06b69" width="641" height="342"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-35-output-1.png?v=94bc2251" width="641" height="342"></p>
 </figure>
 </div>
 </div>
@@ -731,42 +716,51 @@ d_{ij}(\mathbf X)^2=\;&amp;\lVert\boldsymbol x_i\rVert_2^2+\lVert\boldsymbol x_j
 <section id="色でわかったこと" class="slide level2 smaller" data-chapter="II-6">
 <h2>14色でわかったこと</h2>
 <ul>
-<li>負の固有値は、正の和の 1.7% だけ。色の似ていなさはユークリッド距離に近い（予想①）</li>
+<li>負の固有値は、正の和の 1.7% だけ。色の非類似度はユークリッド距離に近い（予想①）</li>
 <li>波長は1本の線でも、人の感じる色は輪（色相環）。紫と赤が近づくので、2次元が要る（予想②は外れた）</li>
 <li>次元は両端の色で読む。第1次元は青と橙・赤を、第2次元は紫と緑を分ける</li>
-<li>ストレスは次元を足すたびに下がり、止まる次元は無かった。読める形（輪）で2次元を選んだ</li>
+<li>ストレスは次元を足すたびに下がり、止まる次元は無かった。解釈できる形（輪）で2次元を選んだ</li>
 <li>SMACOFは古典的より下がり、非計量はさらに下がった。評定の間隔は、距離に比例していなかった（予想③④）</li>
 </ul>
 </section>
 <section id="覚えること必須の6つ" class="slide level2" data-chapter="I-7">
 <h2>覚えること：必須の6つ</h2>
 <ul>
-<li>似ていないほど遠くに点を置いた地図を描く</li>
+<li>埋め込み：低次元に配置する。何を保つかで方法が決まる</li>
 <li>古典的：<span class="math inline">\mathbf B</span> を固有値分解し、低ランク近似</li>
 <li>負の固有値は、直線距離で再現できない印</li>
 <li>ストレス：距離のずれの二乗和。基準化して次元を選ぶ</li>
-<li>順序だけを信じるなら非計量。シェパード図で確かめる</li>
-<li>読めるのは点どうしの距離。向きと符号に意味は無い</li>
+<li>順序だけを使うなら非計量。シェパード図で確かめる</li>
+<li>解釈できるのは点どうしの距離。向きと符号は無意味</li>
 </ul>
 <p>ここから先の標準と発展は、導けなくてよい。</p>
 </section></section>
 <section>
-<section id="標準-近さから描く埋め込み" class="title-slide slide level1 part center">
-<h1>標準　近さから描く埋め込み</h1>
+<section id="標準-近傍を保存する埋め込み" class="title-slide slide level1 part center">
+<h1>標準　近傍を保存する埋め込み</h1>
 
 </section>
-<section id="t-sne近さの確率を写す" class="slide level2" data-chapter="I-6">
-<h2>t-SNE：近さの確率を写す</h2>
+<section id="次の問い遠い距離が不確かなら" class="slide level2" data-chapter="I-1">
+<h2>次の問い：遠い距離が不確かなら</h2>
 <ul>
-<li>6つのかたまりが、6次元で互いに同じ距離にある。2次元の古典的の地図では重なる</li>
+<li>必須の部の方法は、すべての組の非類似度を合わせた</li>
+<li>点が多いと、遠い組の距離ほど当てにならないことがある</li>
+<li>すべてを合わせようとすると、近くの点の関係が崩れる</li>
+</ul>
+<p>問い：近くの点の関係だけを保てば、布置図はどう変わるか？</p>
+</section>
+<section id="t-sne近傍を確率で表す" class="slide level2" data-chapter="I-6">
+<h2>t-SNE：近傍を確率で表す</h2>
+<ul>
+<li>6つのクラスターが、6次元で互いに同じ距離にある。2次元の古典的の布置図では重なる</li>
 <li>表の距離から、点 <span class="math inline">i</span> から見たほかの点の近さを確率 <span class="math inline">p_{j\mid i}</span> で表す。遠い点はほぼ0</li>
 <li>近さの幅は点ごとに選び、実質の近傍の数（パープレキシティ）をそろえる</li>
-<li>地図の距離 <span class="math inline">d_{ij}(\mathbf X)</span> からも近さ <span class="math inline">q_{ij}</span> を作り、2つが近くなるように点を動かす。この方法をt-SNEと呼ぶ</li>
+<li>布置の距離 <span class="math inline">d_{ij}(\mathbf X)</span> からも近さ <span class="math inline">q_{ij}</span> を作り、2つが近くなるように点を動かす。この方法をt-SNEと呼ぶ</li>
 </ul>
 </section>
-<section id="klダイバージェンス確率を合わせる" class="slide level2" data-chapter="I-3">
-<h2>KLダイバージェンス：確率を合わせる</h2>
-<p><span class="crumb">地図の距離　ストレス　固有値分解の解　<span class="now">KLダイバージェンス</span></span></p>
+<section id="klダイバージェンスで合わせる" class="slide level2" data-chapter="I-3">
+<h2>KLダイバージェンスで合わせる</h2>
+<p><span class="crumb">布置の距離　ストレス　固有値分解の解　<span class="now">KLダイバージェンス</span></span></p>
 <div style="font-size: 85%;">
 <p><span class="math display">
 \begin{aligned}
@@ -775,130 +769,105 @@ q_{ij}(\mathbf X)&amp;\propto\bigl(1+d_{ij}(\mathbf X)^2\bigr)^{-1}
 \end{aligned}
 </span></p>
 </div>
-<p>KLダイバージェンスと呼ぶ。0以上で、すべての組で <span class="math inline">p_{ij}=q_{ij}</span> なら0。ストレスと同じく、表と地図の距離を合わせる。違いは、近さの確率に直してから合わせること。</p>
+<p>KLダイバージェンスと呼ぶ。0以上で、すべての組で <span class="math inline">p_{ij}=q_{ij}</span> なら0。ストレスと同じく、表と布置の距離を合わせる。違いは、近さの確率に直してから合わせること。</p>
 </section>
-<section id="組で見る近いのに離すと大損" class="slide level2" data-chapter="I-3">
-<h2>1組で見る：近いのに離すと大損</h2>
-<p><span class="crumb">地図の距離　ストレス　固有値分解の解　<span class="now">KLダイバージェンス</span></span></p>
-<div id="7dee67a7" class="cell" data-execution_count="41">
+<section id="組の損失近傍を離すと増える" class="slide level2" data-chapter="I-3">
+<h2>1組の損失：近傍を離すと増える</h2>
+<p><span class="crumb">布置の距離　ストレス　固有値分解の解　<span class="now">KLダイバージェンス</span></span></p>
+<div id="e86dcfd3" class="cell" data-execution_count="38">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-42-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="711" height="242"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-39-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="711" height="242"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>KLダイバージェンスの1組分。表で近い組（赤）は、離して描くほど損が増える。表で遠い組（青）は、どこに置いても損がほぼ0。だから遠い距離は地図に残らない。</p>
+<p>KLダイバージェンスの1組分。表で近い組（赤）は、離して描くほど損失が増える。表で遠い組（青）は、どこに置いても損失がほぼ0。だから遠い距離は布置図に残らない。</p>
 </section>
-<section id="図で見るかたまりが分かれる" class="slide level2" data-chapter="I-7">
-<h2>図で見る：かたまりが分かれる</h2>
-<div id="d773377e" class="cell" data-execution_count="43">
+<section id="図で見るクラスターが分かれる" class="slide level2" data-chapter="I-7">
+<h2>図で見る：クラスターが分かれる</h2>
+<div id="b1afc546" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-44-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="942" height="378"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-41-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="943" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>古典的では重なった6つのかたまりが、t-SNEでは6つの島に分かれた。</p>
-</section>
-<section id="なぜt分布か混み合い" class="slide level2" data-chapter="I-3">
-<h2>なぜt分布か：混み合い</h2>
-<div id="96c23363" class="cell" data-execution_count="44">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-45-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="879" height="243"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>6次元では6つのかたまりを同じ距離に置けたが、2次元には場所が足りない（混み合い問題）。t-SNEは地図の近さに裾の重い形（t分布）を使い、中くらいに遠い組を遠くに置いて、かたまりの間に隙間を作る。</p>
+<p>古典的では重なった6つのクラスターが、t-SNEでは互いに分離した。2次元には、6つを互いに同じ距離に置く場所が無い（混雑問題）。t-SNEは裾の重いt分布で中くらいの距離を遠くに置き、隙間を作る。</p>
 </section>
 <section id="近傍の保存率" class="slide level2" data-chapter="I-4">
 <h2>近傍の保存率</h2>
-<div id="7b03b350" class="cell" data-execution_count="45">
+<div id="bcd2d066" class="cell" data-execution_count="42">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-46-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="755" height="253"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-43-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="755" height="253"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>元の空間で近い15点のうち、地図でも近い15点に入る割合の平均。近い所を守れたかを測る。</p>
+<p>元の空間で近い15点のうち、布置図でも近い15点に入る割合の平均。近傍を保存できたかを測る。</p>
 </section>
-<section id="読めないもの①大きさ" class="slide level2" data-chapter="I-7">
-<h2>読めないもの①：大きさ</h2>
-<div id="c021ee71" class="cell" data-execution_count="46">
+<section id="解釈できないもの①大きさ" class="slide level2" data-chapter="I-7">
+<h2>解釈できないもの①：大きさ</h2>
+<div id="c11204be" class="cell" data-execution_count="43">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-47-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="1111" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-44-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="1111" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>本当は小さい青と大きい赤が、地図ではほぼ同じ大きさ。混み具合を、点ごとの幅でそろえたから。</p>
+<p>本当は小さい青と大きい赤が、布置図ではほぼ同じ大きさ。混み具合を、点ごとの幅でそろえたから。</p>
 </section>
-<section id="読めないもの②間の距離" class="slide level2" data-chapter="I-7">
-<h2>読めないもの②：間の距離</h2>
-<div id="593fe776" class="cell" data-execution_count="47">
+<section id="解釈できないもの②間の距離" class="slide level2" data-chapter="I-7">
+<h2>解釈できないもの②：間の距離</h2>
+<div id="2ce612ee" class="cell" data-execution_count="44">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-48-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="1111" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-45-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="1111" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>本当は青と赤の間が10、赤と緑の間が30。地図ではほぼ同じ間隔。遠い組は <span class="math inline">p_{ij}\approx0</span> で、KLダイバージェンスにほぼ効かないから。</p>
-</section>
-<section id="手を動かす近傍の保存率" class="slide level2" data-chapter="I-7">
-<h2>手を動かす：近傍の保存率</h2>
-<p>約3分。6つのかたまりのデータで、近傍の保存率（<span class="math inline">k=15</span>）は、古典的が 0.33、t-SNEが 0.58。</p>
-<ul>
-<li>1点あたり、近い15点のうち平均何点が、地図でも近い15点に入るか</li>
-<li>保存率が1に近い地図でも、読めないものは何か</li>
-</ul>
-</section>
-<section id="予想パープレキシティを変えると" class="slide level2" data-chapter="I-7">
-<h2>予想：パープレキシティを変えると</h2>
-<p>パープレキシティを5や100にすると、3つのかたまりの地図はどうなるか。　30秒考える。</p>
+<p>本当は青と赤の間が10、赤と緑の間が30。布置図ではほぼ同じ間隔。遠い組は <span class="math inline">p_{ij}\approx0</span> で、KLダイバージェンスにほとんど寄与しないから。</p>
 </section>
 <section id="パープレキシティで形が変わる" class="slide level2" data-chapter="I-7">
 <h2>パープレキシティで形が変わる</h2>
-<div id="5a44f444" class="cell" data-execution_count="48">
+<div id="fa7e46e1" class="cell" data-execution_count="45">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-49-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="1111" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-46-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="1111" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>5ではかたまりが細かく割れ、100では間の距離が少し戻る。1つの値の地図だけで読まない。</p>
+<p>5ではクラスターが細かく割れ、100では間の距離が少し戻る。1つの値の布置図だけで読まない。</p>
 </section>
-<section id="umap近さのグラフを写す" class="slide level2" data-chapter="I-6">
-<h2>UMAP：近さのグラフを写す</h2>
+<section id="umap近傍グラフを保存する" class="slide level2" data-chapter="I-6">
+<h2>UMAP：近傍グラフを保存する</h2>
 <ul>
-<li>近さの確率の代わりに、近い <span class="math inline">k</span> 点だけを結んだグラフを地図に写す。UMAPと呼ぶ</li>
-<li>t-SNEより速い。大きさと間の距離は、やはり読めない</li>
+<li>近さの確率の代わりに、近い <span class="math inline">k</span> 点だけを結んだグラフを布置図に埋め込む。UMAPと呼ぶ</li>
+<li>t-SNEより速い。大きさと間の距離は、やはり解釈できない</li>
 </ul>
-<div id="95db039a" class="cell" data-execution_count="50">
+<div id="075a31ab" class="cell" data-execution_count="47">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-51-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="1119" height="243"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-48-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="1119" height="243"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="位置づけ何を合わせるか" class="slide level2 smaller" data-chapter="I-1">
-<h2>位置づけ：何を合わせるか</h2>
+<section id="位置づけ埋め込みは何を保つか" class="slide level2 smaller" data-chapter="I-1">
+<h2>位置づけ：埋め込みは何を保つか</h2>
 <div class="cm" style="font-size:0.8em">
 <table class="caption-top">
 <colgroup>
@@ -942,96 +911,35 @@ q_{ij}(\mathbf X)&amp;\propto\bigl(1+d_{ij}(\mathbf X)^2\bigr)^{-1}
 </tr>
 <tr class="odd">
 <td>非計量多次元尺度法</td>
-<td>似ていなさの順序</td>
+<td>非類似度の順序</td>
 <td>すべての順序</td>
 <td>単調回帰とMMの交互</td>
 </tr>
 <tr class="even">
 <td>t-SNE</td>
-<td>近い所の距離</td>
+<td>近傍の距離</td>
 <td>近さの確率（KLダイバージェンス）</td>
 <td>勾配法の反復</td>
 </tr>
 <tr class="odd">
 <td>UMAP</td>
-<td>近い所の距離</td>
+<td>近傍の距離</td>
 <td>近さのグラフ</td>
 <td>確率的勾配法の反復</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>非計量まではすべての距離を、t-SNEとUMAPは近い所の距離だけを信じる。</p>
-</section>
-<section id="道筋距離から内積の行列へ" class="slide level2 smaller" data-chapter="I-1">
-<h2>道筋：距離から内積の行列へ</h2>
-<ul>
-<li>必須の部の二重中心化。記号も同じ（<span class="math inline">\mathbf D^{(2)}</span>：表の二乗、<span class="math inline">\mathbf J</span>：平均を引く行列、<span class="math inline">\mathbf X</span>：地図）</li>
-<li>表が直線距離（<span class="math inline">\delta_{ij}=d_{ij}(\mathbf X)</span>）なら、地図の内積の行列になることを導く</li>
-</ul>
-<p><span class="math display">
--\frac12\,\mathbf J\,\mathbf D^{(2)}\,\mathbf J=\mathbf X\mathbf X^\top\qquad(\mathbf X\text{ の重心が原点})
-</span></p>
-<p>道筋：距離の二乗を行列で書く → <span class="math inline">\mathbf J</span> で挟む → 重心を原点に置く</p>
-</section>
-<section id="段目距離の二乗を行列で書く" class="slide level2" data-chapter="I-5">
-<h2>1段目：距離の二乗を行列で書く</h2>
-<p><span class="crumb"><span class="now">距離の二乗を行列で</span> → <span class="math inline">\mathbf J</span> で挟む → 重心を原点に</span></p>
-<p><span class="math display">
-d_{ij}(\mathbf X)^2=(\boldsymbol x_i-\boldsymbol x_j)^\top(\boldsymbol x_i-\boldsymbol x_j)=b_{ii}+b_{jj}-2b_{ij}
-</span></p>
-<p><span class="math display">
-\mathbf D^{(2)}=\boldsymbol b\,\mathbf 1^\top+\mathbf 1\,\boldsymbol b^\top-2\mathbf B,\qquad \boldsymbol b=(b_{11},\dots,b_{nn})^\top
-</span></p>
-<p>理由：必須の部の三角形の式。<span class="math inline">b_{ij}=\boldsymbol x_i^\top\boldsymbol x_j</span> は内積で、<span class="math inline">\mathbf B=\mathbf X\mathbf X^\top</span>。<span class="math inline">\delta_{ij}=d_{ij}(\mathbf X)</span> なので、すべての <span class="math inline">(i,j)</span> で並べると <span class="math inline">\mathbf D^{(2)}</span> になる。<span class="math inline">\boldsymbol b\mathbf 1^\top</span> の成分は <span class="math inline">b_{ii}</span>、<span class="math inline">\mathbf 1\boldsymbol b^\top</span> の成分は <span class="math inline">b_{jj}</span>。</p>
-</section>
-<section id="段目jで両側から挟む" class="slide level2" data-chapter="I-5">
-<h2>2段目：Jで両側から挟む</h2>
-<p><span class="crumb">距離の二乗を行列で → <span class="now"><span class="math inline">\mathbf J</span> で挟む</span> → 重心を原点に</span></p>
-<p><span class="math display">
-\mathbf J\mathbf 1=\mathbf 1-\frac1n\mathbf 1(\mathbf 1^\top\mathbf 1)=\mathbf 0
-</span></p>
-<p><span class="math display">
-\mathbf J\mathbf D^{(2)}\mathbf J
-=\mathbf J\boldsymbol b\,(\mathbf 1^\top\mathbf J)+(\mathbf J\mathbf 1)\,\boldsymbol b^\top\mathbf J-2\,\mathbf J\mathbf B\mathbf J
-</span></p>
-<p><span class="math display">
-=-2\,\mathbf J\mathbf B\mathbf J
-</span></p>
-<p>理由：<span class="math inline">\mathbf J=\mathbf I_n-\frac1n\mathbf 1\mathbf 1^\top</span> は、必須の部の古典的多次元尺度法の解の、平均を引く行列。<span class="math inline">\mathbf 1^\top\mathbf 1=n</span> から <span class="math inline">\mathbf J\mathbf 1=\mathbf 0</span>、転置して <span class="math inline">\mathbf 1^\top\mathbf J=\mathbf 0^\top</span>。はじめの2項が消える。</p>
-</section>
-<section id="段目重心を原点に置く" class="slide level2" data-chapter="I-5">
-<h2>3段目：重心を原点に置く</h2>
-<p><span class="crumb">距離の二乗を行列で → <span class="math inline">\mathbf J</span> で挟む → <span class="now">重心を原点に</span></span></p>
-<p><span class="math display">
--\frac12\,\mathbf J\mathbf D^{(2)}\mathbf J=\mathbf J\mathbf X\mathbf X^\top\mathbf J=(\mathbf J\mathbf X)(\mathbf J\mathbf X)^\top=\mathbf X\mathbf X^\top
-</span></p>
-<p>理由：2段目の両辺に <span class="math inline">-\frac12</span> を掛け、<span class="math inline">\mathbf B=\mathbf X\mathbf X^\top</span> を入れた。重心が原点なら <span class="math inline">\mathbf 1^\top\mathbf X=\mathbf 0^\top</span> なので、<span class="math inline">\mathbf J\mathbf X=\mathbf X</span>。</p>
-<p>二重中心化した <span class="math inline">\mathbf B</span> は、地図の内積の行列 <span class="math inline">\mathbf X\mathbf X^\top</span> だった。</p>
-</section>
-<section id="導いたこと固有値分解で地図が戻る" class="slide level2" data-chapter="I-7">
-<h2>導いたこと：固有値分解で地図が戻る</h2>
-<p><span class="crumb">地図の距離　ストレス　<span class="now">固有値分解の解</span>　KLダイバージェンス</span></p>
-<p><span class="math display">
-\begin{gathered}
-\mathbf B=\mathbf X\mathbf X^\top=\mathbf V\boldsymbol\Lambda\mathbf V^\top\\
-\hat{\mathbf X}=\mathbf V_Q\boldsymbol\Lambda_Q^{1/2}\ \Longrightarrow\ \hat{\mathbf X}\hat{\mathbf X}^\top=\mathbf B
-\end{gathered}
-</span></p>
-<ul>
-<li>正の固有値の数を <span class="math inline">Q</span> にとると、表の距離が戻る</li>
-<li><span class="math inline">\mathbf X\mathbf X^\top</span> の固有値は0以上。負なら直線距離でない</li>
-<li>上位 <span class="math inline">Q</span> 本で切ると、内積の最もよい近似（発展の部）</li>
-</ul>
+<p>非計量まではすべての距離を、t-SNEとUMAPは近傍の距離だけを使う。</p>
 </section>
 <section id="データ血液の細胞" class="slide level2 smaller" data-chapter="II-1">
 <h2>データ：血液の細胞</h2>
 <p>健康な人の血液の細胞 2638 個（公開データ PBMC 3k）。細胞ごとの遺伝子の発現を、50個の主成分の得点（50次元）に縮めた。k-平均法で8群に分け、群ごとに高い印の遺伝子で名付けた。</p>
-<div id="57396189" class="cell" data-execution_count="57">
+<div id="4aed6e1c" class="cell" data-execution_count="53">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-58-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="1016" height="306"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-54-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="1016" height="306"></p>
 </figure>
 </div>
 </div>
@@ -1040,66 +948,66 @@ d_{ij}(\mathbf X)^2=(\boldsymbol x_i-\boldsymbol x_j)^\top(\boldsymbol x_i-\bold
 <section id="理論の予想細胞" class="slide level2 smaller" data-chapter="II-1">
 <h2>理論の予想：細胞</h2>
 <ul>
-<li>予想⑤：主成分分析の2次元は、大きなばらつき（遠い組の差）を優先して残すので近い所を守れず、近傍の保存率は低いはず</li>
-<li>予想⑥：t-SNE・UMAPは近い所だけを合わせるので保存率が上がり、8群がそれぞれ島に分かれるはず</li>
-<li>予想⑦：島の大きさは、元の50次元での広がりを表さないはず</li>
+<li>予想⑤：主成分分析の2次元は、大きなばらつき（遠い組の差）を優先して残すので近傍を保存できず、近傍の保存率は低いはず</li>
+<li>予想⑥：t-SNE・UMAPは近傍だけを合わせるので保存率が上がり、8群がそれぞれクラスターに分かれるはず</li>
+<li>予想⑦：クラスターの大きさは、元の50次元での広がりを表さないはず</li>
 </ul>
 </section>
-<section id="結果t-sneとumapの地図" class="slide level2" data-chapter="II-3">
-<h2>結果：t-SNEとUMAPの地図</h2>
-<div id="99540eb1" class="cell" data-execution_count="62">
+<section id="結果t-sneとumapの布置図" class="slide level2" data-chapter="II-3">
+<h2>結果：t-SNEとUMAPの布置図</h2>
+<div id="9ce966ae" class="cell" data-execution_count="58">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-63-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="1113" height="297"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-59-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="1113" height="297"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>保存率は主成分分析 0.05、t-SNE 0.23、UMAP 0.15（予想⑤どおり）。樹状細胞と血小板も島になった。T細胞CD8とNK細胞はつながったまま（予想⑥は一部外れた）。</p>
+<p>保存率は主成分分析 0.05、t-SNE 0.23、UMAP 0.15（予想⑤どおり）。樹状細胞と血小板もクラスターになった。T細胞CD8とNK細胞はつながったまま（予想⑥は一部外れた）。</p>
 </section>
 <section id="なぜ外れたかつながった細胞" class="slide level2" data-chapter="II-5">
 <h2>なぜ外れたか：つながった細胞</h2>
-<div id="67344bb9" class="cell" data-execution_count="64">
+<div id="7170f421" class="cell" data-execution_count="60">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-65-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="896" height="295"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-61-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="896" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>50次元で、CD4とNKの重心を結ぶ線に細胞を写した。CD8が間を埋め、谷が無い。隙間が元から無いので、t-SNEも隙間を作らない。</p>
+<p>50次元で、CD4とNKの重心を結ぶ線に細胞を射影した。CD8が間を埋め、谷が無い。隙間が元から無いので、t-SNEも隙間を作らない。</p>
 </section>
-<section id="なぜ保存率は低いか混み合い" class="slide level2" data-chapter="II-5">
-<h2>なぜ保存率は低いか：混み合い</h2>
+<section id="なぜ保存率は低いか混雑問題" class="slide level2" data-chapter="II-5">
+<h2>なぜ保存率は低いか：混雑問題</h2>
 <ul>
 <li>50次元では、どの細胞の近くにも、ほぼ同じ距離の細胞が多い</li>
 <li>2次元の円の中には、それを全部近くに置く場所が無い</li>
-<li>t-SNEの節で見た混み合い問題。近い15点の順位までは守れない</li>
+<li>t-SNEの節で見た混雑問題。近い15点の順位までは保存できない</li>
 </ul>
-<p>島の中の並びは細かく読まず、どの島に入るかを読む。</p>
+<p>クラスターの中の並びは細かく読まず、どのクラスターに入るかを読む。</p>
 </section>
-<section id="結果⑧島の大きさ" class="slide level2" data-chapter="II-3">
-<h2>結果⑧：島の大きさ</h2>
-<div id="95b9f330" class="cell" data-execution_count="65">
+<section id="結果⑧クラスターの大きさ" class="slide level2" data-chapter="II-3">
+<h2>結果⑧：クラスターの大きさ</h2>
+<div id="e072aaa4" class="cell" data-execution_count="61">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-66-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="941" height="306"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-62-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="941" height="306"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>50次元で最も広がっているのは血小板。t-SNEの地図では最も小さな島。予想⑦どおり、島の大きさは読めない。</p>
+<p>50次元で最も広がっているのは血小板。t-SNEの布置図では最も小さなクラスター。予想⑦どおり、クラスターの大きさは解釈できない。</p>
 </section>
 <section id="細胞でわかったこと" class="slide level2 smaller" data-chapter="II-6">
 <h2>細胞でわかったこと</h2>
 <ul>
-<li>t-SNE・UMAPは主成分分析より近い所を守り、数の少ない種類も島になる</li>
-<li>島にならない群は、元の空間でつながっている</li>
-<li>保存率は、最もよい地図でも半分に届かない（混み合い問題）。島の中の並びは細かく読まない</li>
-<li>50次元で最も広がった血小板が、t-SNEでは最も小さな島。島の大きさは読めない（予想⑦どおり）</li>
+<li>t-SNE・UMAPは主成分分析より近傍を保存し、数の少ない種類もクラスターになる</li>
+<li>クラスターにならない群は、元の空間でつながっている</li>
+<li>保存率は、最もよい布置図でも半分に届かない（混雑問題）。クラスターの中の並びは細かく読まない</li>
+<li>50次元で最も広がった血小板が、t-SNEでは最も小さなクラスター。クラスターの大きさは解釈できない（予想⑦どおり）</li>
 </ul>
 </section></section>
 <section>
@@ -1139,20 +1047,20 @@ d_{ij}(\mathbf X)^2=(\boldsymbol x_i-\boldsymbol x_j)^\top(\boldsymbol x_i-\bold
 </tr>
 </tbody>
 </table>
-<p>どれも、表の似ていなさと地図の距離を合わせる。負の固有値は固有値分解の解から、次元とシェパード図はストレスから、読めないものはKLダイバージェンスから読む。</p>
+<p>どれも、表の非類似度と布置の距離を合わせる。負の固有値は固有値分解の解から、次元とシェパード図はストレスから、解釈できないものはKLダイバージェンスから読む。</p>
 </section>
-<section id="まとめ②近い所だけを信じる" class="slide level2" data-chapter="締め">
-<h2>まとめ②：近い所だけを信じる</h2>
-<div id="37cc41e2" class="cell" data-execution_count="74">
+<section id="まとめ②近傍だけを保存する" class="slide level2" data-chapter="締め">
+<h2>まとめ②：近傍だけを保存する</h2>
+<div id="a1af1ecd" class="cell" data-execution_count="70">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-75-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="1113" height="284"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-71-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="1113" height="284"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>遠い距離を信じないときは、近い所だけを使う（t-SNE・UMAP）。t-SNE・UMAPのかたまりは分かれて見えるが、大きさと間の距離は読めない。</p>
+<p>遠い距離を使わないときは、近傍だけを保存する（t-SNE・UMAP）。クラスターは分かれて見えるが、大きさと間の距離は解釈できない。</p>
 </section>
 <section id="次回予告つながりの表" class="slide level2" data-chapter="締め">
 <h2>次回予告：つながりの表</h2>
@@ -1166,6 +1074,67 @@ d_{ij}(\mathbf X)^2=(\boldsymbol x_i-\boldsymbol x_j)^\top(\boldsymbol x_i-\bold
 <section id="発展-証明と計算の中身" class="title-slide slide level1 part center">
 <h1>発展　証明と計算の中身</h1>
 
+</section>
+<section id="道筋距離から内積の行列へ" class="slide level2 smaller" data-chapter="I-1">
+<h2>道筋：距離から内積の行列へ</h2>
+<ul>
+<li>必須の部の二重中心化。記号も同じ（<span class="math inline">\mathbf D^{(2)}</span>：表の二乗、<span class="math inline">\mathbf J</span>：平均を引く行列、<span class="math inline">\mathbf X</span>：布置図）</li>
+<li>表が直線距離（<span class="math inline">\delta_{ij}=d_{ij}(\mathbf X)</span>）なら、布置の内積の行列になることを導く</li>
+</ul>
+<p><span class="math display">
+-\frac12\,\mathbf J\,\mathbf D^{(2)}\,\mathbf J=\mathbf X\mathbf X^\top\qquad(\mathbf X\text{ の重心が原点})
+</span></p>
+<p>道筋：距離の二乗を行列で書く → <span class="math inline">\mathbf J</span> で挟む → 重心を原点に置く</p>
+</section>
+<section id="段目距離の二乗を行列で書く" class="slide level2" data-chapter="I-5">
+<h2>1段目：距離の二乗を行列で書く</h2>
+<p><span class="crumb"><span class="now">距離の二乗を行列で</span> → <span class="math inline">\mathbf J</span> で挟む → 重心を原点に</span></p>
+<p><span class="math display">
+d_{ij}(\mathbf X)^2=(\boldsymbol x_i-\boldsymbol x_j)^\top(\boldsymbol x_i-\boldsymbol x_j)=b_{ii}+b_{jj}-2b_{ij}
+</span></p>
+<p><span class="math display">
+\mathbf D^{(2)}=\boldsymbol b\,\mathbf 1^\top+\mathbf 1\,\boldsymbol b^\top-2\mathbf B,\qquad \boldsymbol b=(b_{11},\dots,b_{nn})^\top
+</span></p>
+<p>理由：必須の部の三角形の式。<span class="math inline">b_{ij}=\boldsymbol x_i^\top\boldsymbol x_j</span> は内積で、<span class="math inline">\mathbf B=\mathbf X\mathbf X^\top</span>。<span class="math inline">\delta_{ij}=d_{ij}(\mathbf X)</span> なので、すべての <span class="math inline">(i,j)</span> で並べると <span class="math inline">\mathbf D^{(2)}</span> になる。<span class="math inline">\boldsymbol b\mathbf 1^\top</span> の成分は <span class="math inline">b_{ii}</span>、<span class="math inline">\mathbf 1\boldsymbol b^\top</span> の成分は <span class="math inline">b_{jj}</span>。</p>
+</section>
+<section id="段目jで両側から挟む" class="slide level2" data-chapter="I-5">
+<h2>2段目：Jで両側から挟む</h2>
+<p><span class="crumb">距離の二乗を行列で → <span class="now"><span class="math inline">\mathbf J</span> で挟む</span> → 重心を原点に</span></p>
+<p><span class="math display">
+\mathbf J\mathbf 1=\mathbf 1-\frac1n\mathbf 1(\mathbf 1^\top\mathbf 1)=\mathbf 0
+</span></p>
+<p><span class="math display">
+\mathbf J\mathbf D^{(2)}\mathbf J
+=\mathbf J\boldsymbol b\,(\mathbf 1^\top\mathbf J)+(\mathbf J\mathbf 1)\,\boldsymbol b^\top\mathbf J-2\,\mathbf J\mathbf B\mathbf J
+</span></p>
+<p><span class="math display">
+=-2\,\mathbf J\mathbf B\mathbf J
+</span></p>
+<p>理由：<span class="math inline">\mathbf J=\mathbf I_n-\frac1n\mathbf 1\mathbf 1^\top</span> は、必須の部の古典的多次元尺度法の解の、平均を引く行列。<span class="math inline">\mathbf 1^\top\mathbf 1=n</span> から <span class="math inline">\mathbf J\mathbf 1=\mathbf 0</span>、転置して <span class="math inline">\mathbf 1^\top\mathbf J=\mathbf 0^\top</span>。はじめの2項が消える。</p>
+</section>
+<section id="段目重心を原点に置く" class="slide level2" data-chapter="I-5">
+<h2>3段目：重心を原点に置く</h2>
+<p><span class="crumb">距離の二乗を行列で → <span class="math inline">\mathbf J</span> で挟む → <span class="now">重心を原点に</span></span></p>
+<p><span class="math display">
+-\frac12\,\mathbf J\mathbf D^{(2)}\mathbf J=\mathbf J\mathbf X\mathbf X^\top\mathbf J=(\mathbf J\mathbf X)(\mathbf J\mathbf X)^\top=\mathbf X\mathbf X^\top
+</span></p>
+<p>理由：2段目の両辺に <span class="math inline">-\frac12</span> を掛け、<span class="math inline">\mathbf B=\mathbf X\mathbf X^\top</span> を入れた。重心が原点なら <span class="math inline">\mathbf 1^\top\mathbf X=\mathbf 0^\top</span> なので、<span class="math inline">\mathbf J\mathbf X=\mathbf X</span>。</p>
+<p>二重中心化した <span class="math inline">\mathbf B</span> は、布置の内積の行列 <span class="math inline">\mathbf X\mathbf X^\top</span> だった。</p>
+</section>
+<section id="導いたこと布置が戻る" class="slide level2" data-chapter="I-7">
+<h2>導いたこと：布置が戻る</h2>
+<p><span class="crumb">布置の距離　ストレス　<span class="now">固有値分解の解</span>　KLダイバージェンス</span></p>
+<p><span class="math display">
+\begin{gathered}
+\mathbf B=\mathbf X\mathbf X^\top=\mathbf V\boldsymbol\Lambda\mathbf V^\top\\
+\hat{\mathbf X}=\mathbf V_Q\boldsymbol\Lambda_Q^{1/2}\ \Longrightarrow\ \hat{\mathbf X}\hat{\mathbf X}^\top=\mathbf B
+\end{gathered}
+</span></p>
+<ul>
+<li>正の固有値の数を <span class="math inline">Q</span> にとると、表の距離が戻る</li>
+<li><span class="math inline">\mathbf X\mathbf X^\top</span> の固有値は0以上。負なら直線距離でない</li>
+<li>上位 <span class="math inline">Q</span> 本で切ると、内積の最もよい近似</li>
+</ul>
 </section>
 <section id="古典的の座標は主成分の得点" class="slide level2" data-chapter="I-5">
 <h2>古典的の座標は主成分の得点</h2>
@@ -1198,18 +1167,18 @@ d_{ij}(\mathbf X)^2=(\boldsymbol x_i-\boldsymbol x_j)^\top(\boldsymbol x_i-\bold
 \end{gathered}
 </span></p>
 <ul>
-<li><span class="math inline">\mathbf Z</span> は今の地図。<span class="math inline">\mathbf X</span> はストレスを測る地図</li>
+<li><span class="math inline">\mathbf Z</span> は今の布置図。<span class="math inline">\mathbf X</span> はストレスを測る布置図</li>
 <li><span class="math inline">\tau</span> は必須の部の図の2次式（優関数）。底 <span class="math inline">\mathbf X^+</span> がガットマン変換</li>
 <li>第8回のEMは、向きが逆のMM</li>
 </ul>
 </section>
 <section id="ストレスの優関数を作る" class="slide level2" data-chapter="I-5">
 <h2>ストレスの優関数を作る</h2>
-<div id="d3ea5fd3" class="cell" data-execution_count="85">
+<div id="488b8c83" class="cell" data-execution_count="82">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-86-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="759" height="183"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-83-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="759" height="171"></p>
 </figure>
 </div>
 </div>
@@ -1219,13 +1188,13 @@ d_{ij}(\mathbf X)^2=(\boldsymbol x_i-\boldsymbol x_j)^\top(\boldsymbol x_i-\bold
 <li><span class="math inline">\tau</span> の底がガットマン変換。移るたびに、ストレスは増えない</li>
 </ul>
 </section>
-<section id="t-sneの計算引き寄せと押しのけ" class="slide level2" data-chapter="I-5">
-<h2>t-SNEの計算：引き寄せと押しのけ</h2>
-<div id="bebc6093" class="cell" data-execution_count="91">
+<section id="t-sneの計算引力と斥力" class="slide level2" data-chapter="I-5">
+<h2>t-SNEの計算：引力と斥力</h2>
+<div id="313e7e86" class="cell" data-execution_count="88">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-92-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="783" height="171"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-89-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="783" height="171"></p>
 </figure>
 </div>
 </div>
@@ -1235,33 +1204,33 @@ d_{ij}(\mathbf X)^2=(\boldsymbol x_i-\boldsymbol x_j)^\top(\boldsymbol x_i-\bold
 \frac{\partial C}{\partial\boldsymbol x_i}=4\sum_{j\ne i}\bigl(p_{ij}-q_{ij}\bigr)\frac{\boldsymbol x_i-\boldsymbol x_j}{1+d_{ij}(\mathbf X)^2}
 </span></p>
 </div>
-<p>KLダイバージェンスの勾配。離しすぎた組（<span class="math inline">p_{ij}&gt;q_{ij}</span>）は引き寄せ、近すぎた組は押しのける。</p>
+<p>KLダイバージェンスの勾配。離しすぎた組（<span class="math inline">p_{ij}&gt;q_{ij}</span>）を近づける力を引力、近すぎた組を遠ざける力を斥力と呼ぶ。</p>
 </section>
-<section id="t-sneとumap引き寄せの強さ" class="slide level2" data-chapter="I-7">
-<h2>t-SNEとUMAP：引き寄せの強さ</h2>
-<div id="4ef54966" class="cell" data-execution_count="93">
+<section id="t-sneとumap引力の強さ" class="slide level2" data-chapter="I-7">
+<h2>t-SNEとUMAP：引力の強さ</h2>
+<div id="7dad23be" class="cell" data-execution_count="90">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-94-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="1143" height="219"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-91-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="1143" height="219"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>UMAPは近さのグラフを交差エントロピーで写し、押しのけを少数の点で済ませる。t-SNEの引き寄せを <span class="math inline">\rho</span> 倍に強めると、UMAPに似る（Böhm ほか, 2022）。</p>
+<p>UMAPは近さのグラフを交差エントロピーで保存し、斥力の計算を少数の点で済ませる。t-SNEの引力を <span class="math inline">\rho</span> 倍に強めると、UMAPに似る（Böhm ほか, 2022）。</p>
 </section>
 <section id="生まれは心理学" class="slide level2" data-chapter="I-1">
 <h2>生まれは心理学</h2>
-<div id="913b73df" class="cell" data-execution_count="95">
+<div id="5415796b" class="cell" data-execution_count="92">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slide_mid_files/figure-revealjs/cell-96-output-1.png?v=b3a06b69" class="quarto-figure quarto-figure-center" width="1041" height="285"></p>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-93-output-1.png?v=94bc2251" class="quarto-figure quarto-figure-center" width="1041" height="285"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>人の感じ方の「似ている・似ていない」を地図にしたい。心理学のこの問いから生まれた。前回の数量化IV類も、同じ問いを立てた。</p>
+<p>人の感じ方の「似ている・似ていない」を布置図にしたい。心理学のこの問いから生まれた。前回の数量化IV類も、同じ問いを立てた。</p>
 
 </section></section>
     </div>
