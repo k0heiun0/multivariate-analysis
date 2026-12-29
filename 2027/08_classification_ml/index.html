@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slide_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slide_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slide_files/libs/quarto-html/popper.min.js"></script>
+<script src="slide_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slide_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slide_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slide_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <meta name="author" content="宇野光平">
+  <title>多変量解析 第8回 判別（最尤）</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/theme/quarto-4b4ed1902c9083ab2484a62710a0696f.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+  <link href="slide_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slide_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slide_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slide_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">多変量解析 第8回 判別（最尤）</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+宇野光平 
+</div>
+</div>
+</div>
+
+  <p class="date">2026年12月29日</p>
+</section>
+<section>
+<section id="必須-確率を出す" class="title-slide slide level1 part center">
+<h1>必須　確率を出す</h1>
+
+</section>
+<section id="確率をs字で表す" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>① 確率をS字で表す</h2>
+<p><span class="blockmap"><span class="now">① 確率をS字で</span>　② 尤度　③ オッズ　④ 3群以上　⑤ もう一つの道　⑥ 紙幣</span></p>
+<p><span class="blockq">群に入る確率を、どんな式で表すか</span></p>
+</section>
+<section id="前回01に直線を当てた" class="slide level2">
+<h2>前回：0/1に直線を当てた</h2>
+<div id="0e7a7788" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=678846e5" width="1014" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>人工データの200サンプル。左端では予測値が0を下回り、右端では1を上回る。予測値はスコアで、確率としては読めない。</p>
+</section>
+<section id="割合はs字に曲がる" class="slide level2">
+<h2>割合はS字に曲がる</h2>
+<div id="28e4c3b7" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=678846e5" width="1014" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>黒い四角は、変数1を幅1の区間に分けて求めた群1の割合。0から1へS字に曲がる。直線は曲がれない。</p>
+</section>
+<section id="今回の問い" class="slide level2">
+<h2>今回の問い</h2>
+<p>サンプルが群に入る確率を出すには、どうするか。</p>
+<ul>
+<li>確率なら、0と1の間の数で答えたい</li>
+<li>群が3つ以上でも、確率を出したい</li>
+<li>変数が1増えると確率がどう変わるかも、数で言いたい</li>
+</ul>
+</section>
+<section id="シグモイド0と1の間に収める" class="slide level2">
+<h2>シグモイド：0と1の間に収める</h2>
+<div style="font-size: 95%;">
+<div id="36e4ccd9" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=678846e5" width="947" height="264"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\operatorname{sig}(a)=\frac{1}{1+e^{-a}}
+</span></p>
+<p>どんな数 <span class="math inline">a</span> も、0と1の間に移す。<span class="math inline">a=0</span> なら <span class="math inline">\frac12</span>。この関数をシグモイド関数と呼ぶ。</p>
+</div>
+</section>
+<section id="次式をシグモイドに通す" class="slide level2">
+<h2>1次式をシグモイドに通す</h2>
+<div style="font-size: 90%;">
+<div id="c02e61cb" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=678846e5" width="1023" height="195"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\boldsymbol\theta=\operatorname{sig}(\mathbf X\boldsymbol\beta)
+</span></p>
+<ul>
+<li><span class="math inline">\theta_i</span> は、サンプル <span class="math inline">i</span> が群1に入る確率。<span class="math inline">\mathbf X</span> の1列目は1（切片）</li>
+<li>係数 <span class="math inline">\boldsymbol\beta</span> で、S字の位置と急さが変わる</li>
+<li>これをロジスティック回帰と呼ぶ</li>
+</ul>
+</div>
+</section>
+<section id="尤度で係数を決める" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>② 尤度で係数を決める</h2>
+<p><span class="blockmap">① 確率をS字で　<span class="now">② 尤度</span>　③ オッズ　④ 3群以上　⑤ もう一つの道　⑥ 紙幣</span></p>
+<p><span class="blockq">たくさんのS字から、どの1本を選ぶか</span></p>
+</section>
+<section id="第4回の尤度コインで" class="slide level2">
+<h2>第4回の尤度：コインで</h2>
+<div id="08eb9b17" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=678846e5" width="1024" height="225"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>表の確率が <span class="math inline">\theta</span> のコインを10回投げ、表が7回出た。出やすさは <span class="math inline">\theta^7(1-\theta)^3</span></li>
+<li>データを止めて <span class="math inline">\theta</span> を動かす。これが尤度だった</li>
+<li>最大は <span class="math inline">\theta=0.7</span>。対数をとっても、最大点は同じ</li>
+</ul>
+</section>
+<section id="サンプルごとに違うコイン" class="slide level2">
+<h2>サンプルごとに違うコイン</h2>
+<div id="744ef885" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=678846e5" width="1020" height="258"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>群1のサンプルの出やすさは <span class="math inline">\theta_i</span>（赤い線の長さ）、群0なら <span class="math inline">1-\theta_i</span>（青い線の長さ）</li>
+<li>尤度は、200本の線の長さをすべて掛けたもの</li>
+<li>どの線も長くなるS字ほど、尤度が大きい</li>
+</ul>
+</section>
+<section id="対数をとって足す" class="slide level2">
+<h2>対数をとって足す</h2>
+<p><span class="math display">
+\ell(\boldsymbol\beta)=\sum_{i=1}^{n}\bigl\{y_i\log\theta_i+(1-y_i)\log(1-\theta_i)\bigr\}
+</span></p>
+<ul>
+<li>群1（<span class="math inline">y_i=1</span>）なら <span class="math inline">\log\theta_i</span>、群0（<span class="math inline">y_i=0</span>）なら <span class="math inline">\log(1-\theta_i)</span> だけが残る</li>
+<li>第4回と同じく、対数をとると積が和になる</li>
+<li><span class="math inline">\ell</span> を最大にする <span class="math inline">\boldsymbol\beta</span> を選ぶ。これが最尤法</li>
+</ul>
+</section>
+<section id="手では解けない" class="slide level2">
+<h2>手では解けない</h2>
+<div style="font-size: 85%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 32%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">正規分布（第4回）</th>
+<th style="text-align: left;">ロジスティック回帰</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">目的関数</td>
+<td style="text-align: left;">対数尤度</td>
+<td style="text-align: left;">対数尤度</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0とおいた式</td>
+<td style="text-align: left;">そのまま解ける</td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol\beta</span> がシグモイドの中に残る</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">答え</td>
+<td style="text-align: left;">平均と共分散行列</td>
+<td style="text-align: left;">式では書けない</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>式で書けないなら、計算機に最大点を探させる。</p>
+</section>
+<section id="反復計算で最大点を探す" class="slide level2">
+<h2>反復計算で最大点を探す</h2>
+<div id="9562a234" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=678846e5" width="1061" height="354"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>左は、対数尤度の等高線。切片も傾きも0の所から始め、5 回の更新でほぼ最大点（★）に着く。更新の式は標準の部で導く。</p>
+</section>
+<section id="交差エントロピー確率の外れ方" class="slide level2">
+<h2>交差エントロピー：確率の外れ方</h2>
+<div style="font-size: 95%;">
+<div id="c3aefe30" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=678846e5" width="948" height="253"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>対数尤度の符号を変え、<span class="math inline">n</span> で割る。<span class="math inline">-\ell/n</span> を交差エントロピーと呼ぶ</li>
+<li>正解の側に付けた確率の <span class="math inline">-\log</span> の平均。小さいほどよい</li>
+<li>自信をもって外すほど、大きな値が付く</li>
+</ul>
+</div>
+</section>
+<section id="係数をオッズで読む" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>③ 係数をオッズで読む</h2>
+<p><span class="blockmap">① 確率をS字で　② 尤度　<span class="now">③ オッズ</span>　④ 3群以上　⑤ もう一つの道　⑥ 紙幣</span></p>
+<p><span class="blockq">変数が1増えると、確率はどう変わるか</span></p>
+</section>
+<section id="オッズ2つの確率の比" class="slide level2">
+<h2>オッズ：2つの確率の比</h2>
+<div id="6050ba99" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=678846e5" width="996" height="258"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\text{オッズ}=\frac{\theta}{1-\theta}
+</span></p>
+<p>群1の確率が、群0の確率の何倍か。これをオッズと呼ぶ。半々なら1。</p>
+</section>
+<section id="対数オッズは1次式" class="slide level2">
+<h2>対数オッズは1次式</h2>
+<div id="2635d1d7" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=678846e5" width="1024" height="225"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\log\frac{\theta_i}{1-\theta_i}=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta
+</span></p>
+<p>確率はS字に曲がるが、対数オッズに直すとまっすぐになる。</p>
+</section>
+<section id="境界対数オッズが0の所" class="slide level2">
+<h2>境界：対数オッズが0の所</h2>
+<div id="cc9e7e8e" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=678846e5" width="1014" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>確率 <span class="math inline">\frac12</span> は、オッズ1、対数オッズ0と同じこと</li>
+<li>0.5で切って判定するなら、境界は <span class="math inline">\tilde{\boldsymbol x}^\top\boldsymbol\beta=0</span>。変数が2つなら直線になる</li>
+</ul>
+</section>
+<section id="オッズ比オッズが何倍になるか" class="slide level2">
+<h2>オッズ比：オッズが何倍になるか</h2>
+<div id="a66d7426" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=678846e5" width="1017" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>変数1が1増えたとき、確率の増え方は場所で違う。対数オッズは、どこでも <span class="math inline">\beta</span> だけ増える</li>
+<li>オッズは <span class="math inline">e^{\beta}</span> 倍になる。この倍率をオッズ比と呼ぶ（ここでは約 15 倍）</li>
+</ul>
+</section>
+<section id="変数が多いとき" class="slide level2">
+<h2>変数が多いとき</h2>
+<p><span class="math display">
+\text{オッズ}=e^{\beta_0}\times e^{\beta_1x_1}\times\cdots\times e^{\beta_px_p}
+</span></p>
+<ul>
+<li>ほかの変数を固定して、変数 <span class="math inline">j</span> を1増やすと、オッズは <span class="math inline">e^{\beta_j}</span> 倍</li>
+<li>1より大きければ、増えるほど群1に入りやすい</li>
+<li>標準化した変数なら、1標準偏差だけ増やしたときの倍率</li>
+<li>似た変数があると、係数と一緒に揺れる（第6回）</li>
+</ul>
+</section>
+<section id="群以上" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>④ 3群以上</h2>
+<p><span class="blockmap">① 確率をS字で　② 尤度　③ オッズ　<span class="now">④ 3群以上</span>　⑤ もう一つの道　⑥ 紙幣</span></p>
+<p><span class="blockq">群が <span class="math inline">k</span> 個あるとき、確率をどう割り振るか</span></p>
+</section>
+<section id="群ごとに1次式を1本ずつ" class="slide level2">
+<h2>群ごとに1次式を1本ずつ</h2>
+<div id="13fba3af" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=678846e5" width="1016" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+a_{iq}=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta_q\qquad(q=1,\dots,k)
+</span></p>
+<p>一直線に並ぶ3群の人工データ。1次式の値が大きいほど、その群らしい。</p>
+</section>
+<section id="ソフトマックス足すと1にする" class="slide level2">
+<h2>ソフトマックス：足すと1にする</h2>
+<p><span class="math display">
+\theta_{iq}=\frac{e^{a_{iq}}}{e^{a_{i1}}+\cdots+e^{a_{ik}}}
+</span></p>
+<ul>
+<li><span class="math inline">e</span> の肩に乗せて正の数にし、合計で割る</li>
+<li>どの群の確率も0と1の間に入り、<span class="math inline">k</span> 個を足すと1になる</li>
+<li>これをソフトマックス関数と呼ぶ</li>
+<li>係数は2群と同じく、最尤法で選ぶ</li>
+</ul>
+</section>
+<section id="真ん中の群も選ばれる" class="slide level2">
+<h2>真ん中の群も選ばれる</h2>
+<div id="53bc4cbe" class="cell" data-execution_count="19">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=678846e5" width="1013" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>上の帯は、確率が最大の群。真ん中の群2も、60サンプルのうち58個で選ばれた。前回の指示行列の回帰をこのデータに使うと、一度も選ばれない（マスキング）。</p>
+</section>
+<section id="群の順序は使わない" class="slide level2">
+<h2>群の順序は使わない</h2>
+<ul>
+<li>群の番号は名札。入れ替えても、出てくる確率は同じ</li>
+<li>品種のように順序の無い群に、そのまま使える</li>
+<li>1級・2級・3級のように順序のある群でも、その順序は使わずに当てはめる</li>
+</ul>
+</section>
+<section id="もう一つの道" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>⑤ もう一つの道</h2>
+<p><span class="blockmap">① 確率をS字で　② 尤度　③ オッズ　④ 3群以上　<span class="now">⑤ もう一つの道</span>　⑥ 紙幣</span></p>
+<p><span class="blockq">群ごとの分布がわかれば、確率は出せるか</span></p>
+</section>
+<section id="群ごとの分布から考える" class="slide level2">
+<h2>群ごとの分布から考える</h2>
+<div id="e9e90d19" class="cell" data-execution_count="21">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=678846e5" width="1065" height="285"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>第4回のように、群ごとに正規分布を当てた。曲線は、密度に群の割合を掛けたもの</li>
+<li>変数1が2のサンプルは、どちらの群から来たと考えるか</li>
+</ul>
+</section>
+<section id="つの高さの比で分ける" class="slide level2">
+<h2>2つの高さの比で分ける</h2>
+<div id="be42a41a" class="cell" data-execution_count="22">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=678846e5" width="1066" height="264"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>変数1が2の所の高さは、群0が 0.044、群1が 0.057</li>
+<li>群1である確率は <span class="math inline">\dfrac{0.057}{0.044+0.057}\approx</span> 0.56</li>
+<li>どの値でも計算すると、右のS字になる</li>
+</ul>
+</section>
+<section id="ベイズの定理" class="slide level2">
+<h2>ベイズの定理</h2>
+<p><span class="math display">
+\Pr(q\mid\boldsymbol x)=\frac{\pi_qf_q(\boldsymbol x)}{\sum_{q'=1}^{k}\pi_{q'}f_{q'}(\boldsymbol x)}
+</span></p>
+<ul>
+<li><span class="math inline">\pi_q</span>：群 <span class="math inline">q</span> の割合。<span class="math inline">f_q(\boldsymbol x)</span>：群 <span class="math inline">q</span> の中での密度</li>
+<li>掛けたものを、全部の群の合計で割る。これをベイズの定理と呼ぶ</li>
+<li><span class="math inline">\boldsymbol x</span> を見た後の確率なので、事後確率と呼ぶ</li>
+<li>群がいくつあっても、同じ式で済む</li>
+</ul>
+</section>
+<section id="線形判別分析" class="slide level2">
+<h2>線形判別分析</h2>
+<ol type="1">
+<li>群ごとの正規分布を当てる。共分散行列は、どの群でも同じとする（第4回）</li>
+<li>群の割合 <span class="math inline">\pi_q</span> は、サンプルの割合で決める（第4回）</li>
+<li>ベイズの定理で事後確率を出し、最大の群を選ぶ</li>
+</ol>
+<p>これが、確率を出す線形判別分析。2群なら、前回の判別方向と同じ向きの式になる（標準の部で導く）。平均して数えるだけで、反復計算は要らない。</p>
+</section>
+<section id="境界は少ない群の側へ動く" class="slide level2">
+<h2>境界は少ない群の側へ動く</h2>
+<div id="39992706" class="cell" data-execution_count="23">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=678846e5" width="1013" height="341"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>2つの曲線の交わる所が、境界になる。群1の割合が小さいと、赤い曲線が低くなり、境界は群1の側へ動く。少ない群は、はっきりした証拠があるときだけ選ばれる。</p>
+</section>
+<section id="生成と識別何に合わせるか" class="slide level2">
+<h2>生成と識別：何に合わせるか</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<div style="font-size: 88%;">
+<ul>
+<li>線形判別分析は、(a) 群ごとの分布を決める（生成）</li>
+<li>全サンプルの平均と散らばりに合わせる</li>
+<li>ロジスティック回帰は、(b) 確率だけを決める（識別）</li>
+<li>主に境界の近くのサンプルに合わせる</li>
+</ul>
+</div>
+</div><div class="column" style="width:58%;">
+<div id="e9c12f60" class="cell" data-execution_count="24">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=678846e5" width="678" height="356"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="紙幣の真贋" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>⑥ 紙幣の真贋</h2>
+<p><span class="blockmap">① 確率をS字で　② 尤度　③ オッズ　④ 3群以上　⑤ もう一つの道　<span class="now">⑥ 紙幣</span></span></p>
+<p><span class="blockq">この紙幣が偽札である確率は、いくつか</span></p>
+</section>
+<section id="データ紙幣1372枚" class="slide level2">
+<h2>データ：紙幣1372枚</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 78%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">サンプル</td>
+<td style="text-align: left;">紙幣を撮った画像1372枚（Lohweg 2012）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">変数</td>
+<td style="text-align: left;">画像の分散、歪度、尖度、エントロピー</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">群</td>
+<td style="text-align: left;">偽札610枚を1、真札762枚を0とする</td>
+</tr>
+</tbody>
+</table>
+<p>画像は、細かい模様を取り出す変換にかけてから、数にしてある。</p>
+</section>
+<section id="予想確率は0と1に収まるか" class="slide level2" data-background-color="#fff6dc">
+<h2>予想：確率は0と1に収まるか</h2>
+<p><span class="todo">Todo：30秒で予想する</span></p>
+<ul>
+<li>ロジスティック回帰の確率は、4変数でも0と1の間に収まるはず</li>
+<li>判定の正解率も、0/1の回帰より上がるはず</li>
+<li>係数はオッズ比で読めるはず</li>
+<li>線形判別分析でも、同じような確率が出るはず</li>
+</ul>
+<p>どれが当たり、どれが外れるか。</p>
+</section>
+<section id="手続き20通りに分けて測る" class="slide level2">
+<h2>手続き：20通りに分けて測る</h2>
+<ol type="1">
+<li>3つの方法を1372枚に当てはめ、予測値と確率の分布を見る</li>
+<li>訓練960枚とテスト412枚に、20通りに分ける（第5回）</li>
+<li>訓練で当てはめ、テストで正解率・再現率・適合率（前回）と交差エントロピーを測り、平均する</li>
+<li>標本を200個作り直し、オッズ比の揺れを見る（第5回）</li>
+</ol>
+</section>
+<section id="結果①確率は0と1の間" class="slide level2">
+<h2>結果①：確率は0と1の間</h2>
+<div id="1f2ce6c8" class="cell" data-execution_count="26">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=678846e5" width="1013" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>0/1の回帰では 305 枚が0を下回り、179 枚が1を超えた。ロジスティック回帰の確率は、1枚もはみ出さない。</p>
+</section>
+<section id="結果②テストで判定を数える" class="slide level2">
+<h2>結果②：テストで判定を数える</h2>
+<div style="font-size: 80%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">正解率</th>
+<th style="text-align: right;">再現率</th>
+<th style="text-align: right;">適合率</th>
+<th style="text-align: right;">交差エントロピー</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0/1の回帰</td>
+<td style="text-align: right;">97.7%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">95.2%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ロジスティック回帰</td>
+<td style="text-align: right;">98.9%</td>
+<td style="text-align: right;">98.7%</td>
+<td style="text-align: right;">98.9%</td>
+<td style="text-align: right;">0.026</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>正解率は約1ポイント上がった</li>
+<li>0/1の回帰は、偽札を見逃さない代わりに、真札を偽札と間違える</li>
+<li>0/1の回帰は確率を出さないので、交差エントロピーは測れない</li>
+</ul>
+</section>
+<section id="結果③オッズ比で読む" class="slide level2">
+<h2>結果③：オッズ比で読む</h2>
+<div id="5a67c5ff" class="cell" data-execution_count="28">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=678846e5" width="1016" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>画像の分散だけで当てはめると、係数は −1.01、オッズ比は 0.36。画像の分散が1増えるごとに、偽札のオッズは約0.36倍、つまり3分の1ほどに減る。</p>
+</section>
+<section id="結果④オッズ比の揺れ" class="slide level2">
+<h2>結果④：オッズ比の揺れ</h2>
+<div id="d6cbea02" class="cell" data-execution_count="29">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=678846e5" width="1047" height="273"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>1点が、作り直した標本1つ。★は手元の標本での値</li>
+<li>1変数の式なら、オッズ比はほぼ揺れない</li>
+<li>4変数の式では、★は0.0004。標本を作り直すと何桁も動き、倍率としては読めない</li>
+</ul>
+</section>
+<section id="結果⑤線形判別分析と比べる" class="slide level2">
+<h2>結果⑤：線形判別分析と比べる</h2>
+<div style="font-size: 80%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">正解率</th>
+<th style="text-align: right;">再現率</th>
+<th style="text-align: right;">適合率</th>
+<th style="text-align: right;">交差エントロピー</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ロジスティック回帰</td>
+<td style="text-align: right;">98.9%</td>
+<td style="text-align: right;">98.7%</td>
+<td style="text-align: right;">98.9%</td>
+<td style="text-align: right;">0.026</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">線形判別分析</td>
+<td style="text-align: right;">97.7%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">95.2%</td>
+<td style="text-align: right;">0.076</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>判定は近い。正解率の差は約1ポイント</li>
+<li>確率は違う。線形判別分析の交差エントロピーは約 3 倍</li>
+<li>共通の共分散行列という仮定が合っていないのか（標準の部で確かめる）</li>
+</ul>
+</section>
+<section id="このデータでわかったこと" class="slide level2">
+<h2>このデータでわかったこと</h2>
+<ul>
+<li>予想どおり：確率はすべて0と1の間に収まり、正解率も少し上がった</li>
+<li>半分外れた：1変数ならオッズ比で読めたが、4変数では揺れすぎて読めない</li>
+<li>外れた：線形判別分析は、判定が近くても、確率が違った</li>
+</ul>
+<p>確率を使うなら、正解率だけでなく、確率の当たり方も確かめる。</p>
+</section></section>
+<section>
+<section id="標準-勾配と事後確率" class="title-slide slide level1 part center">
+<h1>標準　勾配と事後確率</h1>
+
+</section>
+<section id="勾配を導く" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>① 勾配を導く</h2>
+<p><span class="blockmap"><span class="now">① 勾配</span>　② 最大点を求める　③ 3群以上の計算　④ 線形判別分析の式　⑤ 紙幣</span></p>
+<p><span class="blockq">対数尤度は、係数をどちらへ動かせば大きくなるか</span></p>
+</section>
+<section id="todo尤度で2つの係数を比べる" class="slide level2" data-background-color="#fff6dc">
+<h2>Todo：尤度で2つの係数を比べる</h2>
+<p><span class="todo">紙に書いて解く（5分）</span></p>
+<div style="font-size: 82%;">
+<p>切片は無しで、<span class="math inline">\theta_i=\operatorname{sig}(\beta x_i)</span> とする。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">サンプル</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">x_i</span></td>
+<td style="text-align: center;">−1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">y_i</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p>候補A：<span class="math inline">\beta=0</span>　　候補B：<span class="math inline">\beta=\log3</span></p>
+<ol type="1">
+<li>候補ごとに、4つの <span class="math inline">\theta_i</span> を求める</li>
+<li>候補ごとに尤度を求める。最尤法が選ぶ候補を答える</li>
+</ol>
+<p><span class="math inline">\operatorname{sig}(-\log3)=\frac14</span>、<span class="math inline">\operatorname{sig}(\log3)=\frac34</span>、<span class="math inline">\operatorname{sig}(2\log3)=\frac9{10}</span> を使う。</p>
+</div>
+</section>
+<section id="答え尤度で2つの係数を比べる" class="slide level2">
+<h2>答え：尤度で2つの係数を比べる</h2>
+<div style="font-size: 80%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">サンプル（正解の群）</th>
+<th style="text-align: center;">1（群0）</th>
+<th style="text-align: center;">2（群1）</th>
+<th style="text-align: center;">3（群0）</th>
+<th style="text-align: center;">4（群1）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Aの <span class="math inline">\theta_i</span></td>
+<td style="text-align: center;"><span class="math inline">\frac12</span></td>
+<td style="text-align: center;"><span class="math inline">\frac12</span></td>
+<td style="text-align: center;"><span class="math inline">\frac12</span></td>
+<td style="text-align: center;"><span class="math inline">\frac12</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bの <span class="math inline">\theta_i</span></td>
+<td style="text-align: center;"><span class="math inline">\frac14</span></td>
+<td style="text-align: center;"><span class="math inline">\frac34</span></td>
+<td style="text-align: center;"><span class="math inline">\frac34</span></td>
+<td style="text-align: center;"><span class="math inline">\frac9{10}</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bの正解の側の確率</td>
+<td style="text-align: center;"><span class="math inline">\frac34</span></td>
+<td style="text-align: center;"><span class="math inline">\frac34</span></td>
+<td style="text-align: center;"><span class="math inline">\frac14</span></td>
+<td style="text-align: center;"><span class="math inline">\frac9{10}</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">
+L_A=\left(\tfrac12\right)^4=\tfrac1{16}\approx0.063
+</span></p>
+<p><span class="math display">
+L_B=\tfrac34\cdot\tfrac34\cdot\tfrac14\cdot\tfrac9{10}=\tfrac{81}{640}\approx0.127
+</span></p>
+<p>群0のサンプルには <span class="math inline">1-\theta_i</span> を掛ける。尤度は約2倍で、最尤法は候補Bを選ぶ。</p>
+</div>
+</section>
+<section id="最大点では勾配が0" class="slide level2">
+<h2>最大点では勾配が0</h2>
+<div id="e452fd99" class="cell" data-execution_count="34">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=678846e5" width="951" height="210"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>いまの4サンプルの対数尤度。Aの接線は右上がり、Bの接線はほぼ水平</li>
+<li>傾きがわかれば、最大点がどちらにあるかがわかる</li>
+<li>係数が多いときは、傾きを並べた勾配を使う。最大点では、勾配が <span class="math inline">\boldsymbol 0</span> になる</li>
+</ul>
+</section>
+<section id="道筋勾配を導く" class="slide level2">
+<h2>道筋：勾配を導く</h2>
+<p>目標は、次の式。</p>
+<p><span class="math display">
+\frac{\partial\ell}{\partial\boldsymbol\beta}=\mathbf X^\top(\boldsymbol y-\boldsymbol\theta)
+</span></p>
+<ol type="1">
+<li>シグモイドを微分する</li>
+<li>サンプル1つの対数尤度を、<span class="math inline">a_i=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta</span> で微分する</li>
+<li><span class="math inline">\boldsymbol\beta</span> の微分に直し、全サンプルで足す</li>
+</ol>
+</section>
+<section id="シグモイドの微分" class="slide level2">
+<h2>①：シグモイドの微分</h2>
+<p><span class="crumb"><span class="now">①シグモイド</span>　②サンプル1つ　③足す</span></p>
+<div style="font-size: 85%;">
+<div id="7d9a9afa" class="cell" data-execution_count="35">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=678846e5" width="1000" height="202"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\frac{d}{da}\operatorname{sig}(a)=\frac{e^{-a}}{(1+e^{-a})^2}=\operatorname{sig}(a)\{1-\operatorname{sig}(a)\}
+</span></p>
+<p><span class="math inline">1-\operatorname{sig}(a)=\dfrac{e^{-a}}{1+e^{-a}}</span> を使った。微分は、確率 <span class="math inline">\frac12</span> の所で最大の <span class="math inline">\frac14</span> になる。</p>
+</div>
+</section>
+<section id="サンプル1つの微分は残差" class="slide level2">
+<h2>②：サンプル1つの微分は残差</h2>
+<p><span class="crumb">①シグモイド　<span class="now">②サンプル1つ</span>　③足す</span></p>
+<div style="font-size: 83%;">
+<p><span class="math display">
+\ell_i=y_i\log\theta_i+(1-y_i)\log(1-\theta_i),\qquad \theta_i=\operatorname{sig}(a_i)
+</span></p>
+<p><span class="math display">
+\begin{aligned}
+\frac{d\ell_i}{da_i}&amp;=y_i\frac{\theta_i(1-\theta_i)}{\theta_i}-(1-y_i)\frac{\theta_i(1-\theta_i)}{1-\theta_i}\\
+&amp;=y_i(1-\theta_i)-(1-y_i)\theta_i\\
+&amp;=y_i-\theta_i
+\end{aligned}
+</span></p>
+<ul>
+<li>1行目：<span class="math inline">\log</span> の微分は「中身の微分÷中身」。中身の微分は①</li>
+<li>3行目：展開すると <span class="math inline">y_i\theta_i</span> が打ち消し合う。残るのは、答えと確率の差（残差）</li>
+</ul>
+</div>
+</section>
+<section id="足すと行列の積になる" class="slide level2">
+<h2>③：足すと行列の積になる</h2>
+<p><span class="crumb">①シグモイド　②サンプル1つ　<span class="now">③足す</span></span></p>
+<p><span class="math display">
+\frac{\partial\ell}{\partial\boldsymbol\beta}=\sum_{i=1}^{n}\frac{d\ell_i}{da_i}\,\frac{\partial a_i}{\partial\boldsymbol\beta}=\sum_{i=1}^{n}(y_i-\theta_i)\,\tilde{\boldsymbol x}_i=\mathbf X^\top(\boldsymbol y-\boldsymbol\theta)
+</span></p>
+<ul>
+<li><span class="math inline">a_i=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta</span> の微分は <span class="math inline">\tilde{\boldsymbol x}_i</span>（第1回のベクトルの微分）</li>
+<li>最小二乗法の正規方程式は <span class="math inline">\mathbf X^\top(\boldsymbol y-\mathbf X\boldsymbol\beta)=\boldsymbol 0</span> だった。予測値が <span class="math inline">\mathbf X\boldsymbol\beta</span> から <span class="math inline">\boldsymbol\theta</span> に替わっただけ</li>
+</ul>
+</section>
+<section id="todo勾配で更新の向きを決める" class="slide level2 tight" data-background-color="#fff6dc">
+<h2>Todo：勾配で更新の向きを決める</h2>
+<p><span class="todo">紙に書いて解く（5分）</span></p>
+<div style="font-size: 77%;">
+<p>同じ4サンプルを使う。切片は無いので、勾配はスカラー <span class="math inline">\sum_i(y_i-\theta_i)x_i</span> になる。</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">サンプル</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">x_i</span></td>
+<td style="text-align: center;">−1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">y_i</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\beta=\log3</span> の <span class="math inline">\theta_i</span></td>
+<td style="text-align: center;"><span class="math inline">\frac14</span></td>
+<td style="text-align: center;"><span class="math inline">\frac34</span></td>
+<td style="text-align: center;"><span class="math inline">\frac34</span></td>
+<td style="text-align: center;"><span class="math inline">\frac9{10}</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li><span class="math inline">\beta=0</span> のときの勾配を求める。<span class="math inline">\beta</span> を動かす向きを決める</li>
+<li><span class="math inline">\beta=\log3\approx1.10</span> のときの勾配を求める。最大点がある側を答える</li>
+</ol>
+</div>
+</section>
+<section id="答え勾配で更新の向きを決める" class="slide level2">
+<h2>答え：勾配で更新の向きを決める</h2>
+<div style="font-size: 90%;">
+<p><span class="math inline">\beta=0</span> では、<span class="math inline">\theta_i</span> はすべて <span class="math inline">\frac12</span></p>
+<p><span class="math display">
+(-1)\left(-\tfrac12\right)+\tfrac12-\tfrac12+2\cdot\tfrac12=\tfrac32
+</span></p>
+<p><span class="math inline">\beta=\log3</span> では</p>
+<p><span class="math display">
+(-1)\left(-\tfrac14\right)+\tfrac14-\tfrac34+2\cdot\tfrac1{10}=-\tfrac1{20}
+</span></p>
+<ul>
+<li><span class="math inline">\beta=0</span> では勾配が正。<span class="math inline">\beta</span> を増やすと対数尤度が上がる</li>
+<li><span class="math inline">\beta=\log3</span> では、わずかに負。最大点を少し過ぎた。最大点は <span class="math inline">\beta\approx1.05</span></li>
+</ul>
+</div>
+</section>
+<section id="残差が勾配を動かす" class="slide level2">
+<h2>残差が勾配を動かす</h2>
+<div id="4571e7a4" class="cell" data-execution_count="36">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=678846e5" width="1014" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>残差 <span class="math inline">y_i-\theta_i</span> が大きいのは、境界（破線）の近くと、反対側に入ったサンプル。境界から遠く、よく当たっているサンプルは、係数をほとんど動かさない。</p>
+</section>
+<section id="最大点を求める" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>② 最大点を求める</h2>
+<p><span class="blockmap">① 勾配　<span class="now">② 最大点を求める</span>　③ 3群以上の計算　④ 線形判別分析の式　⑤ 紙幣</span></p>
+<p><span class="blockq">最大点は、いつでも求まるか</span></p>
+</section>
+<section id="ニュートン法放物線の頂点へ" class="slide level2">
+<h2>ニュートン法：放物線の頂点へ</h2>
+<div id="10f8b9b7" class="cell" data-execution_count="38">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=678846e5" width="1019" height="263"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>今の点（橙の丸）で、対数尤度に放物線を当てる。頂点（三角）は式で求まる</li>
+<li>頂点と同じ <span class="math inline">\beta</span> の点（緑）へ移る。これを繰り返す</li>
+<li>この更新の方法を、ニュートン法と呼ぶ</li>
+</ul>
+</section>
+<section id="更新の式傾き曲がり方" class="slide level2">
+<h2>更新の式：傾き÷曲がり方</h2>
+<p>今の点 <span class="math inline">\beta</span> で当てた放物線を、<span class="math inline">t</span> で微分して0とおく。</p>
+<p><span class="math display">
+\ell'(\beta)+\ell''(\beta)(t-\beta)=0
+\quad\Longrightarrow\quad
+t=\beta-\frac{\ell'(\beta)}{\ell''(\beta)}
+</span></p>
+<ul>
+<li><span class="math inline">\ell'</span> は傾き、<span class="math inline">\ell''</span> は2階微分（曲がり方）</li>
+<li>図では、1.10から 2.84、次に 2.72 へ進む。最大点は 2.73</li>
+<li>変数が多いときは、割り算が逆行列に替わる（付録）</li>
+</ul>
+</section>
+<section id="最大点は多くて1つ" class="slide level2">
+<h2>最大点は多くて1つ</h2>
+<p>1変数・切片なしなら、勾配をもう一度微分して</p>
+<p><span class="math display">
+\ell''(\beta)=-\sum_{i=1}^{n}\theta_i(1-\theta_i)\,x_i^2&lt;0
+</span></p>
+<ul>
+<li><span class="math inline">\theta_i</span> の微分は <span class="math inline">\theta_i(1-\theta_i)\,x_i</span>（①と連鎖律）</li>
+<li>どの <span class="math inline">\beta</span> でも負。傾きは減り続けるので、0になる所は多くて1つ</li>
+<li>始める場所で答えが変わることはない</li>
+</ul>
+</section>
+<section id="完全に分かれると最大点が無い" class="slide level2">
+<h2>完全に分かれると最大点が無い</h2>
+<div id="5235519d" class="cell" data-execution_count="39">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=678846e5" width="1061" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>0を境に、2群が完全に分かれる人工データ。係数を大きくするほどS字は急になり、対数尤度は0へ近づき続ける。更新を続けても最大点に着かず、係数は限りなく大きくなる。</p>
+</section>
+<section id="罰則で止める" class="slide level2">
+<h2>罰則で止める</h2>
+<div style="font-size: 88%;">
+<div id="186ca20a" class="cell" data-execution_count="40">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=678846e5" width="1067" height="253"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\ell(\boldsymbol\beta)-\frac{\lambda}{2}\sum_{j=1}^{p}\beta_j^2
+</span></p>
+<p>第6回のRidge回帰と同じ罰則を引くと、最大点ができる（<span class="math inline">\lambda=1</span> なら 2.22）。λは交差検証で選ぶ。</p>
+</div>
+</section>
+<section id="群以上の計算" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>③ 3群以上の計算</h2>
+<p><span class="blockmap">① 勾配　② 最大点を求める　<span class="now">③ 3群以上の計算</span>　④ 線形判別分析の式　⑤ 紙幣</span></p>
+<p><span class="blockq">3群以上でも、同じ計算で済むか</span></p>
+</section>
+<section id="todoソフトマックスを計算する" class="slide level2" data-background-color="#fff6dc">
+<h2>Todo：ソフトマックスを計算する</h2>
+<p><span class="todo">紙に書いて解く（3分）</span></p>
+<p>あるサンプルの、3群の1次式の値は</p>
+<p><span class="math display">
+(a_1,\ a_2,\ a_3)=(0,\ \log2,\ \log5)
+</span></p>
+<ol type="1">
+<li>3つの群の確率を求める。判定する群を決める</li>
+<li>3つの値すべてに <span class="math inline">\log2</span> を足して、確率を求め直す</li>
+</ol>
+<p><span class="math inline">e^{\log2}=2</span> を使う。</p>
+</section>
+<section id="答えソフトマックスを計算する" class="slide level2">
+<h2>答え：ソフトマックスを計算する</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">群1</th>
+<th style="text-align: center;">群2</th>
+<th style="text-align: center;">群3</th>
+<th style="text-align: center;">合計</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">e^{a_q}</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">確率</td>
+<td style="text-align: center;"><span class="math inline">\frac18</span></td>
+<td style="text-align: center;"><span class="math inline">\frac14</span></td>
+<td style="text-align: center;"><span class="math inline">\frac58</span></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\log2</span> を足した <span class="math inline">e^{a_q}</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">確率</td>
+<td style="text-align: center;"><span class="math inline">\frac18</span></td>
+<td style="text-align: center;"><span class="math inline">\frac14</span></td>
+<td style="text-align: center;"><span class="math inline">\frac58</span></td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>群3に判定する</li>
+<li>同じ数を足すと、分子も分母も同じ倍率になる。確率は変わらない</li>
+</ul>
+</section>
+<section id="つの群を基準に決める" class="slide level2">
+<h2>1つの群を基準に決める</h2>
+<p>どの群の係数に同じベクトルを足しても、確率は変わらない。係数が1つに決まらないので、1つの群の係数を <span class="math inline">\boldsymbol 0</span> に止める。</p>
+<p><span class="math display">
+\boldsymbol\beta_k=\boldsymbol 0
+\quad\Longrightarrow\quad
+\log\frac{\theta_{iq}}{\theta_{ik}}=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta_q
+</span></p>
+<ul>
+<li>止めた群を、基準の群と呼ぶ</li>
+<li><span class="math inline">e^{\beta_{jq}}</span> は、基準の群に比べたオッズ比になる</li>
+<li>基準を替えると係数は変わるが、確率は変わらない</li>
+</ul>
+</section>
+<section id="群ならシグモイドに戻る" class="slide level2">
+<h2>2群ならシグモイドに戻る</h2>
+<p>群0と群1だけで、群0を基準（<span class="math inline">a_0=0</span>）にすると</p>
+<p><span class="math display">
+\theta_1=\frac{e^{a_1}}{e^{0}+e^{a_1}}=\frac{1}{1+e^{-a_1}}=\operatorname{sig}(a_1)
+</span></p>
+<ul>
+<li>分子と分母を <span class="math inline">e^{a_1}</span> で割った</li>
+<li>2群のロジスティック回帰は、<span class="math inline">k</span> 群の式の特別な場合</li>
+</ul>
+</section>
+<section id="k群の勾配も同じ形" class="slide level2">
+<h2>k群の勾配も同じ形</h2>
+<p><span class="math display">
+\frac{\partial\ell}{\partial\mathbf B}=\mathbf X^\top(\mathbf Z-\boldsymbol\Theta)
+</span></p>
+<div style="font-size: 85%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">2群</th>
+<th style="text-align: left;"><span class="math inline">k</span> 群</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">答え</td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol y</span>（0か1）</td>
+<td style="text-align: left;">指示行列 <span class="math inline">\mathbf Z</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">確率</td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol\theta</span></td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol\Theta</span>（<span class="math inline">n\times k</span>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">係数</td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol\beta</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf B=[\boldsymbol\beta_1,\dots,\boldsymbol\beta_k]</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>どちらも、データ行列の転置に残差を掛ける（導き方は付録）。</p>
+</section>
+<section id="線形判別分析の式" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>④ 線形判別分析の式</h2>
+<p><span class="blockmap">① 勾配　② 最大点を求める　③ 3群以上の計算　<span class="now">④ 線形判別分析の式</span>　⑤ 紙幣</span></p>
+<p><span class="blockq">もう一つの道も、同じ形の式に着くのか</span></p>
+</section>
+<section id="ベイズの定理はどこから来るか" class="slide level2">
+<h2>ベイズの定理はどこから来るか</h2>
+<p>群 <span class="math inline">q</span> であって値が <span class="math inline">\boldsymbol x</span> である出やすさを、2通りに書く。</p>
+<p><span class="math display">
+\underbrace{f(\boldsymbol x)\Pr(q\mid\boldsymbol x)}_{\text{値が先、群が後}}=\underbrace{\pi_q\,f_q(\boldsymbol x)}_{\text{群が先、値が後}}
+</span></p>
+<ul>
+<li>両辺を <span class="math inline">f(\boldsymbol x)</span> で割ると、事後確率になる</li>
+<li><span class="math inline">f(\boldsymbol x)</span> は、群を区別しないときの密度。群ごとの分を足して <span class="math inline">f(\boldsymbol x)=\sum_{q}\pi_qf_q(\boldsymbol x)</span></li>
+</ul>
+</section>
+<section id="道筋対数オッズを導く" class="slide level2">
+<h2>道筋：対数オッズを導く</h2>
+<p>群 <span class="math inline">q</span> と群 <span class="math inline">r</span> を取り出し、事後確率の比の対数を計算する。</p>
+<ol type="1">
+<li>比をとって、分母を消す</li>
+<li>正規分布の密度を入れて、2次の項を消す</li>
+<li>残りを1次式にまとめる</li>
+</ol>
+<p>群がいくつあっても、2つずつ比べればよい。ここからの <span class="math inline">\boldsymbol x</span> には、切片の1を入れない。</p>
+</section>
+<section id="比をとると分母が消える" class="slide level2">
+<h2>①：比をとると分母が消える</h2>
+<p><span class="crumb"><span class="now">①比をとる</span>　②2次の項を消す　③まとめる</span></p>
+<p><span class="math display">
+\begin{aligned}
+\log\frac{\Pr(q\mid\boldsymbol x)}{\Pr(r\mid\boldsymbol x)}&amp;=\log\frac{\pi_qf_q(\boldsymbol x)}{\pi_rf_r(\boldsymbol x)}\\
+&amp;=\log\frac{\pi_q}{\pi_r}+\log f_q(\boldsymbol x)-\log f_r(\boldsymbol x)
+\end{aligned}
+</span></p>
+<ul>
+<li>ベイズの定理の分母は、どの群でも同じ。割ると消える</li>
+<li>あとは、密度の対数の差を計算する</li>
+</ul>
+</section>
+<section id="次の項が消える" class="slide level2">
+<h2>②：2次の項が消える</h2>
+<p><span class="crumb">①比をとる　<span class="now">②2次の項を消す</span>　③まとめる</span></p>
+<div style="font-size: 88%;">
+<p><span class="math display">
+\log f_q(\boldsymbol x)=c-\tfrac12(\boldsymbol x-\boldsymbol\mu_q)^\top\boldsymbol\Sigma^{-1}(\boldsymbol x-\boldsymbol\mu_q)
+</span></p>
+<p><span class="math display">
+=c-\tfrac12\,\underbrace{\boldsymbol x^\top\boldsymbol\Sigma^{-1}\boldsymbol x}_{\text{群によらない}}+\boldsymbol\mu_q^\top\boldsymbol\Sigma^{-1}\boldsymbol x-\tfrac12\boldsymbol\mu_q^\top\boldsymbol\Sigma^{-1}\boldsymbol\mu_q
+</span></p>
+<ul>
+<li>第4回の多変量正規分布。二次形式を展開した</li>
+<li><span class="math inline">c</span> には <span class="math inline">\log\lvert\boldsymbol\Sigma\rvert</span> が入る。共分散行列が共通なら、<span class="math inline">c</span> も2次の項も群によらず、差をとると消える</li>
+<li>群ごとに共分散行列が違えば、2次の項が残り、境界は曲がる</li>
+</ul>
+</div>
+</section>
+<section id="次式にまとめる" class="slide level2">
+<h2>③：1次式にまとめる</h2>
+<p><span class="crumb">①比をとる　②2次の項を消す　<span class="now">③まとめる</span></span></p>
+<p><span class="math display">
+\log\frac{\Pr(q\mid\boldsymbol x)}{\Pr(r\mid\boldsymbol x)}=\boldsymbol w^\top(\boldsymbol x-\boldsymbol m)+\log\frac{\pi_q}{\pi_r}
+</span></p>
+<p><span class="math display">
+\boldsymbol w=\boldsymbol\Sigma^{-1}(\boldsymbol\mu_q-\boldsymbol\mu_r),\qquad
+\boldsymbol m=\frac{\boldsymbol\mu_q+\boldsymbol\mu_r}{2}
+</span></p>
+<ul>
+<li>対数オッズは1次式。ロジスティック回帰と同じ形</li>
+<li>2群なら、前回の判別方向と同じ向き。割合は境界だけを動かす</li>
+</ul>
+</section>
+<section id="パラメータは第4回の最尤推定" class="slide level2">
+<h2>パラメータは第4回の最尤推定</h2>
+<div style="font-size: 85%;">
+<p><span class="math display">
+\hat\pi_q=\frac{n_q}{n},\qquad
+\hat{\boldsymbol\mu}_q=\frac1{n_q}\sum_{i\in\text{群}q}\tilde{\boldsymbol x}_i
+</span></p>
+<p><span class="math display">
+\hat{\boldsymbol\Sigma}=\frac1n\sum_{q=1}^{k}\sum_{i\in\text{群}q}(\tilde{\boldsymbol x}_i-\hat{\boldsymbol\mu}_q)(\tilde{\boldsymbol x}_i-\hat{\boldsymbol\mu}_q)^\top
+</span></p>
+<ul>
+<li><span class="math inline">\hat{\boldsymbol\Sigma}</span> は、前回の群内の共分散行列 <span class="math inline">\mathbf S_{\mathrm W}</span> と同じもの</li>
+<li>群がいくつあっても、群ごとの1次式をソフトマックス関数に通した形になる</li>
+</ul>
+</div>
+</section>
+<section id="todo境界の位置を求める" class="slide level2" data-background-color="#fff6dc">
+<h2>Todo：境界の位置を求める</h2>
+<p><span class="todo">紙に書いて解く（5分）</span></p>
+<p>変数が1つの線形判別分析。共通の分散は1。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">群0</th>
+<th style="text-align: center;">群1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">平均</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">サンプルの数</td>
+<td style="text-align: center;">160</td>
+<td style="text-align: center;">40</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li><span class="math inline">w</span> と、中点 <span class="math inline">m</span> を求める</li>
+<li>対数オッズが0になる <span class="math inline">x</span> を求める（<span class="math inline">\log4\approx1.4</span> を使う）</li>
+<li>サンプルの数が同じときの境界を求める</li>
+</ol>
+</section>
+<section id="答え境界の位置を求める" class="slide level2">
+<h2>答え：境界の位置を求める</h2>
+<p><span class="math display">
+w=\frac{2-0}{1}=2,\qquad m=\frac{0+2}{2}=1
+</span></p>
+<p><span class="math display">
+2(x-1)+\log\frac{40}{160}=0
+</span></p>
+<p><span class="math display">
+x=1+\frac{\log4}{2}\approx1.7
+</span></p>
+<p>中点の1から、少ない群1の側へ0.7動いた。サンプルの数が同じなら <span class="math inline">\log1=0</span> で、境界は中点の1。</p>
+</section>
+<section id="紙幣で確かめる" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>⑤ 紙幣で確かめる</h2>
+<p><span class="blockmap">① 勾配　② 最大点を求める　③ 3群以上の計算　④ 線形判別分析の式　<span class="now">⑤ 紙幣</span></span></p>
+<p><span class="blockq">同じ形の式なのに、なぜ確率が違ったのか</span></p>
+</section>
+<section id="予想同じ1次式に着くか" class="slide level2" data-background-color="#fff6dc">
+<h2>予想：同じ1次式に着くか</h2>
+<p><span class="todo">Todo：30秒で予想する</span></p>
+<ul>
+<li>線形判別分析もロジスティック回帰も、対数オッズは1次式</li>
+<li>紙幣が共通の共分散行列の正規分布に近ければ、2つの係数は、向きも大きさもほぼ同じはず</li>
+</ul>
+<p>必須の部では、判定は近く、確率は違った。係数のどこが違うのか。</p>
+</section>
+<section id="結果①向きは同じ残りは違う" class="slide level2">
+<h2>結果①：向きは同じ、残りは違う</h2>
+<div style="font-size: 85%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">係数の大きさ</th>
+<th style="text-align: right;">誤り</th>
+<th style="text-align: right;">うち自信のある誤り</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">線形判別分析</td>
+<td style="text-align: right;">22.6</td>
+<td style="text-align: right;">32枚</td>
+<td style="text-align: right;">18枚</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ロジスティック回帰</td>
+<td style="text-align: right;">40.3</td>
+<td style="text-align: right;">11枚</td>
+<td style="text-align: right;">0枚</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>2つの係数の角度は 2.1 度。向きは予想どおり</li>
+<li>大きさ（ユークリッドノルム）は約 1.8 倍違う。予想は外れた</li>
+<li>線形判別分析の誤りは、32枚とも真札を偽札としたもの。18枚では、偽札の確率を0.95より高く付けた</li>
+</ul>
+</section>
+<section id="結果②境界の位置がずれている" class="slide level2">
+<h2>結果②：境界の位置がずれている</h2>
+<p>線形判別分析の係数の向きは止めて、ほかを1つだけ直した。</p>
+<div style="font-size: 85%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">直し方</th>
+<th style="text-align: right;">交差エントロピー</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">線形判別分析のまま</td>
+<td style="text-align: right;">0.078</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">大きさだけを直す</td>
+<td style="text-align: right;">0.056</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">境界の位置だけを直す</td>
+<td style="text-align: right;">0.025</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ロジスティック回帰</td>
+<td style="text-align: right;">0.018</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>境界の位置を直すと、ロジスティック回帰の値に近づいた。確率の外れの大部分は、境界の位置から来ていた。</p>
+</section>
+<section id="ずれの理由①散らばりが違う" class="slide level2">
+<h2>ずれの理由①：散らばりが違う</h2>
+<div id="eaed711d" class="cell" data-execution_count="45">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=678846e5" width="1013" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>この向きでの標準偏差は、真札が偽札の約 1.6 倍。共通という仮定が合っていない</li>
+<li>広く散らばる真札が、境界を越えて偽札と判定された</li>
+</ul>
+</section>
+<section id="散らばりの違う人工データで見る" class="slide level2">
+<h2>散らばりの違う人工データで見る</h2>
+<div id="6bac1600" class="cell" data-execution_count="46">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=678846e5" width="1014" height="369"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>線形判別分析は、2群の散らばりを平均して使う。境界は、散らばりの大きい群の側へずれる。ロジスティック回帰は、境界の近くの割合に合わせる。</p>
+</section>
+<section id="ずれの理由②ほぼ完全に分かれる" class="slide level2">
+<h2>ずれの理由②：ほぼ完全に分かれる</h2>
+<ul>
+<li>4変数のロジスティック回帰が間違えたのは、1372枚のうち 11 枚だけ</li>
+<li>その数枚が、係数を止めている。標本を作り直して数枚が抜けると、係数は大きく動く</li>
+<li>作り直した200個のうち 2 個では、完全に分かれて最大点が無くなった</li>
+</ul>
+<p>→ 4変数のオッズ比が何桁も揺れた理由。使うなら、罰則を足して係数を止める</p>
+</section>
+<section id="わかったこと理屈から" class="slide level2">
+<h2>わかったこと（理屈から）</h2>
+<ul>
+<li>予想どおり：2つの方法の係数は、ほぼ同じ向きだった</li>
+<li>外れた：境界の位置と大きさが違い、確率も違った。群の散らばりが違ったから</li>
+<li>オッズ比が揺れたのは、2つの群がほぼ完全に分かれるから</li>
+</ul>
+<p>確率を使うなら、共分散行列が共通かどうかを確かめる。</p>
+</section></section>
+<section>
+<section id="締め" class="title-slide slide level1 part center">
+<h1>締め</h1>
+
+</section>
+<section id="まとめ確率を出す2つの道" class="slide level2">
+<h2>まとめ：確率を出す2つの道</h2>
+<div style="font-size: 74%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">ロジスティック回帰</th>
+<th style="text-align: left;">線形判別分析</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">決めるもの</td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol x</span> がわかったときの確率</td>
+<td style="text-align: left;">群の割合と、群ごとの正規分布</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">確率の出し方</td>
+<td style="text-align: left;">シグモイド、ソフトマックス</td>
+<td style="text-align: left;">ベイズの定理</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">対数オッズ</td>
+<td style="text-align: left;">1次式</td>
+<td style="text-align: left;">1次式（共通の共分散行列なら）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">解き方</td>
+<td style="text-align: left;">尤度を反復で最大に</td>
+<td style="text-align: left;">数えて平均する</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">気をつけること</td>
+<td style="text-align: left;">完全に分かれると最大点が無い</td>
+<td style="text-align: left;">散らばりが違うと確率がずれる</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>係数 <span class="math inline">\beta_j</span> は、オッズ比 <span class="math inline">e^{\beta_j}</span> で読む。</p>
+</section>
+<section id="次回予告" class="slide level2">
+<h2>次回予告</h2>
+<p>今回は、どのサンプルがどの群に入るかを、先に知っていた。</p>
+<ul>
+<li>群が見えないときも、群ごとの分布を推定できるか</li>
+<li>k-meansの答えを、確率で言い直せるか</li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slide_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slide_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slide_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <style>.reveal .todo{display:block;width:fit-content;font-size:0.7em;line-height:1.4;color:#fff;background:#b45309;border-radius:6px;padding:0.15em 0.7em;margin:0 0 0.6em;}.reveal section.tight>*:not(h2):not(p:has(.todo)){font-size:0.85em;}.reveal .blockq::before{content:'問い：';}.reveal .slides section img:not(.r-stretch){max-width:100%;height:auto;}</style><script>document.querySelectorAll('.reveal .quarto-title-block .title').forEach(function (h) { h.innerHTML = h.innerHTML.replace(/^多変量解析\s*/, '多変量解析<br>'); });</script>
+    
+
+</body></html>

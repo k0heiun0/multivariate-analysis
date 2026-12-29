@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slide_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slide_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slide_files/libs/quarto-html/popper.min.js"></script>
+<script src="slide_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slide_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slide_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slide_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <meta name="author" content="宇野光平">
+  <title>多変量解析 第3回 主成分分析の計算</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/theme/quarto-4b4ed1902c9083ab2484a62710a0696f.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+  <link href="slide_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slide_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slide_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slide_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <style>.reveal .quarto-title-block .title { font-size: 1.9em; }</style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">多変量解析 第3回 主成分分析の計算</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+宇野光平 
+</div>
+</div>
+</div>
+
+  <p class="date">2026年12月29日</p>
+</section>
+<section>
+<section id="必須-軸にまとめる" class="title-slide slide level1 part center">
+<h1>必須　軸にまとめる</h1>
+
+</section>
+<section id="少ない軸にまとめる" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>① 少ない軸にまとめる</h2>
+<p><span class="blockmap"><span class="now">① 少ない軸にまとめる</span>　② 行列の積　③ 特異値分解　④ 主成分を読む　⑤ ガラス</span></p>
+<p><span class="blockq">変数が多いデータを、どう描くか</span></p>
+</section>
+<section id="変数なら散布図" class="slide level2">
+<h2>2変数なら散布図</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>2変数なら、1枚の散布図で全部のサンプルが見える。</p>
+<p>変数が増えると、2変数ずつの組は急に増える。</p>
+<ul>
+<li>13変数なら78枚</li>
+<li>100変数なら4950枚</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="59a4cd1b" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=1da5d1f4" width="403" height="402"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="次元を1次元に縮める" class="slide level2">
+<h2>2次元を1次元に縮める</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>赤い直線を1本引く</li>
+<li>各サンプルを、直線の上の最も近い点（青）に映す</li>
+<li>直線の上の位置は、スカラーで表せる</li>
+</ul>
+<p>灰の線が残差。その長さが、残差の大きさ。</p>
+</div><div class="column" style="width:55%;">
+<div id="feeb3489" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=1da5d1f4" width="403" height="402"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="今回の問い" class="slide level2">
+<h2>今回の問い</h2>
+<ul>
+<li>たくさんの変数を、少ない軸にまとめて描きたい</li>
+<li>縮めると、残差が出る</li>
+</ul>
+<p>→ 残差が最も小さくなる軸は、どうすれば見つかるか</p>
+<p>前回と前々回と同じく、残差の二乗和を小さくする。</p>
+</section>
+<section id="行列の積" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>② 行列の積</h2>
+<p><span class="blockmap">① 少ない軸にまとめる　<span class="now">② 行列の積</span>　③ 特異値分解　④ 主成分を読む　⑤ ガラス</span></p>
+<p><span class="blockq">縮めることを、式でどう書くか</span></p>
+</section>
+<section id="つの行列の積で近似する" class="slide level2">
+<h2>2つの行列の積で近似する</h2>
+<p><span class="math display">
+\mathbf X\approx\mathbf F\mathbf A^\top
+</span></p>
+<div id="5d9d14d7" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=1da5d1f4" width="469" height="283"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">n\times p</span> のデータ行列を、細長い2つの行列の積で近似する。<span class="math inline">Q</span> は残す軸の数で、<span class="math inline">p</span> より小さい。</p>
+</section>
+<section id="fは得点aは負荷量" class="slide level2">
+<h2>Fは得点、Aは負荷量</h2>
+<ul>
+<li><span class="math inline">\mathbf A</span>（<span class="math inline">p\times Q</span>）：第 <span class="math inline">m</span> 列 <span class="math inline">\boldsymbol a_m</span> が、第 <span class="math inline">m</span> 主成分の向き。その成分を負荷量と呼ぶ</li>
+<li><span class="math inline">\mathbf F</span>（<span class="math inline">n\times Q</span>）：第 <span class="math inline">i</span> 行が、サンプル <span class="math inline">i</span> の軸の上での位置。その値を得点と呼ぶ</li>
+</ul>
+<p>2変数の例では、赤い直線の向きが <span class="math inline">\boldsymbol a_1</span>、直線の上の位置が得点。</p>
+<ul>
+<li>100サンプル・10変数を <span class="math inline">Q=2</span> にまとめると、1000個の数が <span class="math inline">200+20=220</span> 個になる</li>
+</ul>
+</section>
+<section id="主成分から変数へ" class="slide level2">
+<h2>主成分から変数へ</h2>
+<div id="e52bdafb" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=1da5d1f4" width="812" height="378"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>変数 <span class="math inline">j</span> ＝ 得点1×<span class="math inline">a_{j1}</span> ＋ 得点2×<span class="math inline">a_{j2}</span> ＋ 誤差。負荷量は、主成分と変数を結ぶ線の重み。</p>
+</section>
+<section id="はじめに平均を引く" class="slide level2">
+<h2>はじめに平均を引く</h2>
+<p><span class="math display">
+\text{値}-\text{その変数の平均}
+</span></p>
+<ul>
+<li>変数ごとに平均を引く。これを中心化と呼ぶ</li>
+<li><span class="math inline">\mathbf F\mathbf A^\top</span> には切片が無い。軸は必ず原点を通る</li>
+<li>平均を引けば、点の集まりの真ん中が原点になる</li>
+</ul>
+<p>ここから先の <span class="math inline">\mathbf X</span> は、中心化した後のデータ行列。</p>
+</section>
+<section id="目的関数残差の二乗和" class="slide level2">
+<h2>目的関数：残差の二乗和</h2>
+<p><span class="math display">
+\lVert\mathbf X-\mathbf F\mathbf A^\top\rVert_F^2
+</span></p>
+<div id="623cd895" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=1da5d1f4" width="677" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>すべての成分の残差の二乗和（第2回のフロベニウスノルムの二乗）。右の直線のほうが、データに近い。</p>
+</section>
+<section id="制約大きさ1で直交する" class="slide level2">
+<h2>制約：大きさ1で直交する</h2>
+<p><span class="math display">
+\mathbf A^\top\mathbf A=\begin{bmatrix}\boldsymbol a_1^\top\boldsymbol a_1&amp;\boldsymbol a_1^\top\boldsymbol a_2\\\boldsymbol a_2^\top\boldsymbol a_1&amp;\boldsymbol a_2^\top\boldsymbol a_2\end{bmatrix}=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}\qquad(Q=2)
+</span></p>
+<ul>
+<li>対角：どの向きも、ユークリッドノルムが1</li>
+<li>対角の外：2本の向きの内積が0。これを直交と呼ぶ</li>
+<li>制約が無いと、<span class="math inline">\mathbf F</span> を2倍、<span class="math inline">\mathbf A</span> を半分にしても積は同じ。答えが決まらない</li>
+</ul>
+</section>
+<section id="k-meansと同じ形" class="slide level2">
+<h2>k-meansと同じ形</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">k-means</th>
+<th style="text-align: left;">主成分分析</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">近似</td>
+<td style="text-align: left;"><span class="math inline">\mathbf X\approx\mathbf Z\mathbf C</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf X\approx\mathbf F\mathbf A^\top</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">目的関数</td>
+<td style="text-align: left;"><span class="math inline">\lVert\mathbf X-\mathbf Z\mathbf C\rVert_F^2</span></td>
+<td style="text-align: left;"><span class="math inline">\lVert\mathbf X-\mathbf F\mathbf A^\top\rVert_F^2</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">条件</td>
+<td style="text-align: left;"><span class="math inline">\mathbf Z</span> は所属の0と1</td>
+<td style="text-align: left;"><span class="math inline">\mathbf A</span> の列は大きさ1で直交</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">サンプルの表し方</td>
+<td style="text-align: left;"><span class="math inline">k</span> 個の点のどれか</td>
+<td style="text-align: left;"><span class="math inline">Q</span> 本の軸の上の位置</td>
+</tr>
+</tbody>
+</table>
+<p>どちらも最小二乗法。違うのは、片方の行列に置く条件だけ。</p>
+</section>
+<section id="特異値分解" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>③ 特異値分解</h2>
+<p><span class="blockmap">① 少ない軸にまとめる　② 行列の積　<span class="now">③ 特異値分解</span>　④ 主成分を読む　⑤ ガラス</span></p>
+<p><span class="blockq">残差が最も小さい軸を、どう求めるか</span></p>
+</section>
+<section id="特異値分解3つの積に分ける" class="slide level2">
+<h2>特異値分解：3つの積に分ける</h2>
+<p><span class="math display">
+\mathbf X=\mathbf U\boldsymbol\Delta\mathbf V^\top
+</span></p>
+<div id="90813214" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=1da5d1f4" width="646" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>どんな行列も、この形に分けられる。これを特異値分解と呼ぶ。分ける計算は、計算機に任せる。</p>
+</section>
+<section id="つの行列の中身" class="slide level2">
+<h2>3つの行列の中身</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 88%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">行列</th>
+<th style="text-align: left;">中身</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\mathbf V</span></td>
+<td style="text-align: left;">列 <span class="math inline">\boldsymbol v_1,\boldsymbol v_2,\dots</span> が、変数の側の向き。大きさ1で直交する</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\boldsymbol\Delta</span></td>
+<td style="text-align: left;">対角に、特異値 <span class="math inline">\delta_1\geq\delta_2\geq\cdots&gt;0</span> が大きい順に並ぶ</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\mathbf U</span></td>
+<td style="text-align: left;">列 <span class="math inline">\boldsymbol u_1,\boldsymbol u_2,\dots</span> が、サンプルの側の値。大きさ1で直交する</td>
+</tr>
+</tbody>
+</table>
+<p>特異値が大きい向きほど、データの多くを表す。</p>
+</section>
+<section id="解は上位q本の向き" class="slide level2">
+<h2>解は上位Q本の向き</h2>
+<p><span class="math display">
+\mathbf A=[\boldsymbol v_1,\dots,\boldsymbol v_Q],\qquad\mathbf F=\mathbf X\mathbf A
+</span></p>
+<ul>
+<li>負荷量：<span class="math inline">\mathbf V</span> の左から <span class="math inline">Q</span> 列を取り出すだけ</li>
+<li>得点：変数の値に負荷量を掛けて足す</li>
+<li>k-meansのような繰り返しは要らない。1回の分解で、目的関数が最小になる</li>
+</ul>
+<p>なぜこれでよいかは、標準の部で確かめる。</p>
+</section>
+<section id="低ランク近似という考え方" class="slide level2">
+<h2>低ランク近似という考え方</h2>
+<ul>
+<li>行列の行を表すのに要る向きの本数を、ランクと呼ぶ</li>
+<li><span class="math inline">\mathbf F\mathbf A^\top</span> のランクは <span class="math inline">Q</span> 以下。どの行も、<span class="math inline">Q</span> 本の向きの組み合わせ</li>
+<li>低いランクの行列で近似することを、低ランク近似と呼ぶ</li>
+</ul>
+<p>主成分分析は、その代表。画像の圧縮や、測定の誤差を除くことにも使われる。</p>
+</section>
+<section id="主成分を読む" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>④ 主成分を読む</h2>
+<p><span class="blockmap">① 少ない軸にまとめる　② 行列の積　③ 特異値分解　<span class="now">④ 主成分を読む</span>　⑤ ガラス</span></p>
+<p><span class="blockq">何本残し、どう読むか</span></p>
+</section>
+<section id="例6変数60サンプル" class="slide level2">
+<h2>例：6変数・60サンプル</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>人工データの散布図15枚。</p>
+<ul>
+<li>変数1〜3は、一緒に動く</li>
+<li>変数4と5は一緒に、変数6は逆に動く</li>
+</ul>
+<p>動きは2つだけ。主成分は、この2つを見つけるはず。</p>
+</div><div class="column" style="width:55%;">
+<div id="e843e276" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=1da5d1f4" width="530" height="496"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="主成分ごとの得点の分散" class="slide level2">
+<h2>主成分ごとの得点の分散</h2>
+<div id="c785a906" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=1da5d1f4" width="869" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>得点の二乗の平均を、得点の分散と呼ぶ（得点の平均は0）。大きい主成分ほど、サンプルの違いをよく表す。第1主成分から順に小さくなる。</p>
+</section>
+<section id="寄与率全体の何割か" class="slide level2">
+<h2>寄与率：全体の何割か</h2>
+<div id="c3a591de" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=1da5d1f4" width="869" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>寄与率 ＝ その主成分の得点の分散 ÷ 全部の主成分の合計。上から順に足したものを、累積寄与率と呼ぶ。2本で 98%。</p>
+</section>
+<section id="エルボー小さくなる手前まで" class="slide level2">
+<h2>エルボー：小さくなる手前まで</h2>
+<div id="6c6fefb2" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=1da5d1f4" width="869" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>第3主成分から急に小さくなる。その手前で止めると2本。この曲がり角をエルボーと呼ぶ。作ったときの2つの動きと、数が合った。</p>
+</section>
+<section id="todo主成分の本数を選ぶ" class="slide level2" data-background-color="#fff6dc">
+<h2>Todo：主成分の本数を選ぶ</h2>
+<p><span class="todo">紙に書いて解く（3分）</span></p>
+<p>別の5変数のデータで、得点の分散は次のとおりだった。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">主成分</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">得点の分散</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>寄与率と累積寄与率を求める</li>
+<li>エルボーで、残す本数を選ぶ</li>
+<li>累積寄与率を95%以上にする本数を求める</li>
+</ol>
+</section>
+<section id="答え主成分の本数を選ぶ" class="slide level2">
+<h2>答え：主成分の本数を選ぶ</h2>
+<p>合計は10。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">主成分</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">寄与率</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;">2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">累積寄与率</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">95%</td>
+<td style="text-align: right;">98%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>エルボー：第3主成分から急に小さいので、2本</li>
+<li>95%以上：3本</li>
+<li>描くためなら2本で足りる。何に使うかで選ぶ</li>
+</ul>
+</section>
+<section id="得点を散布図に描く" class="slide level2">
+<h2>得点を散布図に描く</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>1点が1つのサンプル</li>
+<li>横が第1主成分、縦が第2主成分の得点</li>
+<li>近い点どうしは、6変数の値も似ている</li>
+</ul>
+<p>15枚の散布図が、1枚になった。では、横と縦は何を表すか。</p>
+</div><div class="column" style="width:55%;">
+<div id="affcfdff" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=1da5d1f4" width="453" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="負荷量を読む" class="slide level2">
+<h2>負荷量を読む</h2>
+<div id="15200cd1" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=1da5d1f4" width="1089" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>第1主成分：変数1〜3が大きい。「変数1〜3がまとめて大きいか」</li>
+<li>第2主成分：変数4・5と変数6が逆の符号。「変数4・5が大きく、変数6が小さいか」</li>
+</ul>
+</section>
+<section id="符号の向きは決まらない" class="slide level2">
+<h2>符号の向きは決まらない</h2>
+<p><span class="math display">
+(-\boldsymbol f_m)(-\boldsymbol a_m)^\top=\boldsymbol f_m\boldsymbol a_m^\top
+</span></p>
+<ul>
+<li>得点と負荷量の符号を一緒に反転しても、近似は同じ</li>
+<li>正か負かに意味は無い。どの変数どうしが同じ符号かを読む</li>
+</ul>
+</section>
+<section id="バイプロット矢印を重ねる" class="slide level2">
+<h2>バイプロット：矢印を重ねる</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>負荷量を矢印にして、得点の散布図に重ねる。これをバイプロットと呼ぶ。</p>
+<ul>
+<li>矢印の向きにある点ほど、その変数が大きい</li>
+<li>同じ向きの変数は一緒に動き、逆向きの変数は逆に動く</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="c7acf9e1" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=1da5d1f4" width="453" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="単位が違うときは標準化" class="slide level2">
+<h2>単位が違うときは標準化</h2>
+<div id="f7234c4f" class="cell" data-execution_count="17">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=1da5d1f4" width="1086" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>変数6の単位を替えて数を100倍にすると、第1主成分は変数6だけになる（右）。残差の二乗和は、数の大きい変数で決まるから。単位がそろわないときは、第2回の標準化をしてから解く。</p>
+</section>
+<section id="ガラス" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>⑤ ガラス</h2>
+<p><span class="blockmap">① 少ない軸にまとめる　② 行列の積　③ 特異値分解　④ 主成分を読む　<span class="now">⑤ ガラス</span></span></p>
+<p><span class="blockq">ガラスの種類の違いは、2本の軸に現れるか</span></p>
+</section>
+<section id="データガラス214個" class="slide level2">
+<h2>データ：ガラス214個</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 79%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">サンプル</td>
+<td style="text-align: left;">ガラス214個（窓163、容器13、食器9、ヘッドランプ29）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">変数</td>
+<td style="text-align: left;">8つの成分の割合（%）。ナトリウム（Na）、マグネシウム（Mg）、アルミニウム（Al）、ケイ素（Si）、カリウム（K）、カルシウム（Ca）、バリウム（Ba）、鉄（Fe）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">種類</td>
+<td style="text-align: left;">答え合わせにだけ使う</td>
+</tr>
+</tbody>
+</table>
+<p><span class="credit">出典：German (1987) Glass Identification. UCI Machine Learning Repository（CC BY 4.0）</span></p>
+</section>
+<section id="変数ずつなら28枚" class="slide level2">
+<h2>2変数ずつなら28枚</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>8つの成分を2つずつ描くと、28枚になる。</p>
+<ul>
+<li>1枚ずつ見ても、全体はつかめない</li>
+<li>2本の軸にまとめて、1枚に描きたい</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="30ab7833" class="cell" data-execution_count="20">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=1da5d1f4" width="530" height="496"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="予想種類ごとに分かれるはず" class="slide level2" data-background-color="#fff6dc">
+<h2>予想：種類ごとに分かれるはず</h2>
+<p><span class="todo">Todo：30秒で予想する</span></p>
+<ul>
+<li>使いみちが違えば、成分も違うはず</li>
+<li>成分の違いが大きければ、上の2本の主成分に出るはず</li>
+</ul>
+<p>散布図の上で、種類ごとにまとまるか。</p>
+</section>
+<section id="手続き中心化して分解する" class="slide level2">
+<h2>手続き：中心化して分解する</h2>
+<ol type="1">
+<li>8つの成分から、それぞれの平均を引く</li>
+<li>どれも%で単位がそろっているので、標準化はしない</li>
+<li>特異値分解をして、寄与率で主成分の数を選ぶ</li>
+<li>得点の散布図に、種類の色を付ける</li>
+</ol>
+<p>種類は、色を付けるまで使わない。</p>
+</section>
+<section id="結果①2本で約4分の3" class="slide level2">
+<h2>結果①：2本で約4分の3</h2>
+<div id="f59472f9" class="cell" data-execution_count="21">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=1da5d1f4" width="894" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>第3主成分から小さくなる。2本の累積寄与率は 74%。8成分の違いの約4分の3が、1枚に描ける。</p>
+</section>
+<section id="結果②窓とほかが分かれる" class="slide level2">
+<h2>結果②：窓とほかが分かれる</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<ul>
+<li>窓は右（88%が正）</li>
+<li>窓以外は左（90%が負）</li>
+<li>ヘッドランプは上に離れる</li>
+</ul>
+<p>種類を使わずに、違いが現れた。右や上は、何が多いのか。</p>
+</div><div class="column" style="width:58%;">
+<div id="f7293034" class="cell" data-execution_count="22">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=1da5d1f4" width="522" height="417"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="結果③第1主成分の負荷量" class="slide level2">
+<h2>結果③：第1主成分の負荷量</h2>
+<div id="79324bea" class="cell" data-execution_count="23">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=1da5d1f4" width="867" height="330"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>マグネシウムが正、カルシウムが負。ほかはほぼ0。第1主成分は「マグネシウムが多いか、カルシウムが多いか」。</p>
+</section>
+<section id="結果④第2主成分の負荷量" class="slide level2">
+<h2>結果④：第2主成分の負荷量</h2>
+<div id="0e862425" class="cell" data-execution_count="24">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=1da5d1f4" width="867" height="330"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>ナトリウム・アルミニウム・バリウムが正、マグネシウムとカルシウムが負。「ナトリウムなどが多いか、マグネシウムとカルシウムが多いか」。</p>
+</section>
+<section id="結果⑤散布図を負荷量で読む" class="slide level2">
+<h2>結果⑤：散布図を負荷量で読む</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<div style="font-size: 72%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">平均（%）</th>
+<th style="text-align: right;">Mg</th>
+<th style="text-align: right;">Ca</th>
+<th style="text-align: right;">Na</th>
+<th style="text-align: right;">Ba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">窓</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">8.9</td>
+<td style="text-align: right;">13.2</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">容器</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">10.1</td>
+<td style="text-align: right;">12.8</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">食器</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">9.4</td>
+<td style="text-align: right;">14.6</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ヘッドランプ</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">8.5</td>
+<td style="text-align: right;">14.4</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="font-size: 82%;">
+<ul>
+<li>窓：マグネシウムが多く、右</li>
+<li>容器：カルシウムが多く、左</li>
+<li>ヘッドランプ：バリウムとナトリウムが多く、上</li>
+</ul>
+</div>
+</div><div class="column" style="width:54%;">
+<div id="4bc8a282" class="cell" data-execution_count="26">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=1da5d1f4" width="522" height="417"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="ずれの理由窓3種は似ている" class="slide level2">
+<h2>ずれの理由：窓3種は似ている</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<div style="font-size: 72%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">平均（%）</th>
+<th style="text-align: right;">Mg</th>
+<th style="text-align: right;">Ca</th>
+<th style="text-align: right;">Na</th>
+<th style="text-align: right;">Ba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">建物・フロート</td>
+<td style="text-align: right;">3.6</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">13.2</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">建物・別の製法</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">9.1</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">車・フロート</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">13.4</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="font-size: 82%;">
+<ul>
+<li>窓の3種は、重なって分かれない</li>
+<li>平均の成分が、よく似ている</li>
+<li>成分に出ない違いは、主成分にも出ない</li>
+</ul>
+</div>
+</div><div class="column" style="width:54%;">
+<div id="3198a9d4" class="cell" data-execution_count="28">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=1da5d1f4" width="522" height="417"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="このデータでわかったこと" class="slide level2">
+<h2>このデータでわかったこと</h2>
+<ul>
+<li>予想どおり：窓とそれ以外、とくにヘッドランプが分かれた</li>
+<li>外れた：窓の3種は分かれなかった。成分がよく似ていた</li>
+<li>2本の軸は、マグネシウム・カルシウム・ナトリウムの多さで読めた</li>
+</ul>
+<p>主成分分析は、種類を分ける軸を探したのではない。違いの大きい軸を探したら、種類の違いも出てきた。</p>
+</section></section>
+<section>
+<section id="標準-2つの行列分解" class="title-slide slide level1 part center">
+<h1>標準　2つの行列分解</h1>
+
+</section>
+<section id="分解を確かめる" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>① 分解を確かめる</h2>
+<p><span class="blockmap"><span class="now">① 分解を確かめる</span>　② 捨てて近似する　③ 得点と平方和　④ 固有値分解　⑤ ガラスを標準化</span></p>
+<p><span class="blockq">3つの行列を掛けると、本当に元に戻るか</span></p>
+</section>
+<section id="道筋分解を読む" class="slide level2">
+<h2>道筋：分解を読む</h2>
+<ol type="1">
+<li>掛けて確かめる：<span class="math inline">\mathbf U\boldsymbol\Delta\mathbf V^\top</span> が <span class="math inline">\mathbf X</span> に戻る</li>
+<li>捨てて近似する：小さい特異値を0にする。捨てた分の大きさを測る</li>
+<li>得点と平方和：<span class="math inline">\mathbf F=\mathbf X\mathbf A</span> と、寄与率の正体</li>
+<li>固有値分解：<span class="math inline">\mathbf X^\top\mathbf X</span> を分ける、もう1つの行列分解</li>
+</ol>
+<p>分解を求める計算はしない。与えられた3つの行列を、掛けて読む。</p>
+</section>
+<section id="つの行列の大きさ" class="slide level2">
+<h2>3つの行列の大きさ</h2>
+<p><span class="crumb"><span class="now">掛けて確かめる</span>　捨てて近似する　得点と平方和　固有値分解</span></p>
+<div id="964275a5" class="cell" data-execution_count="34">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=1da5d1f4" width="700" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\mathbf U</span> は <span class="math inline">n\times r</span>、<span class="math inline">\boldsymbol\Delta</span> は <span class="math inline">r\times r</span>、<span class="math inline">\mathbf V</span> は <span class="math inline">p\times r</span>。<span class="math inline">r</span> は0でない特異値の個数で、行列のランクと同じ。</p>
+</section>
+<section id="列は大きさ1で直交する" class="slide level2">
+<h2>列は大きさ1で直交する</h2>
+<p><span class="crumb"><span class="now">掛けて確かめる</span>　捨てて近似する　得点と平方和　固有値分解</span></p>
+<p><span class="math display">
+\mathbf U^\top\mathbf U=\mathbf I,\qquad\mathbf V^\top\mathbf V=\mathbf I
+</span></p>
+<ul>
+<li><span class="math inline">\mathbf U^\top\mathbf U</span> の成分は、列どうしの内積 <span class="math inline">\boldsymbol u_m^\top\boldsymbol u_l</span></li>
+<li>対角が1なら大きさ1、対角の外が0なら直交</li>
+<li>2つを合わせて、列が正規直交と呼ぶ</li>
+</ul>
+<p>この先の導出では、この2つの式を繰り返し使う。</p>
+</section>
+<section id="小さな行列の分解" class="slide level2">
+<h2>小さな行列の分解</h2>
+<p><span class="crumb"><span class="now">掛けて確かめる</span>　捨てて近似する　得点と平方和　固有値分解</span></p>
+<div style="font-size: 78%;">
+<p><span class="math display">
+\mathbf U=\begin{bmatrix}\tfrac1{\sqrt6}&amp;\tfrac1{\sqrt2}\\[5pt]\tfrac1{\sqrt6}&amp;-\tfrac1{\sqrt2}\\[5pt]-\tfrac2{\sqrt6}&amp;0\end{bmatrix},\quad
+\boldsymbol\Delta=\begin{bmatrix}2\sqrt3&amp;0\\0&amp;2\end{bmatrix},\quad
+\mathbf V=\begin{bmatrix}\tfrac1{\sqrt2}&amp;\tfrac1{\sqrt2}\\[5pt]\tfrac1{\sqrt2}&amp;-\tfrac1{\sqrt2}\end{bmatrix}
+</span></p>
+</div>
+<ul>
+<li>計算機が <span class="math inline">3\times2</span> の行列を、この3つに分けた</li>
+<li>特異値は <span class="math inline">\delta_1=2\sqrt3\approx3.46</span> と <span class="math inline">\delta_2=2</span>。大きい順に並ぶ</li>
+</ul>
+</section>
+<section id="todo掛けて元に戻す" class="slide level2" data-background-color="#fff6dc">
+<h2>Todo：掛けて元に戻す</h2>
+<p><span class="todo">紙に書いて解く（5分）</span></p>
+<div style="font-size: 78%;">
+<p><span class="math display">
+\mathbf U=\begin{bmatrix}\tfrac1{\sqrt6}&amp;\tfrac1{\sqrt2}\\[5pt]\tfrac1{\sqrt6}&amp;-\tfrac1{\sqrt2}\\[5pt]-\tfrac2{\sqrt6}&amp;0\end{bmatrix},\quad
+\boldsymbol\Delta=\begin{bmatrix}2\sqrt3&amp;0\\0&amp;2\end{bmatrix},\quad
+\mathbf V=\begin{bmatrix}\tfrac1{\sqrt2}&amp;\tfrac1{\sqrt2}\\[5pt]\tfrac1{\sqrt2}&amp;-\tfrac1{\sqrt2}\end{bmatrix}
+</span></p>
+</div>
+<ol type="1">
+<li><span class="math inline">\mathbf U^\top\mathbf U=\mathbf I</span> を確かめる</li>
+<li><span class="math inline">\mathbf U\boldsymbol\Delta</span> を計算する（<span class="math inline">2\sqrt3/\sqrt6=\sqrt2</span>、<span class="math inline">2/\sqrt2=\sqrt2</span>）</li>
+<li><span class="math inline">\mathbf V^\top</span> を掛けて、<span class="math inline">\mathbf X=\mathbf U\boldsymbol\Delta\mathbf V^\top</span> を求める</li>
+</ol>
+</section>
+<section id="答え列は正規直交" class="slide level2">
+<h2>答え：列は正規直交</h2>
+<p><span class="math display">
+\boldsymbol u_1^\top\boldsymbol u_1=\tfrac16+\tfrac16+\tfrac46=1
+</span></p>
+<p><span class="math display">
+\boldsymbol u_2^\top\boldsymbol u_2=\tfrac12+\tfrac12+0=1
+</span></p>
+<p><span class="math display">
+\boldsymbol u_1^\top\boldsymbol u_2=\tfrac1{\sqrt{12}}-\tfrac1{\sqrt{12}}+0=0
+</span></p>
+<ul>
+<li>対角が1、対角の外が0。<span class="math inline">\mathbf U^\top\mathbf U=\mathbf I</span></li>
+</ul>
+</section>
+<section id="答え掛けて元に戻す" class="slide level2">
+<h2>答え：掛けて元に戻す</h2>
+<div style="font-size: 88%;">
+<p><span class="math display">
+\mathbf U\boldsymbol\Delta=\sqrt2\begin{bmatrix}1&amp;1\\1&amp;-1\\-2&amp;0\end{bmatrix}
+</span></p>
+<p><span class="math display">
+\mathbf X=\sqrt2\begin{bmatrix}1&amp;1\\1&amp;-1\\-2&amp;0\end{bmatrix}\cdot\frac1{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}=\begin{bmatrix}2&amp;0\\0&amp;2\\-2&amp;-2\end{bmatrix}
+</span></p>
+</div>
+<ul>
+<li><span class="math inline">\sqrt2</span> と <span class="math inline">1/\sqrt2</span> が打ち消し合う。どの列も足すと0（中心化済み）</li>
+</ul>
+</section>
+<section id="特異値分解を和で書く" class="slide level2">
+<h2>特異値分解を和で書く</h2>
+<p><span class="crumb"><span class="now">掛けて確かめる</span>　捨てて近似する　得点と平方和　固有値分解</span></p>
+<p><span class="math display">
+\mathbf X=\delta_1\boldsymbol u_1\boldsymbol v_1^\top+\delta_2\boldsymbol u_2\boldsymbol v_2^\top+\dots+\delta_r\boldsymbol u_r\boldsymbol v_r^\top
+</span></p>
+<p><span class="math display">
+\begin{bmatrix}2&amp;0\\0&amp;2\\-2&amp;-2\end{bmatrix}=\begin{bmatrix}1&amp;1\\1&amp;1\\-2&amp;-2\end{bmatrix}+\begin{bmatrix}1&amp;-1\\-1&amp;1\\0&amp;0\end{bmatrix}
+</span></p>
+<ul>
+<li>1つの項の行は、どれも <span class="math inline">\boldsymbol v_m</span> の定数倍。ランクは1</li>
+<li>特異値分解は、ランク1の行列を大きい順に足したもの</li>
+</ul>
+</section>
+<section id="捨てて近似する" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>② 捨てて近似する</h2>
+<p><span class="blockmap">① 分解を確かめる　<span class="now">② 捨てて近似する</span>　③ 得点と平方和　④ 固有値分解　⑤ ガラスを標準化</span></p>
+<p><span class="blockq">小さい特異値を捨てると、残差はどれだけ残るか</span></p>
+</section>
+<section id="上位q項と残りに分ける" class="slide level2">
+<h2>上位Q項と残りに分ける</h2>
+<p><span class="crumb">掛けて確かめる　<span class="now">捨てて近似する</span>　得点と平方和　固有値分解</span></p>
+<div id="d1ef6e4b" class="cell" data-execution_count="35">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=1da5d1f4" width="877" height="243"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\mathbf X=\underbrace{\mathbf U_1\boldsymbol\Delta_1\mathbf V_1^\top}_{\mathbf X_Q\ \text{（残す）}}+\underbrace{\mathbf U_2\boldsymbol\Delta_2\mathbf V_2^\top}_{\text{捨てる}}
+</span></p>
+<p>小さい特異値を0にするのと同じ。<span class="math inline">\mathbf X_Q</span> のランクは <span class="math inline">Q</span>。</p>
+</section>
+<section id="todo1項だけで近似する" class="slide level2 tight" data-background-color="#fff6dc">
+<h2>Todo：1項だけで近似する</h2>
+<p><span class="todo">紙に書いて解く（3分）</span></p>
+<p><span class="math display">
+\begin{bmatrix}2&amp;0\\0&amp;2\\-2&amp;-2\end{bmatrix}=\underbrace{\begin{bmatrix}1&amp;1\\1&amp;1\\-2&amp;-2\end{bmatrix}}_{\delta_1=2\sqrt3}+\underbrace{\begin{bmatrix}1&amp;-1\\-1&amp;1\\0&amp;0\end{bmatrix}}_{\delta_2=2}
+</span></p>
+<ol type="1">
+<li>第1項 <span class="math inline">\mathbf X_1</span> だけを残す。残差 <span class="math inline">\mathbf X-\mathbf X_1</span> の二乗和を求める</li>
+<li>それを <span class="math inline">\delta_2^2</span> と比べる</li>
+<li><span class="math inline">\mathbf X</span> の成分の二乗和を求め、<span class="math inline">\delta_1^2+\delta_2^2</span> と比べる</li>
+</ol>
+</section>
+<section id="答え1項だけで近似する" class="slide level2">
+<h2>答え：1項だけで近似する</h2>
+<p><span class="math display">
+\lVert\mathbf X-\mathbf X_1\rVert_F^2=1+1+1+1+0+0=4=\delta_2^2
+</span></p>
+<p><span class="math display">
+\lVert\mathbf X\rVert_F^2=4+4+4+4=16=\delta_1^2+\delta_2^2
+</span></p>
+<ul>
+<li>捨てた分の二乗和は、捨てた特異値の二乗</li>
+<li>全体の二乗和は、特異値の二乗の合計（<span class="math inline">12+4</span>）</li>
+</ul>
+<p>偶然ではない。次に、どんな行列でもこうなることを示す。</p>
+</section>
+<section id="全体の二乗和代入する" class="slide level2">
+<h2>全体の二乗和：代入する</h2>
+<p><span class="crumb">掛けて確かめる　<span class="now">捨てて近似する</span>　得点と平方和　固有値分解</span></p>
+<p><span class="math display">
+\begin{aligned}
+\lVert\mathbf X\rVert_F^2&amp;=\mathrm{tr}(\mathbf X^\top\mathbf X)\\
+&amp;=\mathrm{tr}(\mathbf V\boldsymbol\Delta\mathbf U^\top\mathbf U\boldsymbol\Delta\mathbf V^\top)\\
+&amp;=\mathrm{tr}(\mathbf V\boldsymbol\Delta^2\mathbf V^\top)
+\end{aligned}
+</span></p>
+<ul>
+<li>1行目：第2回の <span class="math inline">\lVert\mathbf A\rVert_F^2=\mathrm{tr}(\mathbf A^\top\mathbf A)</span></li>
+<li>2行目：<span class="math inline">\mathbf X=\mathbf U\boldsymbol\Delta\mathbf V^\top</span> を入れる</li>
+<li>3行目：<span class="math inline">\mathbf U^\top\mathbf U=\mathbf I</span> で、<span class="math inline">\mathbf U</span> が消える</li>
+</ul>
+</section>
+<section id="全体の二乗和順番を入れ替える" class="slide level2">
+<h2>全体の二乗和：順番を入れ替える</h2>
+<p><span class="crumb">掛けて確かめる　<span class="now">捨てて近似する</span>　得点と平方和　固有値分解</span></p>
+<p><span class="math display">
+\mathrm{tr}(\mathbf V\cdot\boldsymbol\Delta^2\mathbf V^\top)=\mathrm{tr}(\boldsymbol\Delta^2\mathbf V^\top\mathbf V)=\mathrm{tr}(\boldsymbol\Delta^2)=\sum_{m=1}^{r}\delta_m^2
+</span></p>
+<ul>
+<li>第2回の規則 <span class="math inline">\mathrm{tr}(\mathbf A\mathbf B)=\mathrm{tr}(\mathbf B\mathbf A)</span> で、<span class="math inline">\mathbf V</span> を後ろへ回す</li>
+<li><span class="math inline">\mathbf V^\top\mathbf V=\mathbf I</span> で、<span class="math inline">\mathbf V</span> も消える</li>
+<li>残った <span class="math inline">\boldsymbol\Delta^2</span> の対角に、特異値の二乗が並ぶ</li>
+</ul>
+</section>
+<section id="捨てた分の二乗和" class="slide level2">
+<h2>捨てた分の二乗和</h2>
+<p><span class="crumb">掛けて確かめる　<span class="now">捨てて近似する</span>　得点と平方和　固有値分解</span></p>
+<p><span class="math display">
+\begin{aligned}
+\lVert\mathbf X-\mathbf X_Q\rVert_F^2&amp;=\lVert\mathbf U_2\boldsymbol\Delta_2\mathbf V_2^\top\rVert_F^2\\
+&amp;=\mathrm{tr}(\boldsymbol\Delta_2^2)=\sum_{m=Q+1}^{r}\delta_m^2
+\end{aligned}
+</span></p>
+<ul>
+<li>残りも <span class="math inline">\mathbf U_2</span> と <span class="math inline">\mathbf V_2</span> の列が正規直交。前の2枚と同じ計算</li>
+<li>小さい特異値を捨てれば、残差も小さい</li>
+</ul>
+</section>
+<section id="上位q項が最もよい近似" class="slide level2">
+<h2>上位Q項が最もよい近似</h2>
+<p><span class="crumb">掛けて確かめる　<span class="now">捨てて近似する</span>　得点と平方和　固有値分解</span></p>
+<div id="2735d0d1" class="cell" data-execution_count="36">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=1da5d1f4" width="896" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>ランク <span class="math inline">Q</span> 以下のどの行列で近似しても、残差の二乗和は <span class="math inline">\sum_{m&gt;Q}\delta_m^2</span> より小さくならない（証明は付録）。2変数の40サンプルでも、最小点は <span class="math inline">\boldsymbol v_1</span> の向きで、値は <span class="math inline">\delta_2^2</span>。</p>
+</section>
+<section id="得点と平方和" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>③ 得点と平方和</h2>
+<p><span class="blockmap">① 分解を確かめる　② 捨てて近似する　<span class="now">③ 得点と平方和</span>　④ 固有値分解　⑤ ガラスを標準化</span></p>
+<p><span class="blockq">得点の式と寄与率は、どこから来たのか</span></p>
+</section>
+<section id="aを止めると第2回と同じ形" class="slide level2">
+<h2>Aを止めると第2回と同じ形</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　<span class="now">得点と平方和</span>　固有値分解</span></p>
+<div style="font-size: 82%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 36%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">k-means</th>
+<th style="text-align: left;">主成分分析（転置）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">近似</td>
+<td style="text-align: left;"><span class="math inline">\mathbf X\approx\mathbf Z\mathbf C</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf X^\top\approx\mathbf A\mathbf F^\top</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">止めるもの</td>
+<td style="text-align: left;"><span class="math inline">\mathbf Z</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf A</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">解</td>
+<td style="text-align: left;"><span class="math inline">\hat{\mathbf C}=(\mathbf Z^\top\mathbf Z)^{-1}\mathbf Z^\top\mathbf X</span></td>
+<td style="text-align: left;"><span class="math inline">\hat{\mathbf F}^\top=(\mathbf A^\top\mathbf A)^{-1}\mathbf A^\top\mathbf X^\top</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>転置しても、成分の二乗和は変わらない</li>
+<li><span class="math inline">\mathbf Z</span> を <span class="math inline">\mathbf A</span>、<span class="math inline">\mathbf C</span> を <span class="math inline">\mathbf F^\top</span> と読み替えるだけ</li>
+</ul>
+</section>
+<section id="逆行列が消える" class="slide level2">
+<h2>逆行列が消える</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　<span class="now">得点と平方和</span>　固有値分解</span></p>
+<p><span class="math display">
+\hat{\mathbf F}^\top=(\underbrace{\mathbf A^\top\mathbf A}_{\mathbf I})^{-1}\mathbf A^\top\mathbf X^\top=\mathbf A^\top\mathbf X^\top
+</span></p>
+<p><span class="math display">
+\hat{\mathbf F}=\mathbf X\mathbf A
+</span></p>
+<ul>
+<li>制約 <span class="math inline">\mathbf A^\top\mathbf A=\mathbf I</span> のおかげで、逆行列の計算が要らない</li>
+<li>得点は、サンプルと向きの内積になる</li>
+</ul>
+</section>
+<section id="射影と誤差は直交する" class="slide level2">
+<h2>射影と誤差は直交する</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　<span class="now">得点と平方和</span>　固有値分解</span></p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><span class="math inline">\mathbf E=\mathbf X-\mathbf F\mathbf A^\top</span> に、右から <span class="math inline">\mathbf A</span> を掛ける。</p>
+<div style="font-size: 85%;">
+<p><span class="math display">
+\begin{aligned}
+\mathbf E\mathbf A&amp;=\mathbf X\mathbf A-\mathbf F\mathbf A^\top\mathbf A\\
+&amp;=\mathbf F-\mathbf F=\mathbf O
+\end{aligned}
+</span></p>
+</div>
+<ul>
+<li>誤差（緑）は、主成分の向きと直交</li>
+<li>直角三角形ができる</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div style="width: 88%; margin: 0 auto;">
+<div id="d92a7119" class="cell" data-execution_count="38">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=1da5d1f4" width="355" height="354"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="二乗和をトレースで開く" class="slide level2">
+<h2>二乗和をトレースで開く</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　<span class="now">得点と平方和</span>　固有値分解</span></p>
+<p><span class="math inline">\mathbf X=\mathbf F\mathbf A^\top+\mathbf E</span> を入れて展開する。</p>
+<p><span class="math display">
+\begin{aligned}
+\lVert\mathbf X\rVert_F^2&amp;=\mathrm{tr}\{(\mathbf F\mathbf A^\top+\mathbf E)^\top(\mathbf F\mathbf A^\top+\mathbf E)\}\\
+&amp;=\mathrm{tr}(\mathbf A\mathbf F^\top\mathbf F\mathbf A^\top)+2\,\mathrm{tr}(\mathbf A\mathbf F^\top\mathbf E)+\mathrm{tr}(\mathbf E^\top\mathbf E)
+\end{aligned}
+</span></p>
+<ul>
+<li>第1項：<span class="math inline">\mathbf A^\top</span> を前へ回すと <span class="math inline">\mathbf A^\top\mathbf A=\mathbf I</span>。<span class="math inline">\mathrm{tr}(\mathbf F^\top\mathbf F)</span> が残る</li>
+<li>第2項：<span class="math inline">\mathbf A</span> を後ろへ回すと <span class="math inline">\mathrm{tr}(\mathbf F^\top\mathbf E\mathbf A)</span>。<span class="math inline">\mathbf E\mathbf A=\mathbf O</span> なので0</li>
+</ul>
+</section>
+<section id="平方和の分解" class="slide level2">
+<h2>平方和の分解</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　<span class="now">得点と平方和</span>　固有値分解</span></p>
+<p><span class="math display">
+\underbrace{\lVert\mathbf X\rVert_F^2}_{\text{全体}}=\underbrace{\lVert\mathbf F\rVert_F^2}_{\text{得点}}+\underbrace{\lVert\mathbf E\rVert_F^2}_{\text{誤差}}
+</span></p>
+<ul>
+<li>直角三角形の三平方の定理を、全部のサンプルで足した形</li>
+<li>全体は決まっている。誤差を最小にすることと、得点の二乗和を最大にすることは同じ</li>
+</ul>
+</section>
+<section id="得点の二乗和は特異値の二乗" class="slide level2">
+<h2>得点の二乗和は特異値の二乗</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　<span class="now">得点と平方和</span>　固有値分解</span></p>
+<p><span class="math display">
+\boldsymbol f_m=\mathbf X\boldsymbol v_m=\delta_m\boldsymbol u_m
+</span></p>
+<p><span class="math display">
+\boldsymbol f_m^\top\boldsymbol f_m=\delta_m^2\,\boldsymbol u_m^\top\boldsymbol u_m=\delta_m^2
+</span></p>
+<ul>
+<li><span class="math inline">\mathbf X=\mathbf U\boldsymbol\Delta\mathbf V^\top</span> に右から <span class="math inline">\boldsymbol v_m</span> を掛けると、第 <span class="math inline">m</span> 項だけが残る</li>
+<li>得点の平均は0なので、得点の分散は <span class="math inline">\delta_m^2/n</span></li>
+</ul>
+</section>
+<section id="寄与率の正体" class="slide level2">
+<h2>寄与率の正体</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　<span class="now">得点と平方和</span>　固有値分解</span></p>
+<p><span class="math display">
+\text{寄与率}=\frac{\delta_m^2/n}{\sum_{l}\delta_l^2/n}=\frac{\delta_m^2}{\sum_{l}\delta_l^2}
+</span></p>
+<ul>
+<li>特異値の二乗が、全体の二乗和に占める割合</li>
+<li>累積寄与率が90%なら、残差の二乗和は全体の10%</li>
+<li>小さな行列では <span class="math inline">12/16=75</span>% と <span class="math inline">4/16=25</span>%</li>
+</ul>
+</section>
+<section id="固有値分解" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>④ 固有値分解</h2>
+<p><span class="blockmap">① 分解を確かめる　② 捨てて近似する　③ 得点と平方和　<span class="now">④ 固有値分解</span>　⑤ ガラスを標準化</span></p>
+<p><span class="blockq">同じ向きを、共分散行列からも読めるか</span></p>
+</section>
+<section id="todoxᵀxを分ける" class="slide level2" data-background-color="#fff6dc">
+<h2>Todo：XᵀXを分ける</h2>
+<p><span class="todo">紙に書いて解く（5分）</span></p>
+<div style="font-size: 78%;">
+<p><span class="math display">
+\mathbf X=\begin{bmatrix}2&amp;0\\0&amp;2\\-2&amp;-2\end{bmatrix},\quad
+\mathbf V=\frac1{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix},\quad
+\boldsymbol\Delta^2=\begin{bmatrix}12&amp;0\\0&amp;4\end{bmatrix}
+</span></p>
+</div>
+<ol type="1">
+<li><span class="math inline">\mathbf X=\mathbf U\boldsymbol\Delta\mathbf V^\top</span> を <span class="math inline">\mathbf X^\top\mathbf X</span> に代入し、<span class="math inline">\mathbf V\boldsymbol\Delta^2\mathbf V^\top</span> になることを導く</li>
+<li><span class="math inline">\mathbf X^\top\mathbf X</span> を計算する</li>
+<li><span class="math inline">\mathbf V\boldsymbol\Delta^2\mathbf V^\top</span> を計算し、2. と比べる</li>
+</ol>
+</section>
+<section id="答え代入して導く" class="slide level2">
+<h2>答え：代入して導く</h2>
+<p><span class="math display">
+\begin{aligned}
+\mathbf X^\top\mathbf X&amp;=(\mathbf U\boldsymbol\Delta\mathbf V^\top)^\top(\mathbf U\boldsymbol\Delta\mathbf V^\top)\\
+&amp;=\mathbf V\boldsymbol\Delta\,\mathbf U^\top\mathbf U\,\boldsymbol\Delta\mathbf V^\top\\
+&amp;=\mathbf V\boldsymbol\Delta^2\mathbf V^\top
+\end{aligned}
+</span></p>
+<ul>
+<li>2行目：積の転置。対角行列は、転置しても同じ</li>
+<li>3行目：<span class="math inline">\mathbf U^\top\mathbf U=\mathbf I</span></li>
+</ul>
+</section>
+<section id="答え小さな行列で確かめる" class="slide level2">
+<h2>答え：小さな行列で確かめる</h2>
+<div style="font-size: 78%;">
+<p><span class="math display">
+\mathbf X^\top\mathbf X=\begin{bmatrix}2&amp;0&amp;-2\\0&amp;2&amp;-2\end{bmatrix}\begin{bmatrix}2&amp;0\\0&amp;2\\-2&amp;-2\end{bmatrix}=\begin{bmatrix}8&amp;4\\4&amp;8\end{bmatrix}
+</span></p>
+<p><span class="math display">
+\mathbf V\boldsymbol\Delta^2\mathbf V^\top=\frac12\begin{bmatrix}12&amp;4\\12&amp;-4\end{bmatrix}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}=\frac12\begin{bmatrix}16&amp;8\\8&amp;16\end{bmatrix}=\begin{bmatrix}8&amp;4\\4&amp;8\end{bmatrix}
+</span></p>
+</div>
+<ul>
+<li>両辺が一致した。<span class="math inline">1/\sqrt2</span> を2回掛けて、<span class="math inline">\tfrac12</span> になる</li>
+</ul>
+</section>
+<section id="対称行列の固有値分解" class="slide level2">
+<h2>対称行列の固有値分解</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　得点と平方和　<span class="now">固有値分解</span></span></p>
+<p><span class="math display">
+\mathbf S=\mathbf V\boldsymbol\Gamma\mathbf V^\top,\qquad\mathbf V^\top\mathbf V=\mathbf I
+</span></p>
+<ul>
+<li>どんな対称行列 <span class="math inline">\mathbf S</span> も、この形に分けられる。これを固有値分解と呼ぶ</li>
+<li><span class="math inline">\boldsymbol\Gamma</span> は対角行列。対角の <span class="math inline">\gamma_m</span> を固有値と呼ぶ</li>
+<li><span class="math inline">\mathbf V</span> の列 <span class="math inline">\boldsymbol v_m</span> を固有ベクトルと呼ぶ</li>
+</ul>
+<p><span class="math inline">\mathbf X^\top\mathbf X=\mathbf V\boldsymbol\Delta^2\mathbf V^\top</span> は、その1つ。固有値は <span class="math inline">\delta_m^2</span>。</p>
+</section>
+<section id="固有値は負にもなる" class="slide level2">
+<h2>固有値は負にもなる</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　得点と平方和　<span class="now">固有値分解</span></span></p>
+<div style="font-size: 85%;">
+<p><span class="math display">
+\begin{bmatrix}1&amp;2\\2&amp;1\end{bmatrix}=\frac1{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\begin{bmatrix}3&amp;0\\0&amp;-1\end{bmatrix}\frac1{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}
+</span></p>
+</div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">特異値分解</th>
+<th style="text-align: left;">固有値分解</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">分けられる行列</td>
+<td style="text-align: left;">どんな行列でも</td>
+<td style="text-align: left;">対称行列</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">対角の数</td>
+<td style="text-align: left;">0以上</td>
+<td style="text-align: left;">負にもなる</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\mathbf X^\top\mathbf X</span> の固有値は <span class="math inline">\delta_m^2</span> なので、必ず0以上。</p>
+</section>
+<section id="共分散行列で読む" class="slide level2">
+<h2>共分散行列で読む</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　得点と平方和　<span class="now">固有値分解</span></span></p>
+<p><span class="math display">
+\frac1n\mathbf X^\top\mathbf X=\mathbf V\,\frac{\boldsymbol\Delta^2}{n}\,\mathbf V^\top
+</span></p>
+<ul>
+<li>左辺が共分散行列。対角は変数の分散、対角の外は2変数の積の平均で、共分散と呼ぶ</li>
+<li>固有ベクトルが主成分の向き、固有値が得点の分散</li>
+</ul>
+<p>同じ答えを、共分散行列からも読める。</p>
+</section>
+<section id="変数で見る座標を取り直す" class="slide level2">
+<h2>2変数で見る：座標を取り直す</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　得点と平方和　<span class="now">固有値分解</span></span></p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li><span class="math inline">\boldsymbol v_1</span> と <span class="math inline">\boldsymbol v_2</span> が新しい座標軸</li>
+<li>新しい座標が得点 <span class="math inline">\mathbf X\mathbf V</span></li>
+<li>得点の分散は 1.71 と 0.17</li>
+<li>2本とも残せば、残差は0</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div style="width: 88%; margin: 0 auto;">
+<div id="f63908ff" class="cell" data-execution_count="40">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=1da5d1f4" width="355" height="354"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="変数で見る捨てた分が誤差" class="slide level2">
+<h2>2変数で見る：捨てた分が誤差</h2>
+<p><span class="crumb">掛けて確かめる　捨てて近似する　得点と平方和　<span class="now">固有値分解</span></span></p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li><span class="math inline">\boldsymbol v_1</span> の座標だけを残す（青）</li>
+<li>残りが誤差（緑）</li>
+<li>緑の二乗和は <span class="math inline">\delta_2^2</span> ＝ 7.0</li>
+</ul>
+<p>小さい特異値を捨てた形。</p>
+</div><div class="column" style="width:55%;">
+<div style="width: 88%; margin: 0 auto;">
+<div id="2c0a289c" class="cell" data-execution_count="41">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=1da5d1f4" width="355" height="354"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="ガラスを標準化" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>⑤ ガラスを標準化</h2>
+<p><span class="blockmap">① 分解を確かめる　② 捨てて近似する　③ 得点と平方和　④ 固有値分解　<span class="now">⑤ ガラスを標準化</span></span></p>
+<p><span class="blockq">単位がそろっていれば、標準化しても同じか</span></p>
+</section>
+<section id="予想軸は変わらないはず" class="slide level2" data-background-color="#fff6dc">
+<h2>予想：軸は変わらないはず</h2>
+<p><span class="todo">Todo：30秒で予想する</span></p>
+<ul>
+<li>必須の部では、8成分を%のまま使った</li>
+<li>単位はもうそろっている。標準化しても、軸はほとんど変わらないはず</li>
+</ul>
+<p>第1主成分の負荷量は、標準化の前後で変わるか。</p>
+</section>
+<section id="結果第1主成分が入れ替わる" class="slide level2">
+<h2>結果：第1主成分が入れ替わる</h2>
+<div id="ca801cb8" class="cell" data-execution_count="43">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-44-output-1.png?v=1da5d1f4" width="1083" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>予想は外れた。標準化すると、第1主成分はバリウム・アルミニウム・ナトリウムとマグネシウムの対比になる。%のままの第2主成分に近い。カルシウムはほとんど寄与しない。</p>
+</section>
+<section id="ずれの理由散らばりの大きさ" class="slide level2">
+<h2>ずれの理由：散らばりの大きさ</h2>
+<div id="b751fde5" class="cell" data-execution_count="44">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=1da5d1f4" width="1084" height="294"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>全体の二乗和は、変数ごとの分散の合計×<span class="math inline">n</span>。%のままでは、マグネシウムとカルシウムで65%を占める</li>
+<li>標準化すると、どの成分も同じ重みになる</li>
+</ul>
+</section>
+<section id="わかったこと重みを選んでいる" class="slide level2">
+<h2>わかったこと：重みを選んでいる</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">%のまま</th>
+<th style="text-align: left;">標準化</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">見えるもの</td>
+<td style="text-align: left;">割合の大きな違い</td>
+<td style="text-align: left;">どの成分も同じ重みの違い</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2本の累積寄与率</td>
+<td style="text-align: left;">74%</td>
+<td style="text-align: left;">47%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>標準化では、エルボーもはっきりしなくなった</li>
+<li>単位が違うなら標準化する。そろっているなら、どちらの違いを見たいかで選ぶ</li>
+</ul>
+</section></section>
+<section>
+<section id="締め" class="title-slide slide level1 part center">
+<h1>締め</h1>
+
+</section>
+<section id="まとめ3つの最小二乗法" class="slide level2">
+<h2>まとめ：3つの最小二乗法</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">線形回帰</th>
+<th style="text-align: left;">k-means</th>
+<th style="text-align: left;">主成分分析</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">近似</td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol y\approx\mathbf X\boldsymbol\beta</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf X\approx\mathbf Z\mathbf C</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf X\approx\mathbf F\mathbf A^\top</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">決めるもの</td>
+<td style="text-align: left;">係数</td>
+<td style="text-align: left;">所属と代表点</td>
+<td style="text-align: left;">得点と負荷量</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">条件</td>
+<td style="text-align: left;">なし</td>
+<td style="text-align: left;"><span class="math inline">\mathbf Z</span> は0と1</td>
+<td style="text-align: left;"><span class="math inline">\mathbf A^\top\mathbf A=\mathbf I</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">解き方</td>
+<td style="text-align: left;">正規方程式</td>
+<td style="text-align: left;">交互の更新</td>
+<td style="text-align: left;">特異値分解</td>
+</tr>
+</tbody>
+</table>
+<p>どれも、残差の二乗和を目的関数にする。</p>
+</section>
+<section id="まとめ2つの行列分解" class="slide level2">
+<h2>まとめ：2つの行列分解</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">特異値分解</th>
+<th style="text-align: left;">固有値分解</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">形</td>
+<td style="text-align: left;"><span class="math inline">\mathbf X=\mathbf U\boldsymbol\Delta\mathbf V^\top</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf S=\mathbf V\boldsymbol\Gamma\mathbf V^\top</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">分ける行列</td>
+<td style="text-align: left;">どんな行列でも</td>
+<td style="text-align: left;">対称行列</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">主成分の向き</td>
+<td style="text-align: left;"><span class="math inline">\mathbf V</span> の列</td>
+<td style="text-align: left;"><span class="math inline">\mathbf X^\top\mathbf X/n</span> の固有ベクトル</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">得点の分散</td>
+<td style="text-align: left;"><span class="math inline">\delta_m^2/n</span></td>
+<td style="text-align: left;">固有値</td>
+</tr>
+</tbody>
+</table>
+<p>小さい特異値を捨てれば、最もよい低ランク近似になる。</p>
+</section>
+<section id="次回予告" class="slide level2">
+<h2>次回予告</h2>
+<p>ここまでの3回は、データとモデルの差の二乗和を小さくした。</p>
+<ul>
+<li>残差を測るほかに、当てはめ方はないか</li>
+<li>データの出やすさを数で表し、最も出やすくなるように選ぶ方法がある</li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slide_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slide_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slide_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <style>.reveal .todo{display:block;width:fit-content;font-size:0.7em;line-height:1.4;color:#fff;background:#b45309;border-radius:6px;padding:0.15em 0.7em;margin:0 0 0.6em;}.reveal section.tight>*:not(h2):not(p:has(.todo)){font-size:0.85em;}.reveal .blockq::before{content:'問い：';}.reveal .slides section img:not(.r-stretch){max-width:100%;height:auto;}</style><script>document.querySelectorAll('.reveal .quarto-title-block .title').forEach(function (h) { h.innerHTML = h.innerHTML.replace(/^多変量解析\s*/, '多変量解析<br>'); });</script>
+    
+
+</body></html>

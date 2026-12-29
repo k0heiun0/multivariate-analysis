@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slide_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slide_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slide_files/libs/quarto-html/popper.min.js"></script>
+<script src="slide_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slide_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slide_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slide_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <meta name="author" content="宇野光平">
+  <title>多変量解析 第6回 正則化</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="slide_files/libs/revealjs/dist/theme/quarto-4b4ed1902c9083ab2484a62710a0696f.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+  <link href="slide_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slide_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slide_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slide_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">多変量解析 第6回 正則化</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+宇野光平 
+</div>
+</div>
+</div>
+
+  <p class="date">2026年12月29日</p>
+</section>
+<section>
+<section id="必須-罰則を足す" class="title-slide slide level1 part center">
+<h1>必須　罰則を足す</h1>
+
+</section>
+<section id="多重共線性" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>① 多重共線性</h2>
+<p><span class="blockmap"><span class="now">① 多重共線性</span>　② Ridge回帰　③ Lasso　④ λを選ぶ　⑤ リボフラビン</span></p>
+<p><span class="blockq">似た変数があると、係数はどうなるか</span></p>
+</section>
+<section id="前回係数は揺れる" class="slide level2">
+<h2>前回：係数は揺れる</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<ul>
+<li>標本を200回作り直し（ブートストラップ）、係数を点で描いた</li>
+<li>分布の幅が標準誤差</li>
+<li>20サンプル・2変数の人工データ。★は真の係数</li>
+<li>この2変数は相関0。では、よく似ていたら</li>
+</ul>
+</div><div class="column" style="width:52%;">
+<div id="32e65da1" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=029d319b" width="404" height="426"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="困りごと符号まで逆になる" class="slide level2">
+<h2>困りごと：符号まで逆になる</h2>
+<div id="c3032e51" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=029d319b" width="987" height="330"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>2変数の相関を0.95にした。真の係数はどちらも1（破線）。作り直した標本の4個目と5個目では、変数1の係数が負になった。</p>
+</section>
+<section id="似た2変数分布が斜めに伸びる" class="slide level2">
+<h2>似た2変数：分布が斜めに伸びる</h2>
+<div id="b4ac2e9b" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=029d319b" width="779" height="354"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>変数1の係数の標準誤差は、0.35から1.31へ、約4倍になった。片方の係数が大きい標本では、もう片方が小さい。</p>
+</section>
+<section id="たとえいつも2人で押す車" class="slide level2">
+<h2>たとえ：いつも2人で押す車</h2>
+<div id="3d466cb9" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=029d319b" width="1015" height="294"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>2人の力の合計は、車の進み方からわかる。だが、いつも一緒に押すので、1人ずつの力はわからない。似た2変数の係数も、和は決まるが、内訳は決まらない。</p>
+</section>
+<section id="分布が0をまたぐ" class="slide level2">
+<h2>分布が0をまたぐ</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<ul>
+<li>青は、どちらかの係数が負になった標本</li>
+<li>200個のうち 83 個</li>
+<li>分布が長く伸び、0の線をまたぐ</li>
+</ul>
+<p>真の係数はどちらも正。1つの標本だけを見て、「変数1は <span class="math inline">\boldsymbol y</span> を下げる」と読んだら誤り。</p>
+</div><div class="column" style="width:52%;">
+<div id="c8760978" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=029d319b" width="396" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="多重共線性-1" class="slide level2">
+<h2>多重共線性</h2>
+<p>説明変数の中によく似たものがあり、係数が大きく揺れることを、多重共線性と呼ぶ。</p>
+<ul>
+<li>係数の和はほとんど揺れない。だから、予測値はあまり変わらない</li>
+<li>困るのは、係数を1つずつ読むとき</li>
+<li>サンプルを増やせば揺れは減るが、似た変数がある限り、ほかの係数より揺れやすい</li>
+</ul>
+</section>
+<section id="vif似た変数があるかを測る" class="slide level2">
+<h2>VIF：似た変数があるかを測る</h2>
+<p><span class="math display">
+\mathrm{VIF}_j=\frac{1}{1-R_j^2}
+</span></p>
+<ul>
+<li><span class="math inline">R_j^2</span>：変数 <span class="math inline">j</span> を目的変数にして、ほかの説明変数で回帰したときの決定係数</li>
+<li><span class="math inline">1-R_j^2</span> は、ほかの変数で説明できない割合。その逆数がVIF</li>
+<li>似た変数が無ければ1。相関0.95の2変数なら約10</li>
+</ul>
+</section>
+<section id="vifを桁で読む" class="slide level2">
+<h2>VIFを桁で読む</h2>
+<div style="font-size: 72%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">変数</th>
+<th style="text-align: right;">VIF</th>
+<th style="text-align: left;">変数</th>
+<th style="text-align: right;">VIF</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">総コレステロール</td>
+<td style="text-align: right;">59.2</td>
+<td style="text-align: left;">BMI</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LDLコレステロール</td>
+<td style="text-align: right;">39.2</td>
+<td style="text-align: left;">血糖値</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HDLコレステロール</td>
+<td style="text-align: right;">15.4</td>
+<td style="text-align: left;">平均血圧</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">中性脂肪（対数）</td>
+<td style="text-align: right;">10.1</td>
+<td style="text-align: left;">性別</td>
+<td style="text-align: right;">1.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">総コレステロール÷HDL</td>
+<td style="text-align: right;">8.9</td>
+<td style="text-align: left;">年齢</td>
+<td style="text-align: right;">1.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="font-size: 88%;">
+<ul>
+<li>糖尿病データ（442人・10変数）のVIF。1に近ければ、似た変数は無い</li>
+<li>5や10を超えると、ほかの変数でほぼ書ける</li>
+<li>総コレステロールは、LDLやHDLなどを合わせた量。だからVIFが大きい</li>
+</ul>
+</div>
+</section>
+<section id="todovifを読む" class="slide level2" data-background-color="#fff6dc">
+<h2>Todo：VIFを読む</h2>
+<p><span class="todo">紙に書いて解く（3分）</span></p>
+<p>糖尿病データの10変数を標準化し、作り直した標本200個で係数を求める。</p>
+<ol type="1">
+<li>係数の揺れがいちばん大きい変数を選ぶ</li>
+<li>BMIと総コレステロールから、係数の符号を信じてよいほうを選ぶ</li>
+</ol>
+<p>VIFは、総コレステロールが 59、LDLコレステロールが 39、BMIが 1.5。</p>
+</section>
+<section id="答えvifを読む" class="slide level2">
+<h2>答え：VIFを読む</h2>
+<div id="e460454d" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=029d319b" width="1010" height="330"></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="1">
+<li>総コレステロール。VIFの大きい変数（赤）は、区間が広い</li>
+<li>BMI。総コレステロールの区間は0をまたぐ</li>
+</ol>
+</section>
+<section id="ridge回帰" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>② Ridge回帰</h2>
+<p><span class="blockmap">① 多重共線性　<span class="now">② Ridge回帰</span>　③ Lasso　④ λを選ぶ　⑤ リボフラビン</span></p>
+<p><span class="blockq">決まらない係数を、どう決めるか</span></p>
+</section>
+<section id="場面71の試料と4088の遺伝子" class="slide level2">
+<h2>場面：71の試料と4088の遺伝子</h2>
+<div id="b76ec656" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=029d319b" width="1003" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>細菌を培養した71の試料で、ビタミンB2の生産量と、4088の遺伝子の働きの強さを測った。遺伝子から生産量を予測したい。</p>
+<p>変数の数 <span class="math inline">p</span> が、サンプルの数 <span class="math inline">n</span> の50倍を超える。</p>
+</section>
+<section id="訓練誤差0の係数は無数にある" class="slide level2">
+<h2>訓練誤差0の係数は無数にある</h2>
+<div id="cb116e14" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=029d319b" width="1014" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>4組の係数A〜Dは、どれも訓練の50試料にぴったり合う。だが、テストの21試料での誤差は大きく違う。残差の二乗和だけでは、どれを使うか決められない。</p>
+</section>
+<section id="今回の問い" class="slide level2">
+<h2>今回の問い</h2>
+<ul>
+<li>似た変数があると、係数は大きく揺れる</li>
+<li>変数がサンプルより多いと、係数は1つに決まらない</li>
+</ul>
+<p>どちらも、残差の二乗和だけでは係数を決めきれない。</p>
+<p>→ 係数をどう安定させ、どう選ぶか</p>
+</section>
+<section id="罰則係数の大きさに課す" class="slide level2">
+<h2>罰則：係数の大きさに課す</h2>
+<p><span class="math display">
+\text{残差の二乗和}\ +\ \lambda\times\text{係数の大きさ}
+</span></p>
+<ul>
+<li>後ろの項を罰則と呼ぶ。係数が大きいほど、目的関数が大きくなる</li>
+<li><span class="math inline">\lambda\ge0</span> は罰則の強さ。<span class="math inline">\lambda=0</span> なら最小二乗法</li>
+<li>同じくらいデータに合う係数の中から、小さいものを選ぶことになる</li>
+<li>罰則を足して解を決めることを、正則化と呼ぶ</li>
+</ul>
+</section>
+<section id="ridge回帰二乗の罰則" class="slide level2">
+<h2>Ridge回帰：二乗の罰則</h2>
+<p><span class="math display">
+\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2+\lambda\lVert\boldsymbol\beta\rVert_2^2
+</span></p>
+<div id="f696eebf" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=029d319b" width="978" height="263"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>係数の二乗和を罰則にする方法が、Ridge回帰。罰則を足すと、最小点が0のほうへ寄る（係数が1つの場合）。</p>
+</section>
+<section id="最小点が1つに決まる" class="slide level2">
+<h2>最小点が1つに決まる</h2>
+<div id="a1eeecc7" class="cell" data-execution_count="17">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=029d319b" width="754" height="329"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>2変数がまったく同じなら、最小点は直線の上に並ぶ（左の赤）。この直線の上の係数は、どれも同じ予測値を出す。罰則を足すと、解が1つに決まる（右の★）。</p>
+</section>
+<section id="罰則を足すと揺れが減る" class="slide level2">
+<h2>罰則を足すと揺れが減る</h2>
+<div id="5b44e972" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=029d319b" width="779" height="354"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>相関0.95の2変数で、同じ200個の標本を使った。標準誤差は、1.31から 0.24 に減った。符号が逆になる標本は、1つも無くなった。</p>
+</section>
+<section id="引きかえに偏りが入る" class="slide level2">
+<h2>引きかえに偏りが入る</h2>
+<div id="742666eb" class="cell" data-execution_count="19">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=029d319b" width="769" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>λを強くすると、推定値の分布の中心（緑の印）が真の値（★）から0のほうへずれる。これが前回の偏り。罰則は、揺れを減らすかわりに偏りを入れる。</p>
+</section>
+<section id="テスト誤差はu字になる" class="slide level2">
+<h2>テスト誤差はU字になる</h2>
+<div id="4b1df84e" class="cell" data-execution_count="20">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=029d319b" width="1034" height="330"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>28サンプル・20変数の人工データ。左の端（ほぼ最小二乗法）では揺れが、右の端では偏りが大きい。その間に、テスト誤差が最も小さいλがある。</p>
+</section>
+<section id="lasso" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>③ Lasso</h2>
+<p><span class="blockmap">① 多重共線性　② Ridge回帰　<span class="now">③ Lasso</span>　④ λを選ぶ　⑤ リボフラビン</span></p>
+<p><span class="blockq">使う変数を、どうやって選ぶか</span></p>
+</section>
+<section id="lasso絶対値の罰則" class="slide level2">
+<h2>Lasso：絶対値の罰則</h2>
+<p><span class="math display">
+\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2+\lambda\lVert\boldsymbol\beta\rVert_1,\qquad
+\lVert\boldsymbol\beta\rVert_1=\sum_{j=1}^{p}|\beta_j|
+</span></p>
+<div id="6a36e223" class="cell" data-execution_count="24">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=029d319b" width="997" height="219"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>絶対値の和を罰則にする方法が、Lasso。0で尖っている。</p>
+</section>
+<section id="尖りに引っかかる" class="slide level2">
+<h2>尖りに引っかかる</h2>
+<div id="57bf2575" class="cell" data-execution_count="25">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=029d319b" width="1061" height="317"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>罰則を強くすると、最小点が尖りの上に来て、係数がちょうど0になる。二乗の罰則は0のまわりが平らなので、最小点は0に近づくだけで、ちょうど0にはならない。</p>
+</section>
+<section id="たとえ旅行の荷物を減らす" class="slide level2">
+<h2>たとえ：旅行の荷物を減らす</h2>
+<div id="e5368990" class="cell" data-execution_count="26">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=029d319b" width="1043" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Ridge回帰は比で縮める。どの荷物も少しずつ残る。Lassoは差で縮める。軽い荷物は、置いていくことになる。</p>
+</section>
+<section id="スパース0でない係数が少ない" class="slide level2">
+<h2>スパース：0でない係数が少ない</h2>
+<div id="61c562d4" class="cell" data-execution_count="27">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=029d319b" width="1035" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>40サンプル・20変数の人工データ。真の係数が0でないのは3変数だけ。最小二乗法では、残りの17変数の係数も0にならない。Lassoは、その3変数だけを残した。0でない係数が少ないことを、スパースと呼ぶ。</p>
+</section>
+<section id="solution-pathλで係数が動く" class="slide level2">
+<h2>Solution Path：λで係数が動く</h2>
+<div id="e380a45b" class="cell" data-execution_count="28">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=029d319b" width="1134" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>λごとの係数を線でつないだ図を、Solution Pathと呼ぶ。色つきは、真の係数が0でない3変数。Lassoでは、λを強くすると係数が1つずつ0になり、この3変数が最後まで残る。</p>
+</section>
+<section id="λを選ぶ" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>④ λを選ぶ</h2>
+<p><span class="blockmap">① 多重共線性　② Ridge回帰　③ Lasso　<span class="now">④ λを選ぶ</span>　⑤ リボフラビン</span></p>
+<p><span class="blockq">罰則の強さを、どうやって決めるか</span></p>
+</section>
+<section id="罰則の前に標準化する" class="slide level2">
+<h2>罰則の前に標準化する</h2>
+<p>同じ変数を、gで測るかkgで測るか。予測値は同じでも、罰則は変わる。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">係数 <span class="math inline">\beta</span></th>
+<th style="text-align: right;"><span class="math inline">\beta^2</span></th>
+<th style="text-align: right;"><span class="math inline">\lvert\beta\rvert</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">gで測る</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.000004</td>
+<td style="text-align: right;">0.002</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kgで測る</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>単位しだいで、罰則が重くも軽くもなる</li>
+<li>第2回の標準化で、変数の大きさをそろえてから罰則を課す</li>
+</ul>
+</section>
+<section id="前回の交差検証" class="slide level2">
+<h2>前回の交差検証</h2>
+<div id="aedf5ef6" class="cell" data-execution_count="31">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=029d319b" width="991" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>サンプルを5つの組に分ける。4組に合わせて残りの1組で測ることを、5回くり返す。5回の誤差の平均が、交差検証の誤差。標準化の平均と標準偏差も、合わせる側だけから求める。</p>
+</section>
+<section id="交差検証でλを選ぶ" class="slide level2">
+<h2>交差検証でλを選ぶ</h2>
+<div id="7bf29d49" class="cell" data-execution_count="32">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=029d319b" width="1033" height="330"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>λの候補ごとに交差検証の誤差を計算し、最も小さいλを選ぶ（緑の点線）。使ったのは手元の28サンプルだけ。それでも、テスト誤差の底に近いλを選べた。</p>
+</section>
+<section id="リボフラビン" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>⑤ リボフラビン</h2>
+<p><span class="blockmap">① 多重共線性　② Ridge回帰　③ Lasso　④ λを選ぶ　<span class="now">⑤ リボフラビン</span></span></p>
+<p><span class="blockq">4088の遺伝子から、どれが残るか</span></p>
+</section>
+<section id="データリボフラビン" class="slide level2">
+<h2>データ：リボフラビン</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 80%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">サンプル</td>
+<td style="text-align: left;">枯草菌を培養した71の試料</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">目的変数</td>
+<td style="text-align: left;">リボフラビン（ビタミンB2）の生産量の対数</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">説明変数</td>
+<td style="text-align: left;">4088の遺伝子の発現量（働きの強さ）の対数</td>
+</tr>
+</tbody>
+</table>
+<p>生産量に関わる遺伝子を知りたい。</p>
+</section>
+<section id="予想lassoは何個を残すか" class="slide level2" data-background-color="#fff6dc">
+<h2>予想：Lassoは何個を残すか</h2>
+<p><span class="todo">Todo：30秒で予想する</span></p>
+<ul>
+<li>Lassoの係数はスパースになる。少数の遺伝子だけが残るはず</li>
+<li>罰則を足せば、平均だけで予測するよりよく当たるはず</li>
+<li>罰則が弱すぎても強すぎても、誤差は大きくなるはず</li>
+</ul>
+<p>4088個のうち、何個が残るか。</p>
+</section>
+<section id="手続き交差検証と作り直し" class="slide level2">
+<h2>手続き：交差検証と作り直し</h2>
+<ol type="1">
+<li>4088の変数を標準化する</li>
+<li>λの候補ごとに、5つの組の交差検証で誤差を測る（Ridge回帰とLasso）</li>
+<li>誤差が最も小さいλで、全試料に当てはめる</li>
+<li>標本を100個作り直し、同じλのLassoで残る遺伝子を数える</li>
+</ol>
+</section>
+<section id="結果①少数の遺伝子が残る" class="slide level2">
+<h2>結果①：少数の遺伝子が残る</h2>
+<div id="18bc416e" class="cell" data-execution_count="34">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=029d319b" width="1039" height="330"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>交差検証で選んだλ（破線）で、4088個のうち 53 個が残った。予想どおり、係数はスパースになった。色つきは、係数の大きい5つの遺伝子。</p>
+</section>
+<section id="結果②平均よりよく当たる" class="slide level2">
+<h2>結果②：平均よりよく当たる</h2>
+<div id="3e507074" class="cell" data-execution_count="35">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=029d319b" width="1145" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>誤差は、平均だけの予測の 0.86 から、Ridge回帰で 0.29、Lassoで 0.28 に下がった。ただし、罰則を弱めても誤差はほとんど上がらない。U字の予想は外れた。</p>
+</section>
+<section id="結果③残る遺伝子の揺れ" class="slide level2">
+<h2>結果③：残る遺伝子の揺れ</h2>
+<div id="f558ab65" class="cell" data-execution_count="36">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=029d319b" width="1085" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>100個の作り直した標本のうち、半分以上で残ったのは、53 個のうち 10 個だけ。いつも残る遺伝子は1つも無い。</p>
+</section>
+<section id="ずれの理由似た遺伝子" class="slide level2">
+<h2>ずれの理由：似た遺伝子</h2>
+<div id="63c5bd37" class="cell" data-execution_count="37">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=029d319b" width="993" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>互いの相関が0.96を超える5つの遺伝子。100個の標本のすべてでどれかは残ったが、どれが残るかは標本しだい。車を押す2人と同じ。</p>
+</section>
+<section id="このデータでわかったこと" class="slide level2">
+<h2>このデータでわかったこと</h2>
+<ul>
+<li>予想どおり：罰則を足せば、変数がサンプルより多くても予測でき、Lassoは少数の遺伝子を残した</li>
+<li>外れた：罰則を弱めても、誤差はほとんど上がらない。似た変数が多く、係数を分け合って小さいままだから、と考えられる</li>
+<li>残った遺伝子は、標本を作り直すと入れ替わる。候補の一覧として使う</li>
+<li>「残らなかった遺伝子は関係ない」とは言えない</li>
+</ul>
+</section></section>
+<section>
+<section id="標準-解を導く" class="title-slide slide level1 part center">
+<h1>標準　解を導く</h1>
+
+</section>
+<section id="分布の向き" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>① 分布の向き</h2>
+<p><span class="blockmap"><span class="now">① 分布の向き</span>　② Ridge回帰の解　③ Lassoの解　④ 座標降下法　⑤ 落とし穴</span></p>
+<p><span class="blockq">推定値の分布は、なぜ斜めに伸びるか</span></p>
+</section>
+<section id="分布は等高線の細長い向きに伸びる" class="slide level2">
+<h2>分布は等高線の細長い向きに伸びる</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<ul>
+<li>青い線は、残差の二乗和の等高線。似た2変数では、等高線が細長い</li>
+<li>細長い向きに動かしても、残差の二乗和はほとんど増えない</li>
+<li>標本が少し変わるだけで、最小点はその向きに大きく動く</li>
+</ul>
+</div><div class="column" style="width:54%;">
+<div id="dc9825eb" class="cell" data-execution_count="41">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=029d319b" width="396" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="相関1なら最小点は無数にある" class="slide level2">
+<h2>相関1なら最小点は無数にある</h2>
+<div id="ccd9088e" class="cell" data-execution_count="42">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-43-output-1.png?v=029d319b" width="769" height="341"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>2変数が同じなら <span class="math inline">\boldsymbol x_1\beta_1+\boldsymbol x_2\beta_2=\boldsymbol x_1(\beta_1+\beta_2)</span>。予測値は和だけで決まる。和が同じ係数は、どれも最小点。第1回の正規方程式の解が、1つに決まらない。</p>
+</section>
+<section id="似た変数を1つ外すと" class="slide level2">
+<h2>似た変数を1つ外すと</h2>
+<div id="26634a49" class="cell" data-execution_count="43">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-44-output-1.png?v=029d319b" width="992" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>揺れは減る。標準誤差は1.31から 0.35 に</li>
+<li>係数の意味は変わる。変数1の係数は約2になり、外した変数2の分も引き受けた</li>
+</ul>
+</section>
+<section id="ridge回帰の解" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>② Ridge回帰の解</h2>
+<p><span class="blockmap">① 分布の向き　<span class="now">② Ridge回帰の解</span>　③ Lassoの解　④ 座標降下法　⑤ 落とし穴</span></p>
+<p><span class="blockq">罰則を足すと、解の式はどう変わるか</span></p>
+</section>
+<section id="道筋ridge回帰の解を導く" class="slide level2">
+<h2>道筋：Ridge回帰の解を導く</h2>
+<p><span class="math display">
+\hat{\boldsymbol\beta}_\lambda=(\mathbf X^\top\mathbf X+\lambda\mathbf I)^{-1}\mathbf X^\top\boldsymbol y
+</span></p>
+<ol type="1">
+<li>書き下す：罰則を内積で書き、目的関数を展開する</li>
+<li>微分する：<span class="math inline">\boldsymbol\beta</span> で微分して0とおく</li>
+<li>解く：<span class="math inline">\boldsymbol\beta</span> でくくり、逆行列を掛ける</li>
+</ol>
+<p>第1回の進め方と同じ。違うのは、罰則の項が1つ増えること。</p>
+</section>
+<section id="目的関数を書き下す" class="slide level2">
+<h2>①：目的関数を書き下す</h2>
+<p><span class="crumb"><span class="now">書き下す</span>　微分する　解く</span></p>
+<p><span class="math display">
+\lVert\boldsymbol\beta\rVert_2^2=\boldsymbol\beta^\top\boldsymbol\beta
+</span></p>
+<p><span class="math display">
+\begin{aligned}
+&amp;\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2+\lambda\lVert\boldsymbol\beta\rVert_2^2\\
+&amp;=\boldsymbol y^\top\boldsymbol y-2\boldsymbol\beta^\top\mathbf X^\top\boldsymbol y+\boldsymbol\beta^\top\mathbf X^\top\mathbf X\boldsymbol\beta+\lambda\boldsymbol\beta^\top\boldsymbol\beta
+\end{aligned}
+</span></p>
+<ul>
+<li>はじめの3つの項は、第1回の残差の二乗和の展開</li>
+<li>最後の項も、<span class="math inline">\boldsymbol\beta</span> の2次の項</li>
+</ul>
+</section>
+<section id="微分して0とおく" class="slide level2">
+<h2>②：微分して0とおく</h2>
+<p><span class="crumb">書き下す　<span class="now">微分する</span>　解く</span></p>
+<p><span class="math display">
+\frac{\partial}{\partial\boldsymbol\beta}\,\lambda\boldsymbol\beta^\top\boldsymbol\beta=2\lambda\boldsymbol\beta
+</span></p>
+<p><span class="math display">
+-2\mathbf X^\top\boldsymbol y+2\mathbf X^\top\mathbf X\boldsymbol\beta+2\lambda\boldsymbol\beta=\boldsymbol 0
+</span></p>
+<ul>
+<li>1つ目：<span class="math inline">\boldsymbol\beta^\top\mathbf A\boldsymbol\beta</span> の微分 <span class="math inline">2\mathbf A\boldsymbol\beta</span> で、<span class="math inline">\mathbf A=\lambda\mathbf I</span> とした</li>
+<li>2つ目：第1回の勾配に、罰則の勾配を足した</li>
+</ul>
+</section>
+<section id="対角にλを足して解く" class="slide level2">
+<h2>③：対角にλを足して解く</h2>
+<p><span class="crumb">書き下す　微分する　<span class="now">解く</span></span></p>
+<p><span class="math display">
+(\mathbf X^\top\mathbf X+\lambda\mathbf I)\,\boldsymbol\beta=\mathbf X^\top\boldsymbol y
+</span></p>
+<p><span class="math display">
+\hat{\boldsymbol\beta}_\lambda=(\mathbf X^\top\mathbf X+\lambda\mathbf I)^{-1}\mathbf X^\top\boldsymbol y
+</span></p>
+<ul>
+<li><span class="math inline">\lambda\boldsymbol\beta=\lambda\mathbf I\boldsymbol\beta</span> と書けば、<span class="math inline">\boldsymbol\beta</span> でくくれる</li>
+<li><span class="math inline">\lambda\mathbf I</span> は、対角にλが並ぶ行列。<span class="math inline">\mathbf X^\top\mathbf X</span> の対角にλを足すだけ</li>
+<li><span class="math inline">\lambda=0</span> なら、第1回の解に戻る</li>
+</ul>
+</section>
+<section id="λを足すと逆行列がある" class="slide level2">
+<h2>λを足すと逆行列がある</h2>
+<p>2変数がまったく同じで、二乗和が <span class="math inline">S</span> のとき</p>
+<div style="font-size: 88%;">
+<p><span class="math display">
+\mathbf X^\top\mathbf X=\begin{bmatrix}S&amp;S\\S&amp;S\end{bmatrix},\qquad
+\mathbf X^\top\mathbf X+\lambda\mathbf I=\begin{bmatrix}S+\lambda&amp;S\\S&amp;S+\lambda\end{bmatrix}
+</span></p>
+</div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">2×2の逆行列の分母 <span class="math inline">ad-bc</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">罰則なし</td>
+<td style="text-align: left;"><span class="math inline">S\cdot S-S\cdot S=0</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">罰則あり</td>
+<td style="text-align: left;"><span class="math inline">(S+\lambda)^2-S^2=\lambda(2S+\lambda)&gt;0</span></td>
+</tr>
+</tbody>
+</table>
+<p>罰則なしでは、逆行列が無い。λを足せば、必ずある。</p>
+</section>
+<section id="todo対角にλを足して解く" class="slide level2" data-background-color="#fff6dc">
+<h2>Todo：対角にλを足して解く</h2>
+<p><span class="todo">紙に書いて解く（5分）</span></p>
+<p><span class="math display">
+\mathbf X=\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix},\qquad
+\boldsymbol y=\begin{bmatrix}1\\3\end{bmatrix},\qquad \lambda=1
+</span></p>
+<ol type="1">
+<li><span class="math inline">\mathbf X^\top\mathbf X</span> と <span class="math inline">\mathbf X^\top\boldsymbol y</span> を計算する</li>
+<li><span class="math inline">\mathbf X^\top\mathbf X</span> に逆行列があるかを調べる</li>
+<li><span class="math inline">\mathbf X^\top\mathbf X+\lambda\mathbf I</span> の逆行列を求め、Ridge回帰の係数を計算する</li>
+</ol>
+</section>
+<section id="答え対角にλを足して解く" class="slide level2">
+<h2>答え：対角にλを足して解く</h2>
+<div style="font-size: 86%;">
+<p><span class="math display">
+\mathbf X^\top\mathbf X=\begin{bmatrix}2&amp;2\\2&amp;2\end{bmatrix},\qquad
+\mathbf X^\top\boldsymbol y=\begin{bmatrix}4\\4\end{bmatrix},\qquad 2\cdot2-2\cdot2=0
+</span></p>
+<p><span class="math display">
+\hat{\boldsymbol\beta}_\lambda=\begin{bmatrix}3&amp;2\\2&amp;3\end{bmatrix}^{-1}\begin{bmatrix}4\\4\end{bmatrix}
+=\frac{1}{5}\begin{bmatrix}3&amp;-2\\-2&amp;3\end{bmatrix}\begin{bmatrix}4\\4\end{bmatrix}
+=\begin{bmatrix}0.8\\0.8\end{bmatrix}
+</span></p>
+</div>
+<ul>
+<li><span class="math inline">\mathbf X^\top\mathbf X</span> に逆行列は無い。最小二乗法では、<span class="math inline">\beta_1+\beta_2=2</span> ならどれも最小点</li>
+<li>Ridge回帰は、2つの変数に同じ係数を分け、和を2から1.6に縮めた</li>
+</ul>
+</section>
+<section id="係数が1つならκ倍に縮む" class="slide level2">
+<h2>係数が1つなら：κ倍に縮む</h2>
+<p><span class="math inline">\mathbf X</span> が1列だけなら、<span class="math inline">S=\boldsymbol x^\top\boldsymbol x</span>、<span class="math inline">c=\boldsymbol x^\top\boldsymbol y</span> とおく。</p>
+<p><span class="math display">
+\hat\beta_\lambda=\frac{c}{S+\lambda}=\underbrace{\frac{S}{S+\lambda}}_{\kappa}\cdot\frac{c}{S}
+</span></p>
+<ul>
+<li>最小二乗法の係数 <span class="math inline">c/S</span> を、<span class="math inline">\kappa</span> 倍に縮めたもの</li>
+<li><span class="math inline">0&lt;\kappa&lt;1</span>。0に近づくが、0にはならない。必須の「比で縮める」</li>
+</ul>
+</section>
+<section id="lassoの解" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>③ Lassoの解</h2>
+<p><span class="blockmap">① 分布の向き　② Ridge回帰の解　<span class="now">③ Lassoの解</span>　④ 座標降下法　⑤ 落とし穴</span></p>
+<p><span class="blockq">なぜ、ちょうど0になるか</span></p>
+</section>
+<section id="道筋1変数のlassoを解く" class="slide level2">
+<h2>道筋：1変数のLassoを解く</h2>
+<p><span class="math display">
+\begin{aligned}
+f(\beta)&amp;=\lVert\boldsymbol y-\boldsymbol x\beta\rVert_2^2+\lambda|\beta|\\
+&amp;=\boldsymbol y^\top\boldsymbol y-2c\beta+S\beta^2+\lambda|\beta|
+\end{aligned}
+</span></p>
+<p><span class="math inline">|\beta|</span> は0で尖っているので、0では微分できない。符号で場合分けする。</p>
+<ol type="1">
+<li>正の側：<span class="math inline">|\beta|=\beta</span> として微分する</li>
+<li>負の側：<span class="math inline">|\beta|=-\beta</span> として微分する</li>
+<li>どちらにも最小点が無ければ、0が最小点</li>
+</ol>
+</section>
+<section id="正の側に最小点があるとき" class="slide level2">
+<h2>①：正の側に最小点があるとき</h2>
+<p><span class="crumb"><span class="now">正の側</span>　負の側　0</span></p>
+<p><span class="math inline">\beta&gt;0</span> では <span class="math inline">|\beta|=\beta</span> なので</p>
+<p><span class="math display">
+f'(\beta)=-2c+2S\beta+\lambda=0\quad\Longrightarrow\quad\beta=\frac{c-\lambda/2}{S}
+</span></p>
+<ul>
+<li>これが正の側に入るのは、<span class="math inline">c&gt;\lambda/2</span> のとき</li>
+<li>最小二乗法の <span class="math inline">c/S</span> から、<span class="math inline">\dfrac{\lambda/2}{S}</span> だけ引いた値</li>
+</ul>
+</section>
+<section id="負の側に最小点があるとき" class="slide level2">
+<h2>②：負の側に最小点があるとき</h2>
+<p><span class="crumb">正の側　<span class="now">負の側</span>　0</span></p>
+<p><span class="math inline">\beta&lt;0</span> では <span class="math inline">|\beta|=-\beta</span> なので</p>
+<p><span class="math display">
+f'(\beta)=-2c+2S\beta-\lambda=0\quad\Longrightarrow\quad\beta=\frac{c+\lambda/2}{S}
+</span></p>
+<ul>
+<li>これが負の側に入るのは、<span class="math inline">c&lt;-\lambda/2</span> のとき</li>
+<li>正の側と同じ量だけ、0のほうへ近づく</li>
+</ul>
+</section>
+<section id="どちらでもなければ0" class="slide level2">
+<h2>③：どちらでもなければ0</h2>
+<p><span class="crumb">正の側　負の側　<span class="now">0</span></span></p>
+<p><span class="math inline">|c|\le\lambda/2</span> のとき</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">傾き <span class="math inline">f'(\beta)</span></th>
+<th style="text-align: left;">符号</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\beta&gt;0</span></td>
+<td style="text-align: left;"><span class="math inline">2S\beta+(\lambda-2c)</span></td>
+<td style="text-align: left;">正</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\beta&lt;0</span></td>
+<td style="text-align: left;"><span class="math inline">2S\beta-(\lambda+2c)</span></td>
+<td style="text-align: left;">負</td>
+</tr>
+</tbody>
+</table>
+<p>0の左では下がり、右では上がる。だから、尖りのある0が最小点になる。係数は、近い値ではなく、ちょうど0。</p>
+</section>
+<section id="軟しきい値差で縮める" class="slide level2">
+<h2>軟しきい値：差で縮める</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div style="font-size: 72%;">
+<p><span class="math display">
+\hat\beta=\begin{cases}(c-\lambda/2)/S&amp;(c&gt;\lambda/2)\\0&amp;(|c|\le\lambda/2)\\(c+\lambda/2)/S&amp;(c&lt;-\lambda/2)\end{cases}
+</span></p>
+</div>
+<ul>
+<li><span class="math inline">|c|</span> から <span class="math inline">\lambda/2</span> を引く。足りなければ0</li>
+<li>この縮め方が、軟しきい値</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div id="84ff75d5" class="cell" data-execution_count="45">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=029d319b" width="424" height="402"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="todo3つの係数を縮める" class="slide level2 tight" data-background-color="#fff6dc">
+<h2>Todo：3つの係数を縮める</h2>
+<p><span class="todo">紙に書いて解く（3分）</span></p>
+<p>互いに直交する3つの変数がある。どれも <span class="math inline">S=1</span> で、<span class="math inline">c</span> は <span class="math inline">3</span>、<span class="math inline">-2</span>、<span class="math inline">0.4</span>。</p>
+<p>λ = 1のとき</p>
+<ol type="1">
+<li>最小二乗法の係数 <span class="math inline">c/S</span> を求める</li>
+<li>Ridge回帰の係数 <span class="math inline">c/(S+\lambda)</span> を求める</li>
+<li>Lassoの係数を求める（<span class="math inline">|c|</span> から <span class="math inline">\lambda/2</span> を引き、足りなければ0）</li>
+</ol>
+<p>直交する変数では、1つずつ別々に解いてよい。</p>
+</section>
+<section id="答え3つの係数を縮める" class="slide level2">
+<h2>答え：3つの係数を縮める</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">変数1</th>
+<th style="text-align: right;">変数2</th>
+<th style="text-align: right;">変数3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">最小二乗法</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">−2</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ridge回帰</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lasso</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">−1.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ridge回帰は、どれも半分になる。0になる係数は無い</li>
+<li>Lassoは、どれも0.5だけ0に近づく。0.4は0.5に届かないので、ちょうど0</li>
+</ul>
+</section>
+<section id="座標降下法" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>④ 座標降下法</h2>
+<p><span class="blockmap">① 分布の向き　② Ridge回帰の解　③ Lassoの解　<span class="now">④ 座標降下法</span>　⑤ 落とし穴</span></p>
+<p><span class="blockq">変数が多いとき、Lassoをどう解くか</span></p>
+</section>
+<section id="変数で見る尖りは軸の上" class="slide level2">
+<h2>2変数で見る：尖りは軸の上</h2>
+<div id="561a5644" class="cell" data-execution_count="47">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=029d319b" width="752" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>青い点は最小二乗法、★は罰則を足した最小点。<span class="math inline">|\beta_1|+|\beta_2|</span> は軸の上で折れるので、Lassoの等高線も折れ、最小点が軸に乗る。変数2の係数がちょうど0。</p>
+</section>
+<section id="todo罰則の大きさを比べる" class="slide level2" data-background-color="#fff6dc">
+<h2>Todo：罰則の大きさを比べる</h2>
+<p><span class="todo">紙に書いて解く（3分）</span></p>
+<p>まったく同じ2変数なら、次の3つの係数はどれも同じ予測値を出す。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">A</th>
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">(\beta_1,\beta_2)</span></td>
+<td style="text-align: center;"><span class="math inline">(1,1)</span></td>
+<td style="text-align: center;"><span class="math inline">(2,0)</span></td>
+<td style="text-align: center;"><span class="math inline">(3,-1)</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>二乗の罰則 <span class="math inline">\beta_1^2+\beta_2^2</span> を計算する。Ridge回帰が選ぶ係数を答える</li>
+<li>絶対値の罰則 <span class="math inline">|\beta_1|+|\beta_2|</span> を計算する。Lassoが避ける係数を答える</li>
+</ol>
+</section>
+<section id="答え罰則の大きさを比べる" class="slide level2">
+<h2>答え：罰則の大きさを比べる</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">A <span class="math inline">(1,1)</span></th>
+<th style="text-align: right;">B <span class="math inline">(2,0)</span></th>
+<th style="text-align: right;">C <span class="math inline">(3,-1)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\beta_1^2+\beta_2^2</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\lvert\beta_1\rvert+\lvert\beta_2\rvert</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ridge回帰が選ぶのはA。同じ変数には、同じ係数を分ける</li>
+<li>Lassoでは、AとBが同じ。1つにまとめても損をしない</li>
+<li>どちらの罰則も、符号が逆のCを避ける。多重共線性で困った係数が選ばれなくなる</li>
+</ul>
+</section>
+<section id="座標降下法1つずつ解く" class="slide level2">
+<h2>座標降下法：1つずつ解く</h2>
+<p>変数がいくつもあると、Lassoの解は1本の式で書けない。</p>
+<ol type="1">
+<li>1つの係数 <span class="math inline">\beta_j</span> だけを動かし、ほかは止める</li>
+<li>1変数のLassoとして解く</li>
+<li><span class="math inline">j=1,\dots,p</span> を順にまわし、係数が動かなくなるまで繰り返す</li>
+</ol>
+<p>これを座標降下法と呼ぶ。片方を止めてもう片方を決めるのは、第2回のk-meansと同じ進め方。</p>
+</section>
+<section id="ほかの係数を止めると1変数" class="slide level2">
+<h2>ほかの係数を止めると1変数</h2>
+<p>変数 <span class="math inline">j</span> 以外の予測値を、<span class="math inline">\boldsymbol y</span> から引いておく。</p>
+<p><span class="math display">
+\boldsymbol r_j=\boldsymbol y-\sum_{l\neq j}\boldsymbol x_l\beta_l
+</span></p>
+<p><span class="math display">
+\lVert\boldsymbol r_j-\boldsymbol x_j\beta_j\rVert_2^2+\lambda|\beta_j|+\text{定数}
+</span></p>
+<ul>
+<li><span class="math inline">\boldsymbol y</span> を <span class="math inline">\boldsymbol r_j</span>、<span class="math inline">\boldsymbol x</span> を <span class="math inline">\boldsymbol x_j</span> に替えた1変数のLasso</li>
+<li>更新は、<span class="math inline">S=\boldsymbol x_j^\top\boldsymbol x_j</span>、<span class="math inline">c=\boldsymbol x_j^\top\boldsymbol r_j</span> とした軟しきい値</li>
+</ul>
+</section>
+<section id="つずつ更新して最小点へ" class="slide level2">
+<h2>1つずつ更新して最小点へ</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<ul>
+<li>1回の更新で動く係数は1つ。だから、動きは軸に平行</li>
+<li>どの更新でも、目的関数は上がらない</li>
+<li>似た2変数では、等高線が細長いので、何度も小さく折り返す</li>
+</ul>
+</div><div class="column" style="width:54%;">
+<div id="097cb351" class="cell" data-execution_count="48">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=029d319b" width="404" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="似た変数のうち1つを残す" class="slide level2">
+<h2>似た変数のうち1つを残す</h2>
+<div id="bf345d7a" class="cell" data-execution_count="49">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-50-output-1.png?v=029d319b" width="1122" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>相関0.95の2変数のSolution Path。Ridge回帰は、似た変数に係数を分け合う。Lassoは、変数1が <span class="math inline">\boldsymbol y</span> をほぼ説明すると、変数2の <span class="math inline">c=\boldsymbol x_2^\top\boldsymbol r_2</span> がしきい値に届かず、0になる。</p>
+</section>
+<section id="落とし穴" class="slide level2 door center" data-background-color="#eef2f7">
+<h2>⑤ 落とし穴</h2>
+<p><span class="blockmap">① 分布の向き　② Ridge回帰の解　③ Lassoの解　④ 座標降下法　<span class="now">⑤ 落とし穴</span></span></p>
+<p><span class="blockq">選んだ後の結果は、どこまで信じてよいか</span></p>
+</section>
+<section id="選んだλの誤差は小さく出る" class="slide level2">
+<h2>選んだλの誤差は小さく出る</h2>
+<ul>
+<li>交差検証の誤差が最も小さいλを選んだ</li>
+<li>その誤差には、たまたま小さく出た分も入っている</li>
+<li>選ぶのに使ったサンプルでは、選んだ後の良さは測れない</li>
+</ul>
+<p>前回の、問題集・模試・本番と同じ。模試の点で勉強法を選んだら、力は本番で測る。</p>
+<p>→ 選ぶのに使っていないサンプルで測り直す</p>
+</section>
+<section id="外側で測り内側で選ぶ" class="slide level2">
+<h2>外側で測り、内側で選ぶ</h2>
+<div id="e6c1ebfe" class="cell" data-execution_count="53">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-54-output-1.png?v=029d319b" width="1062" height="330"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>1組を測る側に取り置く。残りだけで交差検証をしてλを選び、係数を決めてから、取り置いた組で測る。これを入れ子の交差検証と呼ぶ。</p>
+</section>
+<section id="リボフラビンで測り直す" class="slide level2">
+<h2>リボフラビンで測り直す</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">交差検証の誤差</th>
+<th style="text-align: right;">Ridge回帰</th>
+<th style="text-align: right;">Lasso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">選んだλの誤差</td>
+<td style="text-align: right;">0.287</td>
+<td style="text-align: right;">0.285</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">入れ子で測り直す</td>
+<td style="text-align: right;">0.300</td>
+<td style="text-align: right;">0.328</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>どちらも、測り直すと少し大きくなった</li>
+<li>それでも、平均だけの予測の 0.86 よりずっと小さい</li>
+</ul>
+<p>λを選ぶところまで含めた手続きの良さは、下の行で報告する。</p>
+</section>
+<section id="残った遺伝子を信じすぎない" class="slide level2">
+<h2>残った遺伝子を信じすぎない</h2>
+<ul>
+<li>残った：似た遺伝子の代わりに選ばれただけかもしれない</li>
+<li>残らなかった：関係が無いとは限らない。似た遺伝子が残っただけかもしれない</li>
+<li>残った変数で最小二乗法をやり直し、係数の区間を読むと、狭すぎる。選んだことによる揺れが入らないから</li>
+</ul>
+<p>標本を作り直し、何回残るかを一緒に報告する。</p>
+</section>
+<section id="わかったこと理屈から" class="slide level2">
+<h2>わかったこと：理屈から</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Ridge回帰</th>
+<th style="text-align: left;">Lasso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">縮め方</td>
+<td style="text-align: left;">同じ比</td>
+<td style="text-align: left;">同じ量（軟しきい値）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">似た変数</td>
+<td style="text-align: left;">係数を分け合う</td>
+<td style="text-align: left;">1つを残しやすい</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">係数</td>
+<td style="text-align: left;">すべて残る</td>
+<td style="text-align: left;">少数だけ残る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">解き方</td>
+<td style="text-align: left;">1本の式</td>
+<td style="text-align: left;">座標降下法</td>
+</tr>
+</tbody>
+</table>
+<p>予測だけならどちらでも。似た変数をまとめて残したいならRidge回帰、少数の変数で書きたいならLasso。</p>
+</section></section>
+<section>
+<section id="締め" class="title-slide slide level1 part center">
+<h1>締め</h1>
+
+</section>
+<section id="まとめ揺れる縮める選ぶ" class="slide level2">
+<h2>まとめ：揺れる・縮める・選ぶ</h2>
+<div style="font-size: 90%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 23%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">言葉</th>
+<th style="text-align: left;">中身</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">揺れる</td>
+<td style="text-align: left;">多重共線性</td>
+<td style="text-align: left;">似た変数があると、係数が大きく揺れる</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">縮める</td>
+<td style="text-align: left;">Ridge回帰</td>
+<td style="text-align: left;">二乗の罰則。揺れが減り、偏りが入る</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0にする</td>
+<td style="text-align: left;">Lasso</td>
+<td style="text-align: left;">絶対値の罰則。使う変数を選ぶ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">選ぶ</td>
+<td style="text-align: left;">交差検証</td>
+<td style="text-align: left;">λを、手元のサンプルを分けて選ぶ</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="次回予告" class="slide level2">
+<h2>次回予告</h2>
+<p>ここまでの目的変数は、進行度や生産量のような量だった。</p>
+<ul>
+<li>目的変数が「はい」か「いいえ」なら、どうするか</li>
+<li>最小二乗法は、そのまま使えるか</li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slide_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slide_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slide_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slide_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <style>.reveal .todo{display:block;width:fit-content;font-size:0.7em;line-height:1.4;color:#fff;background:#b45309;border-radius:6px;padding:0.15em 0.7em;margin:0 0 0.6em;}.reveal section.tight>*:not(h2):not(p:has(.todo)){font-size:0.85em;}.reveal .blockq::before{content:'問い：';}.reveal .slides section img:not(.r-stretch){max-width:100%;height:auto;}</style><script>document.querySelectorAll('.reveal .quarto-title-block .title').forEach(function (h) { h.innerHTML = h.innerHTML.replace(/^多変量解析\s*/, '多変量解析<br>'); });</script>
+    
+
+</body></html>

@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slide_mid_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/popper.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slide_mid_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slide_mid_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slide_mid_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <title>第11回 因子分析</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/theme/quarto-4b4ed1902c9083ab2484a62710a0696f.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+  <link href="slide_mid_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">第11回 因子分析</h1>
+  <p class="subtitle">因子分析を使う → 主成分分析の仲間と比べる → 発展（推定の中身と証明）</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section id="この回の組み立て" class="slide level2" data-chapter="I-1">
+<h2>この回の組み立て</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 48%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">部</th>
+<th style="text-align: left;">中身</th>
+<th style="text-align: left;">求めること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">必須</td>
+<td style="text-align: left;">パス図・モデル・共分散構造、負荷量の読み方、共通性と独自性、回転、因子の数</td>
+<td style="text-align: left;">覚える</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">標準</td>
+<td style="text-align: left;">主成分分析の仲間との比較</td>
+<td style="text-align: left;">筋道を追えればよい</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">発展</td>
+<td style="text-align: left;">最尤法の中身と計算、因子得点、証明、練習問題</td>
+<td style="text-align: left;">導けなくてよい</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<section id="必須-因子分析を使う" class="title-slide slide level1 part center">
+<h1>必須　因子分析を使う</h1>
+
+</section>
+<section id="前回の振り返り低ランク近似" class="slide level2" data-chapter="I-1">
+<h2>前回の振り返り：低ランク近似</h2>
+<ul>
+<li>第10回は、データ行列を低ランク近似 <span class="math inline">\mathbf X\approx\mathbf F\mathbf A^\top</span> で表し、特異値分解1回で解いた</li>
+<li><span class="math inline">\mathbf F</span> が得点、<span class="math inline">\mathbf A</span> が負荷量。負荷量の符号と大きさで主成分を読んだ</li>
+<li>近似しきれない部分は、全変数まとめて誤差とみた</li>
+</ul>
+</section>
+<section id="場面シリアル65銘柄" class="slide level2 smaller" data-chapter="I-1">
+<h2>場面：シリアル65銘柄</h2>
+<div class="cm" style="font-size:0.9em">
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>銘柄</th>
+<th>カロリー</th>
+<th>たんぱく質</th>
+<th>脂質</th>
+<th>ナトリウム</th>
+<th>食物繊維</th>
+<th>炭水化物</th>
+<th>糖分</th>
+<th>カリウム</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>100% Bran</td>
+<td>212</td>
+<td>12</td>
+<td>3</td>
+<td>394</td>
+<td>30</td>
+<td>15</td>
+<td>18</td>
+<td>848</td>
+</tr>
+<tr class="even">
+<td>Cheerios</td>
+<td>88</td>
+<td>5</td>
+<td>2</td>
+<td>232</td>
+<td>2</td>
+<td>14</td>
+<td>1</td>
+<td>84</td>
+</tr>
+<tr class="odd">
+<td>Corn Pops</td>
+<td>110</td>
+<td>1</td>
+<td>0</td>
+<td>90</td>
+<td>1</td>
+<td>13</td>
+<td>12</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Special K</td>
+<td>110</td>
+<td>6</td>
+<td>0</td>
+<td>230</td>
+<td>1</td>
+<td>16</td>
+<td>3</td>
+<td>55</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>米国の朝食シリアル 65 銘柄の、1カップあたりの栄養成分 8 変数（4銘柄だけ示した）。</p>
+</section>
+<section id="困りごと変数に固有の変動" class="slide level2" data-chapter="I-1">
+<h2>困りごと：変数に固有の変動</h2>
+<div id="ba981293" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-6-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="875" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>ナトリウムは 48% が残差として残った。主成分が足りないのか、ナトリウムに固有の変動なのか？</p>
+</section>
+<section id="今回の問い" class="slide level2" data-chapter="I-1">
+<h2>今回の問い</h2>
+<p>因子分析は、主成分分析とどこが同じで、どこが違うか？（困りごとに答える）</p>
+</section>
+<section id="パス図観測した4つの変数" class="slide level2" data-chapter="I-2">
+<h2>パス図：観測した4つの変数</h2>
+<div id="be757dcd" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-9-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="797" height="348"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>変数どうしの相関を、観測されない共通の原因で説明したい。観測した変数は四角で描く（パス図）。</p>
+</section>
+<section id="パス図共通因子から変数へ" class="slide level2" data-chapter="I-2">
+<h2>パス図：共通因子から変数へ</h2>
+<div id="9980ac33" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="797" height="348"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>観測されない共通因子（楕円）から、各変数へ線を引く。線の重み <span class="math inline">\lambda_{jm}</span> が因子負荷量。</p>
+</section>
+<section id="パス図変数ごとの独自因子" class="slide level2" data-chapter="I-2">
+<h2>パス図：変数ごとの独自因子</h2>
+<div id="db869065" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-11-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="797" height="348"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>共通因子で説明しきれない部分は、変数ごとの独自因子が受け持つ。独自因子1は、変数1にだけ寄与する。</p>
+</section>
+<section id="ここまで共通部分ここは独自部分" class="slide level2" data-chapter="I-2">
+<h2>ここまで共通部分、ここは独自部分</h2>
+<div id="8003561a" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-12-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="797" height="348"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>上の段（青）が共通部分 <span class="math inline">\mathbf F\boldsymbol\Lambda^\top</span>、下の段（灰）が独自部分 <span class="math inline">\mathbf E</span>。データ＝共通部分＋独自部分。</p>
+</section>
+<section id="たとえ5教科のテスト" class="slide level2" data-chapter="I-7">
+<h2>たとえ：5教科のテスト</h2>
+<div id="6f3d3787" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-13-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="610" height="285"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>学力：どの教科も上げる</li>
+<li>理系・文系：理系（赤）と文系（青）で逆向き</li>
+<li>残り：教科ごとの得意・不得意</li>
+</ul>
+</section>
+<section id="主成分分析も同じ形で描ける" class="slide level2" data-chapter="I-2">
+<h2>主成分分析も同じ形で描ける</h2>
+<div id="7f14eb34" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-15-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="797" height="348"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>第10回の主成分分析も、上の段は同じ形。近似しきれない部分は、全変数まとめて1つの誤差とみた。</p>
+</section>
+<section id="違うのは下の段だけ" class="slide level2" data-chapter="I-2">
+<h2>違うのは下の段だけ</h2>
+<div id="081cb7ab" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-16-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="1416" height="383"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>共通部分は同じ形。残りを、主成分分析はモデルに含めず捨て、因子分析は独自部分としてモデルに含める。</p>
+</section>
+<section id="モデル1サンプルで" class="slide level2" data-chapter="I-2">
+<h2>モデル：1サンプルで</h2>
+<p><span class="math display">
+\begin{aligned}
+\tilde{\boldsymbol x}_i&amp;=\underbrace{\boldsymbol\Lambda\tilde{\boldsymbol f}_i}_{\text{共通部分}}+\underbrace{\tilde{\boldsymbol\varepsilon}_i}_{\text{独自部分}}\\
+\tilde{\boldsymbol f}_i&amp;\sim N(\mathbf 0,\mathbf I_Q),\qquad
+\tilde{\boldsymbol\varepsilon}_i\sim N(\mathbf 0,\boldsymbol\Psi)
+\end{aligned}
+</span></p>
+<ul>
+<li><span class="math inline">\boldsymbol\Lambda</span>（ラムダ、<span class="math inline">p\times Q</span>）：因子負荷量</li>
+<li><span class="math inline">\boldsymbol\Psi=\operatorname{diag}(\psi_1,\dots,\psi_p)</span>：分散は変数ごとに違ってよい</li>
+<li>独自因子どうしも、共通因子と独自因子も無相関</li>
+</ul>
+</section>
+<section id="モデル行列で書く" class="slide level2" data-chapter="I-2">
+<h2>モデル：行列で書く</h2>
+<p><span class="math display">
+\mathbf X=\mathbf F\boldsymbol\Lambda^\top+\mathbf E
+</span></p>
+<ul>
+<li>1サンプルの式を <span class="math inline">n</span> 行積んだ</li>
+<li>主成分分析の <span class="math inline">\mathbf X\approx\mathbf F\mathbf A^\top</span> と同じ形</li>
+<li>因子分析は、<span class="math inline">\mathbf E</span> の列ごとの分散 <span class="math inline">\psi_j</span> も推定する</li>
+<li>因子の分散は1。大きさは <span class="math inline">\boldsymbol\Lambda</span> に入る</li>
+</ul>
+</section>
+<section id="xの平均0" class="slide level2" data-chapter="I-2">
+<h2>xの平均：0</h2>
+<p><span class="math display">
+\mathbb E[\tilde{\boldsymbol x}_i]=\boldsymbol\Lambda\,\mathbb E[\tilde{\boldsymbol f}_i]+\mathbb E[\tilde{\boldsymbol\varepsilon}_i]=\mathbf 0
+</span></p>
+<ul>
+<li>期待値は和を中に通し、定数の <span class="math inline">\boldsymbol\Lambda</span> を外に出せる</li>
+<li>共通因子も独自因子も、平均は <span class="math inline">\mathbf 0</span>（モデルの仮定）</li>
+</ul>
+</section>
+<section id="xの共分散を導く" class="slide level2" data-chapter="I-2">
+<h2>xの共分散を導く</h2>
+<div style="font-size: 75%;">
+<p><span class="math display">
+\begin{aligned}
+\operatorname{\mathbb{C}ov}(\tilde{\boldsymbol x}_i)&amp;=\mathbb E[\tilde{\boldsymbol x}_i\tilde{\boldsymbol x}_i^\top]=\mathbb E\bigl[(\boldsymbol\Lambda\tilde{\boldsymbol f}_i+\tilde{\boldsymbol\varepsilon}_i)(\tilde{\boldsymbol f}_i^\top\boldsymbol\Lambda^\top+\tilde{\boldsymbol\varepsilon}_i^\top)\bigr]\\
+&amp;=\boldsymbol\Lambda\,\mathbb E[\tilde{\boldsymbol f}_i\tilde{\boldsymbol f}_i^\top]\boldsymbol\Lambda^\top+\boldsymbol\Lambda\,\mathbb E[\tilde{\boldsymbol f}_i\tilde{\boldsymbol\varepsilon}_i^\top]+\mathbb E[\tilde{\boldsymbol\varepsilon}_i\tilde{\boldsymbol f}_i^\top]\boldsymbol\Lambda^\top+\mathbb E[\tilde{\boldsymbol\varepsilon}_i\tilde{\boldsymbol\varepsilon}_i^\top]\\
+&amp;=\boldsymbol\Lambda\boldsymbol\Lambda^\top+\boldsymbol\Psi=\boldsymbol\Sigma
+\end{aligned}
+</span></p>
+<ul>
+<li>1行目：平均が <span class="math inline">\mathbf 0</span> なので、共分散は <span class="math inline">\mathbb E[\tilde{\boldsymbol x}_i\tilde{\boldsymbol x}_i^\top]</span>。モデルを代入した</li>
+<li>2行目：積を展開し、定数の <span class="math inline">\boldsymbol\Lambda</span> を期待値の外に出した</li>
+<li>3行目：<span class="math inline">\mathbb E[\tilde{\boldsymbol f}_i\tilde{\boldsymbol f}_i^\top]=\mathbf I_Q</span>、<span class="math inline">\mathbb E[\tilde{\boldsymbol\varepsilon}_i\tilde{\boldsymbol\varepsilon}_i^\top]=\boldsymbol\Psi</span>。間の2項は無相関で <span class="math inline">\mathbf O</span></li>
+</ul>
+</div>
+</section>
+<section id="共分散構造σλλᵀψ" class="slide level2" data-chapter="I-2">
+<h2>共分散構造：Σ＝ΛΛᵀ＋Ψ</h2>
+<p><span class="math display">
+\boldsymbol\Sigma=\operatorname{\mathbb{C}ov}(\tilde{\boldsymbol x}_i)=\underbrace{\boldsymbol\Lambda\boldsymbol\Lambda^\top}_{\text{共通因子}}+\underbrace{\boldsymbol\Psi}_{\text{独自因子}}
+</span></p>
+<div id="568ae150" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-19-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="779" height="201"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>前の枚で導いた式。図は5教科のたとえで、負荷量を仮に決めて描いた。</p>
+</section>
+<section id="共分散構造2変数1因子で" class="slide level2" data-chapter="I-2">
+<h2>共分散構造：2変数・1因子で</h2>
+<div style="font-size: 85%;">
+<p><span class="math display">
+\boldsymbol\Sigma=\begin{bmatrix}\lambda_1^2+\psi_1&amp;\lambda_1\lambda_2\\\lambda_1\lambda_2&amp;\lambda_2^2+\psi_2\end{bmatrix}
+=\begin{bmatrix}\lambda_1\\\lambda_2\end{bmatrix}\begin{bmatrix}\lambda_1&amp;\lambda_2\end{bmatrix}+\begin{bmatrix}\psi_1&amp;0\\0&amp;\psi_2\end{bmatrix}
+</span></p>
+</div>
+<ul>
+<li>モデル：<span class="math inline">x_{i1}=\lambda_1f_i+\varepsilon_{i1}</span>、<span class="math inline">x_{i2}=\lambda_2f_i+\varepsilon_{i2}</span></li>
+<li>2変数が共有するのは <span class="math inline">f_i</span> だけ。共分散 <span class="math inline">\lambda_1\lambda_2</span> に <span class="math inline">\psi</span> は入らない</li>
+<li>例：<span class="math inline">\lambda_1=\lambda_2=0.8</span>、<span class="math inline">\psi_1=\psi_2=0.36</span> なら、分散は1、共分散は0.64</li>
+</ul>
+</section>
+<section id="σを読む共通因子だけが作る" class="slide level2" data-chapter="I-2">
+<h2>Σを読む：共通因子だけが作る</h2>
+<div id="37b3dd38" class="cell" data-execution_count="19">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-20-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="787" height="207"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>対角の外 <span class="math inline">\sigma_{jk}=\sum_m\lambda_{jm}\lambda_{km}</span>：共通因子だけが作る</li>
+<li>英語と国語：符号が同じで大きい。英語と数学：打ち消し合って小さい</li>
+<li>対角：共通因子の分と <span class="math inline">\psi_j</span> の和</li>
+</ul>
+</section>
+<section id="人工データ6変数100サンプル" class="slide level2 smaller" data-chapter="I-2">
+<h2>人工データ：6変数・100サンプル</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>サンプル</th>
+<th>変数1</th>
+<th>変数2</th>
+<th>変数3</th>
+<th>変数4</th>
+<th>変数5</th>
+<th>変数6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>+2.4</td>
+<td>+1.9</td>
+<td>+1.0</td>
+<td>-2.6</td>
+<td>-2.6</td>
+<td>+0.6</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>-0.4</td>
+<td>+0.7</td>
+<td>+0.1</td>
+<td>+0.0</td>
+<td>-0.5</td>
+<td>-1.0</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>-0.3</td>
+<td>-0.7</td>
+<td>-0.5</td>
+<td>-0.3</td>
+<td>-0.4</td>
+<td>-0.6</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>-2.1</td>
+<td>-1.8</td>
+<td>-2.9</td>
+<td>-0.4</td>
+<td>-1.3</td>
+<td>+0.2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>人工データ：100サンプル・6変数（標準化した値。4サンプルを示した）</li>
+<li>2つの要因から作った：変数1〜3に寄与する要因と、変数4・5に寄与する要因</li>
+<li>2因子の因子分析を当てはめる（計算は発展の部）</li>
+</ul>
+</section>
+<section id="負荷量行列-hatboldsymbollambda" class="slide level2 smaller" data-chapter="I-7">
+<h2>負荷量行列 <span class="math inline">\hat{\boldsymbol\Lambda}</span></h2>
+<p><span class="math display">
+\small\begin{bmatrix}\tilde x_{i1}\\ \tilde x_{i2}\\ \tilde x_{i3}\\ \tilde x_{i4}\\ \tilde x_{i5}\\ \tilde x_{i6}\end{bmatrix}=\underbrace{\begin{bmatrix}0.90 &amp; 0.00\\ 0.89 &amp; 0.04\\ 0.72 &amp; 0.29\\ 0.02 &amp; 0.90\\ 0.14 &amp; 0.77\\ 0.30 &amp; 0.14\end{bmatrix}}_{\hat{\boldsymbol\Lambda}}\begin{bmatrix}\tilde f_{i1}\\ \tilde f_{i2}\end{bmatrix}+\tilde{\boldsymbol\varepsilon}_i
+</span></p>
+<ul>
+<li>2因子の因子分析で推定した負荷量。<span class="math inline">\hat{\boldsymbol\Lambda}</span> は <span class="math inline">6\times 2</span></li>
+<li>行 <span class="math inline">j</span>：変数 <span class="math inline">j</span> の式 <span class="math inline">\tilde x_{ij}=\hat\lambda_{j1}\tilde f_{i1}+\hat\lambda_{j2}\tilde f_{i2}+\tilde\varepsilon_{ij}</span> の係数</li>
+<li>列 <span class="math inline">m</span>：因子 <span class="math inline">m</span> が6つの変数それぞれに寄与する大きさ</li>
+</ul>
+</section>
+<section id="列ごとに棒グラフにする" class="slide level2" data-chapter="I-7">
+<h2>列ごとに棒グラフにする</h2>
+<div id="fa6b7cb9" class="cell" data-execution_count="24">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-25-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="945" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>1列目→因子1の棒、2列目→因子2の棒（地の色で対応）</li>
+<li>棒の長さ＝行列の値。行は変数ごとにそろえた</li>
+</ul>
+</section>
+<section id="負荷量を読む" class="slide level2" data-chapter="I-7">
+<h2>負荷量を読む</h2>
+<div id="afdf253f" class="cell" data-execution_count="25">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-26-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="945" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>因子1・因子2は、それぞれ何を表しているか。</p>
+</section>
+<section id="因子1は変数13因子2は変数45" class="slide level2" data-chapter="I-7">
+<h2>因子1は変数1〜3、因子2は変数4・5</h2>
+<div id="79a7a62c" class="cell" data-execution_count="26">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="945" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>因子1は変数1〜3、因子2は変数4・5の負荷量が大きい</li>
+<li>変数6は、どちらも小さい（0.30、0.14）</li>
+</ul>
+</section>
+<section id="共通性と独自性" class="slide level2" data-chapter="I-7">
+<h2>共通性と独自性</h2>
+<div id="20565ab0" class="cell" data-execution_count="29">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-30-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="874" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>分散（<span class="math inline">\boldsymbol\Sigma</span> の対角）＝共通性（青）＋独自性 <span class="math inline">\psi_j</span>（灰）</li>
+<li>変数6：独自性 0.89。分散のほとんどが独自部分</li>
+</ul>
+</section>
+<section id="負荷量を平面に描く" class="slide level2" data-chapter="I-7">
+<h2>負荷量を平面に描く</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>読んだ負荷量 <span class="math inline">(\lambda_{j1},\lambda_{j2})</span> を点で描いた</li>
+<li>変数1〜3は因子1の軸、変数4・5は因子2の軸の近く</li>
+<li>ほぼ1本の軸にだけ大きな座標を持つ：単純構造</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="a914b5e6" class="cell" data-execution_count="31">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=89c9b47f" width="377" height="378"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="同じ当てはまりの別の負荷量" class="slide level2" data-chapter="I-7">
+<h2>同じ当てはまりの、別の負荷量</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>同じだけよく当てはまる負荷量が、ほかにもある</li>
+<li>変数1〜5が、両方の因子に大きめの負荷量を持つ</li>
+<li>これでは名前を付けにくい</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="9369769b" class="cell" data-execution_count="32">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-33-output-1.png?v=89c9b47f" width="377" height="378"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="軸を回す" class="slide level2" data-chapter="I-7">
+<h2>軸を回す</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>点（変数）は動かさず、座標軸を回す</li>
+<li>軸がまとまりを通れば、各変数はほぼ1本の軸に乗る</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="a7e5744d" class="cell" data-execution_count="33">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-34-output-1.png?v=89c9b47f" width="410" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="回しても同じ回転の不定性" class="slide level2" data-chapter="I-7">
+<h2>回しても同じ：回転の不定性</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div style="font-size: 75%;">
+<p><span class="math display">
+\begin{aligned}
+\mathbf F\boldsymbol\Lambda^\top&amp;=(\mathbf F\mathbf R)(\boldsymbol\Lambda\mathbf R)^\top\\
+\boldsymbol\Lambda\boldsymbol\Lambda^\top&amp;=(\boldsymbol\Lambda\mathbf R)(\boldsymbol\Lambda\mathbf R)^\top
+\end{aligned}
+</span></p>
+</div>
+<ul>
+<li>回転 <span class="math inline">\mathbf R</span> で回すと、負荷量は <span class="math inline">\boldsymbol\Lambda\mathbf R</span> に変わる</li>
+<li>共通部分も <span class="math inline">\boldsymbol\Sigma</span> も変わらない：回転の不定性</li>
+<li>第10回の主成分と同じ式</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="2255f5be" class="cell" data-execution_count="34">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-35-output-1.png?v=89c9b47f" width="410" height="390"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="回した軸がまとまりを通る" class="slide level2" data-chapter="I-7">
+<h2>回した軸が、まとまりを通る</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>因子1の軸は変数1〜3、因子2の軸は変数4・5の近くを通る</li>
+<li>回した軸で描き直すと、最初に読んだ負荷量になる</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="acd01a4f" class="cell" data-execution_count="35">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-36-output-1.png?v=89c9b47f" width="408" height="370"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="バリマックス回転" class="slide level2" data-chapter="I-7">
+<h2>バリマックス回転</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>回す向きを数で決める。負荷量の二乗の分散を、因子ごとに大きくする（バリマックス回転）</li>
+<li>負荷量は、0に近いか大きいかに分かれる</li>
+<li>最初に読んだ負荷量は、これで選んだ答え</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="6859bc3e" class="cell" data-execution_count="36">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-37-output-1.png?v=89c9b47f" width="408" height="370"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="回転法はいくつもある" class="slide level2" data-chapter="I-7">
+<h2>回転法はいくつもある</h2>
+<ul>
+<li>解釈しやすさを数で測り、それが最大になる向きに回す</li>
+<li>測り方の違いで、回転法がいくつもある</li>
+<li>直交回転（バリマックスなど）：因子は無相関のまま</li>
+<li>斜交回転（プロマックスなど）：因子どうしの相関を許す</li>
+<li>どれを選んでも、データへの当てはまりは同じ</li>
+</ul>
+</section>
+<section id="因子の数固有値で見る" class="slide level2" data-chapter="I-7">
+<h2>因子の数：固有値で見る</h2>
+<div id="f793c4f7" class="cell" data-execution_count="38">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-39-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="897" height="213"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>スクリープロット（第10回）：折れ目までの数</li>
+<li>カイザー基準：固有値が1を超える数</li>
+<li>平行分析：無相関なデータの固有値を超える数</li>
+<li>人工データでは、3つとも 2 個</li>
+</ul>
+</section>
+<section id="因子の数bicで比べる" class="slide level2" data-chapter="I-7">
+<h2>因子の数：BICで比べる</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>因子の数 <span class="math inline">Q</span></th>
+<th><span class="math inline">\hat\ell_Q</span></th>
+<th><span class="math inline">d_Q</span></th>
+<th>BIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>-763.1</td>
+<td>18</td>
+<td>1609.1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>-723.1</td>
+<td>23</td>
+<td>1552.2</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>-722.5</td>
+<td>27</td>
+<td>1569.3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>尤度のあるモデルなので、第9回のBICも使える</li>
+<li>パラメータの数から、回転で決まらない <span class="math inline">Q(Q-1)/2</span> 個を引く</li>
+<li>BICも 2 個で最小。作ったときの因子の数と同じ</li>
+</ul>
+</section>
+<section id="データシリアルデータ" class="slide level2" data-chapter="II-1">
+<h2>データ：シリアルデータ</h2>
+<p>実データは理論どおりとは限らない。外れたら理由を考える。うまくいったら最高。</p>
+<ul>
+<li>冒頭のシリアル65銘柄・8変数（標準化）</li>
+<li>因子の数を、固有値の3つの基準とBICで比べた</li>
+<li>3因子をバリマックス回転した</li>
+</ul>
+</section>
+<section id="予想シリアルデータ" class="slide level2" data-chapter="II-1">
+<h2>予想：シリアルデータ</h2>
+<ul>
+<li>予想①：どの基準も、同じ因子の数を選ぶはず（人工データではどれも2）</li>
+<li>予想②：回すと因子に名前が付くはず。ナトリウムの独自性は大きいはず</li>
+</ul>
+</section>
+<section id="結果①固有値の基準は分かれる" class="slide level2" data-chapter="II-3">
+<h2>結果①：固有値の基準は分かれる</h2>
+<div id="4cdf1de1" class="cell" data-execution_count="42">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-43-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="908" height="243"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>カイザー基準：3 個</li>
+<li>平行分析：1 個（2番目 1.34 ＜ 1.47）</li>
+<li>スクリープロット：1番目の後と3番目の後に折れ目</li>
+</ul>
+</section>
+<section id="結果①bicは下がり続ける" class="slide level2" data-chapter="II-3">
+<h2>結果①：BICは下がり続ける</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>因子の数 <span class="math inline">Q</span></th>
+<th><span class="math inline">\hat\ell_Q</span></th>
+<th><span class="math inline">d_Q</span></th>
+<th>BIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>-583.3</td>
+<td>24</td>
+<td>1266.8</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>-508.7</td>
+<td>31</td>
+<td>1146.8</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>-452.5</td>
+<td>37</td>
+<td>1059.4</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>-423.7</td>
+<td>42</td>
+<td>1022.7</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>BICは推定できる上限の4個まで下がり続け、谷が無い</li>
+<li>予想は外れた。基準ごとに 1・3・4以上と分かれた。なぜか</li>
+</ul>
+</section>
+<section id="なぜbicは真のモデルを探す" class="slide level2" data-chapter="II-5">
+<h2>なぜ：BICは真のモデルを探す</h2>
+<ul>
+<li>人工データは「2つの共通因子＋変数ごとに独立な独自因子」から作った。モデルが正しかった</li>
+<li>シリアルデータでは、3因子を当てはめた後も、変数どうしの残差相関が最大 0.21 ある</li>
+<li>残差相関を説明できる限り、BICは因子を増やすほうを選ぶ</li>
+</ul>
+</section>
+<section id="なぜ平行分析は厳しい" class="slide level2" data-chapter="II-5">
+<h2>なぜ：平行分析は厳しい</h2>
+<ul>
+<li>65銘柄では、無相関なデータでも2番目は 1.47 まで出る</li>
+<li>データの 1.34・1.18 は、偶然と区別しきれない</li>
+<li>平行分析は、偶然では出ないものだけを数える</li>
+</ul>
+</section>
+<section id="因子で読む" class="slide level2" data-chapter="II-5">
+<h2>3因子で読む</h2>
+<ul>
+<li>3を指す：カイザー基準、スクリープロットの2つ目の折れ目</li>
+<li>3因子なら、回した負荷量に名前が付く（次の枚）</li>
+<li>因子の数は、いくつかの基準を見て、解釈できる数を選ぶ</li>
+</ul>
+</section>
+<section id="結果②因子分析の3因子" class="slide level2" data-chapter="II-4">
+<h2>結果②：因子分析の3因子</h2>
+<div id="eecd8742" class="cell" data-execution_count="44">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-45-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="1062" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>3因子・バリマックス回転。各変数がほぼ1つの因子にだけ大きな負荷量を持つ。</p>
+</section>
+<section id="手を動かす因子に名前を付ける" class="slide level2" data-chapter="II-4">
+<h2>手を動かす：因子に名前を付ける</h2>
+<div id="0aa05023" class="cell" data-execution_count="45">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-46-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="1066" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>約3分。負荷量の大きい変数に共通する中身から、3つの因子に短い名前を付ける。どの因子にもはっきり入らない変数はどれか。</p>
+</section>
+<section id="結果②3因子に名前が付く" class="slide level2" data-chapter="II-4">
+<h2>結果②：3因子に名前が付く</h2>
+<div id="765f43ae" class="cell" data-execution_count="47">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-48-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="1076" height="252"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>ナトリウム：どの因子にも入らず、独自性 0.60（予想どおり）</li>
+<li>カロリー：独自性が0。なぜか</li>
+</ul>
+</section>
+<section id="なぜカロリーはほぼ計算で決まる" class="slide level2" data-chapter="II-5">
+<h2>なぜ：カロリーはほぼ計算で決まる</h2>
+<p><span class="math display">
+\begin{aligned}
+\text{カロリー}&amp;\approx-19+4.1\,\text{たんぱく質}+8.9\,\text{脂質}\\
+&amp;\quad+4.9\,\text{炭水化物}+4.2\,\text{糖分}
+\end{aligned}
+</span></p>
+<ul>
+<li>ほかの4変数で回帰すると、決定係数 0.981</li>
+<li>カロリーは栄養成分から計算で決まる。固有の変動はほぼ無い</li>
+</ul>
+</section>
+<section id="独自性が0に張り付く" class="slide level2" data-chapter="II-5">
+<h2>独自性が0に張り付く</h2>
+<div id="057ae95e" class="cell" data-execution_count="51">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-52-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="831" height="218"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><span class="math inline">\psi_j</span> を0に近づけるほど、対数尤度は上がる</li>
+<li><span class="math inline">\psi_j=0</span> では <span class="math inline">\boldsymbol\Psi</span> の逆行列が無く、計算が進まない</li>
+<li>答えは下限に張り付く：Heywoodケース</li>
+</ul>
+</section>
+<section id="このデータでわかったこと" class="slide level2" data-chapter="II-6">
+<h2>このデータでわかったこと</h2>
+<ul>
+<li>外れた：因子の数は基準ごとに分かれた。いくつかを見て、解釈できる3を選んだ</li>
+<li>予想どおり：3因子に名前が付いた</li>
+<li>予想どおり：ナトリウムは独自分散が大きい（困りごとの答え）</li>
+<li>予想外：カロリーの独自性は0（ほかの変数から計算で決まる）</li>
+</ul>
+</section>
+<section id="覚えること必須の7つ" class="slide level2" data-chapter="I-7">
+<h2>覚えること：必須の7つ</h2>
+<ul>
+<li><span class="math inline">\mathbf X=\mathbf F\boldsymbol\Lambda^\top+\mathbf E</span>：主成分分析の <span class="math inline">\mathbf F\mathbf A^\top</span> と同じ形</li>
+<li>違いは、独自部分 <span class="math inline">\mathbf E</span> の扱いだけ</li>
+<li><span class="math inline">\boldsymbol\Sigma=\boldsymbol\Lambda\boldsymbol\Lambda^\top+\boldsymbol\Psi</span>：共分散は共通因子だけが作る</li>
+<li><span class="math inline">\boldsymbol\Sigma</span> の対角は、共通性と独自性に分かれる</li>
+<li>回しても <span class="math inline">\mathbf F\boldsymbol\Lambda^\top</span> も <span class="math inline">\boldsymbol\Sigma</span> も同じ（回転の不定性）</li>
+<li>バリマックス回転で回し、因子に名前を付ける</li>
+<li>因子の数は、固有値の基準とBICを並べて、解釈できる数を選ぶ</li>
+</ul>
+</section></section>
+<section>
+<section id="標準-主成分分析の仲間と比べる" class="title-slide slide level1 part center">
+<h1>標準　主成分分析の仲間と比べる</h1>
+
+</section>
+<section id="似ているのに並べて比べられない" class="slide level2" data-chapter="I-1">
+<h2>似ているのに、並べて比べられない</h2>
+<div id="6000cf69" class="cell" data-execution_count="55">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-56-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="1073" height="294"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>モデルは同じ形。違うのは下の段（独自部分）だけ</li>
+<li>それでも、別の章・別の手法として教わることが多い。なぜか</li>
+</ul>
+</section>
+<section id="理由出発点が違う" class="slide level2" data-chapter="I-1">
+<h2>理由：出発点が違う</h2>
+<div class="cm" style="font-size:0.9em">
+<table class="caption-top">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 22%">
+<col style="width: 54%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">当てはめ方</th>
+<th style="text-align: left;">何に合わせるか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">主成分分析</td>
+<td style="text-align: left;">最小二乗法</td>
+<td style="text-align: left;">データ行列 <span class="math inline">\mathbf X</span> を近似する</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">因子分析</td>
+<td style="text-align: left;">最尤法</td>
+<td style="text-align: left;">共分散構造を <span class="math inline">\mathbf S</span> に合わせる</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>誤差の扱いと当てはめ方が、同時に違う</li>
+<li>違いがどちらから来るのか、分けられなかった</li>
+</ul>
+</section>
+<section id="橋がかかった" class="slide level2" data-chapter="I-1">
+<h2>橋がかかった</h2>
+<ul>
+<li>主成分分析を最尤法で：確率的主成分分析（Tipping &amp; Bishop, 1999）</li>
+<li>因子分析を最小二乗法で：行列分解型の因子分析（de Leeuw, 2004）</li>
+<li>同じ当てはめ方どうしなら、違いは誤差の扱いだけになる</li>
+</ul>
+</section>
+<section id="当てはめ方ごとに比べる" class="slide level2" data-chapter="I-1">
+<h2>当てはめ方ごとに比べる</h2>
+<div class="cm" style="font-size:0.85em">
+<table class="caption-top">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 32%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>誤差の分散の仮定</th>
+<th style="text-align: center;">最小二乗法</th>
+<th style="text-align: center;">最尤法（正規分布）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>全変数で同じ <span class="math inline">\boldsymbol\Psi=\sigma^2\mathbf I</span></td>
+<td style="text-align: center;">主成分分析</td>
+<td style="text-align: center;">確率的主成分分析</td>
+</tr>
+<tr class="even">
+<td>変数ごと（<span class="math inline">\boldsymbol\Psi</span> は対角）</td>
+<td style="text-align: center;">行列分解型の因子分析</td>
+<td style="text-align: center;">因子分析</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>列ごとに見る：当てはめ方は同じで、誤差の扱いだけが違う組</li>
+<li>まずモデルを比べ、推定値はそのあとで確かめる</li>
+</ul>
+<p>問い：当てはめ方が同じなら、モデルは何が違うか？</p>
+</section>
+<section id="最尤法どうしで比べる" class="slide level2" data-chapter="I-3">
+<h2>最尤法どうしで比べる</h2>
+<p><span class="math display">
+\underbrace{\boldsymbol\Sigma=\boldsymbol\Lambda\boldsymbol\Lambda^\top+\sigma^2\mathbf I}_{\text{確率的主成分分析}}
+\qquad
+\underbrace{\boldsymbol\Sigma=\boldsymbol\Lambda\boldsymbol\Lambda^\top+\boldsymbol\Psi}_{\text{因子分析}}
+</span></p>
+<ul>
+<li>どちらも正規分布を仮定し、最尤法で当てはめる</li>
+<li>違うのは独自部分の分散：全変数で同じ <span class="math inline">\sigma^2</span> か、変数ごとの <span class="math inline">\psi_j</span> か</li>
+<li>確率的主成分分析は、主成分分析とは分布を仮定する点だけが違う</li>
+</ul>
+</section>
+<section id="独自分散の中身" class="slide level2" data-chapter="I-7">
+<h2>独自分散の中身</h2>
+<p><span class="math display">
+\psi_j=\underbrace{\text{固有の変動の分散}}_{\text{変数ごとの本当の違い}}+\underbrace{\text{測定誤差の分散}}_{\text{測定による変動}}
+</span></p>
+<ul>
+<li>独自分散は、測定誤差だけではない</li>
+<li>変数6の揺れは本当の違い。ただし因子とは無相関</li>
+<li>データからは、2つを識別できない</li>
+</ul>
+</section>
+<section id="最小二乗法どうしで比べる" class="slide level2" data-chapter="I-3">
+<h2>最小二乗法どうしで比べる</h2>
+<p><span class="math display">
+\begin{aligned}
+\text{主成分分析：}\quad&amp;\mathbf X=\mathbf F\mathbf A^\top+\mathbf E\\
+\text{行列分解型：}\quad&amp;\mathbf X=\mathbf F\boldsymbol\Lambda^\top+\mathbf U\boldsymbol\Psi^{1/2}+\mathbf E
+\end{aligned}
+\qquad\min\ \lVert\mathbf E\rVert_F^2
+</span></p>
+<ul>
+<li>どちらも、誤差 <span class="math inline">\mathbf E</span> の二乗和を小さくする</li>
+<li>行列分解型は、独自部分を <span class="math inline">\mathbf E</span> と別の項にする</li>
+<li>分布は仮定せず、得点 <span class="math inline">[\mathbf F\ \mathbf U]</span> を直交させる</li>
+</ul>
+</section>
+<section id="推定値でも確かめる①残差" class="slide level2" data-chapter="I-7">
+<h2>推定値でも確かめる①：残差</h2>
+<div id="6234929a" class="cell" data-execution_count="56">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-57-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="655" height="243"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>確率的主成分分析：<span class="math inline">\sigma^2</span> が全変数で同じなので、対角に残差が残る（最大 0.39）</li>
+<li>因子分析：対角は <span class="math inline">\psi_j</span> が変数ごとに受け持ち、残差は0</li>
+</ul>
+</section>
+<section id="推定値でも確かめる②独自性" class="slide level2" data-chapter="I-7">
+<h2>推定値でも確かめる②：独自性</h2>
+<div id="75733156" class="cell" data-execution_count="57">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-58-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="905" height="248"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>誤差の扱いは同じ（変数ごと）で、当てはめ方だけが違う組</li>
+<li>独自性は、最尤法（青）と行列分解型（緑）でほぼ同じ。真値（黒の線）にも近い</li>
+</ul>
+</section>
+<section id="位置づけ4つの方法を並べる" class="slide level2 smaller" data-chapter="I-1">
+<h2>位置づけ：4つの方法を並べる</h2>
+<div class="cm" style="font-size:0.9em">
+<table class="caption-top">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 17%">
+<col style="width: 15%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>方法</th>
+<th>誤差</th>
+<th>当てはめ方</th>
+<th>解き方</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>主成分分析</td>
+<td>全変数で同じ</td>
+<td>最小二乗法</td>
+<td>特異値分解1回</td>
+</tr>
+<tr class="even">
+<td>確率的主成分分析</td>
+<td>全変数で同じ</td>
+<td>最尤法</td>
+<td>因子分析と同じ</td>
+</tr>
+<tr class="odd">
+<td>行列分解型の因子分析</td>
+<td>変数ごと</td>
+<td>最小二乗法</td>
+<td>交互に特異値分解</td>
+</tr>
+<tr class="even">
+<td>因子分析</td>
+<td>変数ごと</td>
+<td>最尤法</td>
+<td><span class="math inline">\boldsymbol\Psi</span> を固定して固有値分解</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>誤差の扱いと当てはめ方が、解き方を決める。</p>
+</section>
+<section id="シリアルデータで比べる予想" class="slide level2" data-chapter="II-1">
+<h2>シリアルデータで比べる：予想</h2>
+<ul>
+<li>65銘柄・8変数を標準化し、行列分解型の因子分析を、因子の数を1〜4個と変えて当てはめた</li>
+<li>予想③：人工データでは、最尤法とほぼ同じ答えだった。シリアルデータでも近いはず</li>
+</ul>
+</section>
+<section id="結果③独自性を比べる" class="slide level2" data-chapter="II-4">
+<h2>結果③：独自性を比べる</h2>
+<div id="3f3dc884" class="cell" data-execution_count="61">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-62-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="900" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>予想は外れた。脂質の独自性が、最尤法で 0.44、行列分解型で 0.65</li>
+<li>人工データではほぼ同じだった。なぜか</li>
+</ul>
+</section>
+<section id="なぜシリアルデータでは合わない" class="slide level2" data-chapter="II-5">
+<h2>なぜ：シリアルデータでは合わない</h2>
+<ul>
+<li>人工データ：モデルどおりに作ったので、答えが一致</li>
+<li>シリアル：3因子でも残差相関が最大 0.21 残る</li>
+<li>モデルで説明できない分の扱いが、方法ごとに違う</li>
+</ul>
+</section>
+<section id="合わない分の測り方が違う" class="slide level2" data-chapter="II-5">
+<h2>合わない分の測り方が違う</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>因子の数 <span class="math inline">Q</span></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>共通の部分の差（最大）</td>
+<td>0.33</td>
+<td>0.21</td>
+<td>0.21</td>
+<td>0.03</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>測り方：最尤法は尤度、行列分解型は二乗和</li>
+<li>測り方が違えば、独自性への割り振りも違う</li>
+<li>因子を増やしてデータに近づくほど、差は縮む</li>
+</ul>
+</section>
+<section id="このデータでわかったこと-1" class="slide level2" data-chapter="II-6">
+<h2>このデータでわかったこと</h2>
+<ul>
+<li>外れた：3因子では、行列分解型と最尤法の独自性が違った</li>
+<li>モデルがデータに合わないと、尤度で測るか二乗和で測るかで答えが変わる</li>
+</ul>
+</section></section>
+<section>
+<section id="締め" class="title-slide slide level1 part center">
+<h1>締め</h1>
+
+</section>
+<section id="まとめ①4つの要" class="slide level2" data-chapter="締め">
+<h2>まとめ①：4つの要</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">役割</th>
+<th style="text-align: left;">式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">モデル</td>
+<td style="text-align: left;"><span class="math inline">\mathbf X=\mathbf F\boldsymbol\Lambda^\top+\mathbf E</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">回転の不定性</td>
+<td style="text-align: left;"><span class="math inline">\mathbf F\boldsymbol\Lambda^\top=(\mathbf F\mathbf R)(\boldsymbol\Lambda\mathbf R)^\top</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">共分散構造</td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol\Sigma=\boldsymbol\Lambda\boldsymbol\Lambda^\top+\boldsymbol\Psi</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">対数尤度</td>
+<td style="text-align: left;"><span class="math inline">\ell=-\frac n2\bigl[\log\lvert\boldsymbol\Sigma\rvert+\operatorname{tr}(\boldsymbol\Sigma^{-1}\mathbf S)\bigr]+\text{定数}</span></td>
+</tr>
+</tbody>
+</table>
+<p>主成分分析は誤差を全変数で同じとみて（<span class="math inline">\boldsymbol\Psi=\sigma^2\mathbf I</span>）、因子分析は <span class="math inline">\psi_j</span> を変数ごとに推定する。</p>
+</section>
+<section id="まとめ②回して読み意図で選ぶ" class="slide level2" data-chapter="締め">
+<h2>まとめ②：回して読み、意図で選ぶ</h2>
+<ul>
+<li>同じ形。残りを、主成分分析は誤差として捨て、因子分析は独自分散として推定する</li>
+<li>負荷量は回転の分だけ決まらない。その自由で単純構造の向きを選ぶ</li>
+<li>正規分布を仮定すれば最尤法、しなければ行列分解型</li>
+<li>優劣ではなく、解析の意図で使い分ける</li>
+</ul>
+</section>
+<section id="次回予告カテゴリのデータなら" class="slide level2" data-chapter="締め">
+<h2>次回予告：カテゴリのデータなら</h2>
+<ul>
+<li>これまでの変数は、g・mg・kcalのような連続量だった</li>
+<li>値がカテゴリで記録される変数もある。度数を集計すると、行も列もカテゴリの表になる</li>
+<li>その表を数値の行列とみて、そのまま分解すると、何が起きるか</li>
+</ul>
+<p>問い：値がカテゴリで記録されたデータを、どう解析するか？</p>
+</section></section>
+<section>
+<section id="発展-推定の中身と証明" class="title-slide slide level1 part center">
+<h1>発展　推定の中身と証明</h1>
+
+</section>
+<section id="道具2次形式をトレースで書く" class="slide level2" data-chapter="I-4">
+<h2>道具：2次形式をトレースで書く</h2>
+<div style="font-size: 85%;">
+<p><span class="math display">
+\begin{aligned}
+\tilde{\boldsymbol x}_i^\top\mathbf M\tilde{\boldsymbol x}_i&amp;=\operatorname{tr}\bigl(\mathbf M\tilde{\boldsymbol x}_i\tilde{\boldsymbol x}_i^\top\bigr)\\
+\sum_{i=1}^{n}\tilde{\boldsymbol x}_i^\top\mathbf M\tilde{\boldsymbol x}_i&amp;=\operatorname{tr}\Bigl(\mathbf M\sum_{i=1}^{n}\tilde{\boldsymbol x}_i\tilde{\boldsymbol x}_i^\top\Bigr)=n\operatorname{tr}(\mathbf M\mathbf S)
+\end{aligned}
+</span></p>
+</div>
+<ul>
+<li>1行目：<span class="math inline">1\times1</span> の数は、トレースをとっても同じ。<span class="math inline">\operatorname{tr}(\mathbf B\mathbf C)=\operatorname{tr}(\mathbf C\mathbf B)</span> で順番を入れ替えた</li>
+<li>2行目：トレースは和を中に通す。<span class="math inline">\sum_i\tilde{\boldsymbol x}_i\tilde{\boldsymbol x}_i^\top=\mathbf X^\top\mathbf X=n\mathbf S</span> で、和が <span class="math inline">\mathbf S</span> 1つにまとまる</li>
+</ul>
+</section>
+<section id="対数尤度をトレースで書く" class="slide level2" data-chapter="I-5">
+<h2>対数尤度をトレースで書く</h2>
+<div style="font-size: 75%;">
+<p><span class="math display">
+\begin{aligned}
+\ell&amp;=\sum_{i=1}^{n}\log N(\tilde{\boldsymbol x}_i;\mathbf 0,\boldsymbol\Sigma)\\
+&amp;=-\frac12\sum_{i=1}^{n}\Bigl[p\log2\pi+\log\lvert\boldsymbol\Sigma\rvert+\tilde{\boldsymbol x}_i^\top\boldsymbol\Sigma^{-1}\tilde{\boldsymbol x}_i\Bigr]\\
+&amp;=-\frac n2\Bigl[p\log2\pi+\log\lvert\boldsymbol\Sigma\rvert+\operatorname{tr}(\boldsymbol\Sigma^{-1}\mathbf S)\Bigr]
+\end{aligned}
+</span></p>
+</div>
+<ul>
+<li>2行目：第6回の多変量正規分布の密度の対数の和</li>
+<li>3行目：前の枚の道具（<span class="math inline">\mathbf M=\boldsymbol\Sigma^{-1}</span>）</li>
+</ul>
+<p>データは <span class="math inline">\mathbf S</span> を通してしか入らない。</p>
+</section>
+<section id="最尤法共分散構造をsに合わせる" class="slide level2" data-chapter="I-6">
+<h2>最尤法：共分散構造をSに合わせる</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>未知は <span class="math inline">\boldsymbol\Lambda</span> と <span class="math inline">\boldsymbol\Psi</span></li>
+<li><span class="math inline">\ell</span> の <span class="math inline">\boldsymbol\Sigma</span> に <span class="math inline">\boldsymbol\Lambda\boldsymbol\Lambda^\top+\boldsymbol\Psi</span> を入れる</li>
+<li>1変数なら <span class="math inline">\sigma^2=s</span> で最大（点）</li>
+<li>共分散構造の形の中で、<span class="math inline">\mathbf S</span> に最も近いものを選ぶ</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="ae8e8d68" class="cell" data-execution_count="65">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-66-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="450" height="349"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="計算尺度をそろえる" class="slide level2" data-chapter="I-6">
+<h2>計算：尺度をそろえる</h2>
+<div id="d0b16f58" class="cell" data-execution_count="66">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-67-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="951" height="207"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><span class="math inline">\boldsymbol\Psi</span> を決めて、変数 <span class="math inline">j</span> を <span class="math inline">\sqrt{\psi_j}</span> で割る</li>
+<li>割った後の独自性は、どの変数も1にそろう</li>
+<li>独自性がそろえば、主成分分析と同じく固有値分解で <span class="math inline">\boldsymbol\Lambda</span> が決まる</li>
+</ul>
+</section>
+<section id="λは固有値分解1回で決まる" class="slide level2" data-chapter="I-6">
+<h2>Λは固有値分解1回で決まる</h2>
+<p><span class="math display">
+\mathbf S^*=\boldsymbol\Psi^{-1/2}\mathbf S\boldsymbol\Psi^{-1/2},\qquad
+\hat{\boldsymbol\Lambda}=\boldsymbol\Psi^{1/2}\mathbf L_1^*\bigl(\boldsymbol\Gamma_1-\mathbf I_Q\bigr)^{1/2}
+</span></p>
+<ul>
+<li><span class="math inline">\mathbf L_1^*</span>・<span class="math inline">\boldsymbol\Gamma_1</span>：<span class="math inline">\mathbf S^*</span> の上位 <span class="math inline">Q</span> 本の固有ベクトルと固有値</li>
+<li>向きごとに、モデルの分散 <span class="math inline">d_m^2+1</span> を固有値 <span class="math inline">\gamma_m</span> に合わせる（1変数の <span class="math inline">\sigma^2=s</span> と同じ）</li>
+<li>独自性で尺度をそろえた変数の主成分分析</li>
+<li><span class="math inline">\psi_j=0</span> だと割れない。必須の部のHeywoodケース</li>
+</ul>
+</section>
+<section id="ψは山の頂上を探す" class="slide level2" data-chapter="I-6">
+<h2>Ψは山の頂上を探す</h2>
+<div id="62a5187b" class="cell" data-execution_count="67">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-68-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="814" height="247"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><span class="math inline">\boldsymbol\Psi</span> を決めれば <span class="math inline">\boldsymbol\Lambda</span> が決まる。<span class="math inline">\ell</span> は <span class="math inline">\boldsymbol\Psi</span> だけの関数</li>
+<li>その頂上を数値で探す（図は <span class="math inline">\psi_6</span> だけを動かした）</li>
+<li>変数6の頂上は内側。必須の部のカロリーは0の端だった</li>
+</ul>
+</section>
+<section id="因子得点fは推定するしかない" class="slide level2" data-chapter="I-3">
+<h2>因子得点：fは推定するしかない</h2>
+<ul>
+<li>主成分分析：得点 <span class="math inline">\mathbf F=\mathbf X\mathbf A</span> は、データから計算で決まる</li>
+<li>因子分析：<span class="math inline">\tilde{\boldsymbol f}_i</span> は観測されない確率変数</li>
+<li><span class="math inline">\tilde{\boldsymbol x}_i=\boldsymbol\Lambda\tilde{\boldsymbol f}_i+\tilde{\boldsymbol\varepsilon}_i</span> の <span class="math inline">\tilde{\boldsymbol\varepsilon}_i</span> も見えない。<span class="math inline">\tilde{\boldsymbol f}_i</span> は決まらず、推定する</li>
+</ul>
+</section>
+<section id="回帰法xからfを予測する" class="slide level2" data-chapter="I-3">
+<h2>回帰法：xからfを予測する</h2>
+<p><span class="math display">
+\hat{\mathbf F}=\mathbf X\boldsymbol\Sigma^{-1}\boldsymbol\Lambda
+=\mathbf X\boldsymbol\Psi^{-1}\boldsymbol\Lambda\bigl(\mathbf I_Q+\boldsymbol\Lambda^\top\boldsymbol\Psi^{-1}\boldsymbol\Lambda\bigr)^{-1}
+</span></p>
+<ul>
+<li><span class="math inline">\tilde{\boldsymbol f}_i</span> を <span class="math inline">\tilde{\boldsymbol x}_i</span> に回帰したときの予測（回帰法）</li>
+<li><span class="math inline">\boldsymbol\Psi^{-1}</span>：独自性の小さい変数を重く見る</li>
+<li>推定値であって、真の得点ではない</li>
+</ul>
+</section>
+<section id="推定した得点と真の得点" class="slide level2" data-chapter="I-7">
+<h2>推定した得点と真の得点</h2>
+<div id="264b207f" class="cell" data-execution_count="70">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-71-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="697" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>近いが一致しない。点は破線より0の側に寄る（縮む）</li>
+<li>因子2は、大きく寄与する変数が2つしか無く、ずれが大きい</li>
+</ul>
+</section>
+<section id="データ因子得点を試す" class="slide level2" data-chapter="II-1">
+<h2>データ：因子得点を試す</h2>
+<p>必須の部の最後と同じシリアルデータで、因子得点を試す。</p>
+<ul>
+<li>65銘柄・8変数を標準化した</li>
+<li>必須の部の3因子（最尤法、バリマックス回転）から、因子得点を回帰法で推定した</li>
+</ul>
+</section>
+<section id="実データで試す予想" class="slide level2" data-chapter="II-1">
+<h2>実データで試す：予想</h2>
+<ul>
+<li>回帰法は、独自性の小さい変数を重く見る</li>
+<li>予想④：「甘さと脂」の因子得点は、負荷量の大きい糖分と脂質に大きな重みを置いて計算されるはず</li>
+</ul>
+</section>
+<section id="結果④銘柄を因子得点で並べる" class="slide level2" data-chapter="II-4">
+<h2>結果④：銘柄を因子得点で並べる</h2>
+<div id="a691eaa0" class="cell" data-execution_count="72">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-73-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="752" height="286"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>横に大きい：ナッツや干しぶどう入りの銘柄</li>
+<li>縦に大きい：All-Bran などのふすま主体の銘柄</li>
+</ul>
+</section>
+<section id="結果④重みは2つの変数に集中" class="slide level2" data-chapter="II-4">
+<h2>結果④：重みは2つの変数に集中</h2>
+<div id="a6b3b42e" class="cell" data-execution_count="73">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-74-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="831" height="242"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>予想は外れた。糖分・脂質の重みはほぼ0</li>
+<li>それでも得点は、糖分と相関 0.87、脂質と相関 0.70</li>
+</ul>
+</section>
+<section id="なぜ独自性0の変数を重く見る" class="slide level2" data-chapter="II-5">
+<h2>なぜ：独自性0の変数を重く見る</h2>
+<ul>
+<li>回帰法は、変数を <span class="math inline">1/\psi_j</span> の重みで見る</li>
+<li>カロリーと炭水化物は独自性がほぼ0（必須の部のHeywoodケース）</li>
+<li>2つの差は、炭水化物以外のカロリー（おもに糖分と脂質）を映す</li>
+</ul>
+</section>
+<section id="このデータでわかったこと-2" class="slide level2" data-chapter="II-6">
+<h2>このデータでわかったこと</h2>
+<ul>
+<li>予想どおり：因子得点で、銘柄が読める形に並んだ</li>
+<li>外れた：重みは、独自性がほぼ0のカロリーと炭水化物に集中した</li>
+<li>因子得点を読むときは、重みがどの変数に集まるかも確かめる</li>
+</ul>
+</section>
+<section id="証明の要1で0になる関数" class="slide level2" data-chapter="I-5">
+<h2>証明の要：1で0になる関数</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>ずれを、<span class="math inline">\mathbf S^{1/2}\boldsymbol\Sigma^{-1}\mathbf S^{1/2}</span> の固有値 <span class="math inline">\mu_m</span> で測る</li>
+<li>対数尤度の差は、<span class="math inline">x-\log x-1</span> の和の <span class="math inline">n/2</span> 倍</li>
+<li>どの項も0以上。0は <span class="math inline">\mu_m=1</span> のときだけ</li>
+<li>すべて1なら <span class="math inline">\boldsymbol\Sigma=\mathbf S</span></li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="c52503e8" class="cell" data-execution_count="76">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-77-output-1.png?v=89c9b47f" width="414" height="366"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="行列分解型2つの段を交互に" class="slide level2" data-chapter="I-5">
+<h2>行列分解型：2つの段を交互に</h2>
+<div id="6de5d01b" class="cell" data-execution_count="77">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-78-output-1.png?v=89c9b47f" class="quarto-figure quarto-figure-center" width="879" height="219"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>係数を固定：得点は <span class="math inline">\mathbf X\mathbf B</span> の特異値分解1回で決まる</li>
+<li>得点を固定：係数はデータとの内積で決まる</li>
+<li>どちらの段も二乗和を増やさない。反復で下がり続ける（必須の部の人工データ、2因子）</li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slide_mid_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slide_mid_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slide_mid_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

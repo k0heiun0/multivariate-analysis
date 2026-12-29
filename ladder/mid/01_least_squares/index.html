@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slide_mid_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/popper.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slide_mid_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slide_mid_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slide_mid_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <title>第1回 多変量解析とは（試作・中間版）</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/theme/quarto-2c5835cdd91c5603eed819accf1e94ab.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+  <link href="slide_mid_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">第1回 多変量解析とは（試作・中間版）</h1>
+  <p class="subtitle">最小二乗法は推定手法の一つであり、線形回帰のことではない</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section>
+<section id="必須-最小二乗法を使う" class="title-slide slide level1 part center">
+<h1>必須　最小二乗法を使う</h1>
+
+</section>
+<section id="最小二乗法を説明せよ" class="slide level2" data-chapter="I-1">
+<h2>「最小二乗法を説明せよ」</h2>
+<div id="bf565b3f" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-3-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="821" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>「最小二乗法を説明せよ」と言われたら、多くの人はこの図を描く。この答えは正解。でも、この図には2つのものが重なっている。</p>
+</section>
+<section id="重なっているもの①赤い直線" class="slide level2" data-chapter="I-1">
+<h2>重なっているもの①：赤い直線</h2>
+<div id="06685b17" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-4-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="821" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span style="color:#e63946">赤い直線</span>は、「データの背後に直線がある」という仮説。これがモデル（線形回帰）。</p>
+</section>
+<section id="重なっているもの②縦の線" class="slide level2" data-chapter="I-1">
+<h2>重なっているもの②：縦の線</h2>
+<div id="3d85ecfe" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="821" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>縦の線の二乗和を最小にして、直線を決める。これが推定法（最小二乗法）。モデルと推定法は、別々に選べる。</p>
+</section>
+<section id="今回の問い" class="slide level2" data-chapter="I-1">
+<h2>今回の問い</h2>
+<p>最小二乗法とは、何を最小にする方法か？</p>
+<p>4本の式で答える。</p>
+<ul>
+<li>モデルの式：データ＝モデル＋誤差</li>
+<li>誤差の式：データとモデルの距離の二乗</li>
+<li>答えの式：誤差の式を最小にする係数</li>
+<li>当てはまりの式：誤差をどれだけ減らせたか</li>
+</ul>
+<p>今回覚える言葉：最小二乗法・目的関数・ユークリッドノルム・偏微分・逆行列</p>
+</section>
+<section id="距離点1に近いのは" class="slide level2" data-chapter="I-1">
+<h2>距離：点1に近いのは？</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div style="font-size: 80%;">
+<p>点1と点2の距離 <span class="math display">\begin{aligned}&amp;\sqrt{(2-(-3))^2+(2-1)^2}\\&amp;=\sqrt{26}\end{aligned}</span></p>
+<p>点1と点3の距離 <span class="math display">\begin{aligned}&amp;\sqrt{(2-1)^2+(2-(-2))^2}\\&amp;=\sqrt{17}\end{aligned}</span></p>
+</div>
+<p>点3が近い。差を二乗して足す。</p>
+</div><div class="column" style="width:55%;">
+<div id="d8932097" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-7-output-1.png?v=6d396712" width="380" height="312"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="ベクトル縦に並べる" class="slide level2" data-chapter="I-4">
+<h2>ベクトル：縦に並べる</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><span class="math display">
+\begin{aligned}
+\boldsymbol a &amp;= [2,\,2]^\top\\
+\boldsymbol b &amp;= [-3,\,1]^\top\\
+\boldsymbol c &amp;= [1,\,-2]^\top
+\end{aligned}
+</span></p>
+<p>ベクトルは数を縦に並べる約束。<span class="math inline">^\top</span>（転置）は縦を横に寝かせる。<span class="math inline">[2,\,2]^\top</span> は、横に書いた縦のベクトル。</p>
+</div><div class="column" style="width:55%;">
+<div id="d6525944" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-9-output-1.png?v=6d396712" width="380" height="312"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="内積とユークリッドノルム" class="slide level2" data-chapter="I-4">
+<h2>内積とユークリッドノルム</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><span class="math display">
+\begin{aligned}
+\boldsymbol y^\top\boldsymbol z&amp;=\sum_{j=1}^{p}y_jz_j\\
+\lVert\boldsymbol x\rVert_2&amp;=\sqrt{\boldsymbol x^\top\boldsymbol x}
+\end{aligned}
+</span></p>
+<p>内積は掛けて足す計算。ユークリッドノルムはベクトルの大きさ。<span class="math inline">\lVert\boldsymbol a\rVert_2=\sqrt8</span>。</p>
+</div><div class="column" style="width:55%;">
+<div id="16b2591e" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-10-output-1.png?v=6d396712" width="366" height="321"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="距離何次元でも同じ式" class="slide level2" data-chapter="I-4">
+<h2>距離：何次元でも同じ式</h2>
+<p><span class="math display">
+\lVert\boldsymbol a-\boldsymbol b\rVert_2=\sqrt{26},\qquad \lVert\boldsymbol a-\boldsymbol c\rVert_2=\sqrt{17}
+</span></p>
+<p><span class="math display">
+\lVert\boldsymbol y-\boldsymbol z\rVert_2^2=(\boldsymbol y-\boldsymbol z)^\top(\boldsymbol y-\boldsymbol z)=\sum_{j=1}^{p}(y_j-z_j)^2
+</span></p>
+<p>距離は、差のベクトルのユークリッドノルム。100次元の空間は目で見られない。だが、ベクトルなら同じ式で距離を測れる。</p>
+</section>
+<section id="行列100人の生徒の5教科" class="slide level2" data-chapter="I-4">
+<h2>行列：100人の生徒の5教科</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: center;">英語</th>
+<th style="text-align: center;">数学</th>
+<th style="text-align: center;">国語</th>
+<th style="text-align: center;">理科</th>
+<th style="text-align: center;">社会</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>生徒1</td>
+<td style="text-align: center;">86</td>
+<td style="text-align: center;">57</td>
+<td style="text-align: center;">71</td>
+<td style="text-align: center;">82</td>
+<td style="text-align: center;">91</td>
+</tr>
+<tr class="even">
+<td>生徒2</td>
+<td style="text-align: center;">81</td>
+<td style="text-align: center;">86</td>
+<td style="text-align: center;">88</td>
+<td style="text-align: center;">75</td>
+<td style="text-align: center;">69</td>
+</tr>
+<tr class="odd">
+<td>⋮</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td>生徒100</td>
+<td style="text-align: center;">59</td>
+<td style="text-align: center;">43</td>
+<td style="text-align: center;">62</td>
+<td style="text-align: center;">62</td>
+<td style="text-align: center;">41</td>
+</tr>
+</tbody>
+</table>
+<p>100人の生徒が5教科のテストを受けた。この表を1つの記号で扱いたい。</p>
+</section>
+<section id="データ行列x" class="slide level2" data-chapter="I-4">
+<h2>データ行列X</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div style="font-size: 80%;">
+<p><span class="math display">
+\mathbf X =
+\begin{bmatrix}
+x_{11} &amp; \cdots &amp; x_{1p} \\
+\vdots &amp; &amp; \vdots \\
+x_{n1} &amp; \cdots &amp; x_{np}
+\end{bmatrix}
+</span></p>
+</div>
+<p>行は生徒（サンプル）、列は教科（変数）。転置 <span class="math inline">\mathbf X^\top</span> は、行と列を入れ替えた行列。</p>
+</div><div class="column" style="width:55%;">
+<div id="fedac2cc" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-11-output-1.png?v=6d396712" width="415" height="243"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="糖尿病データどの直線がよいか" class="slide level2 smaller" data-chapter="I-1">
+<h2>糖尿病データ：どの直線がよいか</h2>
+<div id="a301a997" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-12-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="749" height="341"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>糖尿病の患者442人。BMI（体格指数）と1年後の病気の進行度（どちらも平均を引いた値）。傾き <span class="math inline">\beta</span> の違う直線は何本でも引ける。どれが最もよいか。</p>
+</section>
+<section id="モデルの式データモデル誤差" class="slide level2 smaller" data-chapter="I-1">
+<h2>モデルの式：データ＝モデル＋誤差</h2>
+<p><span class="crumb"><span class="now">モデルの式</span>　誤差の式　答えの式　当てはまりの式</span></p>
+<div id="cb51a512" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-13-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="759" height="273"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+y_i=\beta x_i+e_i\qquad(i=1,\dots,n)
+</span></p>
+<p>患者 <span class="math inline">i</span> の進行度 <span class="math inline">y_i</span> を、BMI <span class="math inline">x_i</span> の <span class="math inline">\beta</span> 倍で説明する。灰色の直線がモデル、赤い縦線が誤差 <span class="math inline">e_i</span>。</p>
+</section>
+<section id="誤差の式縦の線の二乗和" class="slide level2 smaller" data-chapter="I-1">
+<h2>誤差の式：縦の線の二乗和</h2>
+<p><span class="crumb">モデルの式　<span class="now">誤差の式</span>　答えの式　当てはまりの式</span></p>
+<div id="ec2e5287" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-14-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="759" height="273"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+f(\beta)=\sum_{i=1}^{n}(y_i-\beta x_i)^2
+</span></p>
+<p>誤差は、データからモデルを引いたもの。その二乗和は、データとモデルの距離の二乗。これを最小にする <span class="math inline">\beta</span> を選ぶのが最小二乗法。</p>
+</section>
+<section id="誤差の式をβの関数として見る" class="slide level2" data-chapter="I-1">
+<h2>誤差の式をβの関数として見る</h2>
+<p><span class="crumb">モデルの式　<span class="now">誤差の式</span>　答えの式　当てはまりの式</span></p>
+<div id="a0c14337" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-15-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1180" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>直線の傾き <span class="math inline">\beta</span> を動かすと、誤差の式 <span class="math inline">f(\beta)</span> は放物線を描く。左の3本の直線が、右の3つの点。</p>
+</section>
+<section id="答えの式谷底では接線の傾きが0" class="slide level2 smaller" data-chapter="I-1">
+<h2>答えの式：谷底では接線の傾きが0</h2>
+<p><span class="crumb">モデルの式　誤差の式　<span class="now">答えの式</span>　当てはまりの式</span></p>
+<div id="fc1c036a" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-16-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1184" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\hat\beta=\frac{\sum_{i=1}^{n}x_iy_i}{\sum_{i=1}^{n}x_i^2}
+</span></p>
+<p><span class="math inline">f</span> の接線の傾きは、谷の左で負、右で正、谷底で0。微分して0とおくと、この答えの式が出る。導き方は標準の部で見る。</p>
+</section>
+<section id="手を動かす3点で誤差の式を計算する" class="slide level2 smaller" data-chapter="I-1">
+<h2>手を動かす：3点で誤差の式を計算する</h2>
+<p>約4分、手と電卓で答える。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">点1</th>
+<th style="text-align: center;">点2</th>
+<th style="text-align: center;">点3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">x</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">y</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+</tr>
+</tbody>
+</table>
+<p>モデルの式は <span class="math inline">y_i=\beta x_i+e_i</span>。</p>
+<ul>
+<li><span class="math inline">\beta=1,2,3</span> のそれぞれで、誤差の式 <span class="math inline">f(\beta)</span> を計算する</li>
+<li>答えの式で <span class="math inline">\hat\beta</span> を求め、3つの <span class="math inline">f(\beta)</span> と比べる</li>
+</ul>
+</section>
+<section id="答え3点で誤差の式を計算する" class="slide level2" data-chapter="I-1">
+<h2>答え：3点で誤差の式を計算する</h2>
+<div id="a2a06c04" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-17-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1062" height="299"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">f(1)=1+1+9=11</span>、<span class="math inline">f(2)=0+1+1=2</span>、<span class="math inline">f(3)=1+9+1=11</span>。答えの式は <span class="math inline">\hat\beta=(2+6+10)/(1+4+4)=2</span> で、放物線の谷底と一致する。</p>
+</section>
+<section id="モデルの式行列で書く" class="slide level2 smaller" data-chapter="I-2">
+<h2>モデルの式：行列で書く</h2>
+<p><span class="crumb"><span class="now">モデルの式</span>　誤差の式　答えの式　当てはまりの式</span></p>
+<div id="ebabaff2" class="cell" data-execution_count="21">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-22-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="378" height="250"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\boldsymbol y=\mathbf X\boldsymbol\beta+\boldsymbol e
+</span></p>
+<p><span class="math inline">n</span> 人ぶんを縦に並べ、説明変数を <span class="math inline">p</span> 個にした形。帯の第 <span class="math inline">i</span> 行が1人ぶんの式。<span class="math inline">p=1</span> なら <span class="math inline">y_i=\beta x_i+e_i</span>。</p>
+</section>
+<section id="誤差の式行列で書く" class="slide level2 smaller" data-chapter="I-2">
+<h2>誤差の式：行列で書く</h2>
+<p><span class="crumb">モデルの式　<span class="now">誤差の式</span>　答えの式　当てはまりの式</span></p>
+<div id="505d4ad1" class="cell" data-execution_count="22">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-23-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="378" height="250"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+f(\boldsymbol\beta)=\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2=\sum_{i=1}^{n}\Bigl(y_i-\sum_{j=1}^{p}\beta_jx_{ij}\Bigr)^2
+</span></p>
+<p>データ <span class="math inline">\boldsymbol y</span> とモデル <span class="math inline">\mathbf X\boldsymbol\beta</span> の距離の二乗。<span class="math inline">\boldsymbol y</span> と <span class="math inline">\mathbf X</span> はデータで、推定するのは <span class="math inline">\boldsymbol\beta</span> だけ（色の箱）。</p>
+</section>
+<section id="答えの式正規方程式" class="slide level2" data-chapter="I-5">
+<h2>答えの式：正規方程式</h2>
+<p><span class="crumb">モデルの式　誤差の式　<span class="now">答えの式</span>　当てはまりの式</span></p>
+<p><span class="math display">
+\mathbf X^\top\mathbf X\,\hat{\boldsymbol\beta} = \mathbf X^\top\boldsymbol y
+\qquad\Longrightarrow\qquad
+\hat{\boldsymbol\beta} = (\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\boldsymbol y
+</span></p>
+<ul>
+<li>左の式を正規方程式と呼ぶ</li>
+<li><span class="math inline">\mathbf A^{-1}</span> は逆行列。<span class="math inline">\mathbf A\mathbf A^{-1}=\mathbf I_p</span>（単位行列）となる行列で、数の逆数にあたる</li>
+<li><span class="math inline">p=1</span> なら <span class="math inline">\mathbf X^\top\mathbf X=\sum_ix_i^2</span>、<span class="math inline">\mathbf X^\top\boldsymbol y=\sum_ix_iy_i</span> で、1変数の答えの式に戻る</li>
+</ul>
+</section>
+<section id="計算手順" class="slide level2" data-chapter="I-6">
+<h2>計算手順</h2>
+<ol type="1">
+<li>説明変数の列の先頭に切片の列（すべて1）を足して <span class="math inline">\mathbf X</span> とする</li>
+<li><span class="math inline">\mathbf X^\top\mathbf X</span> と <span class="math inline">\mathbf X^\top\boldsymbol y</span> を作る</li>
+<li>正規方程式 <span class="math inline">\mathbf X^\top\mathbf X\,\boldsymbol\beta = \mathbf X^\top\boldsymbol y</span> を解いて <span class="math inline">\hat{\boldsymbol\beta}</span> を求める</li>
+<li>予測値 <span class="math inline">\hat{\boldsymbol y} = \mathbf X\hat{\boldsymbol\beta}</span> と残差 <span class="math inline">\boldsymbol e = \boldsymbol y - \hat{\boldsymbol y}</span> を出す</li>
+</ol>
+<p>決まった手順を1回通すだけで、答えが出る。</p>
+</section>
+<section id="手を動かす正規方程式を解く" class="slide level2" data-chapter="I-6">
+<h2>手を動かす：正規方程式を解く</h2>
+<p>約5分、手で答える。切片のあるモデル <span class="math inline">y_i=\beta_0+\beta_1x_i+e_i</span> を当てはめる。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">点1</th>
+<th style="text-align: center;">点2</th>
+<th style="text-align: center;">点3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">x</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">y</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">6</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><span class="math inline">3\times2</span> の <span class="math inline">\mathbf X</span> を書き、<span class="math inline">\mathbf X^\top\mathbf X</span> と <span class="math inline">\mathbf X^\top\boldsymbol y</span> を作る</li>
+<li>正規方程式を解いて、<span class="math inline">\hat\beta_0</span> と <span class="math inline">\hat\beta_1</span> を求める</li>
+</ul>
+</section>
+<section id="答え正規方程式を解く" class="slide level2" data-chapter="I-6">
+<h2>答え：正規方程式を解く</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div style="font-size: 75%;">
+<p><span class="math display">
+\mathbf X^\top\mathbf X=\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix}
+</span></p>
+<p><span class="math display">
+\mathbf X^\top\boldsymbol y=\begin{bmatrix}9\\14\end{bmatrix}
+</span></p>
+<p><span class="math display">
+\hat\beta_0=0.5,\quad\hat\beta_1=2.5
+</span></p>
+<p><span class="math inline">3\beta_0+3\beta_1=9</span> と <span class="math inline">3\beta_0+5\beta_1=14</span> を解いた。残差は <span class="math inline">(0.5,\,-1,\,0.5)</span>。</p>
+</div>
+</div><div class="column" style="width:55%;">
+<div id="4ac1b56f" class="cell" data-execution_count="23">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-24-output-1.png?v=6d396712" width="486" height="299"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="モデルの式曲線も列を足すだけ" class="slide level2" data-chapter="I-2">
+<h2>モデルの式：曲線も列を足すだけ</h2>
+<p><span class="crumb"><span class="now">モデルの式</span>　誤差の式　答えの式　当てはまりの式</span></p>
+<div id="dc099d90" class="cell" data-execution_count="24">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-25-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="945" height="285"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\mathbf X</span> の列に <span class="math inline">x_i^2</span> を足すと、モデルは曲線になる。係数については1次式なので、形は <span class="math inline">\boldsymbol y=\mathbf X\boldsymbol\beta+\boldsymbol e</span> のまま。答えの式もそのまま使える。</p>
+</section>
+<section id="当てはまりの式平均と比べる" class="slide level2 smaller" data-chapter="I-3">
+<h2>当てはまりの式：平均と比べる</h2>
+<p><span class="crumb">モデルの式　誤差の式　答えの式　<span class="now">当てはまりの式</span></span></p>
+<div id="ed5fd49e" class="cell" data-execution_count="28">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-29-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1011" height="159"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+R^2=1-\frac{\lVert\boldsymbol y-\mathbf X\hat{\boldsymbol\beta}\rVert_2^2}{\lVert\boldsymbol y-\bar y\boldsymbol 1\rVert_2^2}
+</span></p>
+<p>分子は誤差の式の最小値。分母は、全員を平均 <span class="math inline">\bar y</span> で予測したときの誤差の式（<span class="math inline">\boldsymbol 1</span> はすべて1のベクトル）。1に近いほど誤差を減らせた。</p>
+</section>
+<section id="手を動かすr²を求める" class="slide level2" data-chapter="I-3">
+<h2>手を動かす：R²を求める</h2>
+<p>約3分、手で答える。</p>
+<p>正規方程式を解いた3点（<span class="math inline">x=0,1,2</span>、<span class="math inline">y=1,2,6</span>）と、答え <span class="math inline">\hat\beta_0=0.5</span>、<span class="math inline">\hat\beta_1=2.5</span> を使う。</p>
+<ul>
+<li>残差の二乗和（分子）を求める</li>
+<li>平均 <span class="math inline">\bar y</span> で予測したときの二乗和（分母）を求める</li>
+<li>当てはまりの式で <span class="math inline">R^2</span> を求める</li>
+</ul>
+</section>
+<section id="答えr²を求める" class="slide level2" data-chapter="I-3">
+<h2>答え：R²を求める</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div style="font-size: 70%;">
+<p><span class="math display">
+\begin{aligned}
+\text{分子}&amp;=0.5^2+1^2+0.5^2\\&amp;=1.5\\
+\text{分母}&amp;=(-2)^2+(-1)^2+3^2\\&amp;=14\\
+R^2&amp;=1-1.5/14\approx0.89
+\end{aligned}
+</span></p>
+</div>
+<p>分母は平均 <span class="math inline">\bar y=3</span> からのずれ。平均で予測したときの誤差の約9割を、直線で減らせた。</p>
+</div><div class="column" style="width:55%;">
+<div id="080285e3" class="cell" data-execution_count="29">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-30-output-1.png?v=6d396712" width="486" height="299"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="同じ推定法違うモデルk-means" class="slide level2 smaller" data-chapter="I-3">
+<h2>同じ推定法、違うモデル：k-means</h2>
+<div id="f0e9052f" class="cell" data-execution_count="31">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="719" height="263"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\lVert \boldsymbol y-\mathbf X\boldsymbol\beta \rVert_2^2
+\qquad\text{と}\qquad
+\sum_{i=1}^{n}\bigl\lVert \tilde{\boldsymbol x}_i-\boldsymbol c_{q(i)}\bigr\rVert_2^2
+</span></p>
+<p>k-meansは、各点をその群の代表点★で近似するモデル（<span class="math inline">\tilde{\boldsymbol x}_i</span> は点 <span class="math inline">i</span>、<span class="math inline">\boldsymbol c_{q(i)}</span> はその群の★）。どちらも誤差の二乗和を最小にする。推定法は同じ最小二乗法。</p>
+</section>
+<section id="データ糖尿病データ" class="slide level2 smaller" data-chapter="II-1">
+<h2>データ：糖尿病データ</h2>
+<p>実データは理論どおりにいくとは限らない。外れたら、理由を今回の道具で考える。うまくいったら最高。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>変数</th>
+<th>意味</th>
+<th>変数</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>age</td>
+<td>年齢</td>
+<td>s2</td>
+<td>LDLコレステロール</td>
+</tr>
+<tr class="even">
+<td>sex</td>
+<td>性別（1と2で記録）</td>
+<td>s3</td>
+<td>HDLコレステロール</td>
+</tr>
+<tr class="odd">
+<td>bmi</td>
+<td>BMI（体格指数）</td>
+<td>s4</td>
+<td>総コレステロール ÷ HDL</td>
+</tr>
+<tr class="even">
+<td>bp</td>
+<td>平均血圧</td>
+<td>s5</td>
+<td>中性脂肪（対数）</td>
+</tr>
+<tr class="odd">
+<td>s1</td>
+<td>総コレステロール</td>
+<td>s6</td>
+<td>血糖値</td>
+</tr>
+</tbody>
+</table>
+<p>患者442人。この10の説明変数から、1年後の病気の進行度を当てたい。</p>
+</section>
+<section id="データを読む平均標準偏差相関" class="slide level2 smaller" data-chapter="II-1">
+<h2>データを読む：平均・標準偏差・相関</h2>
+<p><span class="math display">
+\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i,
+\qquad
+s_x=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2},
+\qquad
+r_{xy}=\frac{s_{xy}}{s_x\,s_y}
+</span></p>
+<ul>
+<li>平均 <span class="math inline">\bar x</span> は分布の真ん中。標準偏差 <span class="math inline">s_x</span> は、ばらつきを元の単位で表す</li>
+<li>共分散 <span class="math inline">s_{xy}=\frac{1}{n-1}\sum_i(x_i-\bar x)(y_i-\bar y)</span> は、2変数が一緒に動く度合い</li>
+<li>相関係数 <span class="math inline">r_{xy}</span> は、共分散を <span class="math inline">-1</span>〜<span class="math inline">1</span> にそろえたもの。直線的な関係の強さ</li>
+</ul>
+<p>進行度は平均 152、標準偏差 77。BMIと進行度の相関係数は 0.59。</p>
+</section>
+<section id="単回帰1変数ずつ当てる" class="slide level2 smaller" data-chapter="II-1">
+<h2>単回帰：1変数ずつ当てる</h2>
+<div id="014778e5" class="cell" data-execution_count="33">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-34-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1016" height="242"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>10の変数それぞれで単回帰（説明変数1つの回帰）を当てはめ、当てはまりの式の <span class="math inline">R^2</span> を並べた。最も大きいBMIでも 0.34。どれか1つでは足りない。</p>
+</section>
+<section id="予想変数を増やし曲線も許せば" class="slide level2" data-chapter="II-1">
+<h2>予想：変数を増やし、曲線も許せば</h2>
+<ul>
+<li>最小二乗法は、どのモデルにも同じ手順で使える</li>
+<li>列を足しても、曲線にしても、答えの式を1回解くだけ</li>
+<li>それなら、変数を増やし曲線も許せば、進行度をよく当てられるはず</li>
+</ul>
+<p><span class="math inline">R^2</span> はどこまで上がるか。30秒考える。</p>
+</section>
+<section id="手続き4つのモデル" class="slide level2 smaller" data-chapter="II-2">
+<h2>手続き：4つのモデル</h2>
+<ol type="1">
+<li>4つのモデルを用意する（推定法はどれも最小二乗法。替えるのは <span class="math inline">\mathbf X</span> の列だけ）
+<ul>
+<li>BMIの直線：切片とBMI</li>
+<li>BMIの曲線：BMIの2乗の列を足す</li>
+<li>10変数の直線：切片と10変数（単位はそのまま）</li>
+<li>10変数の2次式：各変数の2乗と2変数の積を足す（計 65 列）</li>
+</ul></li>
+<li>それぞれ、答えの式（正規方程式）を解く</li>
+<li>予測値 <span class="math inline">\hat{\boldsymbol y}=\mathbf X\hat{\boldsymbol\beta}</span> と当てはまりの式の <span class="math inline">R^2</span> を、442人全員で求める</li>
+</ol>
+</section>
+<section id="結果①変数を増やす" class="slide level2" data-chapter="II-3">
+<h2>結果①：変数を増やす</h2>
+<div id="13ce58bc" class="cell" data-execution_count="36">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-37-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1003" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>BMIだけの 0.34 から、10変数で 0.52 へ。予想どおり上がる。</p>
+</section>
+<section id="結果②曲線にする" class="slide level2" data-chapter="II-3">
+<h2>結果②：曲線にする</h2>
+<div id="2ea7da85" class="cell" data-execution_count="37">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-38-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1003" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>BMIの曲線は 0.34 で、ほとんど変わらない。2次の項を全部足しても 0.59。予想ほど上がらない。</p>
+</section>
+<section id="このデータでわかったこと使う側" class="slide level2" data-chapter="II-6">
+<h2>このデータでわかったこと（使う側）</h2>
+<ul>
+<li>予想どおり：最小二乗法は、4つのモデルに同じ手順で使えた</li>
+<li>予想どおり：変数を増やすと、当てはまりは上がった</li>
+<li>外れた：曲線にしても、ほとんど変わらなかった</li>
+<li>外れた：<span class="math inline">R^2</span> は0.5〜0.6どまり</li>
+</ul>
+<p>なぜ外れたかは、標準の部で考える。</p>
+</section></section>
+<section>
+<section id="標準-微分とつなぐ" class="title-slide slide level1 part center">
+<h1>標準　微分とつなぐ</h1>
+
+</section>
+<section id="変数で解く微分して0" class="slide level2 smaller" data-chapter="I-5">
+<h2>1変数で解く：微分して0</h2>
+<p><span class="crumb">モデルの式　誤差の式　<span class="now">答えの式</span>　当てはまりの式</span></p>
+<p><span class="math display">
+\begin{aligned}
+f(\textcolor{red}{\beta}) &amp;= \sum_{i=1}^{n} y_i^2 - 2\textcolor{red}{\beta}\sum_{i=1}^{n} x_iy_i + \textcolor{red}{\beta}^2\sum_{i=1}^{n} x_i^2 \\
+\frac{d f(\textcolor{red}{\beta})}{d\textcolor{red}{\beta}} &amp;= -2\sum_{i=1}^{n} x_iy_i + 2\textcolor{red}{\beta}\sum_{i=1}^{n} x_i^2 = 0 \\
+\hat\beta &amp;= \frac{\sum_{i=1}^{n} x_i y_i}{\sum_{i=1}^{n} x_i^2}
+\end{aligned}
+</span></p>
+<p>必須の部の誤差の式（係数1つ）を展開すると、<span class="math inline">\beta</span> の2次関数。微分して0とおき、<span class="math inline">\beta</span> について解くと、必須の部の答えの式が出る。使うのは1変数の微分だけ。</p>
+</section>
+<section id="係数が2つなら" class="slide level2" data-chapter="I-5">
+<h2>係数が2つなら？</h2>
+<div id="6c3ee0c1" class="cell" data-execution_count="39">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-40-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1182" height="324"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>切片を入れると <span class="math inline">y_i=\beta_0+\beta_1x_i+e_i</span>。誤差の式 <span class="math inline">f(\beta_0,\beta_1)</span> は2変数の谷になる。谷底をどう探すか。</p>
+</section>
+<section id="偏微分1つだけ動かす" class="slide level2 smaller" data-chapter="I-5">
+<h2>偏微分：1つだけ動かす</h2>
+<div id="30b09905" class="cell" data-execution_count="40">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-41-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1187" height="263"></p>
+</figure>
+</div>
+</div>
+</div>
+<div style="font-size: 80%;">
+<p><span class="math display">
+\frac{\partial f}{\partial\textcolor{red}{\beta_0}} = -2\sum_{i=1}^{n}\bigl(y_i-\textcolor{red}{\beta_0}-\beta_1x_i\bigr) = 0,\qquad
+\frac{\partial f}{\partial\textcolor{blue}{\beta_1}} = -2\sum_{i=1}^{n}x_i\bigl(y_i-\beta_0-\textcolor{blue}{\beta_1}x_i\bigr) = 0
+</span></p>
+</div>
+<p><span class="math inline">\beta_1</span> を固定し、<span class="math inline">\beta_0</span> だけを動かした切り口の接線の傾きが偏微分。谷底では、どの偏微分も0。</p>
+</section>
+<section id="手を動かす残差の和" class="slide level2" data-chapter="I-5">
+<h2>手を動かす：残差の和</h2>
+<p>約3分、手で答える。</p>
+<ul>
+<li>偏微分の1本目 <span class="math inline">\partial f/\partial\beta_0=0</span> を、残差 <span class="math inline">e_i=y_i-\hat\beta_0-\hat\beta_1x_i</span> で書き直す。残差の和について何が言えるか</li>
+<li>必須の部で正規方程式を解いた3点の残差 <span class="math inline">(0.5,\,-1,\,0.5)</span> で確かめる</li>
+</ul>
+</section>
+<section id="係数がp個なら" class="slide level2" data-chapter="I-5">
+<h2>係数がp個なら？</h2>
+<p><span class="math display">
+\frac{\partial f}{\partial\beta_k}=-2\sum_{i=1}^{n}x_{ik}\Bigl(y_i-\sum_{j=1}^{p}\beta_jx_{ij}\Bigr)=0
+</span></p>
+<p><span class="math inline">k=1,\dots,p</span> の <span class="math inline">p</span> 本の連立方程式。和の記号が二重になり、1本ずつ書くのも解くのも大変。ベクトルと行列で、まとめて1本にする。</p>
+</section>
+<section id="道具ベクトルで微分する" class="slide level2 smaller" data-chapter="I-4">
+<h2>道具：ベクトルで微分する</h2>
+<p><span class="math display">
+\frac{\partial f}{\partial\boldsymbol\beta}=\begin{bmatrix}\partial f/\partial\beta_1\\ \vdots\\ \partial f/\partial\beta_p\end{bmatrix}
+</span></p>
+<p><span class="math display">
+\frac{\partial\,\boldsymbol\beta^\top\mathbf B}{\partial\boldsymbol\beta}=\mathbf B,\qquad
+\frac{\partial\,\mathbf A\boldsymbol\beta}{\partial\boldsymbol\beta}=\mathbf A^\top
+</span></p>
+<p>偏微分を縦に並べたベクトルを勾配と呼ぶ。例えば <span class="math inline">p=2</span> で <span class="math inline">\boldsymbol\beta^\top\boldsymbol b=\beta_1b_1+\beta_2b_2</span> なら、偏微分は <span class="math inline">b_1</span> と <span class="math inline">b_2</span>。縦に並べると <span class="math inline">\boldsymbol b</span> になる。勾配を0とおくことは、すべての偏微分を同時に0とおくこと。</p>
+</section>
+<section id="道筋答えの式を導く" class="slide level2" data-chapter="I-5">
+<h2>道筋：答えの式を導く</h2>
+<p><span class="crumb">モデルの式　誤差の式　<span class="now">答えの式</span>　当てはまりの式</span></p>
+<p>目標：必須の部の答えの式 <span class="math inline">\mathbf X^\top\mathbf X\hat{\boldsymbol\beta}=\mathbf X^\top\boldsymbol y</span> を導く。記号は、必須の部のモデルの式・誤差の式と同じ。</p>
+<p>前提：<span class="math inline">\mathbf X</span> は <span class="math inline">n\times p</span>。<span class="math inline">\mathbf X^\top\mathbf X</span> に逆行列がある。</p>
+<ol type="1">
+<li>誤差の式を展開する</li>
+<li>項ごとに <span class="math inline">\boldsymbol\beta</span> で微分する</li>
+<li>勾配を0とおく</li>
+</ol>
+</section>
+<section id="誤差の式を展開する" class="slide level2 smaller" data-chapter="I-5">
+<h2>①：誤差の式を展開する</h2>
+<p><span class="crumb"><span class="now">①展開</span>　②微分　③勾配を0</span></p>
+<p><span class="math display">
+\lVert \boldsymbol y - \mathbf X\textcolor{red}{\boldsymbol\beta} \rVert_2^2
+= \boldsymbol y^\top \boldsymbol y - 2\,\textcolor{red}{\boldsymbol\beta}^\top\mathbf X^\top \boldsymbol y + \textcolor{red}{\boldsymbol\beta}^\top\mathbf X^\top\mathbf X\textcolor{red}{\boldsymbol\beta}
+</span></p>
+<p>理由：ユークリッドノルムの二乗は、自分との内積。括弧を外すと、真ん中に2つの項が出る。積の転置は順番が逆（<span class="math inline">(\mathbf X\boldsymbol\beta)^\top=\boldsymbol\beta^\top\mathbf X^\top</span>）で、内積は掛ける順によらない。だから2項は同じ。<span class="math inline">p=1</span> なら、1変数で解いた展開と同じ形。</p>
+</section>
+<section id="項ごとに微分する" class="slide level2" data-chapter="I-5">
+<h2>②：項ごとに微分する</h2>
+<p><span class="crumb">①展開　<span class="now">②微分</span>　③勾配を0</span></p>
+<p><span class="math display">
+\frac{\partial\,\textcolor{red}{\boldsymbol\beta}^\top\mathbf X^\top\boldsymbol y}{\partial\textcolor{red}{\boldsymbol\beta}}=\mathbf X^\top\boldsymbol y,\qquad
+\frac{\partial\,\textcolor{red}{\boldsymbol\beta}^\top\mathbf X^\top\mathbf X\textcolor{red}{\boldsymbol\beta}}{\partial\textcolor{red}{\boldsymbol\beta}}=2\,\mathbf X^\top\mathbf X\textcolor{red}{\boldsymbol\beta}
+</span></p>
+<p>1つ目は道具の2つ目の式で、<span class="math inline">\mathbf B=\mathbf X^\top\boldsymbol y</span> とおいた。2つ目は <span class="math inline">\boldsymbol\beta</span> が2回出るので、片方ずつ微分して足す。<span class="math inline">p=1</span> なら <span class="math inline">\beta^2\sum_ix_i^2</span> の微分 <span class="math inline">2\beta\sum_ix_i^2</span> と同じ形。</p>
+</section>
+<section id="勾配を0とおく" class="slide level2" data-chapter="I-5">
+<h2>③：勾配を0とおく</h2>
+<p><span class="crumb">①展開　②微分　<span class="now">③勾配を0</span></span></p>
+<p><span class="math display">
+\begin{aligned}
+\frac{\partial f}{\partial\boldsymbol\beta}
+&amp;= 2\bigl(-\mathbf X^\top\boldsymbol y + \mathbf X^\top\mathbf X\boldsymbol\beta\bigr) = \mathbf 0_p\\
+&amp;\Longrightarrow\quad
+\mathbf X^\top\mathbf X\,\hat{\boldsymbol\beta} = \mathbf X^\top\boldsymbol y
+\end{aligned}
+</span></p>
+<p>必須の部の答えの式が出た。記号は必須の部と同じ。<span class="math inline">\mathbf X^\top\mathbf X</span> に逆行列があれば、<span class="math inline">\hat{\boldsymbol\beta}=(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\boldsymbol y</span> と1つに決まる。</p>
+</section>
+<section id="手を動かすp1に戻す" class="slide level2" data-chapter="I-5">
+<h2>手を動かす：p=1に戻す</h2>
+<p>約3分、手で答える。</p>
+<ul>
+<li>答えの式で <span class="math inline">\mathbf X</span> が1列 <span class="math inline">\boldsymbol x</span> のとき、<span class="math inline">\mathbf X^\top\mathbf X</span> と <span class="math inline">\mathbf X^\top\boldsymbol y</span> は何になるか</li>
+<li>必須の部の3点（<span class="math inline">x=1,2,2</span>、<span class="math inline">y=2,3,5</span>）で <span class="math inline">\hat\beta</span> を求め、放物線の谷底と比べる</li>
+</ul>
+</section>
+<section id="モデルと推定法を分ける" class="slide level2 smaller" data-chapter="I-1">
+<h2>モデルと推定法を分ける</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>モデル ＼ 推定法</th>
+<th style="text-align: center;">最小二乗法</th>
+<th style="text-align: center;">最尤法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>線形回帰</td>
+<td style="text-align: center;">第1回</td>
+<td style="text-align: center;">第6回</td>
+</tr>
+<tr class="even">
+<td>線形判別分析（LDA）</td>
+<td style="text-align: center;">第5回</td>
+<td style="text-align: center;">第6回</td>
+</tr>
+<tr class="odd">
+<td>ロジスティック回帰</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">第6回</td>
+</tr>
+<tr class="even">
+<td>k-means</td>
+<td style="text-align: center;">第7回</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td>混合正規分布（GMM）</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">第8回</td>
+</tr>
+<tr class="even">
+<td>主成分分析（PCA）</td>
+<td style="text-align: center;">第10回</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td>因子分析</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">第11回</td>
+</tr>
+<tr class="even">
+<td>対応分析</td>
+<td style="text-align: center;">第12回（重み付き）</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td>ガウシアングラフィカルモデル</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">第14回（罰則付き）</td>
+</tr>
+</tbody>
+</table>
+<p>同じモデルでも推定法は選べる。同じ推定法が多くのモデルに使える。</p>
+</section>
+<section id="並ぶもう一つの推定法最尤法" class="slide level2" data-chapter="I-1">
+<h2>並ぶもう一つの推定法：最尤法</h2>
+<ul>
+<li>最小二乗法：データとモデルの距離を最小にする</li>
+<li>最尤法：そのデータが出てくる確率を最大にする</li>
+</ul>
+<p>誤差が正規分布に従う線形回帰では、2つの答えは一致する。</p>
+</section>
+<section id="位置づけ全14回の地図" class="slide level2 smaller" data-chapter="I-1">
+<h2>位置づけ：全14回の地図</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 38%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">回</th>
+<th style="text-align: left;">中身</th>
+<th style="text-align: left;">地図の上で</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1〜4</td>
+<td style="text-align: left;">最小二乗法・汎化・限界・正則化</td>
+<td style="text-align: left;">線形回帰 × 最小二乗 → 罰則付き</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5〜6</td>
+<td style="text-align: left;">分類</td>
+<td style="text-align: left;">最小二乗 → 最尤（LDA・ロジスティック）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7〜9</td>
+<td style="text-align: left;">k-means・GMM・モデル選択</td>
+<td style="text-align: left;">群分け × 最小二乗 → 最尤、群の数を選ぶ</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10〜11</td>
+<td style="text-align: left;">主成分分析・因子分析</td>
+<td style="text-align: left;">低ランク近似 × 最小二乗 → 最尤</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">12〜13</td>
+<td style="text-align: left;">対応分析・多次元尺度法</td>
+<td style="text-align: left;">重み付き最小二乗・距離から地図を描く</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">ネットワーク分析</td>
+<td style="text-align: left;">つながりの表を読む・罰則付き最尤で作る</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ずれの理由①曲線でも変わらない" class="slide level2" data-chapter="II-5">
+<h2>ずれの理由①：曲線でも変わらない</h2>
+<div id="98be6ad1" class="cell" data-execution_count="42">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-43-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1001" height="342"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>BMIの直線（赤）と曲線（緑の破線）は、ほとんど重なる。このデータでは、BMIと進行度の関係がほぼ直線だった。曲線を許しても、選ばれるのは直線に近いもの。</p>
+</section>
+<section id="ずれの理由②半分しか減らない" class="slide level2" data-chapter="II-5">
+<h2>ずれの理由②：半分しか減らない</h2>
+<ul>
+<li>答えの式が見つけるのは、<span class="math inline">\mathbf X\boldsymbol\beta</span> で表せる中で <span class="math inline">\boldsymbol y</span> に最も近いもの</li>
+<li>進行度は、記録されていないこと（生活習慣・体質など）でも決まる</li>
+<li>その分は、記録された10の列をどう組み合わせても表せない</li>
+</ul>
+<p>残差は、モデルの外にある分。推定法を工夫しても消えない。</p>
+</section>
+<section id="予想係数の棒で影響を比べられるか" class="slide level2" data-chapter="II-4">
+<h2>予想：係数の棒で影響を比べられるか</h2>
+<p>10変数の直線の係数 <span class="math inline">\hat{\boldsymbol\beta}</span> を、元の単位のまま棒で並べる。</p>
+<p>棒が長い変数ほど、進行度への影響が大きいと言えるか。30秒考える。</p>
+</section>
+<section id="結果係数は単位しだい" class="slide level2" data-chapter="II-4">
+<h2>結果：係数は単位しだい</h2>
+<div id="0fdd9c7f" class="cell" data-execution_count="44">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-45-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="947" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>青は進行度を上げる向き、赤は下げる向き。答えの式から、列を <span class="math inline">c</span> 倍すると係数は <span class="math inline">1/c</span> 倍になる。単位の違う棒の長さは比べられない。読めるのは向き。</p>
+</section>
+<section id="落とし穴①相関は因果ではない" class="slide level2" data-chapter="II-6">
+<h2>落とし穴①：相関は因果ではない</h2>
+<ul>
+<li>BMIと進行度に相関 → 「BMIを下げれば進行が止まる」と言いたくなる</li>
+<li>だが第三の要因（例：生活習慣）が両方を動かしているだけかもしれない</li>
+<li>回帰係数は関連の強さを測るが、因果の証明ではない</li>
+</ul>
+</section>
+<section id="落とし穴②外挿の危険" class="slide level2" data-chapter="II-6">
+<h2>落とし穴②：外挿の危険</h2>
+<div id="5ac02a0d" class="cell" data-execution_count="46">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-47-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="941" height="366"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>当てはめに使った範囲の外（外挿）では、直線が現実から外れても確かめようがない。</p>
+</section>
+<section id="落とし穴③係数の符号" class="slide level2" data-chapter="II-6">
+<h2>落とし穴③：係数の符号</h2>
+<div id="1fe6958a" class="cell" data-execution_count="47">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-48-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1063" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>総コレステロールの係数は、単回帰で +0.47、重回帰で -1.09。LDLとの相関係数は 0.90。符号だけで断定しない。</p>
+</section>
+<section id="このデータでわかったこと理屈から" class="slide level2" data-chapter="II-6">
+<h2>このデータでわかったこと（理屈から）</h2>
+<ul>
+<li>曲線で変わらない：関係がほぼ直線。最小二乗法は、選んだモデルの中で最も近いものを返す</li>
+<li>半分どまり：モデルの外にある要因は、列の組み合わせで表せない</li>
+<li>係数の大きさは列の単位しだい。符号もほかの列しだい</li>
+<li>係数は関連を測る。因果やデータの外までは保証しない</li>
+</ul>
+</section></section>
+<section>
+<section id="締め" class="title-slide slide level1 part center">
+<h1>締め</h1>
+
+</section>
+<section id="まとめ①4本の式" class="slide level2 smaller" data-chapter="締め">
+<h2>まとめ①：4本の式</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">名前</th>
+<th style="text-align: left;">係数1つ</th>
+<th style="text-align: left;">行列</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">モデルの式</td>
+<td style="text-align: left;"><span class="math inline">y_i=\beta x_i+e_i</span></td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol y=\mathbf X\boldsymbol\beta+\boldsymbol e</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">誤差の式</td>
+<td style="text-align: left;"><span class="math inline">f(\beta)=\sum_i(y_i-\beta x_i)^2</span></td>
+<td style="text-align: left;"><span class="math inline">f(\boldsymbol\beta)=\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">答えの式</td>
+<td style="text-align: left;"><span class="math inline">\hat\beta=\sum_ix_iy_i/\sum_ix_i^2</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf X^\top\mathbf X\hat{\boldsymbol\beta}=\mathbf X^\top\boldsymbol y</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">当てはまりの式</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">R^2=1-\dfrac{\lVert\boldsymbol y-\mathbf X\hat{\boldsymbol\beta}\rVert_2^2}{\lVert\boldsymbol y-\bar y\boldsymbol 1\rVert_2^2}</span></td>
+</tr>
+</tbody>
+</table>
+<p>係数1つの形で確かめ、行列の形で一般にした。答えの式は、誤差の式を微分して0とおいて出た。</p>
+</section>
+<section id="まとめ②最小二乗法は推定法" class="slide level2" data-chapter="締め">
+<h2>まとめ②：最小二乗法は推定法</h2>
+<ol type="1">
+<li>最小二乗法は推定法：データとモデルの距離の二乗 <span class="math inline">\lVert \text{データ} - \text{モデル} \rVert_2^2</span> を最小にする。線形回帰はその一例</li>
+<li>線形回帰の答えは、正規方程式を1回解けば求まる</li>
+<li>線形回帰に限らない：k-meansも誤差の二乗和を最小にする。モデルは違っても、推定法は同じ最小二乗法</li>
+</ol>
+</section>
+<section id="次回予告手元のr²は楽観的" class="slide level2" data-chapter="締め">
+<h2>次回予告：手元のR²は楽観的</h2>
+<ul>
+<li>10変数の <span class="math inline">R^2\approx</span> 0.52 も、2次式の 0.59 も、係数を決めたのと同じ442人で測った値</li>
+</ul>
+<p>問い：当てはめに使ったサンプルで測った当てはまりは、見ていないサンプルでも成り立つか？</p>
+</section></section>
+<section>
+<section id="オマケ" class="title-slide slide level1 part center">
+<h1>オマケ</h1>
+
+</section>
+<section id="βが2回出る項の微分" class="slide level2 smaller" data-chapter="I-5">
+<h2>βが2回出る項の微分</h2>
+<p><span class="math display">
+\boldsymbol\beta^\top\mathbf A\boldsymbol\beta=a_{11}\beta_1^2+2a_{12}\beta_1\beta_2+a_{22}\beta_2^2
+</span></p>
+<p><span class="math display">
+\frac{\partial}{\partial\beta_1}=2(a_{11}\beta_1+a_{12}\beta_2),\quad
+\frac{\partial}{\partial\beta_2}=2(a_{12}\beta_1+a_{22}\beta_2)
+</span></p>
+<p><span class="math display">
+\Longrightarrow\quad
+\frac{\partial\,\boldsymbol\beta^\top\mathbf A\boldsymbol\beta}{\partial\boldsymbol\beta}=2\mathbf A\boldsymbol\beta
+</span></p>
+<p><span class="math inline">p=2</span>、<span class="math inline">\mathbf A=\mathbf X^\top\mathbf X</span> の成分で書くと、標準の部の②の結果 <span class="math inline">2\mathbf X^\top\mathbf X\boldsymbol\beta</span> が確かめられる。<span class="math inline">\mathbf A</span> が対称（<span class="math inline">a_{12}=a_{21}</span>）なので、2つの項がそろって2倍になる。1変数の <span class="math inline">a\beta^2</span> の微分 <span class="math inline">2a\beta</span> と同じ形。</p>
+</section>
+<section id="答えが1つに決まるとき" class="slide level2" data-chapter="I-5">
+<h2>答えが1つに決まるとき</h2>
+<div id="30604f0b" class="cell" data-execution_count="49">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-50-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="1065" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\mathbf X^\top\mathbf X</span> に逆行列があれば、谷底は1点。ある列がほかの列の組み合わせで書けると、谷底が線になり、答えが1つに決まらない。例：1と2の2値の性別の2乗は、性別の1次式。</p>
+</section>
+<section id="基準は平均定数で当てるなら-ȳ" class="slide level2" data-chapter="I-3">
+<h2>基準は平均：定数で当てるなら ȳ</h2>
+<p><span class="math inline">\mathbf X=\boldsymbol 1</span>（切片だけ）のとき</p>
+<p><span class="math display">
+\boldsymbol 1^\top\boldsymbol 1\,\hat c=\boldsymbol 1^\top\boldsymbol y
+\quad\Longrightarrow\quad
+n\hat c=\sum_{i=1}^{n}y_i
+\quad\Longrightarrow\quad
+\hat c=\bar y
+</span></p>
+<p>切片だけのモデルに答えの式を使うと、答えは平均。当てはまりの式の分母は、このモデルの誤差の式の最小値。<span class="math inline">R^2</span> は、切片だけのモデルと比べた改善の割合。</p>
+</section>
+<section id="手元のr²は列を足すと下がらない" class="slide level2" data-chapter="I-3">
+<h2>手元のR²は列を足すと下がらない</h2>
+<div id="e5c077d7" class="cell" data-execution_count="51">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-52-output-1.png?v=6d396712" class="quarto-figure quarto-figure-center" width="945" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>列を足したモデルは、足した列の係数を0とおけば元のモデルに戻る。最小二乗法は、それより悪い答えを選ばない。だから手元の <span class="math inline">R^2</span> は、進行度と関係のない列を足しても上がる。</p>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slide_mid_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slide_mid_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slide_mid_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

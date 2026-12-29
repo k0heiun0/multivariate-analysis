@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slide_mid_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/popper.min.js"></script>
+<script src="slide_mid_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slide_mid_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slide_mid_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slide_mid_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <title>第4回 罰則付き最小二乗法（試作・中間版）</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="slide_mid_files/libs/revealjs/dist/theme/quarto-2c5835cdd91c5603eed819accf1e94ab.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+  <link href="slide_mid_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slide_mid_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">第4回 罰則付き最小二乗法（試作・中間版）</h1>
+  <p class="subtitle">罰則を使う → 理屈とつなぐ → オマケ（残りの導出）</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section>
+<section id="必須-罰則付き最小二乗法を使う" class="title-slide slide level1 part center">
+<h1>必須　罰則付き最小二乗法を使う</h1>
+
+</section>
+<section id="場面71の試料と4088の遺伝子" class="slide level2" data-chapter="I-1">
+<h2>場面：71の試料と4088の遺伝子</h2>
+<div id="620f4e2f" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-3-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="937" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>枯草菌がつくるリボフラビン（ビタミンB2）の量を、4088 個の遺伝子の働き（発現量）から予測したい。試料は 71 しかない。変数がサンプルよりはるかに多い。</p>
+</section>
+<section id="訓練誤差0の係数は無数" class="slide level2" data-chapter="I-1">
+<h2>訓練誤差0の係数は無数</h2>
+<div id="5a913500" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-4-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1015" height="294"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>訓練の50試料で誤差が0になる係数を4組作った（変数がサンプルより多いと無数にある。第3回）。テストの21試料で測ると、良さはまるで違う。CとDは平均だけの予測（破線）より悪い。</p>
+</section>
+<section id="困りごと効く変数だけ知りたい" class="slide level2" data-chapter="I-1">
+<h2>困りごと：効く変数だけ知りたい</h2>
+<div id="e946b952" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-5-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1017" height="330"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>人工データ：40サンプル・20変数。効くのは3変数だけ（黒）。最小二乗法では、効かない17変数の係数も0にならない。</p>
+</section>
+<section id="今回の問い" class="slide level2" data-chapter="I-1">
+<h2>今回の問い</h2>
+<p>データの当てはまりだけでは、係数の候補を1つに絞れない。では、候補からどの1つを選ぶか？</p>
+<p>答えは「係数の大きさに罰則を足す」。4本の式で進む。</p>
+<ul>
+<li>誤差の式：データへの当てはまり</li>
+<li>罰則の式：当てはまり＋係数の大きさ（Ridge回帰・Lasso）</li>
+<li>答えの式：罰則の式を最小にする係数</li>
+<li>検証の式：罰則の強さを選ぶ物差し</li>
+</ul>
+</section>
+<section id="誤差の式係数1つなら放物線" class="slide level2 smaller" data-chapter="I-3">
+<h2>誤差の式：係数1つなら放物線</h2>
+<p><span class="crumb"><span class="now">誤差の式</span>　罰則の式　答えの式　検証の式</span></p>
+<p><span class="math display">
+E(\beta)=\sum_{i=1}^{n}(y_i-\beta x_i)^2
+</span></p>
+<div id="8ff34a9c" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-8-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="998" height="242"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>人工データ：<span class="math inline">y=0.5x+</span>ノイズの20点（切片なし）。誤差の式は放物線（第1回）。谷底（点）が最小二乗の係数。</p>
+</section>
+<section id="罰則の式谷底が0へ寄る" class="slide level2 smaller" data-chapter="I-3">
+<h2>罰則の式：谷底が0へ寄る</h2>
+<p><span class="crumb">誤差の式　<span class="now">罰則の式</span>　答えの式　検証の式</span></p>
+<p><span class="math display">
+f_\lambda(\beta)=\sum_{i=1}^{n}(y_i-\beta x_i)^2+\lambda\beta^2\qquad(\lambda\ge0)
+</span></p>
+<div id="b48b15ad" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-9-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="998" height="242"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>誤差の式（青）に罰則（penalty）<span class="math inline">\lambda\beta^2</span>（灰）を足す。<span class="math inline">\lambda</span> は罰則の強さ。和（赤）の谷底は0に近づく。</p>
+</section>
+<section id="つの式を行列で書く" class="slide level2" data-chapter="I-3">
+<h2>2つの式を行列で書く</h2>
+<p><span class="crumb">誤差の式　<span class="now">罰則の式</span>　答えの式　検証の式</span></p>
+<p><span class="math display">
+\begin{aligned}
+E(\boldsymbol\beta)&amp;=\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2\\
+f_\lambda(\boldsymbol\beta)&amp;=\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2+\lambda\lVert\boldsymbol\beta\rVert_2^2
+\end{aligned}
+</span></p>
+<ul>
+<li>係数が <span class="math inline">p</span> 個。罰則は <span class="math inline">\ell_2</span> ノルムの二乗 <span class="math inline">\lVert\boldsymbol\beta\rVert_2^2=\sum_j\beta_j^2</span>。<span class="math inline">p=1</span> なら前の2枚の式</li>
+<li>この推定法を罰則付き最小二乗法、<span class="math inline">\ell_2</span> の罰則を使うものをRidge回帰と呼ぶ</li>
+<li>切片には罰則を課さない。<span class="math inline">\mathbf X</span> と <span class="math inline">\boldsymbol y</span> は中心化しておく</li>
+</ul>
+</section>
+<section id="答えの式対角にλを足す" class="slide level2" data-chapter="I-3">
+<h2>答えの式：対角にλを足す</h2>
+<p><span class="crumb">誤差の式　罰則の式　<span class="now">答えの式</span>　検証の式</span></p>
+<p><span class="math display">
+p=1:\quad\hat\beta_\lambda=\frac{\sum_ix_iy_i}{\sum_ix_i^2+\lambda}
+</span></p>
+<p><span class="math display">
+\hat{\boldsymbol\beta}_\lambda=(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)^{-1}\mathbf X^\top\boldsymbol y
+</span></p>
+<p>罰則の式を最小にする係数。最小二乗の解（第1回）の <span class="math inline">\mathbf X^\top\mathbf X</span> の対角に、<span class="math inline">\lambda</span> が足された。<span class="math inline">\lambda&gt;0</span> なら、変数が重なっても、変数がサンプルより多くても、逆行列は必ずある。</p>
+</section>
+<section id="谷底が線から1点へ" class="slide level2" data-chapter="I-7">
+<h2>谷底が線から1点へ</h2>
+<div id="ec794641" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-11-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="728" height="317"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>同じ値の2変数、ノイズ無しの <span class="math inline">\boldsymbol y=\boldsymbol x_1+\boldsymbol x_2</span>。罰則が無いと谷底は直線で、答えは無数。罰則を足すと1点（★）。似た2変数に効き目を等しく分ける。</p>
+</section>
+<section id="偏りと分散扇が閉じる" class="slide level2" data-chapter="I-7">
+<h2>偏りと分散：扇が閉じる</h2>
+<div id="2239dd40" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-13-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1185" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>同じ20個の <span class="math inline">x</span> のまま <span class="math inline">y</span> を30回取り直し、直線を引いた（赤）。罰則を足すと扇は閉じる（分散が減る）。直線はそろって真の直線（破線）より寝る。取り直した平均と真の値の差を、偏り（バイアス）と呼ぶ。</p>
+</section>
+<section id="二乗誤差はu字を描く" class="slide level2" data-chapter="I-7">
+<h2>二乗誤差はU字を描く</h2>
+<div id="8f006dee" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-14-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1007" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>係数の二乗誤差はBias² ＋Varianceで、U字を描く。底では最小二乗法（<span class="math inline">\lambda=0</span>）より小さい。底の位置は未知の真の値で決まるので、<span class="math inline">\lambda</span> はデータから選ぶ。</p>
+</section>
+<section id="罰則の式絶対値に替える" class="slide level2 smaller" data-chapter="I-3">
+<h2>罰則の式：絶対値に替える</h2>
+<p><span class="crumb">誤差の式　<span class="now">罰則の式</span>　答えの式　検証の式</span></p>
+<div id="4d630e7a" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-17-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="950" height="219"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+g_\lambda(\beta)=\sum_{i=1}^{n}(y_i-\beta x_i)^2+\lambda|\beta|
+</span></p>
+<p>二乗 <span class="math inline">\beta^2</span> は原点で平ら。絶対値 <span class="math inline">|\beta|</span> は原点で尖る。誤差の式に、絶対値の罰則を足す。</p>
+</section>
+<section id="尖りに引っかかるちょうど0" class="slide level2 smaller" data-chapter="I-3">
+<h2>尖りに引っかかる：ちょうど0</h2>
+<p><span class="crumb">誤差の式　<span class="now">罰則の式</span>　答えの式　検証の式</span></p>
+<div id="e01ae05f" class="cell" data-execution_count="17">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-18-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1191" height="231"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+g_\lambda(\boldsymbol\beta)=\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2+\lambda\lVert\boldsymbol\beta\rVert_1
+</span></p>
+<ol type="a">
+<li>弱いと谷底は少し寄るだけ。(b) 強いと <span class="math inline">\beta=0</span> の尖りに止まる。<span class="math inline">\ell_1</span> ノルム <span class="math inline">\lVert\boldsymbol\beta\rVert_1=\sum_j|\beta_j|</span> の罰則を使う推定法をLassoと呼ぶ。</li>
+</ol>
+</section>
+<section id="比で縮める差で縮める" class="slide level2 smaller" data-chapter="I-7">
+<h2>比で縮める・差で縮める</h2>
+<p><span class="crumb">誤差の式　罰則の式　<span class="now">答えの式</span>　検証の式</span></p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>最小二乗の推定値を <span class="math inline">c/S</span> と書く（<span class="math inline">c=\sum_ix_iy_i</span>、<span class="math inline">S=\sum_ix_i^2</span>）。</p>
+<ul>
+<li>Ridge回帰：<span class="math inline">\kappa=S/(S+\lambda)</span> を掛ける。比で縮め、0にならない</li>
+<li>Lasso：<span class="math inline">\lambda/(2S)</span> を引く。差で縮め、小さい推定値は0</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="4e7f6307" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-19-output-1.png?v=8bae6ca3" width="381" height="366"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="手を動かす比と差で縮める" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：比と差で縮める</h2>
+<p>約3分、手で答える。</p>
+<p>最小二乗の推定値が3.0, 2.0, 1.2, 0.6, 0.3の5つの係数がある。</p>
+<ul>
+<li>Ridge回帰のように、どれも0.6倍に縮めると</li>
+<li>Lassoのように、どれからも0.7を引くと（引ききれなければ0）</li>
+<li>0になる係数はいくつか</li>
+</ul>
+</section>
+<section id="答え荷物にたとえると" class="slide level2" data-chapter="I-7">
+<h2>答え：荷物にたとえると</h2>
+<div id="0eda1262" class="cell" data-execution_count="19">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-20-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1002" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Ridge：1.8, 1.2, 0.72, 0.36, 0.18。どれも残る。Lasso：2.3, 1.3, 0.5, 0, 0。2つが0。旅行の荷物なら、Ridgeはどれも同じ割合で軽くし、Lassoはどれからも同じ量を減らして軽い荷物を置いていく。</p>
+</section>
+<section id="困りごとに戻るスパース" class="slide level2" data-chapter="I-7">
+<h2>困りごとに戻る：スパース</h2>
+<div id="f7486041" class="cell" data-execution_count="20">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-21-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1018" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>同じデータにLasso（<span class="math inline">\lambda</span> = 40）を当てると、効く 3 変数だけが残り、ほかの17変数はちょうど0。多くの成分がちょうど0のベクトルを、スパース（sparse、疎）という。</p>
+</section>
+<section id="solution-pathλで係数はどう動くか" class="slide level2" data-chapter="I-7">
+<h2>Solution Path：λで係数はどう動くか</h2>
+<div id="63d83baa" class="cell" data-execution_count="26">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-27-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1179" height="230"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>相関0.92の2変数（人工データ）。罰則の強さごとの係数をつないだ線をSolution Pathと呼ぶ。(a) Ridgeは2本がそろって縮み、(b) Lassoは変数2が先に0になる。</p>
+</section>
+<section id="手を動かすgとkgで罰則は変わるか" class="slide level2" data-chapter="I-7">
+<h2>手を動かす：gとkgで罰則は変わるか</h2>
+<p>約3分、手で答える。</p>
+<p>重さの変数1（g）の係数が0.004、変数2の係数が3だった。罰則は <span class="math inline">\beta_1^2+\beta_2^2</span>。</p>
+<ul>
+<li>変数1の罰則 <span class="math inline">\beta_1^2</span> と、変数2の罰則 <span class="math inline">\beta_2^2</span> は</li>
+<li>変数1をkgで測り直すと、同じ予測を保つ係数と、その罰則は</li>
+<li>どちらの変数が罰則を免れていたか</li>
+</ul>
+</section>
+<section id="罰則の前に標準化する" class="slide level2 smaller" data-chapter="I-7">
+<h2>罰則の前に標準化する</h2>
+<p><span class="math display">
+\begin{aligned}
+&amp;x_1\ (\text{g})\ \to\ x_1/1000\ (\text{kg})\\
+\Longrightarrow\quad&amp;\beta_1:\ 0.004\to4,\qquad\beta_1^2:\ 0.000016\to16
+\end{aligned}
+</span></p>
+<ul>
+<li>予測 <span class="math inline">\beta_1x_1</span> は同じなのに、罰則だけが100万倍。gのままだと、変数1は罰則をほぼ免れる</li>
+<li>そこで罰則の前に、第2回の標準化で全変数の標準偏差を1にそろえる</li>
+<li>平均と標準偏差は、係数を決めるサンプル（訓練）だけで求める</li>
+</ul>
+</section>
+<section id="訓練誤差では選べない" class="slide level2 smaller" data-chapter="I-7">
+<h2>訓練誤差では選べない</h2>
+<p><span class="crumb"><span class="now">誤差の式</span>　罰則の式　答えの式　検証の式</span></p>
+<div id="208bf03e" class="cell" data-execution_count="28">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-29-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1085" height="253"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+E(\hat{\boldsymbol\beta}_\lambda)=\lVert\boldsymbol y-\mathbf X\hat{\boldsymbol\beta}_\lambda\rVert_2^2\quad(\text{訓練誤差})
+</span></p>
+<p>40サンプル・20変数（人工データ）。係数を決めたサンプルで誤差の式を測る（破線）と、<span class="math inline">\lambda=0</span> が最小。新しい点での誤差（赤）はU字。</p>
+</section>
+<section id="検証の式訓練検証テスト" class="slide level2 smaller" data-chapter="I-6">
+<h2>検証の式：訓練・検証・テスト</h2>
+<p><span class="crumb">誤差の式　罰則の式　答えの式　<span class="now">検証の式</span></span></p>
+<div id="b566bb04" class="cell" data-execution_count="29">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-30-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1071" height="171"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+E_{\text{valid}}(\lambda)=\lVert\boldsymbol y_{\text{valid}}-\mathbf X_{\text{valid}}\hat{\boldsymbol\beta}_\lambda\rVert_2^2
+</span></p>
+<p>訓練のサンプルで答えの式の係数を決め、検証のサンプルで誤差の式を測って <span class="math inline">\lambda</span> を選ぶ。テストは最後に一度だけ。訓練・検証・テストの3分割（train-valid-test split）と呼ぶ。</p>
+</section>
+<section id="たとえ問題集模試本番" class="slide level2" data-chapter="I-6">
+<h2>たとえ：問題集・模試・本番</h2>
+<div id="5e8808e3" class="cell" data-execution_count="30">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-31-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1015" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>本番の問題で勉強法を選べば、本番の点は実力より良く見える。勉強法は模試で選び、本番は最後に1回だけ受ける。テストで <span class="math inline">\lambda</span> を選ぶと、選んだぶん誤差が甘く出る。</p>
+</section>
+<section id="検証の式交差検証" class="slide level2 smaller" data-chapter="I-6">
+<h2>検証の式：交差検証</h2>
+<p><span class="crumb">誤差の式　罰則の式　答えの式　<span class="now">検証の式</span></span></p>
+<div id="4be580c0" class="cell" data-execution_count="31">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-32-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="951" height="194"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\mathrm{CV}(\lambda)=\frac1n\sum_{v=1}^{V}\bigl\lVert\boldsymbol y_v-\mathbf X_v\hat{\boldsymbol\beta}_\lambda^{(-v)}\bigr\rVert_2^2
+</span></p>
+<p><span class="math inline">V</span> 組に分け、第 <span class="math inline">v</span> 組を除いて決めた係数で、第 <span class="math inline">v</span> 組の誤差の式を測る。1回の取り分けより、分け方によるばらつきが小さい。交差検証（クロスバリデーション、CV）、英語ではk-fold CV。</p>
+</section>
+<section id="cvでu字の底を探す" class="slide level2" data-chapter="I-7">
+<h2>CVでU字の底を探す</h2>
+<p><span class="crumb">誤差の式　罰則の式　答えの式　<span class="now">検証の式</span></span></p>
+<div id="9e7ac48c" class="cell" data-execution_count="32">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-33-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1083" height="294"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\lambda</span> の候補ごとに検証の式を計算し（緑）、最小の <span class="math inline">\lambda</span> を選ぶ（点線）。選んだ <span class="math inline">\lambda</span> で、全サンプルに当てはめ直す。<span class="math inline">V</span> はふつう5か10。</p>
+</section>
+<section id="手を動かすcvでλを選ぶ" class="slide level2 smaller" data-chapter="I-6">
+<h2>手を動かす：CVでλを選ぶ</h2>
+<p>約4分、電卓で答える。</p>
+<p>50サンプルを10ずつ5組に分け、3つの <span class="math inline">\lambda</span> で、各組の誤差の二乗和 <span class="math inline">\lVert\boldsymbol y_v-\mathbf X_v\hat{\boldsymbol\beta}_\lambda^{(-v)}\rVert_2^2</span> を測った。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\lambda</span></th>
+<th style="text-align: center;">組1</th>
+<th style="text-align: center;">組2</th>
+<th style="text-align: center;">組3</th>
+<th style="text-align: center;">組4</th>
+<th style="text-align: center;">組5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">9</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>検証の式 <span class="math inline">\mathrm{CV}(\lambda)</span> をそれぞれ求め、<span class="math inline">\lambda</span> を選ぶ</li>
+<li>選んだ後、係数はどのサンプルで決め直すか</li>
+</ul>
+</section>
+<section id="答えcvでλを選ぶ" class="slide level2" data-chapter="I-6">
+<h2>答え：CVでλを選ぶ</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\lambda</span></th>
+<th style="text-align: center;">二乗和の合計</th>
+<th style="text-align: center;"><span class="math inline">\mathrm{CV}(\lambda)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">0.64</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">0.80</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\lambda=1</span> を選ぶ。50サンプルすべてで、答えの式の係数を決め直す。0.64は3つの候補の最小値なので、予測の良さとしては少し甘い。</p>
+</section>
+<section id="選んだ後の良さ外で測る" class="slide level2" data-chapter="I-6">
+<h2>選んだ後の良さ：外で測る</h2>
+<div id="c93479a2" class="cell" data-execution_count="33">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-34-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1062" height="317"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>選んだ <span class="math inline">\lambda</span> のCVの誤差は、候補の最小値なので甘く出る。そこで外側で1組（橙）を測る側に置く。この組は、<span class="math inline">\lambda</span> を選ぶのにも使わない。</p>
+</section>
+<section id="選んだ後の良さ内で選ぶ" class="slide level2" data-chapter="I-6">
+<h2>選んだ後の良さ：内で選ぶ</h2>
+<div id="11140f40" class="cell" data-execution_count="34">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-35-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1062" height="317"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>残り（青）だけで内側のCVを行い、<span class="math inline">\lambda</span> を選んで橙の組を測る。<span class="math inline">\lambda</span> の選び方まで含めた手続きの良さになる。入れ子の交差検証（nested CV）と呼ぶ。</p>
+</section>
+<section id="データリボフラビン" class="slide level2 smaller" data-chapter="II-1">
+<h2>データ：リボフラビン</h2>
+<p>実データは理論どおりにいくとは限らない。外れたら、理由を罰則の式と答えの式で考える。うまくいったら最高。</p>
+<table class="caption-top">
+<tbody>
+<tr class="odd">
+<td>サンプル</td>
+<td>枯草菌の培養の試料 71（Bühlmannら2014）</td>
+</tr>
+<tr class="even">
+<td>変数</td>
+<td>4088 個の遺伝子の発現量（対数）。標準化してから罰則を課す</td>
+</tr>
+<tr class="odd">
+<td>目的変数</td>
+<td>リボフラビン（ビタミンB2）の生産量（対数）</td>
+</tr>
+</tbody>
+</table>
+<p>手続き：Ridge回帰とLassoを、<span class="math inline">\lambda</span> の候補ごとに解く。5分割CVで <span class="math inline">\lambda</span> を選び、平均だけの予測と比べる。選ぶ手続きまで含めて、入れ子のCVで測り直す。</p>
+</section>
+<section id="予想遺伝子のデータで" class="slide level2" data-chapter="II-1">
+<h2>予想：遺伝子のデータで</h2>
+<ul>
+<li>Lassoの係数はスパースになり、4088 個から少数だけを残すはず</li>
+<li>CVで選んだ強さなら、平均だけの予測よりよく当たるはず</li>
+</ul>
+<p>30秒考える：何個くらいの遺伝子が残るか。</p>
+</section>
+<section id="結果①lassoは少数の遺伝子を残す" class="slide level2" data-chapter="II-3">
+<h2>結果①：Lassoは少数の遺伝子を残す</h2>
+<div id="f02e3c16" class="cell" data-execution_count="39">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-40-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1018" height="274"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>罰則を弱めると（右へ）、遺伝子が1つずつ0から離れる。CVで選んだ強さ（破線）では、4088 個のうち 53 個だけが残る。予想どおりスパース。</p>
+</section>
+<section id="結果②cvの誤差" class="slide level2" data-chapter="II-4">
+<h2>結果②：CVの誤差</h2>
+<div id="96051f3e" class="cell" data-execution_count="40">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-41-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1182" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>5分割CVの誤差。平均だけの予測（破線）は 0.855。最小の所（赤）で、Ridge回帰は 0.284、Lassoは 0.283。</p>
+</section>
+<section id="結果③入れ子のcvで測り直す" class="slide level2" data-chapter="II-4">
+<h2>結果③：入れ子のCVで測り直す</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: center;">平均だけ</th>
+<th style="text-align: center;">Ridge回帰</th>
+<th style="text-align: center;">Lasso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CVの最小値</td>
+<td style="text-align: center;">0.855</td>
+<td style="text-align: center;">0.284</td>
+<td style="text-align: center;">0.283</td>
+</tr>
+<tr class="even">
+<td>入れ子のCV</td>
+<td style="text-align: center;">0.855</td>
+<td style="text-align: center;">0.296</td>
+<td style="text-align: center;">0.325</td>
+</tr>
+</tbody>
+</table>
+<p>選ぶ手続きまで含めても、誤差は平均だけの約 4 割以下。予想どおり。</p>
+</section>
+<section id="このデータでわかったこと使う側" class="slide level2" data-chapter="II-6">
+<h2>このデータでわかったこと（使う側）</h2>
+<ul>
+<li>最小二乗法では解けないデータでも、罰則を足せば予測できる</li>
+<li>Lassoは 4088 個から 53 個だけを残した</li>
+<li>罰則の強さは検証の式で選び、選んだ後の良さは入れ子のCVで測る</li>
+<li>気になる点：Ridgeは罰則をほぼ0まで弱めても、CVの誤差が上がらない</li>
+</ul>
+</section></section>
+<section>
+<section id="標準-答えの式とつなぐ" class="title-slide slide level1 part center">
+<h1>標準　答えの式とつなぐ</h1>
+
+</section>
+<section id="道具正定値" class="slide level2 smaller" data-chapter="I-4">
+<h2>道具：正定値</h2>
+<div id="d7f16b20" class="cell" data-execution_count="44">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-45-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="661" height="273"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\boldsymbol v^\top\mathbf M\boldsymbol v&gt;0\qquad(\boldsymbol v\ne\boldsymbol 0)
+</span></p>
+<p><span class="math inline">\boldsymbol 0</span> でないどの向き <span class="math inline">\boldsymbol v</span> でもこれが成り立つ対称行列 <span class="math inline">\mathbf M</span> を、正定値という。右の谷は、底からどの向きでも上る。左の谷には上らない向き（線）がある。</p>
+</section>
+<section id="道筋答えの式を導く" class="slide level2 smaller" data-chapter="I-5">
+<h2>道筋：答えの式を導く</h2>
+<p><span class="crumb">誤差の式　罰則の式　<span class="now">答えの式</span>　検証の式</span></p>
+<p>目標：必須の部の答えの式 <span class="math inline">\hat{\boldsymbol\beta}_\lambda=(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)^{-1}\mathbf X^\top\boldsymbol y</span> を、罰則の式 <span class="math inline">f_\lambda(\boldsymbol\beta)=\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2+\lambda\lVert\boldsymbol\beta\rVert_2^2</span> から導く。記号は必須の部と同じ。</p>
+<p>前提：<span class="math inline">\mathbf X</span> と <span class="math inline">\boldsymbol y</span> は中心化してある。<span class="math inline">\lambda&gt;0</span>。<span class="math inline">\mathbf X</span> の中身は問わない（変数が重なっても、<span class="math inline">p&gt;n</span> でもよい）。</p>
+<ol type="1">
+<li>罰則の式の勾配を0とおく → 対角に <span class="math inline">\lambda</span> を足した正規方程式</li>
+<li><span class="math inline">\mathbf X^\top\mathbf X+\lambda\mathbf I_p</span> は正定値</li>
+<li>正定値なら逆行列がある → 答えの式</li>
+</ol>
+<p>道具：2次形式の微分 <span class="math inline">\partial(\boldsymbol\beta^\top\mathbf A\boldsymbol\beta)/\partial\boldsymbol\beta=2\mathbf A\boldsymbol\beta</span>（<span class="math inline">\mathbf A</span> は対称。第3回）と、正定値。</p>
+</section>
+<section id="勾配を0とおく" class="slide level2" data-chapter="I-5">
+<h2>①：勾配を0とおく</h2>
+<p><span class="crumb"><span class="now">①勾配を0</span>　②正定値　③逆行列と答えの式</span></p>
+<p><span class="math display">
+\begin{aligned}
+\frac{\partial f_\lambda}{\partial\boldsymbol\beta}&amp;=-2\mathbf X^\top(\boldsymbol y-\mathbf X\boldsymbol\beta)+2\lambda\boldsymbol\beta=\boldsymbol 0\\
+\Longrightarrow\quad&amp;(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)\,\hat{\boldsymbol\beta}_\lambda=\mathbf X^\top\boldsymbol y
+\end{aligned}
+</span></p>
+<p>誤差の式の勾配は、第1回・第3回と同じ。罰則の項は <span class="math inline">\boldsymbol\beta^\top(\lambda\mathbf I)\boldsymbol\beta</span> と書けるので、2次形式の微分で <span class="math inline">2\lambda\boldsymbol\beta</span>。足して0とおき、2で割って並べ替えた。</p>
+</section>
+<section id="正定値になる" class="slide level2" data-chapter="I-5">
+<h2>②：正定値になる</h2>
+<p><span class="crumb">①勾配を0　<span class="now">②正定値</span>　③逆行列と答えの式</span></p>
+<p><span class="math display">
+\begin{aligned}
+&amp;\boldsymbol v^\top(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)\,\boldsymbol v\\
+&amp;\quad=\lVert\mathbf X\boldsymbol v\rVert_2^2+\lambda\lVert\boldsymbol v\rVert_2^2&gt;0\qquad(\boldsymbol v\ne\boldsymbol 0)
+\end{aligned}
+</span></p>
+<p>第1項は0以上。<span class="math inline">\lambda&gt;0</span> なので第2項は正。<span class="math inline">\mathbf X\boldsymbol v=\boldsymbol 0</span> となる向き（谷底の線の向き）でも、<span class="math inline">\lambda\lVert\boldsymbol v\rVert_2^2</span> が必ず足される。</p>
+</section>
+<section id="逆行列がある答えの式" class="slide level2 smaller" data-chapter="I-5">
+<h2>③：逆行列がある、答えの式</h2>
+<p><span class="crumb">①勾配を0　②正定値　<span class="now">③逆行列と答えの式</span></span></p>
+<p><span class="math display">
+\begin{aligned}
+&amp;(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)\boldsymbol v=\boldsymbol 0\\
+\Longrightarrow\ &amp;\boldsymbol v^\top(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)\boldsymbol v=0\ \Longrightarrow\ \boldsymbol v=\boldsymbol 0\\[4pt]
+&amp;\hat{\boldsymbol\beta}_\lambda=(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)^{-1}\mathbf X^\top\boldsymbol y
+\end{aligned}
+</span></p>
+<p><span class="math inline">\boldsymbol 0</span> に送られる向きが <span class="math inline">\boldsymbol 0</span> のほかに無いので、逆行列がある。①の式に左から掛けると、必須の部の答えの式が出る。記号も必須の部と同じ。</p>
+</section>
+<section id="手を動かす重なる変数にλを足す" class="slide level2 smaller" data-chapter="I-7">
+<h2>手を動かす：重なる変数にλを足す</h2>
+<p>約3分、手で答える。3変数目が変数1と変数2の和のデータ行列は、次のとおり。</p>
+<p><span class="math display">
+\mathbf X=\begin{bmatrix}-1&amp;-1&amp;-2\\1&amp;-1&amp;0\\-1&amp;1&amp;0\\1&amp;1&amp;2\end{bmatrix},\qquad\boldsymbol v=\begin{bmatrix}1\\1\\-1\end{bmatrix}
+</span></p>
+<ul>
+<li><span class="math inline">\mathbf X\boldsymbol v</span> を求める。<span class="math inline">\mathbf X^\top\mathbf X</span> に逆行列はあるか</li>
+<li><span class="math inline">\lambda=1</span> のとき、<span class="math inline">\boldsymbol v^\top(\mathbf X^\top\mathbf X+\mathbf I)\boldsymbol v=\lVert\mathbf X\boldsymbol v\rVert_2^2+\lVert\boldsymbol v\rVert_2^2</span> を求める</li>
+</ul>
+</section>
+<section id="答え重なる変数にλを足す" class="slide level2 smaller" data-chapter="I-7">
+<h2>答え：重なる変数にλを足す</h2>
+<p><span class="math inline">\mathbf X\boldsymbol v=\boldsymbol 0</span> なので <span class="math inline">\mathbf X^\top\mathbf X\boldsymbol v=\boldsymbol 0</span>。<span class="math inline">\boldsymbol 0</span> でない向きを <span class="math inline">\boldsymbol 0</span> に送るので、逆行列は無い。<span class="math inline">\boldsymbol v^\top(\mathbf X^\top\mathbf X+\mathbf I)\boldsymbol v=0+3=3&gt;0</span>。</p>
+<p>3変数目の2・4番目のサンプルを±0.1ずらした <span class="math inline">\tilde{\mathbf X}</span> では、次のようになる。</p>
+<p><span class="math display">
+(\tilde{\mathbf X}^\top\tilde{\mathbf X})^{-1}=\begin{bmatrix}100&amp;95&amp;-100\\95&amp;91&amp;-95\\-100&amp;-95&amp;100\end{bmatrix}
+</span></p>
+<p><span class="math display">
+(\tilde{\mathbf X}^\top\tilde{\mathbf X}+\mathbf I)^{-1}=\begin{bmatrix}0.45&amp;0.24&amp;-0.32\\0.24&amp;0.43&amp;-0.30\\-0.32&amp;-0.30&amp;0.39\end{bmatrix}
+</span></p>
+<p>逆行列はあるが、成分は 100 ほど。係数の分散は <span class="math inline">\sigma^2</span> の約100倍（第3回）。<span class="math inline">\lambda=1</span> を足すと 0.5 ほどに収まる。</p>
+</section>
+<section id="λを0に近づけるとノルム最小の解" class="slide level2 smaller" data-chapter="I-5">
+<h2>λを0に近づけると：ノルム最小の解</h2>
+<div id="0fdb4b50" class="cell" data-execution_count="50">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-51-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="652" height="263"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\beta_1+\beta_2=2\ \Longrightarrow\ \beta_1^2+\beta_2^2=(\beta_1-1)^2+(\beta_2-1)^2+2\ \ge\ 2
+</span></p>
+<p><span class="math inline">\lambda\to0</span> で★は線の上のノルム最小の点 <span class="math inline">(1,1)</span> に着く。場面のAも、訓練誤差0の解のうちノルム最小の解。<span class="math inline">\lambda\to0</span> のRidge回帰はAに近づく。</p>
+</section>
+<section id="答えの式をp1で読む平均はκ倍" class="slide level2 smaller" data-chapter="I-5">
+<h2>答えの式をp＝1で読む：平均はκ倍</h2>
+<p><span class="crumb">誤差の式　罰則の式　<span class="now">答えの式</span>　検証の式</span></p>
+<p><span class="math display">
+\hat\beta_\lambda=\frac{\sum_ix_iy_i}{S+\lambda}=\kappa\,\hat\beta,\quad\kappa=\frac{S}{S+\lambda}\qquad\Longrightarrow\qquad\mathbb E[\hat\beta_\lambda]=\kappa\beta
+</span></p>
+<div id="b8d8ce3b" class="cell" data-execution_count="51">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-52-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1075" height="231"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">S=\sum_ix_i^2</span>。答えの式は最小二乗の係数 <span class="math inline">\hat\beta</span> の <span class="math inline">\kappa</span> 倍（<span class="math inline">0&lt;\kappa\le1</span>）。平均も <span class="math inline">\kappa</span> 倍で、偏りは <span class="math inline">-(1-\kappa)\beta</span>。扇の直線が寝た理由。</p>
+</section>
+<section id="分散はκ²倍" class="slide level2 smaller" data-chapter="I-5">
+<h2>分散はκ²倍</h2>
+<p><span class="crumb">誤差の式　罰則の式　<span class="now">答えの式</span>　検証の式</span></p>
+<p><span class="math display">
+\operatorname{\mathbb{V}ar}(\hat\beta_\lambda)=\mathbb E\bigl[(\hat\beta_\lambda-\mathbb E[\hat\beta_\lambda])^2\bigr]=\kappa^2\,\frac{\sigma^2}{S}
+</span></p>
+<div id="fa6e633e" class="cell" data-execution_count="52">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-53-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1075" height="231"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>偏ると平均と真の値が分かれるので、散らばりは平均のまわりで測る。広がりは最小二乗法の <span class="math inline">\kappa</span> 倍。扇が閉じた理由。</p>
+</section>
+<section id="二乗誤差を分けるu字の正体" class="slide level2 smaller" data-chapter="I-5">
+<h2>二乗誤差を分ける：U字の正体</h2>
+<p><span class="math display">
+\mathbb E\bigl[(\hat\beta_\lambda-\beta)^2\bigr]=\underbrace{(1-\kappa)^2\beta^2}_{\text{Bias}^2}+\underbrace{\kappa^2\frac{\sigma^2}{S}}_{\text{Variance}}
+</span></p>
+<div id="ff25a37f" class="cell" data-execution_count="53">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-54-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1014" height="243"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\lambda</span> を大きくすると <span class="math inline">\kappa</span> が小さくなり、Bias² は増え、Varianceは減る。必須の部のU字は、この式を描いたもの。</p>
+</section>
+<section id="変数決めにくい向きが縮む" class="slide level2" data-chapter="I-7">
+<h2>2変数：決めにくい向きが縮む</h2>
+<div id="4947bc7f" class="cell" data-execution_count="54">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-55-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="678" height="283"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>相関0.92の2変数で <span class="math inline">\boldsymbol y</span> を300回取り直した係数（★が真の値）。最小二乗法の雲は内訳 <span class="math inline">\beta_1-\beta_2</span> の向きに細長い。Ridge回帰はその向きを強く縮める。中心は2つを近づける側へ偏る。</p>
+</section>
+<section id="変数のlassoの答え軟しきい値" class="slide level2 smaller" data-chapter="I-5">
+<h2>1変数のLassoの答え：軟しきい値</h2>
+<p><span class="crumb">誤差の式　罰則の式　<span class="now">答えの式</span>　検証の式</span></p>
+<p><span class="math display">
+\hat\beta^{\,\mathrm L}_\lambda=\frac{\operatorname{sign}(c)\,\max\bigl(|c|-\lambda/2,\,0\bigr)}{S}
+</span></p>
+<ul>
+<li>罰則の式（<span class="math inline">\ell_1</span>）を <span class="math inline">p=1</span> で最小にした答え（<span class="math inline">c</span>、<span class="math inline">S</span> は必須の部と同じ）</li>
+<li>0から右へ動くと目的関数は <span class="math inline">-2c+\lambda</span>、左へは <span class="math inline">2c+\lambda</span> の割合で増える</li>
+<li><span class="math inline">\lambda\ge2|c|</span> なら、どちらへ動いても上る。谷底は0に止まる</li>
+<li>この縮め方を、軟しきい値（soft thresholding）と呼ぶ</li>
+</ul>
+</section>
+<section id="変数で見る尖りは軸の上" class="slide level2" data-chapter="I-7">
+<h2>2変数で見る：尖りは軸の上</h2>
+<div id="f61d6b58" class="cell" data-execution_count="57">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-58-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="678" height="284"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>相関0.92の2変数（青の点が最小二乗）。Lassoの罰則 <span class="math inline">\lambda(|\beta_1|+|\beta_2|)</span> は軸の上で折れる。等高線も軸の上で折れ、底（★）が軸に乗る。Ridge回帰の底は軸から離れる。</p>
+</section>
+<section id="solution-pathを読み直す1本を残す" class="slide level2" data-chapter="I-7">
+<h2>Solution Pathを読み直す：1本を残す</h2>
+<div id="6caaeff0" class="cell" data-execution_count="58">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-59-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1000" height="247"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\lambda</span> が 31〜248 では変数1だけが残る。変数1が効き目をほぼ説明すると、変数2の <span class="math inline">c</span> が小さくなり、しきい値 <span class="math inline">\lambda/2</span> を下回る。Lassoは似た変数の1本を残しやすい。</p>
+</section>
+<section id="座標降下法1つずつ軟しきい値" class="slide level2 smaller" data-chapter="I-6">
+<h2>座標降下法：1つずつ軟しきい値</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>変数が多いと、Lassoの答えは1本の式で書けない。</p>
+<ul>
+<li>ほかを止め、<span class="math inline">\beta_j</span> を軟しきい値で更新</li>
+<li><span class="math inline">j=1,\dots,p</span> を、動かなくなるまでくり返す</li>
+</ul>
+<p>座標降下法（coordinate descent）と呼ぶ。動きは軸に平行な階段。</p>
+</div><div class="column" style="width:55%;">
+<div id="9448e3d6" class="cell" data-execution_count="59">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-60-output-1.png?v=8bae6ca3" width="395" height="378"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="手を動かす軟しきい値" class="slide level2" data-chapter="I-5">
+<h2>手を動かす：軟しきい値</h2>
+<p>約3分、手で答える。</p>
+<p>互いに直交する3つの変数（1変数ずつ解ける）で、どれも <span class="math inline">S=10</span>。<span class="math inline">c</span> は30, −12, 4。<span class="math inline">\lambda=20</span> とする。</p>
+<ul>
+<li>最小二乗の推定値 <span class="math inline">c/S</span></li>
+<li>Ridge回帰の答え <span class="math inline">c/(S+\lambda)</span></li>
+<li>Lassoの軟しきい値。0になる変数はどれか</li>
+</ul>
+</section>
+<section id="答え軟しきい値" class="slide level2" data-chapter="I-5">
+<h2>答え：軟しきい値</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">c</span></th>
+<th style="text-align: center;">最小二乗 <span class="math inline">c/S</span></th>
+<th style="text-align: center;">Ridge回帰 <span class="math inline">c/(S+\lambda)</span></th>
+<th style="text-align: center;">Lasso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">3.0</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;"><span class="math inline">(30-10)/10=2.0</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">−12</td>
+<td style="text-align: center;">−1.2</td>
+<td style="text-align: center;">−0.4</td>
+<td style="text-align: center;"><span class="math inline">(-12+10)/10=-0.2</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.13</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p>しきい値は <span class="math inline">\lambda/2=10</span>。<span class="math inline">|c|=4</span> は10以下なので、3つ目の変数はちょうど0。Ridge回帰は3つとも残す。</p>
+</section>
+<section id="予想ridgeを弱めきると" class="slide level2" data-chapter="II-4">
+<h2>予想：Ridgeを弱めきると</h2>
+<ul>
+<li>必須の部：二乗誤差は <span class="math inline">\lambda</span> に対してU字。弱めすぎると誤差は上がるはず</li>
+<li>リボフラビンのデータで、Ridgeの罰則をほぼ0まで弱めると、CVの誤差はどうなるか</li>
+</ul>
+<p>30秒考える。</p>
+</section>
+<section id="結果弱めても悪くならない" class="slide level2" data-chapter="II-5">
+<h2>結果：弱めても悪くならない</h2>
+<div id="ff66dbba" class="cell" data-execution_count="62">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-63-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1182" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Ridgeは罰則をほぼ0まで弱めても（右端）、CVの誤差が上がらない。U字の右側が無い。予想と違った。</p>
+</section>
+<section id="ずれの理由ノルム最小の解" class="slide level2" data-chapter="II-5">
+<h2>ずれの理由：ノルム最小の解</h2>
+<div id="749c9a4f" class="cell" data-execution_count="63">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-64-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1014" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\lambda\to0</span> の答えの式は、訓練誤差0の無数の解のうち、ユークリッドノルムが最小の解（場面のA）に近づく。Aのテスト誤差は 0.35。弱めきっても、1点を選ぶ働きは残る。</p>
+</section>
+<section id="分け方を変えるとcvのばらつき" class="slide level2" data-chapter="II-4">
+<h2>分け方を変えると：CVのばらつき</h2>
+<div id="4abc25e5" class="cell" data-execution_count="64">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-65-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1005" height="318"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>予想：CVはどの試料も1度ずつ測るので、1回の分割よりばらつきは小さいはず。結果：1回の分割の標準偏差は 0.121、5分割CVは 0.021。約 6 分の1で、予想どおり。</p>
+</section>
+<section id="落とし穴①標準化を忘れる" class="slide level2 smaller" data-chapter="II-6">
+<h2>落とし穴①：標準化を忘れる</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>残った10個の遺伝子の標準偏差（中央値）</th>
+<th>両方に残った数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>標準化してから</td>
+<td>0.52</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>元の単位のまま</td>
+<td>1.00</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>10個だけ残るように罰則を調べると、両方に残るのは 4 個だけ。元の単位では、ばらつきの大きい遺伝子ほど係数が小さく、罰則を免れて残る。gとkgの話と同じ。</p>
+</section>
+<section id="落とし穴②残った遺伝子を信じる" class="slide level2" data-chapter="II-6">
+<h2>落とし穴②：残った遺伝子を信じる</h2>
+<div id="3f3ead41" class="cell" data-execution_count="66">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-67-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1015" height="295"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>訓練50・テスト21への分け方を20通り変えると、一度でも残った遺伝子は 299 個、毎回残ったのは 0 個。似た遺伝子が多いと、Lassoはその中の1本を残す。どれを残すかは試料の偶然で決まる。</p>
+</section>
+<section id="このデータでわかったこと理屈から" class="slide level2" data-chapter="II-6">
+<h2>このデータでわかったこと（理屈から）</h2>
+<ul>
+<li>Ridgeを弱めきっても悪くならないのは、答えの式が <span class="math inline">\lambda\to0</span> でノルム最小の解を選ぶから</li>
+<li>CVのばらつきは、1回の分割の約 6 分の1</li>
+<li>罰則は目盛りで変わる。標準化を忘れると、残る遺伝子が変わる</li>
+<li>残った遺伝子は予測に使える組の1つで、効く遺伝子の一覧ではない</li>
+</ul>
+</section></section>
+<section>
+<section id="締め" class="title-slide slide level1 part center">
+<h1>締め</h1>
+
+</section>
+<section id="まとめ①4本の式" class="slide level2 smaller" data-chapter="締め">
+<h2>まとめ①：4本の式</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">名前</th>
+<th style="text-align: left;">式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">誤差の式</td>
+<td style="text-align: left;"><span class="math inline">E(\boldsymbol\beta)=\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">罰則の式（Ridge回帰）</td>
+<td style="text-align: left;"><span class="math inline">f_\lambda(\boldsymbol\beta)=E(\boldsymbol\beta)+\lambda\lVert\boldsymbol\beta\rVert_2^2</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">罰則の式（Lasso）</td>
+<td style="text-align: left;"><span class="math inline">g_\lambda(\boldsymbol\beta)=E(\boldsymbol\beta)+\lambda\lVert\boldsymbol\beta\rVert_1</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">答えの式</td>
+<td style="text-align: left;"><span class="math inline">\hat{\boldsymbol\beta}_\lambda=(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)^{-1}\mathbf X^\top\boldsymbol y</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">検証の式</td>
+<td style="text-align: left;"><span class="math inline">\mathrm{CV}(\lambda)=\frac1n\sum_v\lVert\boldsymbol y_v-\mathbf X_v\hat{\boldsymbol\beta}_\lambda^{(-v)}\rVert_2^2</span></td>
+</tr>
+</tbody>
+</table>
+<p>どれも係数1つの放物線と、2変数の谷の図から始めた。</p>
+</section>
+<section id="まとめ②縮める0にする選ぶ" class="slide level2" data-chapter="締め">
+<h2>まとめ②：縮める、0にする、選ぶ</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>Ridge回帰は比で縮め、答えは必ず1点に決まる</li>
+<li>Lassoは差で縮め、小さい係数を0にする</li>
+<li>罰則の前に標準化する</li>
+<li>罰則の強さは検証の式で選び、入れ子のCVで測る</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="ccbf353c" class="cell" data-execution_count="71">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-72-output-1.png?v=8bae6ca3" width="381" height="366"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="次回予告yが01なら" class="slide level2 smaller" data-chapter="締め">
+<h2>次回予告：yが0/1なら</h2>
+<div id="d4ef6c7e" class="cell" data-execution_count="72">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-73-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1011" height="243"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+\hat{\boldsymbol\beta}=(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\boldsymbol y,\qquad y_i\in\{0,1\}
+</span></p>
+<p>当たりか外れかのように、<span class="math inline">y</span> が0か1しか取らないこともある。問い：0/1の <span class="math inline">y</span> に最小二乗法を当てると、何が起きるか？</p>
+</section></section>
+<section>
+<section id="オマケ" class="title-slide slide level1 part center">
+<h1>オマケ</h1>
+
+</section>
+<section id="切片を切り離す" class="slide level2 smaller" data-chapter="I-5">
+<h2>切片を切り離す</h2>
+<p><span class="math display">
+\begin{aligned}
+&amp;\frac{\partial}{\partial\beta_0}\sum_{i=1}^{n}\bigl(y_i-\beta_0-\boldsymbol x_i^\top\boldsymbol\beta\bigr)^2=0\\
+\Longrightarrow\quad&amp;\beta_0=\bar y-\bar{\boldsymbol x}^\top\boldsymbol\beta
+\end{aligned}
+</span></p>
+<ul>
+<li>罰則は <span class="math inline">\beta_0</span> を含まないので、切片だけで偏微分して0とおける</li>
+<li>入れると、各変数と <span class="math inline">y</span> から平均を引いた、切片の無い罰則の式になる</li>
+<li>切片に罰則を課すと、<span class="math inline">y</span> の原点をずらすだけで答えが変わってしまう</li>
+</ul>
+</section>
+<section id="ただ1つの最小点どの向きにも上る" class="slide level2 smaller" data-chapter="I-5">
+<h2>ただ1つの最小点：どの向きにも上る</h2>
+<div id="14b30e25" class="cell" data-execution_count="73">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-74-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="644" height="252"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+f_\lambda(\hat{\boldsymbol\beta}_\lambda+\boldsymbol v)=f_\lambda(\hat{\boldsymbol\beta}_\lambda)+\lVert\mathbf X\boldsymbol v\rVert_2^2+\lambda\lVert\boldsymbol v\rVert_2^2
+</span></p>
+<p>答えから <span class="math inline">\boldsymbol v</span> だけ動かすと、罰則の式はこれだけ増える。1次の項は正規方程式で消える。<span class="math inline">\lambda&gt;0</span> なら必ず増えるので、答えの式はただ1つの最小点。</p>
+</section>
+<section id="細長い向きほど強く縮む理由" class="slide level2" data-chapter="I-7">
+<h2>細長い向きほど強く縮む理由</h2>
+<div id="2980f5b2" class="cell" data-execution_count="74">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-75-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="698" height="306"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>増える量 <span class="math inline">\lVert\mathbf X\boldsymbol v\rVert_2^2+\lambda\lVert\boldsymbol v\rVert_2^2</span> のうち、似た2変数の内訳の向き（<span class="math inline">\beta_1-\beta_2</span>）では <span class="math inline">\lVert\mathbf X\boldsymbol v\rVert_2</span> が小さい。そこでは足した <span class="math inline">\lambda\lVert\boldsymbol v\rVert_2^2</span> が強く効き、その向きの散らばりを縮める。</p>
+</section>
+<section id="偏りと分散を導くκ倍から" class="slide level2 smaller" data-chapter="I-5">
+<h2>偏りと分散を導く：κ倍から</h2>
+<div id="4b9323cb" class="cell" data-execution_count="75">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-76-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1075" height="219"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>定数 <span class="math inline">\kappa</span> は期待値の外に出せる。不偏な <span class="math inline">\mathbb E[\hat\beta]=\beta</span> から、平均は <span class="math inline">\kappa\beta</span></li>
+<li>揺れは <span class="math inline">\hat\beta_\lambda-\mathbb E[\hat\beta_\lambda]=\kappa(\hat\beta-\beta)</span>。二乗して、分散は <span class="math inline">\kappa^2\sigma^2/S</span></li>
+<li>二乗誤差を「揺れ＋偏り」に分けると、揺れの平均は0なので掛け合わせの項が消える</li>
+</ul>
+</section>
+<section id="二乗誤差の底λσ²β²" class="slide level2 smaller" data-chapter="I-5">
+<h2>二乗誤差の底：λ＝σ²/β²</h2>
+<p><span class="math display">
+\mathbb E\bigl[(\hat\beta_\lambda-\beta)^2\bigr]=\frac{\lambda^2\beta^2+S\sigma^2}{(S+\lambda)^2},\quad
+\frac{d}{d\lambda}(\cdot)=\frac{2S(\lambda\beta^2-\sigma^2)}{(S+\lambda)^3}
+</span></p>
+<div id="9e920f0a" class="cell" data-execution_count="76">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-77-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1015" height="219"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>傾きの符号は <span class="math inline">\lambda\beta^2-\sigma^2</span> で決まる。底は <span class="math inline">\lambda=\sigma^2/\beta^2</span> で、そこでの二乗誤差は最小二乗法の <span class="math inline">\sigma^2/S</span> より必ず小さい。強さが適切なら、偏りが入っても真の値に近づく。</p>
+</section>
+<section id="変数のlassoを場合分けで導く" class="slide level2 smaller" data-chapter="I-5">
+<h2>1変数のLassoを場合分けで導く</h2>
+<div id="09745a0d" class="cell" data-execution_count="77">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-78-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1191" height="219"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><span class="math inline">|\beta|</span> は0で微分できないので、<span class="math inline">\beta&gt;0</span> の側と <span class="math inline">\beta&lt;0</span> の側に分ける</li>
+<li>正の側の谷底 <span class="math inline">(c-\lambda/2)/S</span> は、<span class="math inline">c&gt;\lambda/2</span> のときだけ正の側に入る。負の側も同じ</li>
+<li>どちらの側にも谷底が無い <span class="math inline">|c|\le\lambda/2</span> では、0から離れると両側で上る</li>
+</ul>
+</section>
+<section id="尖りでも最小と言える" class="slide level2" data-chapter="I-4">
+<h2>尖りでも最小と言える</h2>
+<p><span class="math display">
+\begin{aligned}
+&amp;g'(\beta)&lt;0\ (\beta&lt;a),\qquad g'(\beta)&gt;0\ (\beta&gt;a)\\
+\Longrightarrow\quad&amp;g\ \text{は}\ a\ \text{で最小}
+\end{aligned}
+</span></p>
+<ul>
+<li>点 <span class="math inline">a</span> の左ではすべて下り、右ではすべて上る</li>
+<li><span class="math inline">g</span> は <span class="math inline">a</span> で微分できなくてもよい（平均値の定理を小区間ごとに使う）</li>
+<li>Lassoでは <span class="math inline">a=0</span>。尖りの点も、谷底になれる</li>
+</ul>
+</section>
+<section id="座標降下法1変数の問題になる理由" class="slide level2 smaller" data-chapter="I-5">
+<h2>座標降下法：1変数の問題になる理由</h2>
+<p><span class="math display">
+\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2=\lVert\boldsymbol r_j-\boldsymbol x_j\beta_j\rVert_2^2,\qquad
+\boldsymbol r_j=\boldsymbol y-\sum_{k\ne j}\boldsymbol x_k\beta_k
+</span></p>
+<ul>
+<li><span class="math inline">\mathbf X\boldsymbol\beta=\sum_k\boldsymbol x_k\beta_k</span> なので、変数 <span class="math inline">j</span> 以外の分を <span class="math inline">\boldsymbol r_j</span> に入れられる</li>
+<li>罰則も係数ごとの和なので、残りは <span class="math inline">\beta_j</span> によらない定数</li>
+<li>1回の更新で目的関数は増えない。くり返すと最小の値に近づく</li>
+</ul>
+</section></section>
+<section>
+<section id="発展" class="title-slide slide level1 part center">
+<h1>発展</h1>
+
+</section>
+<section id="発展残った変数を検定したい" class="slide level2" data-chapter="発展">
+<h2>発展：残った変数を検定したい</h2>
+<div id="77e688ee" class="cell" data-execution_count="78">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-79-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1183" height="273"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>効かない変数のp値（p-value）は0から1に一様に散らばり、5%を下回るのは5%だけのはず。100サンプル・50変数（直交）、係数はすべて0のデータでLassoを当てる。残った変数をふつうに検定すると、37% が5%で有意。</p>
+</section>
+<section id="理由大きいから選ばれた" class="slide level2 smaller" data-chapter="発展">
+<h2>理由：大きいから選ばれた</h2>
+<div id="7d184fba" class="cell" data-execution_count="79">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slide_mid_files/figure-revealjs/cell-80-output-1.png?v=8bae6ca3" class="quarto-figure quarto-figure-center" width="1070" height="195"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">
+p=\Pr\bigl(|Z|\ge|z|\ \big|\ |Z|&gt;\lambda/2\bigr)=\frac{\Pr(|Z|\ge|z|)}{\Pr(|Z|&gt;\lambda/2)}
+</span></p>
+<p>選ばれた変数の <span class="math inline">z_j</span> は、真ん中を除いた所から来る（切断正規分布）。選ばれたことを条件にしたp値なら一様に戻り、5%で有意は 4.8%。選択的推論（selective inference）と呼ぶ。</p>
+</section>
+<section id="変数が似ていると区間を集める" class="slide level2" data-chapter="発展">
+<h2>変数が似ていると：区間を集める</h2>
+
+<img data-src="papers/duy2022_fig1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:78.0%"><p><span class="credit">出典：Duy &amp; Takeuchi (2022) More powerful conditional selective inference for generalized lasso by parametric programming. J. Mach. Learn. Res. 23(300): 1–37, Fig. 1（CC BY 4.0）</span></p>
+<p>変数が直交しないと、残る変数の組は <span class="math inline">\boldsymbol y</span> しだいで入れ替わる。<span class="math inline">\boldsymbol y</span> を1本の直線の上で動かし、同じ組 {1, 5, 7} が残る区間（赤）を集める。</p>
+</section>
+<section id="長崎大学に専門家がいる" class="slide level2" data-chapter="発展">
+<h2>長崎大学に専門家がいる</h2>
+<ul>
+<li>スパース推定と選択的推論を研究している梅津佑太先生が、長崎大学にいる</li>
+<li>梅津佑太・西井龍映・上田勇祐（2020）『スパース回帰分析とパターン認識』講談社（データサイエンス入門シリーズ）</li>
+</ul>
+<p>この回で見たLassoの先には、選んだ後にどう確かめるかという、いまも研究が進む問いがある。専門家から直接学べるのは、めったにない幸運だ。その幸運に感謝して、ぜひ梅津先生の担当講義を一生懸命聞いてほしい。</p>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slide_mid_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slide_mid_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slide_mid_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slide_mid_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
