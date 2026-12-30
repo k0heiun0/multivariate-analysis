@@ -140,6 +140,13 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  /* 主な用語の定義の枠（読み物の青い枠と同じ色）。::: {.defbox} の1行目は [定義]{.tag} [用語]{.term} */
+  .reveal .slides section .defbox { background: #f1f6fc; border-left: 7px solid #0066cc; padding: 0.3em 0.6em; margin: 0.35em 0 0.6em; }
+  .reveal .slides section .defbox p { margin: 0.1em 0; }
+  .reveal .defbox .tag { font-size: 0.65em; color: #fff; background: #0066cc; border-radius: 5px; padding: 0.1em 0.5em; margin-right: 0.3em; vertical-align: 2px; }
+  .reveal .defbox .term { color: #0066cc; }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -178,11 +185,11 @@
 <li>まだ見ていない点でも、この式は当たるか</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="73dde05f" class="cell" data-execution_count="2">
+<div id="d670a8ee" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=0abfef8d" width="510" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=036bc84f" width="510" height="366"></p>
 </figure>
 </div>
 </div>
@@ -200,11 +207,11 @@
 <li>違うのは <span class="math inline">\mathbf X</span> だけ</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="22718847" class="cell" data-execution_count="3">
+<div id="114ef58d" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=0abfef8d" width="510" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=036bc84f" width="510" height="366"></p>
 </figure>
 </div>
 </div>
@@ -213,11 +220,11 @@
 </section>
 <section id="曲線を複雑にする" class="slide level2">
 <h2>曲線を複雑にする</h2>
-<div id="a21b5ffd" class="cell" data-execution_count="4">
+<div id="7abcaa09" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=0abfef8d" width="1182" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=036bc84f" width="1182" height="342"></p>
 </figure>
 </div>
 </div>
@@ -227,11 +234,11 @@
 <section id="予想新しい点では" class="slide level2" data-background-color="#fff6dc">
 <h2>予想：新しい点では</h2>
 <p><span class="todo">Todo：30秒で予想する</span></p>
-<div id="00da0926" class="cell" data-execution_count="5">
+<div id="7eac6594" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=0abfef8d" width="1182" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=036bc84f" width="1182" height="342"></p>
 </figure>
 </div>
 </div>
@@ -240,11 +247,11 @@
 </section>
 <section id="結果9次がいちばん外れる" class="slide level2">
 <h2>結果：9次がいちばん外れる</h2>
-<div id="2839c91d" class="cell" data-execution_count="6">
+<div id="23298dbd" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=0abfef8d" width="1182" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=036bc84f" width="1182" height="342"></p>
 </figure>
 </div>
 </div>
@@ -253,6 +260,11 @@
 </section>
 <section id="訓練誤差とテスト誤差" class="slide level2">
 <h2>訓練誤差とテスト誤差</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">訓練誤差</span>、<span class="term">テスト誤差</span></p>
+<p>係数を決めたサンプルで測る二乗誤差の平均と、<br>
+見ていないサンプルで測る二乗誤差の平均</p>
+</div>
 <div style="font-size: 78%;">
 <p><span class="math display">
 \begin{aligned}
@@ -261,15 +273,14 @@
 \end{aligned}
 </span></p>
 </div>
-<ul>
-<li>訓練誤差：係数を決めたサンプルで測る</li>
-<li>テスト誤差：見ていないサンプルで測る</li>
-</ul>
-<p>どちらも二乗誤差の平均（<span class="math inline">\hat y_i</span> は予測値）。違うのは、どのサンプルで測るかだけ。</p>
+<p><span class="math inline">\hat y_i</span> は予測値。違うのは、どのサンプルで測るかだけ。</p>
 </section>
 <section id="汎化見ていないデータで当たる" class="slide level2">
 <h2>汎化：見ていないデータで当たる</h2>
-<p>まだ見ていないデータでも当たる力を、汎化と呼ぶ。</p>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">汎化</span></p>
+<p>まだ見ていないデータでも当たる力</p>
+</div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -295,11 +306,11 @@
 </section>
 <section id="次数ごとに並べるとu字" class="slide level2">
 <h2>次数ごとに並べるとU字</h2>
-<div id="7ea3e6f9" class="cell" data-execution_count="7">
+<div id="773eb3ba" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=0abfef8d" width="989" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=036bc84f" width="989" height="330"></p>
 </figure>
 </div>
 </div>
@@ -308,9 +319,20 @@
 </section>
 <section id="決定係数平均で当てるより何割減" class="slide level2">
 <h2>決定係数：平均で当てるより何割減</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">決定係数</span></p>
+<p>平均で当てるより、誤差が何割減ったかを表す値</p>
+</div>
 <p><span class="math display">
 R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二乗誤差の平均}}
 </span></p>
+<ul>
+<li>全部当たれば1、平均で当てるのと同じなら0</li>
+<li>平均で当てるより外れれば、負になる</li>
+</ul>
+</section>
+<section id="決定係数も測るサンプルで変わる" class="slide level2">
+<h2>決定係数も、測るサンプルで変わる</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -336,7 +358,7 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </tbody>
 </table>
 <ul>
-<li>1なら全部当たり、0なら平均と同じ。負にもなる</li>
+<li>訓練で測ると9次、テストで測ると3次が最もよい</li>
 <li><span class="math inline">R^2</span> も、どのサンプルで測ったかを確かめる</li>
 </ul>
 </section>
@@ -351,20 +373,21 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="偏りとばらつき" class="slide level2">
 <h2>偏りとばらつき</h2>
-<div id="bb9ea1a7" class="cell" data-execution_count="8">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">偏り</span>、<span class="term">ばらつき</span></p>
+<p>取り直した曲線の平均が、真の関係からずれる量と、<br>
+1本1本の曲線が、平均のまわりで変わる量</p>
+</div>
+<div id="261bba7b" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=0abfef8d" width="992" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=036bc84f" width="999" height="207"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>20サンプルを取り直すたびに、曲線を求めて重ねた。</p>
-<ul>
-<li>1次：何度取り直しても、破線に届かない。偏り</li>
-<li>9次：取り直すたびに大きく変わる。ばらつき</li>
-</ul>
+<p>緑は、20サンプルを取り直すたびに求めた曲線。1次は偏りが、9次はばらつきが大きい。</p>
 </section>
 <section id="分けて測る" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 分けて測る</h2>
@@ -373,11 +396,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="手元のデータを2つに分ける" class="slide level2">
 <h2>手元のデータを2つに分ける</h2>
-<div id="1ab9f400" class="cell" data-execution_count="11">
+<div id="926ec7db" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=0abfef8d" width="507" height="253"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=036bc84f" width="507" height="253"></p>
 </figure>
 </div>
 </div>
@@ -390,28 +413,31 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="データリークテストが漏れる" class="slide level2">
 <h2>データリーク：テストが漏れる</h2>
-<div id="f3e72add" class="cell" data-execution_count="12">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">データリーク</span></p>
+<p>テストの情報が、訓練に入ること</p>
+</div>
+<div id="7fd3e45e" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=0abfef8d" width="1071" height="231"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=036bc84f" width="1071" height="231"></p>
 </figure>
 </div>
 </div>
 </div>
 <ul>
-<li>標準化（第2回）の平均と標準偏差も、訓練だけで決める</li>
-<li>テストの情報が訓練に入ることを、データリークと呼ぶ</li>
+<li>標準化の平均と標準偏差も、訓練だけで決める</li>
 <li>漏れると、テスト誤差が本当より小さく出る</li>
 </ul>
 </section>
 <section id="テスト誤差の揺れ20通りに分ける" class="slide level2">
 <h2>テスト誤差の揺れ：20通りに分ける</h2>
-<div id="aacaf0a6" class="cell" data-execution_count="13">
+<div id="1b3bcbd4" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=0abfef8d" width="1035" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=036bc84f" width="1035" height="318"></p>
 </figure>
 </div>
 </div>
@@ -421,11 +447,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="サンプルが少ないと揺れは大きい" class="slide level2">
 <h2>サンプルが少ないと揺れは大きい</h2>
-<div id="759f17d1" class="cell" data-execution_count="14">
+<div id="e22f377e" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=0abfef8d" width="1229" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=036bc84f" width="1229" height="318"></p>
 </figure>
 </div>
 </div>
@@ -439,28 +465,28 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="交差検証順番にテストを替える" class="slide level2">
 <h2>交差検証：順番にテストを替える</h2>
-<div id="77c9e13d" class="cell" data-execution_count="17">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">交差検証</span>（クロスバリデーション、CV）</p>
+<p>1組ずつ順にテストへ回し、誤差を平均する手続き</p>
+</div>
+<div id="4b183b02" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=0abfef8d" width="1015" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=036bc84f" width="1015" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<ul>
-<li>サンプルを5つの組に分け、1組ずつ順にテストへ回す</li>
-<li>5つの誤差を平均する。どの組も1度ずつテストになる</li>
-<li>交差検証（クロスバリデーション、CV）と呼ぶ</li>
-</ul>
+<p>5組に分けた例。どの組も1度ずつテストになる。</p>
 </section>
 <section id="交差検証で次数を選ぶ" class="slide level2">
 <h2>交差検証で次数を選ぶ</h2>
-<div id="b37c377f" class="cell" data-execution_count="18">
+<div id="e02c5a9c" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=0abfef8d" width="989" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=036bc84f" width="989" height="330"></p>
 </figure>
 </div>
 </div>
@@ -469,11 +495,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="訓練検証テスト" class="slide level2">
 <h2>訓練・検証・テスト</h2>
-<div id="3c2a9e72" class="cell" data-execution_count="19">
+<div id="64dddffe" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=0abfef8d" width="1119" height="219"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=036bc84f" width="1119" height="219"></p>
 </figure>
 </div>
 </div>
@@ -500,11 +526,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 <li>その平均がテスト誤差</li>
 </ol>
 </div><div class="column" style="width:55%;">
-<div id="b23a18e2" class="cell" data-execution_count="22">
+<div id="2b2feca1" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=0abfef8d" width="397" height="383"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=036bc84f" width="397" height="383"></p>
 </figure>
 </div>
 </div>
@@ -523,11 +549,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="結果テスト誤差も下がり続ける" class="slide level2">
 <h2>結果：テスト誤差も下がり続ける</h2>
-<div id="4f24bd3a" class="cell" data-execution_count="23">
+<div id="07397708" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=0abfef8d" width="989" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=036bc84f" width="989" height="330"></p>
 </figure>
 </div>
 </div>
@@ -536,11 +562,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="外れた理由代表点は暴れない" class="slide level2">
 <h2>外れた理由：代表点は暴れない</h2>
-<div id="17e4d46e" class="cell" data-execution_count="24">
+<div id="97876070" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=0abfef8d" width="798" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=036bc84f" width="798" height="330"></p>
 </figure>
 </div>
 </div>
@@ -567,11 +593,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 <li>どれくらい違うか。だが、手元の標本は1つだけ</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="20fb0d69" class="cell" data-execution_count="27">
+<div id="0f0f556c" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=0abfef8d" width="510" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=036bc84f" width="510" height="366"></p>
 </figure>
 </div>
 </div>
@@ -580,20 +606,20 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="ブートストラップ標本を作り直す" class="slide level2">
 <h2>ブートストラップ：標本を作り直す</h2>
-<div id="a90dd2be" class="cell" data-execution_count="28">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">ブートストラップ</span></p>
+<p>標本を作り直し、推定値の散らばりを調べる手続き</p>
+</div>
+<div id="51143cec" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=0abfef8d" width="777" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=036bc84f" width="667" height="264"></p>
 </figure>
 </div>
 </div>
 </div>
-<ul>
-<li>手元の <span class="math inline">n</span> 個から、重複を許して <span class="math inline">n</span> 個を無作為に選ぶ</li>
-<li>同じサンプルが2回入ることも、入らないこともある</li>
-<li>この手続きを、ブートストラップと呼ぶ</li>
-</ul>
+<p>手元の <span class="math inline">n</span> 個から、重複を許して <span class="math inline">n</span> 個を無作為に選ぶ。</p>
 </section>
 <section id="作り直すたびに係数を求める" class="slide level2">
 <h2>作り直すたびに係数を求める</h2>
@@ -605,11 +631,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 <li>傾きも切片も、少しずつ違う</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="94878b4d" class="cell" data-execution_count="29">
+<div id="13548264" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=0abfef8d" width="510" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=036bc84f" width="510" height="366"></p>
 </figure>
 </div>
 </div>
@@ -624,11 +650,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 <p>緑の1点が、作り直した標本1つの推定値。★は手元の標本での値。</p>
 <p>推定値の分布が広いほど、係数は揺れる。</p>
 </div><div class="column" style="width:55%;">
-<div id="6becda94" class="cell" data-execution_count="30">
+<div id="db9f5c56" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=0abfef8d" width="509" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=036bc84f" width="509" height="366"></p>
 </figure>
 </div>
 </div>
@@ -637,20 +663,20 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="分布の幅標準誤差" class="slide level2">
 <h2>分布の幅：標準誤差</h2>
-<div id="f948cbd2" class="cell" data-execution_count="31">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">標準誤差</span></p>
+<p>推定値の揺れの大きさを、標準偏差で表したもの</p>
+</div>
+<div id="bbac1c13" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=0abfef8d" width="992" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=036bc84f" width="996" height="269"></p>
 </figure>
 </div>
 </div>
 </div>
-<ul>
-<li>200個の傾きの標準偏差で、揺れの大きさを表す</li>
-<li>これを標準誤差と呼ぶ</li>
-</ul>
-<p>傾き 0.50、標準誤差 0.17。必ず組にして書く。</p>
+<p>傾き 0.50、標準誤差 0.17（200個の傾きの標準偏差）。必ず組にして書く。</p>
 </section>
 <section id="分ける作り直すを使い分ける" class="slide level2">
 <h2>分ける・作り直すを使い分ける</h2>
@@ -737,11 +763,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="結果①予想ほど崩れない" class="slide level2">
 <h2>結果①：予想ほど崩れない</h2>
-<div id="eb9eada2" class="cell" data-execution_count="34">
+<div id="8ea57351" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=0abfef8d" width="1012" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=036bc84f" width="1012" height="330"></p>
 </figure>
 </div>
 </div>
@@ -750,11 +776,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="ずれの理由人数が十分に多い" class="slide level2">
 <h2>ずれの理由：人数が十分に多い</h2>
-<div id="c9656626" class="cell" data-execution_count="35">
+<div id="0974c732" class="cell" data-execution_count="35">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=0abfef8d" width="1228" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=036bc84f" width="1228" height="330"></p>
 </figure>
 </div>
 </div>
@@ -766,11 +792,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="結果②交差検証で選んだ変数" class="slide level2">
 <h2>結果②：交差検証で選んだ変数</h2>
-<div id="e0df97a7" class="cell" data-execution_count="36">
+<div id="01e66e5d" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=0abfef8d" width="1017" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=036bc84f" width="1017" height="295"></p>
 </figure>
 </div>
 </div>
@@ -788,11 +814,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 <li>推定値の分布は0から離れている。係数が正であることは、作り直しても変わらない</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="0f8f97f9" class="cell" data-execution_count="37">
+<div id="383cbce5" class="cell" data-execution_count="37">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=0abfef8d" width="509" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=036bc84f" width="509" height="366"></p>
 </figure>
 </div>
 </div>
@@ -853,11 +879,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </span></p>
 </div>
 </div><div class="column" style="width:55%;">
-<div id="5a87218a" class="cell" data-execution_count="41">
+<div id="411c95c9" class="cell" data-execution_count="41">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=0abfef8d" width="510" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=036bc84f" width="510" height="366"></p>
 </figure>
 </div>
 </div>
@@ -947,11 +973,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 <p>訓練では <span class="math inline">1+x</span> が最小。だがテストでは、<span class="math inline">2+x</span> のほうが小さい。</p>
 <p>係数は、訓練の点に合わせて選ばれる。</p>
 </div><div class="column" style="width:52%;">
-<div id="57970da6" class="cell" data-execution_count="42">
+<div id="f1f12785" class="cell" data-execution_count="42">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-43-output-1.png?v=0abfef8d" width="510" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-43-output-1.png?v=036bc84f" width="510" height="366"></p>
 </figure>
 </div>
 </div>
@@ -965,11 +991,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="なぜu字か訓練データを取り直す" class="slide level2">
 <h2>なぜU字か：訓練データを取り直す</h2>
-<div id="5908087e" class="cell" data-execution_count="44">
+<div id="695619c9" class="cell" data-execution_count="44">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=0abfef8d" width="1182" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=036bc84f" width="1182" height="330"></p>
 </figure>
 </div>
 </div>
@@ -981,11 +1007,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="曲線の平均" class="slide level2">
 <h2>曲線の平均</h2>
-<div id="ff46c053" class="cell" data-execution_count="45">
+<div id="7219e947" class="cell" data-execution_count="45">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=0abfef8d" width="1182" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=036bc84f" width="1182" height="330"></p>
 </figure>
 </div>
 </div>
@@ -994,11 +1020,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="偏り平均が真の関係からずれる" class="slide level2">
 <h2>偏り：平均が真の関係からずれる</h2>
-<div id="bafac08b" class="cell" data-execution_count="46">
+<div id="3ed6a7e8" class="cell" data-execution_count="46">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=0abfef8d" width="1182" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=036bc84f" width="1182" height="330"></p>
 </figure>
 </div>
 </div>
@@ -1007,11 +1033,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="ばらつき平均のまわりで変わる" class="slide level2">
 <h2>ばらつき：平均のまわりで変わる</h2>
-<div id="e9dd4db6" class="cell" data-execution_count="47">
+<div id="5a6de0bb" class="cell" data-execution_count="47">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=0abfef8d" width="1182" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=036bc84f" width="1182" height="330"></p>
 </figure>
 </div>
 </div>
@@ -1020,11 +1046,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="的当てで見る" class="slide level2">
 <h2>的当てで見る</h2>
-<div id="dcbeea52" class="cell" data-execution_count="48">
+<div id="f47ed17c" class="cell" data-execution_count="48">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=0abfef8d" width="970" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=036bc84f" width="970" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1037,11 +1063,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="テスト誤差を3つに分けて測る" class="slide level2">
 <h2>テスト誤差を3つに分けて測る</h2>
-<div id="5e9c8c6c" class="cell" data-execution_count="49">
+<div id="eda2dfa5" class="cell" data-execution_count="49">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-50-output-1.png?v=0abfef8d" width="1069" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-50-output-1.png?v=036bc84f" width="1069" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1084,24 +1110,28 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="学習曲線開きが縮む" class="slide level2">
 <h2>学習曲線：開きが縮む</h2>
-<div id="0f4249ab" class="cell" data-execution_count="52">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">学習曲線</span></p>
+<p>訓練のサンプル数を横軸に、2つの誤差を並べた図</p>
+</div>
+<div id="0b00c7bf" class="cell" data-execution_count="52">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=0abfef8d" width="989" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=036bc84f" width="999" height="248"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>訓練のサンプル数を変えて、2つの誤差を並べた図を学習曲線と呼ぶ。これは6次。サンプルを増やすと、開きが縮んでノイズの分散に近づく。</p>
+<p>6次の例。サンプルを増やすと、開きが縮んでノイズの分散に近づく。</p>
 </section>
 <section id="両方高いままなら偏り" class="slide level2">
 <h2>両方高いままなら偏り</h2>
-<div id="9ce3f2b8" class="cell" data-execution_count="53">
+<div id="3f26917e" class="cell" data-execution_count="53">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-54-output-1.png?v=0abfef8d" width="989" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-54-output-1.png?v=036bc84f" width="989" height="306"></p>
 </figure>
 </div>
 </div>
@@ -1172,11 +1202,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="でたらめな変数でも訓練誤差は減る" class="slide level2">
 <h2>でたらめな変数でも訓練誤差は減る</h2>
-<div id="b09b01c3" class="cell" data-execution_count="55">
+<div id="8bacb9f8" class="cell" data-execution_count="55">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-56-output-1.png?v=0abfef8d" width="990" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-56-output-1.png?v=036bc84f" width="990" height="330"></p>
 </figure>
 </div>
 </div>
@@ -1185,11 +1215,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="全サンプルで先に変数を選ぶと" class="slide level2">
 <h2>全サンプルで先に変数を選ぶと</h2>
-<div id="210ad255" class="cell" data-execution_count="56">
+<div id="be513d4f" class="cell" data-execution_count="56">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-57-output-1.png?v=0abfef8d" width="1065" height="285"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-57-output-1.png?v=036bc84f" width="1065" height="285"></p>
 </figure>
 </div>
 </div>
@@ -1249,11 +1279,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="中央95の区間が0をまたぐか" class="slide level2">
 <h2>中央95%の区間が0をまたぐか</h2>
-<div id="231c14ab" class="cell" data-execution_count="59">
+<div id="c7679baa" class="cell" data-execution_count="59">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-60-output-1.png?v=0abfef8d" width="992" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-60-output-1.png?v=036bc84f" width="992" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1266,11 +1296,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="糖尿病データの10個の係数の揺れ" class="slide level2">
 <h2>糖尿病データの10個の係数の揺れ</h2>
-<div id="24638dd8" class="cell" data-execution_count="60">
+<div id="390716cb" class="cell" data-execution_count="60">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-61-output-1.png?v=0abfef8d" width="1033" height="390"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-61-output-1.png?v=036bc84f" width="1033" height="390"></p>
 </figure>
 </div>
 </div>
@@ -1279,11 +1309,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="何回作り直すか" class="slide level2">
 <h2>何回作り直すか</h2>
-<div id="be215333" class="cell" data-execution_count="61">
+<div id="010fe650" class="cell" data-execution_count="61">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-62-output-1.png?v=0abfef8d" width="990" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-62-output-1.png?v=036bc84f" width="990" height="330"></p>
 </figure>
 </div>
 </div>
@@ -1292,11 +1322,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 </section>
 <section id="平均の揺れ4倍で半分になる" class="slide level2">
 <h2>平均の揺れ：4倍で半分になる</h2>
-<div id="f0e22fa8" class="cell" data-execution_count="62">
+<div id="69c28852" class="cell" data-execution_count="62">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-63-output-1.png?v=0abfef8d" width="1230" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-63-output-1.png?v=036bc84f" width="1230" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1313,11 +1343,11 @@ R^2=1-\frac{\text{二乗誤差の平均}}{\text{平均で当てたときの二�
 <li>黒い輪の4点は、1割以上の回で所属が変わった</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<div id="0a931b26" class="cell" data-execution_count="63">
+<div id="5226a8da" class="cell" data-execution_count="63">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-64-output-1.png?v=0abfef8d" width="340" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-64-output-1.png?v=036bc84f" width="340" height="366"></p>
 </figure>
 </div>
 </div>

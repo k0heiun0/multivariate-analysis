@@ -140,6 +140,13 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  /* 主な用語の定義の枠（読み物の青い枠と同じ色）。::: {.defbox} の1行目は [定義]{.tag} [用語]{.term} */
+  .reveal .slides section .defbox { background: #f1f6fc; border-left: 7px solid #0066cc; padding: 0.3em 0.6em; margin: 0.35em 0 0.6em; }
+  .reveal .slides section .defbox p { margin: 0.1em 0; }
+  .reveal .defbox .tag { font-size: 0.65em; color: #fff; background: #0066cc; border-radius: 5px; padding: 0.1em 0.5em; margin-right: 0.3em; vertical-align: 2px; }
+  .reveal .defbox .term { color: #0066cc; }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -183,11 +190,11 @@
 <li>所属が変わらなくなるまで繰り返す（第2回）</li>
 </ul>
 </div><div class="column" style="width:52%;">
-<div id="8cc821a9" class="cell" data-execution_count="2">
+<div id="949a51db" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=ddb073cd" width="372" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=c33d4e8a" width="372" height="366"></p>
 </figure>
 </div>
 </div>
@@ -196,11 +203,11 @@
 </section>
 <section id="初期値で着く先が変わる" class="slide level2">
 <h2>初期値で着く先が変わる</h2>
-<div id="180957ac" class="cell" data-execution_count="3">
+<div id="67668ab3" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=ddb073cd" width="799" height="354"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=c33d4e8a" width="799" height="354"></p>
 </figure>
 </div>
 </div>
@@ -209,20 +216,23 @@
 </section>
 <section id="局所解そこでは下がらない" class="slide level2">
 <h2>局所解：そこでは下がらない</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">局所解</span></p>
+<p>まわりより小さいが、全体の最小とは限らない答え</p>
+</div>
 <ul>
 <li>どちらも、所属と代表点を更新しても動かない</li>
 <li>目的関数は593と136。左は最小ではない</li>
-<li>まわりより小さいが、全体の最小とは限らない答えを、局所解と呼ぶ</li>
 </ul>
 <p>更新は目的関数を下げるだけ。別の局所解へは移れない。</p>
 </section>
 <section id="やり直して最小を採る" class="slide level2">
 <h2>やり直して最小を採る</h2>
-<div id="36dd863f" class="cell" data-execution_count="4">
+<div id="3bf756a4" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=ddb073cd" width="965" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=c33d4e8a" width="965" height="318"></p>
 </figure>
 </div>
 </div>
@@ -231,20 +241,23 @@
 </section>
 <section id="k-means遠いサンプルを選ぶ" class="slide level2">
 <h2>k-means++：遠いサンプルを選ぶ</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">k-means++</span></p>
+<p>離れたサンプルを、はじめの代表点に選ぶ方法</p>
+</div>
 <div class="columns">
-<div class="column" style="width:48%;">
+<div class="column" style="width:61%;">
 <ul>
-<li>1つ目は無作為に選ぶ</li>
-<li>2つ目からは、今ある代表点から遠いほど選ばれやすくする（図の点の大きさ）</li>
+<li>1つ目は無作為。2つ目からは、遠いサンプルほど選ばれやすい（点の大きさ）</li>
 <li>最小に着く割合は、69%から94%に上がった</li>
+<li>100%ではないので、やり直す</li>
 </ul>
-<p>100%ではないので、やり直しは要る。</p>
-</div><div class="column" style="width:52%;">
-<div id="1d8c5dee" class="cell" data-execution_count="5">
+</div><div class="column" style="width:39%;">
+<div id="ba5e37ab" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=ddb073cd" width="372" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=c33d4e8a" width="372" height="366"></p>
 </figure>
 </div>
 </div>
@@ -253,11 +266,11 @@
 </section>
 <section id="群を増やすといつも下がる" class="slide level2">
 <h2>群を増やすと、いつも下がる</h2>
-<div id="3a3cb664" class="cell" data-execution_count="6">
+<div id="5a68e6dd" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=ddb073cd" width="964" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=c33d4e8a" width="964" height="330"></p>
 </figure>
 </div>
 </div>
@@ -274,11 +287,11 @@
 </ul>
 <p>距離は、どの向きも同じ重みで測る。k-meansは、同じ大きさの丸い群を暗に決めている。</p>
 </div><div class="column" style="width:52%;">
-<div id="2c7ab455" class="cell" data-execution_count="7">
+<div id="3878226a" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=ddb073cd" width="382" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=c33d4e8a" width="382" height="366"></p>
 </figure>
 </div>
 </div>
@@ -300,11 +313,11 @@
 </ul>
 <p>楕円なら、細長い群も表せる。</p>
 </div><div class="column" style="width:50%;">
-<div id="093d9cbe" class="cell" data-execution_count="9">
+<div id="211697fb" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=ddb073cd" width="382" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=c33d4e8a" width="382" height="366"></p>
 </figure>
 </div>
 </div>
@@ -320,11 +333,11 @@
 <li>所属が見えないまま、群ごとの正規分布を最尤法で推定できるか</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<div id="e1c93bf6" class="cell" data-execution_count="10">
+<div id="983aecc4" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=ddb073cd" width="382" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=c33d4e8a" width="382" height="366"></p>
 </figure>
 </div>
 </div>
@@ -333,11 +346,11 @@
 </section>
 <section id="変数で見る2つの密度を足す" class="slide level2">
 <h2>1変数で見る：2つの密度を足す</h2>
-<div id="3531a882" class="cell" data-execution_count="11">
+<div id="03c7f6fc" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=ddb073cd" width="965" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=c33d4e8a" width="965" height="318"></p>
 </figure>
 </div>
 </div>
@@ -346,23 +359,25 @@
 </section>
 <section id="混合正規分布" class="slide level2">
 <h2>混合正規分布</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">混合正規分布</span></p>
+<p>群ごとの正規分布に、群の割合を掛けて足した分布</p>
+</div>
 <p><span class="math display">
 f(\boldsymbol x)=\sum_{q=1}^{k}\pi_qf_q(\boldsymbol x)
 </span></p>
 <ul>
-<li>これを混合正規分布と呼ぶ</li>
 <li><span class="math inline">f_q</span>：群 <span class="math inline">q</span> の正規分布 <span class="math inline">N(\boldsymbol\mu_q,\boldsymbol\Sigma_q)</span> の密度</li>
 <li><span class="math inline">\pi_q</span>：群 <span class="math inline">q</span> のサンプルが出る割合。混合比率と呼ぶ</li>
 </ul>
-<p>割合 <span class="math inline">\pi_q</span> で群が決まり、その群からサンプルが出る。</p>
 </section>
 <section id="共分散行列の形を選ぶ" class="slide level2">
 <h2>共分散行列の形を選ぶ</h2>
-<div id="7f66a177" class="cell" data-execution_count="12">
+<div id="31954ff1" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=ddb073cd" width="1302" height="328"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=c33d4e8a" width="1302" height="328"></p>
 </figure>
 </div>
 </div>
@@ -485,20 +500,23 @@ f(\boldsymbol x)=\sum_{q=1}^{k}\pi_qf_q(\boldsymbol x)
 </section>
 <section id="em見えない変数を含む最尤法" class="slide level2">
 <h2>EM：見えない変数を含む最尤法</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">EMアルゴリズム</span></p>
+<p>見えない変数を補いながら、最尤推定を繰り返す方法</p>
+</div>
 <ul>
-<li>所属は、本当はあるのに記録されていない変数である</li>
-<li>見えない変数を、今のパラメータのもとでの期待値で補う：Eステップ（expectation）</li>
-<li>補ったデータで最尤推定をする：Mステップ（maximization）</li>
+<li>Eステップ（expectation）：今のパラメータのもとで、見えない変数を期待値で補う</li>
+<li>Mステップ（maximization）：補ったデータで最尤推定をする</li>
 </ul>
-<p>これをEMアルゴリズムと呼ぶ。群分けのためだけの方法ではない。回答の抜けたアンケートのように、値が欠けたデータの最尤法にも使う。</p>
+<p>ここで見えない変数は、所属である。回答の抜けたアンケートのように、値が欠けたデータの最尤法にも使う。</p>
 </section>
 <section id="eステップ事後確率" class="slide level2">
 <h2>Eステップ：事後確率</h2>
-<div id="1f3539b2" class="cell" data-execution_count="15">
+<div id="3ae7796a" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=ddb073cd" width="1019" height="264"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=c33d4e8a" width="1019" height="264"></p>
 </figure>
 </div>
 </div>
@@ -530,11 +548,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </section>
 <section id="eとmを繰り返す" class="slide level2">
 <h2>EとMを繰り返す</h2>
-<div id="5f851407" class="cell" data-execution_count="16">
+<div id="d4666755" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=ddb073cd" width="1301" height="339"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=c33d4e8a" width="1301" height="339"></p>
 </figure>
 </div>
 </div>
@@ -543,11 +561,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </section>
 <section id="対数尤度は一度も下がらない" class="slide level2">
 <h2>対数尤度は一度も下がらない</h2>
-<div id="59c7f671" class="cell" data-execution_count="17">
+<div id="53a78c45" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=ddb073cd" width="965" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=c33d4e8a" width="965" height="318"></p>
 </figure>
 </div>
 </div>
@@ -556,11 +574,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </section>
 <section id="細長い2群を分けられた" class="slide level2">
 <h2>細長い2群を分けられた</h2>
-<div id="95fa09f6" class="cell" data-execution_count="18">
+<div id="1010b50a" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=ddb073cd" width="810" height="354"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=c33d4e8a" width="810" height="354"></p>
 </figure>
 </div>
 </div>
@@ -569,11 +587,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </section>
 <section id="事後確率のs字と階段" class="slide level2">
 <h2>事後確率のS字と階段</h2>
-<div id="e6926733" class="cell" data-execution_count="19">
+<div id="52bb1390" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=ddb073cd" width="966" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=c33d4e8a" width="966" height="330"></p>
 </figure>
 </div>
 </div>
@@ -582,11 +600,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </section>
 <section id="emにも局所解がある" class="slide level2">
 <h2>EMにも局所解がある</h2>
-<div id="95ca994a" class="cell" data-execution_count="20">
+<div id="5d966a26" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=ddb073cd" width="965" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=c33d4e8a" width="965" height="318"></p>
 </figure>
 </div>
 </div>
@@ -600,11 +618,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </section>
 <section id="群を増やすと尤度も上がる" class="slide level2">
 <h2>群を増やすと尤度も上がる</h2>
-<div id="ddbda557" class="cell" data-execution_count="22">
+<div id="11e53f9b" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=ddb073cd" width="965" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=c33d4e8a" width="965" height="330"></p>
 </figure>
 </div>
 </div>
@@ -613,22 +631,25 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </section>
 <section id="bicパラメータの数に罰則" class="slide level2">
 <h2>BIC：パラメータの数に罰則</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">ベイズ情報量規準（BIC）</span></p>
+<p>当てはまりの悪さと罰則の和。小さいほどよい</p>
+</div>
 <p><span class="math display">
 \mathrm{BIC}=\underbrace{-2\ell}_{\text{当てはまりの悪さ}}+\underbrace{d\log n}_{\text{罰則}}
 </span></p>
 <ul>
 <li><span class="math inline">\ell</span>：最大の対数尤度、<span class="math inline">d</span>：パラメータの数</li>
 <li>1つ増やすたびに、<span class="math inline">\log n</span> の罰則が付く。見合うだけ当てはまりがよくなったかを問う</li>
-<li>小さいほどよい。ベイズ情報量規準（BIC）と呼ぶ</li>
 </ul>
 </section>
 <section id="bicで群の数を選ぶ" class="slide level2">
 <h2>BICで群の数を選ぶ</h2>
-<div id="9c6535ec" class="cell" data-execution_count="23">
+<div id="fbd63069" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=ddb073cd" width="964" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=c33d4e8a" width="964" height="330"></p>
 </figure>
 </div>
 </div>
@@ -637,11 +658,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </section>
 <section id="交差検証でも選べる" class="slide level2">
 <h2>交差検証でも選べる</h2>
-<div id="452ebf26" class="cell" data-execution_count="24">
+<div id="1e402265" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=ddb073cd" width="954" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=c33d4e8a" width="954" height="306"></p>
 </figure>
 </div>
 </div>
@@ -665,11 +686,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </ul>
 </div>
 </div><div class="column" style="width:50%;">
-<div id="3f58eb32" class="cell" data-execution_count="26">
+<div id="95dc2908" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=ddb073cd" width="372" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=c33d4e8a" width="372" height="366"></p>
 </figure>
 </div>
 </div>
@@ -699,11 +720,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </section>
 <section id="結果①楕円で分ける" class="slide level2">
 <h2>結果①：楕円で分ける</h2>
-<div id="b4054f2b" class="cell" data-execution_count="27">
+<div id="80f90e7f" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=ddb073cd" width="840" height="354"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=c33d4e8a" width="840" height="354"></p>
 </figure>
 </div>
 </div>
@@ -712,11 +733,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </section>
 <section id="結果②品種で塗ると" class="slide level2">
 <h2>結果②：品種で塗ると</h2>
-<div id="70d3a328" class="cell" data-execution_count="28">
+<div id="f9f16146" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=ddb073cd" width="897" height="354"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=c33d4e8a" width="897" height="354"></p>
 </figure>
 </div>
 </div>
@@ -734,11 +755,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </ul>
 <p>k-meansなら、どちらかの群に言い切っていた。</p>
 </div><div class="column" style="width:52%;">
-<div id="ed3b7cc2" class="cell" data-execution_count="29">
+<div id="9f72467f" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=ddb073cd" width="384" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=c33d4e8a" width="384" height="378"></p>
 </figure>
 </div>
 </div>
@@ -747,11 +768,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 </section>
 <section id="結果④bicで選んだ群の数" class="slide level2">
 <h2>結果④：BICで選んだ群の数</h2>
-<div id="79a5b3ed" class="cell" data-execution_count="30">
+<div id="88e18281" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=ddb073cd" width="965" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=c33d4e8a" width="965" height="330"></p>
 </figure>
 </div>
 </div>
@@ -788,11 +809,11 @@ n_q=\sum_{i=1}^{n}r_{iq},\qquad
 <li><span class="math inline">\pi_1=0.75</span>、<span class="math inline">\pi_2=0.25</span> のときの事後確率を求める</li>
 </ol>
 </div><div class="column" style="width:48%;">
-<div id="9dedf587" class="cell" data-execution_count="33">
+<div id="4cb4f260" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=ddb073cd" width="509" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=c33d4e8a" width="509" height="342"></p>
 </figure>
 </div>
 </div>
@@ -1026,11 +1047,11 @@ r_{i2}=\frac{e^{-D_2/2\sigma^2}}{e^{-D_1/2\sigma^2}+e^{-D_2/2\sigma^2}}=\frac{1}
 <section id="分散を小さくすると階段になる" class="slide level2">
 <h2>分散を小さくすると階段になる</h2>
 <p><span class="crumb">丸い群　<span class="now">分散を0へ</span>　EとM</span></p>
-<div id="370fa447" class="cell" data-execution_count="34">
+<div id="df972646" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=ddb073cd" width="966" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=c33d4e8a" width="966" height="330"></p>
 </figure>
 </div>
 </div>
@@ -1119,11 +1140,11 @@ r_{i2}=\frac{1}{1+e^{-(D_1-D_2)/2\sigma^2}}
 </section>
 <section id="最大が無いことがある" class="slide level2">
 <h2>最大が無いことがある</h2>
-<div id="e321b5c7" class="cell" data-execution_count="36">
+<div id="a2197aef" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=ddb073cd" width="965" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=c33d4e8a" width="965" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1161,11 +1182,11 @@ r_{i2}=\frac{1}{1+e^{-(D_1-D_2)/2\sigma^2}}
 </section>
 <section id="平均の揺れk-meansと並べる" class="slide level2">
 <h2>平均の揺れ：k-meansと並べる</h2>
-<div id="20d58118" class="cell" data-execution_count="37">
+<div id="f6475a42" class="cell" data-execution_count="37">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=ddb073cd" width="810" height="354"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=c33d4e8a" width="810" height="354"></p>
 </figure>
 </div>
 </div>
@@ -1227,11 +1248,11 @@ r_{i2}=\frac{1}{1+e^{-(D_1-D_2)/2\sigma^2}}
 </ul>
 </div>
 </div><div class="column" style="width:54%;">
-<div id="612a97ab" class="cell" data-execution_count="40">
+<div id="e0771c7b" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=ddb073cd" width="384" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=c33d4e8a" width="384" height="378"></p>
 </figure>
 </div>
 </div>

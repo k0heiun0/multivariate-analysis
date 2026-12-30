@@ -140,6 +140,13 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  /* 主な用語の定義の枠（読み物の青い枠と同じ色）。::: {.defbox} の1行目は [定義]{.tag} [用語]{.term} */
+  .reveal .slides section .defbox { background: #f1f6fc; border-left: 7px solid #0066cc; padding: 0.3em 0.6em; margin: 0.35em 0 0.6em; }
+  .reveal .slides section .defbox p { margin: 0.1em 0; }
+  .reveal .defbox .tag { font-size: 0.65em; color: #fff; background: #0066cc; border-radius: 5px; padding: 0.1em 0.5em; margin-right: 0.3em; vertical-align: 2px; }
+  .reveal .defbox .term { color: #0066cc; }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -200,11 +207,11 @@
 </section>
 <section id="場面悪性か良性か" class="slide level2">
 <h2>場面：悪性か、良性か</h2>
-<div id="e735e059" class="cell" data-execution_count="2">
+<div id="d57d8bd9" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=8836dd67" width="1001" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=8d7e1564" width="1001" height="342"></p>
 </figure>
 </div>
 </div>
@@ -213,9 +220,12 @@
 </section>
 <section id="今回の問い" class="slide level2">
 <h2>今回の問い</h2>
-<p>目的変数が群のとき、最小二乗法で群を当てるには、どうするか。</p>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">判別</span></p>
+<p>サンプルがどの群に入るかを当てる分析</p>
+</div>
+<p>目的変数が群のとき、最小二乗法でどう当てるか。</p>
 <ul>
-<li>サンプルがどの群に入るかを当てる分析を、判別と呼ぶ</li>
 <li>群は2つとは限らない。3つ以上のこともある</li>
 <li>第2回のk-meansは、群を見つける分析。判別では、群がはじめからわかっているデータを使う</li>
 </ul>
@@ -233,11 +243,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="第1回の解をそのまま使う" class="slide level2">
 <h2>第1回の解をそのまま使う</h2>
-<div id="e52a7705" class="cell" data-execution_count="3">
+<div id="25774230" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=8836dd67" width="1004" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=8d7e1564" width="1004" height="295"></p>
 </figure>
 </div>
 </div>
@@ -249,11 +259,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="で切る境界" class="slide level2">
 <h2>0.5で切る：境界</h2>
-<div id="07eec0bb" class="cell" data-execution_count="4">
+<div id="5e5f07f6" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=8836dd67" width="1001" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=8d7e1564" width="1001" height="342"></p>
 </figure>
 </div>
 </div>
@@ -262,11 +272,14 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="正解率判定が合った割合" class="slide level2">
 <h2>正解率：判定が合った割合</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">正解率</span></p>
+<p>判定が本当の群と合ったサンプルの割合</p>
+</div>
 <p><span class="math display">
 \text{正解率}=\frac{\text{判定が本当の群と合ったサンプルの数}}{\text{サンプルの数}}
 </span></p>
 <ul>
-<li>判定が合った割合を、正解率と呼ぶ</li>
 <li>半径だけの判定では、569個のうち 87.5%</li>
 <li>ただし、これは係数を決めたサンプルで測った値。第5回のとおり、訓練とテストに分けて、テストで測る</li>
 </ul>
@@ -278,11 +291,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="人数が偏った2群" class="slide level2">
 <h2>人数が偏った2群</h2>
-<div id="54708439" class="cell" data-execution_count="6">
+<div id="6dfb1acb" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=8836dd67" width="1001" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=8d7e1564" width="1001" height="318"></p>
 </figure>
 </div>
 </div>
@@ -291,11 +304,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="で切ると群1を見逃す" class="slide level2">
 <h2>0.5で切ると、群1を見逃す</h2>
-<div id="242f9315" class="cell" data-execution_count="7">
+<div id="33253046" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=8836dd67" width="1001" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=8d7e1564" width="1001" height="318"></p>
 </figure>
 </div>
 </div>
@@ -304,11 +317,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="全部を群0と判定すると" class="slide level2">
 <h2>全部を群0と判定すると</h2>
-<div id="9a458c02" class="cell" data-execution_count="8">
+<div id="3e6905bb" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=8836dd67" width="1001" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=8d7e1564" width="1001" height="318"></p>
 </figure>
 </div>
 </div>
@@ -317,6 +330,10 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="混同行列4通りに数える" class="slide level2">
 <h2>混同行列：4通りに数える</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">混同行列</span></p>
+<p>本当の群と判定の組み合わせごとに数えた表</p>
+</div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -339,22 +356,25 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </tbody>
 </table>
 <ul>
-<li>本当の群と判定の組み合わせごとに、サンプルを数えた表。混同行列と呼ぶ</li>
-<li>正解率は <span class="math inline">(\mathrm{TP}+\mathrm{TN})/n</span>。2種類のまちがいを区別しない</li>
+<li>正解率 <span class="math inline">(\mathrm{TP}+\mathrm{TN})/n</span> は、FNとFPを区別しない</li>
 <li>群が <span class="math inline">k</span> 個なら、<span class="math inline">k\times k</span> の表になる</li>
 </ul>
 </section>
 <section id="再現率と適合率" class="slide level2">
 <h2>再現率と適合率</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">再現率</span>、<span class="term">適合率</span></p>
+<p>群1のうち、群1と判定できた割合と、<br>
+群1と判定したうち、本当に群1だった割合</p>
+</div>
 <p><span class="math display">
 \text{再現率}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},\qquad
 \text{適合率}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}
 </span></p>
 <ul>
-<li>再現率：群1のうち、群1と判定できた割合。見逃しが多いと下がる</li>
-<li>適合率：群1と判定したうち、本当に群1だった割合</li>
+<li>見逃しが多いと、再現率が下がる</li>
+<li>全部を群0と判定すると、正解率は95%でも再現率は0%</li>
 </ul>
-<p>全部を群0と判定すると、正解率は95%でも再現率は0%。</p>
 </section>
 <section id="todo混同行列を読む" class="slide level2" data-background-color="#fff6dc">
 <h2>Todo：混同行列を読む</h2>
@@ -439,11 +459,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 <li>解の式は同じ。<span class="math inline">\mathbf X</span> の列が増えるだけ</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="aee5fc81" class="cell" data-execution_count="10">
+<div id="a1e43f15" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=8836dd67" width="384" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=8d7e1564" width="384" height="378"></p>
 </figure>
 </div>
 </div>
@@ -453,11 +473,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="変数1だけでは重なる" class="slide level2">
 <h2>変数1だけでは重なる</h2>
-<div id="61297fab" class="cell" data-execution_count="11">
+<div id="40216861" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=8836dd67" width="981" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=8d7e1564" width="981" height="342"></p>
 </figure>
 </div>
 </div>
@@ -466,11 +486,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="係数の向きに映すと分かれる" class="slide level2">
 <h2>係数の向きに映すと分かれる</h2>
-<div id="816a9eae" class="cell" data-execution_count="12">
+<div id="fe4a74a5" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=8836dd67" width="981" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=8d7e1564" width="981" height="342"></p>
 </figure>
 </div>
 </div>
@@ -494,11 +514,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </ul>
 <p>群に順番は無い。「群1か」「群2か」「群3か」を、別々にたずねる。</p>
 </div><div class="column" style="width:55%;">
-<div id="ae09f8e9" class="cell" data-execution_count="14">
+<div id="01d0faa2" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=8836dd67" width="393" height="390"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=8d7e1564" width="393" height="390"></p>
 </figure>
 </div>
 </div>
@@ -586,11 +606,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </ul>
 <p>人工データの正解率は 97%。</p>
 </div><div class="column" style="width:55%;">
-<div id="1d22eead" class="cell" data-execution_count="15">
+<div id="8fa8650f" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=8836dd67" width="393" height="390"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=8d7e1564" width="393" height="390"></p>
 </figure>
 </div>
 </div>
@@ -662,24 +682,28 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="マスキング選ばれない群" class="slide level2">
 <h2>マスキング：選ばれない群</h2>
-<div id="864219d9" class="cell" data-execution_count="16">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">マスキング</span></p>
+<p>ある群がほかの群に隠れて、選ばれないこと</p>
+</div>
+<div id="56cd7f5b" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=8836dd67" width="1033" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=8d7e1564" width="1040" height="253"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>一直線に並ぶ3群の人工データ。真ん中の群2（赤）の列の予測値は平らで、どこでも最大にならない。群2の60個は、すべて別の群と判定される。これをマスキングと呼ぶ。</p>
+<p>真ん中の群2（赤）の列の予測値は平らで、どこでも最大にならない。群2の60個は、すべて別の群と判定される。</p>
 </section>
 <section id="予測値はスコアで確率ではない" class="slide level2">
 <h2>予測値はスコアで、確率ではない</h2>
-<div id="39b9b9c9" class="cell" data-execution_count="17">
+<div id="0bf5b190" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=8836dd67" width="1001" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=8d7e1564" width="1001" height="318"></p>
 </figure>
 </div>
 </div>
@@ -738,11 +762,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="結果①正解率は上がった" class="slide level2">
 <h2>結果①：正解率は上がった</h2>
-<div id="69d4b4af" class="cell" data-execution_count="20">
+<div id="6197e1b9" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=8836dd67" width="996" height="307"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=8d7e1564" width="996" height="307"></p>
 </figure>
 </div>
 </div>
@@ -751,11 +775,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="結果②悪性の再現率は低い" class="slide level2">
 <h2>結果②：悪性の再現率は低い</h2>
-<div id="f0fc4ba8" class="cell" data-execution_count="21">
+<div id="cff5b32a" class="cell" data-execution_count="21">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=8836dd67" width="997" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=8d7e1564" width="997" height="306"></p>
 </figure>
 </div>
 </div>
@@ -764,11 +788,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="結果③予測値ははみ出す" class="slide level2">
 <h2>結果③：予測値ははみ出す</h2>
-<div id="39b2dd78" class="cell" data-execution_count="22">
+<div id="864d175b" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=8836dd67" width="1001" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=8d7e1564" width="1001" height="306"></p>
 </figure>
 </div>
 </div>
@@ -777,11 +801,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="結果④半径の係数は負" class="slide level2">
 <h2>結果④：半径の係数は負</h2>
-<div id="84f03ccc" class="cell" data-execution_count="23">
+<div id="ec59a1a3" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=8836dd67" width="1032" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=8d7e1564" width="1032" height="330"></p>
 </figure>
 </div>
 </div>
@@ -831,11 +855,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 <li>平均の差：<span class="math inline">\boldsymbol d=\bar{\boldsymbol x}_1-\bar{\boldsymbol x}_0</span>（矢印）</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="76b56d9c" class="cell" data-execution_count="26">
+<div id="f4de9c6c" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=8836dd67" width="396" height="390"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=8d7e1564" width="396" height="390"></p>
 </figure>
 </div>
 </div>
@@ -845,9 +869,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="全体と群内の共分散行列" class="slide level2">
 <h2>全体と群内の共分散行列</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<div style="font-size: 66%;">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">群内の共分散行列</span></p>
+<p>自分の群の平均からのずれで計算した共分散行列</p>
+</div>
+<div style="font-size: 88%;">
 <p><span class="math display">
 \begin{aligned}
 \mathbf S_{\mathrm T}&amp;=\frac1n\sum_{i=1}^{n}(\tilde{\boldsymbol x}_i-\bar{\boldsymbol x})(\tilde{\boldsymbol x}_i-\bar{\boldsymbol x})^\top\\
@@ -856,15 +882,24 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </span></p>
 </div>
 <ul>
-<li>全体 <span class="math inline">\mathbf S_{\mathrm T}</span>：全体の平均からのずれ。第4回の共分散行列（破線）</li>
-<li>群内 <span class="math inline">\mathbf S_{\mathrm W}</span>：自分の群の平均からのずれ（実線）</li>
+<li>全体 <span class="math inline">\mathbf S_{\mathrm T}</span>：全体の平均からのずれ。第4回の共分散行列</li>
 </ul>
-</div><div class="column" style="width:48%;">
-<div id="99d28b02" class="cell" data-execution_count="27">
+</section>
+<section id="楕円で見る全体と群内" class="slide level2">
+<h2>楕円で見る：全体と群内</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>破線：全体 <span class="math inline">\mathbf S_{\mathrm T}</span></li>
+<li>実線：群内 <span class="math inline">\mathbf S_{\mathrm W}</span></li>
+<li>★：群の平均</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="841afe03" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=8836dd67" width="396" height="390"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=8d7e1564" width="396" height="390"></p>
 </figure>
 </div>
 </div>
@@ -934,11 +969,11 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="平均を結ぶ向きでは重なる" class="slide level2">
 <h2>平均を結ぶ向きでは重なる</h2>
-<div id="35b29fed" class="cell" data-execution_count="29">
+<div id="173e5cef" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=8836dd67" width="981" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=8d7e1564" width="981" height="342"></p>
 </figure>
 </div>
 </div>
@@ -947,26 +982,29 @@ y_i=\begin{cases}1&amp;(\text{サンプル }i\text{ が群1：悪性})\\0&amp;(\
 </section>
 <section id="フィッシャーの基準群間群内" class="slide level2">
 <h2>フィッシャーの基準：群間÷群内</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">フィッシャーの基準</span></p>
+<p>映した後の、平均の差の二乗と群の中の分散の比</p>
+</div>
 <div style="font-size: 84%;">
 <p>向き <span class="math inline">\boldsymbol w</span> の軸に映した位置は <span class="math inline">\boldsymbol w^\top\tilde{\boldsymbol x}_i</span>。</p>
 <p><span class="math display">
 J(\boldsymbol w)=\frac{(\boldsymbol w^\top\boldsymbol d)^2}{\boldsymbol w^\top\mathbf S_{\mathrm W}\boldsymbol w}
 </span></p>
 <ul>
-<li>分子：映した後の、平均の差の二乗。大きいほど離れる</li>
-<li>分母：映した後の、群の中の分散。小さいほど分布の幅が狭い</li>
-<li><span class="math inline">\boldsymbol w</span> を2倍しても、分子と分母が4倍になるだけ。<span class="math inline">J</span> は向きだけで決まる</li>
+<li>分子が大きいほど平均が離れ、分母が小さいほど幅が狭い</li>
+<li><span class="math inline">\boldsymbol w</span> を2倍しても、<span class="math inline">J</span> は同じ。向きだけで決まる</li>
+<li>これを最大にする向きを探す</li>
 </ul>
-<p>これを最大にする向きを探す。フィッシャーの基準と呼ぶ。</p>
 </div>
 </section>
 <section id="向きを変えると基準が変わる" class="slide level2">
 <h2>向きを変えると基準が変わる</h2>
-<div id="f975f54d" class="cell" data-execution_count="30">
+<div id="20ae1ef3" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=8836dd67" width="1005" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=8d7e1564" width="1005" height="295"></p>
 </figure>
 </div>
 </div>
@@ -991,23 +1029,26 @@ J(\boldsymbol w)=\frac{(\boldsymbol w^\top\boldsymbol d)^2}{\boldsymbol w^\top\m
 </section>
 <section id="判別方向-1" class="slide level2">
 <h2>判別方向</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">判別方向</span></p>
+<p>フィッシャーの基準を最大にする向き</p>
+</div>
 <p><span class="math display">
 \boldsymbol w\ \propto\ \mathbf S_{\mathrm W}^{-1}\boldsymbol d=\mathbf S_{\mathrm W}^{-1}(\bar{\boldsymbol x}_1-\bar{\boldsymbol x}_0)
 </span></p>
 <ul>
 <li>両辺に左から <span class="math inline">\mathbf S_{\mathrm W}^{-1}</span> を掛けた。<span class="math inline">\propto</span> は、数の倍だけを除いて等しいという記号</li>
-<li>この向きを、判別方向と呼ぶ</li>
 <li>平均の差を、群の中のばらつきで割り引いた向き</li>
 </ul>
 <p>判別方向に映して群を分ける方法が、線形判別分析。</p>
 </section>
 <section id="判別方向に映すと離れる" class="slide level2">
 <h2>判別方向に映すと離れる</h2>
-<div id="1f8f2eee" class="cell" data-execution_count="31">
+<div id="46979bf2" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=8836dd67" width="977" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=8d7e1564" width="977" height="330"></p>
 </figure>
 </div>
 </div>
@@ -1045,24 +1086,28 @@ J(\boldsymbol d)=\frac{9^2}{18}=4.5,\qquad J(\boldsymbol w)=\frac{6^2}{6}=6
 </section>
 <section id="楕円を円に直す" class="slide level2">
 <h2>楕円を円に直す</h2>
-<div id="aad9f5e4" class="cell" data-execution_count="32">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">マハラノビス距離</span></p>
+<p>群の広がりが円になる目盛りで測った距離</p>
+</div>
+<div id="b786707f" class="cell" data-execution_count="32">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=8836dd67" width="801" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=8d7e1564" width="771" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>群の広がりが円になるように目盛りを直すと（右）、平均を結ぶ向きが最もよい。この目盛りで測る距離を、マハラノビス距離と呼ぶ。◆は、左では赤の平均に近く見えるが、群の広がりを考えると青に近い。</p>
+<p>◆は、左では赤、右では青の平均に近い。</p>
 </section>
 <section id="判別方向の揺れ" class="slide level2">
 <h2>判別方向の揺れ</h2>
-<div id="b1253df4" class="cell" data-execution_count="33">
+<div id="41305b41" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=8836dd67" width="766" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=8d7e1564" width="766" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1156,11 +1201,11 @@ J(\boldsymbol d)=\frac{9^2}{18}=4.5,\qquad J(\boldsymbol w)=\frac{6^2}{6}=6
 <h2>Todo：2つの切り方を比べる</h2>
 <p><span class="todo">紙に書いて解く（5分）</span></p>
 <div style="font-size: 82%;">
-<div id="2d36a349" class="cell" data-execution_count="37">
+<div id="3c282d24" class="cell" data-execution_count="37">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=8836dd67" width="903" height="219"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=8d7e1564" width="903" height="219"></p>
 </figure>
 </div>
 </div>
@@ -1175,11 +1220,11 @@ J(\boldsymbol d)=\frac{9^2}{18}=4.5,\qquad J(\boldsymbol w)=\frac{6^2}{6}=6
 <section id="答え2つの切り方を比べる" class="slide level2">
 <h2>答え：2つの切り方を比べる</h2>
 <div style="font-size: 86%;">
-<div id="cb3db11d" class="cell" data-execution_count="38">
+<div id="9d14c992" class="cell" data-execution_count="38">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=8836dd67" width="903" height="231"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=8d7e1564" width="903" height="231"></p>
 </figure>
 </div>
 </div>
@@ -1238,11 +1283,11 @@ J(\boldsymbol d)=\frac{9^2}{18}=4.5,\qquad J(\boldsymbol w)=\frac{6^2}{6}=6
 </section>
 <section id="結果②判別方向の揺れ" class="slide level2">
 <h2>結果②：判別方向の揺れ</h2>
-<div id="761fa8bd" class="cell" data-execution_count="39">
+<div id="ac96e5e4" class="cell" data-execution_count="39">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=8836dd67" width="1033" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=8d7e1564" width="1033" height="330"></p>
 </figure>
 </div>
 </div>
@@ -1260,11 +1305,11 @@ J(\boldsymbol d)=\frac{9^2}{18}=4.5,\qquad J(\boldsymbol w)=\frac{6^2}{6}=6
 </section>
 <section id="結果③罰則を足した判別方向" class="slide level2">
 <h2>結果③：罰則を足した判別方向</h2>
-<div id="78e88b23" class="cell" data-execution_count="40">
+<div id="b2ee934e" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=8836dd67" width="1012" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=8d7e1564" width="1012" height="318"></p>
 </figure>
 </div>
 </div>

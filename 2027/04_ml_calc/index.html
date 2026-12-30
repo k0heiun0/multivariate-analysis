@@ -140,6 +140,13 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  /* 主な用語の定義の枠（読み物の青い枠と同じ色）。::: {.defbox} の1行目は [定義]{.tag} [用語]{.term} */
+  .reveal .slides section .defbox { background: #f1f6fc; border-left: 7px solid #0066cc; padding: 0.3em 0.6em; margin: 0.35em 0 0.6em; }
+  .reveal .slides section .defbox p { margin: 0.1em 0; }
+  .reveal .defbox .tag { font-size: 0.65em; color: #fff; background: #0066cc; border-radius: 5px; padding: 0.1em 0.5em; margin-right: 0.3em; vertical-align: 2px; }
+  .reveal .defbox .term { color: #0066cc; }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -170,11 +177,11 @@
 </section>
 <section id="つの数を観測した" class="slide level2">
 <h2>5つの数を観測した</h2>
-<div id="429bddf6" class="cell" data-execution_count="2">
+<div id="931cbb90" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=4e7829ca" width="1011" height="195"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=516a5cf4" width="1011" height="195"></p>
 </figure>
 </div>
 </div>
@@ -188,11 +195,11 @@
 </section>
 <section id="出やすさ密度の高さで見る" class="slide level2">
 <h2>出やすさ：密度の高さで見る</h2>
-<div id="228e46af" class="cell" data-execution_count="3">
+<div id="e4e386b8" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=4e7829ca" width="1110" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=516a5cf4" width="1110" height="342"></p>
 </figure>
 </div>
 </div>
@@ -201,11 +208,11 @@
 </section>
 <section id="平均をずらして比べる" class="slide level2">
 <h2>平均をずらして比べる</h2>
-<div id="1d334c7b" class="cell" data-execution_count="4">
+<div id="7adb41c4" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=4e7829ca" width="1114" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=516a5cf4" width="1114" height="274"></p>
 </figure>
 </div>
 </div>
@@ -217,11 +224,11 @@
 </section>
 <section id="分散を変えて比べる" class="slide level2">
 <h2>分散を変えて比べる</h2>
-<div id="88248c1d" class="cell" data-execution_count="5">
+<div id="a75bb403" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=4e7829ca" width="1110" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=516a5cf4" width="1110" height="318"></p>
 </figure>
 </div>
 </div>
@@ -234,29 +241,32 @@
 </section>
 <section id="正規分布の式" class="slide level2">
 <h2>正規分布の式</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">正規分布</span></p>
+<p>平均 <span class="math inline">\mu</span> と分散 <span class="math inline">\sigma^2</span> で決まる、次の密度をもつ分布</p>
+</div>
 <div style="font-size: 95%;">
 <p><span class="math display">
 f(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\}
 </span></p>
-<div id="9a79d956" class="cell" data-execution_count="6">
+<div id="6bd97d1e" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=4e7829ca" width="1119" height="225"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=516a5cf4" width="1119" height="231"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>2つのパラメータ、平均 <span class="math inline">\mu</span> と分散 <span class="math inline">\sigma^2</span> で、密度の曲線がすべて決まる。</p>
 </div>
 </section>
 <section id="高さは出やすさ面積は確率" class="slide level2">
 <h2>高さは出やすさ、面積は確率</h2>
-<div id="23baa17f" class="cell" data-execution_count="7">
+<div id="b9e51048" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=4e7829ca" width="981" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=516a5cf4" width="981" height="295"></p>
 </figure>
 </div>
 </div>
@@ -284,20 +294,23 @@ f(x_1)\times f(x_2)\times\cdots\times f(x_n)=\prod_{i=1}^{n}f(x_i)
 </section>
 <section id="尤度パラメータの関数" class="slide level2">
 <h2>尤度：パラメータの関数</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">尤度</span></p>
+<p>データの密度の積を、パラメータの関数とみたもの</p>
+</div>
 <div style="font-size: 95%;">
 <p><span class="math display">
-L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
+L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)\qquad(x_i\text{ は観測した値で止める})
 </span></p>
-<div id="44f7bf89" class="cell" data-execution_count="9">
+<div id="17c73f9f" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=4e7829ca" width="1012" height="221"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=516a5cf4" width="994" height="197"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>データは観測した値で止め、パラメータを動かす。こう見た関数を尤度と呼ぶ。</p>
 </div>
 </section>
 <section id="対数をとると和になる" class="slide level2">
@@ -306,11 +319,11 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 <p><span class="math display">
 \ell(\mu,\sigma^2)=\log L(\mu,\sigma^2)=\sum_{i=1}^{n}\log f(x_i)
 </span></p>
-<div id="6de23c58" class="cell" data-execution_count="10">
+<div id="a53b5589" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=4e7829ca" width="1120" height="208"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=516a5cf4" width="1120" height="208"></p>
 </figure>
 </div>
 </div>
@@ -320,19 +333,20 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 </section>
 <section id="最尤法尤度の最大点を選ぶ" class="slide level2">
 <h2>最尤法：尤度の最大点を選ぶ</h2>
-<div id="222f7596" class="cell" data-execution_count="11">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">最尤法</span></p>
+<p>尤度を最大にするパラメータを選ぶ推定方法</p>
+</div>
+<div id="c5d55bd3" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=4e7829ca" width="1007" height="279"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=516a5cf4" width="1004" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<ul>
-<li>尤度を最大にするパラメータを選ぶ方法を、最尤法と呼ぶ</li>
-<li>最大点では、接線の傾きが0。第1回の最小点と同じ考え方で求まる</li>
-</ul>
+<p>最大点では、接線の傾きが0。微分して0とおく。</p>
 </section>
 <section id="解は標本の平均と分散" class="slide level2">
 <h2>解は標本の平均と分散</h2>
@@ -356,11 +370,11 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 <li>だから、残差の二乗和が小さい直線ほど尤度が大きい</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="8112bff2" class="cell" data-execution_count="12">
+<div id="1eed357e" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=4e7829ca" width="630" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=516a5cf4" width="630" height="366"></p>
 </figure>
 </div>
 </div>
@@ -409,11 +423,11 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 </section>
 <section id="上から見ると楕円になる" class="slide level2">
 <h2>上から見ると楕円になる</h2>
-<div id="3ff7529c" class="cell" data-execution_count="15">
+<div id="bc134072" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=4e7829ca" width="801" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=516a5cf4" width="801" height="366"></p>
 </figure>
 </div>
 </div>
@@ -422,23 +436,27 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 </section>
 <section id="平均ベクトルと共分散行列" class="slide level2">
 <h2>平均ベクトルと共分散行列</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">共分散行列</span></p>
+<p>変数ごとの分散と、2変数の共分散を並べた行列</p>
+</div>
 <p><span class="math display">
 \boldsymbol\mu=\begin{bmatrix}\mu_1\\\mu_2\end{bmatrix},\qquad
 \boldsymbol\Sigma=\begin{bmatrix}\sigma_1^2&amp;\sigma_{12}\\\sigma_{12}&amp;\sigma_2^2\end{bmatrix}
 </span></p>
 <ul>
 <li>平均ベクトル <span class="math inline">\boldsymbol\mu</span>：密度が最も高い位置</li>
-<li>共分散行列 <span class="math inline">\boldsymbol\Sigma</span>：分布の広がり方。対角に変数ごとの分散 <span class="math inline">\sigma_1^2,\sigma_2^2</span> が並ぶ</li>
+<li>共分散行列 <span class="math inline">\boldsymbol\Sigma</span>：分布の広がり方。対角が分散</li>
 <li>対角の外の <span class="math inline">\sigma_{12}</span> は共分散。2つの偏差の積の平均</li>
 </ul>
 </section>
 <section id="共分散は傾きの向きを決める" class="slide level2">
 <h2>共分散は傾きの向きを決める</h2>
-<div id="9fcaebf3" class="cell" data-execution_count="16">
+<div id="9fd79bbf" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=4e7829ca" width="1093" height="385"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=516a5cf4" width="1093" height="385"></p>
 </figure>
 </div>
 </div>
@@ -447,12 +465,16 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 </section>
 <section id="相関係数単位をそろえる" class="slide level2">
 <h2>相関係数：単位をそろえる</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">相関係数</span></p>
+<p>共分散を、2つの標準偏差で割った値</p>
+</div>
 <p><span class="math display">
 \rho_{12}=\frac{\sigma_{12}}{\sigma_1\sigma_2}
 </span></p>
 <ul>
-<li>共分散の値は、変数の単位で変わる。2つの標準偏差で割ると、単位が消える</li>
-<li>これを相関係数と呼ぶ。−1から1の値をとる</li>
+<li>共分散の値は変数の単位で変わる。割ると単位が消える</li>
+<li>−1から1の値をとる</li>
 <li><span class="math inline">\boldsymbol\Sigma=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}</span> なら <span class="math inline">\rho_{12}=\dfrac{1}{\sqrt2\sqrt2}=0.5</span></li>
 </ul>
 </section>
@@ -474,11 +496,11 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 </ul>
 </div>
 </div><div class="column" style="width:52%;">
-<div id="1cd548e9" class="cell" data-execution_count="17">
+<div id="8e11edd8" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=4e7829ca" width="452" height="414"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=516a5cf4" width="452" height="414"></p>
 </figure>
 </div>
 </div>
@@ -509,11 +531,11 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 <li>群の数だけ、平均ベクトル（★）と共分散行列（楕円）が出る</li>
 </ul>
 </div><div class="column" style="width:51%;">
-<div id="4c22ebca" class="cell" data-execution_count="18">
+<div id="5e0b1e6a" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=4e7829ca" width="390" height="396"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=516a5cf4" width="390" height="396"></p>
 </figure>
 </div>
 </div>
@@ -578,11 +600,11 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 </ul>
 </div>
 </div><div class="column" style="width:50%;">
-<div id="75d305d8" class="cell" data-execution_count="22">
+<div id="39f41b74" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=4e7829ca" width="558" height="360"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=516a5cf4" width="558" height="360"></p>
 </figure>
 </div>
 </div>
@@ -648,11 +670,11 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 </section>
 <section id="結果②どの種も右上がり" class="slide level2">
 <h2>結果②：どの種も右上がり</h2>
-<div id="a7490231" class="cell" data-execution_count="24">
+<div id="60895b3c" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=4e7829ca" width="1001" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=516a5cf4" width="1001" height="378"></p>
 </figure>
 </div>
 </div>
@@ -705,11 +727,11 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 </section>
 <section id="結果③まとめると右下がり" class="slide level2">
 <h2>結果③：まとめると右下がり</h2>
-<div id="78b78cf0" class="cell" data-execution_count="26">
+<div id="1dfa0da8" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=4e7829ca" width="1133" height="354"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=516a5cf4" width="1133" height="354"></p>
 </figure>
 </div>
 </div>
@@ -718,11 +740,11 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 </section>
 <section id="ずれの理由種の平均の違い" class="slide level2">
 <h2>ずれの理由：種の平均の違い</h2>
-<div id="40057a82" class="cell" data-execution_count="27">
+<div id="155ea7a0" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=4e7829ca" width="1001" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=516a5cf4" width="1001" height="330"></p>
 </figure>
 </div>
 </div>
@@ -790,11 +812,15 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 </section>
 <section id="期待値確率で重みづけた平均" class="slide level2">
 <h2>期待値：確率で重みづけた平均</h2>
-<div id="fb7b9dcc" class="cell" data-execution_count="32">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">期待値</span></p>
+<p>出る値に確率を掛けて足したもの</p>
+</div>
+<div id="ad286db7" class="cell" data-execution_count="32">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=4e7829ca" width="1012" height="243"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=516a5cf4" width="1012" height="177"></p>
 </figure>
 </div>
 </div>
@@ -803,7 +829,6 @@ L(\mu,\sigma^2)=\prod_{i=1}^{n}f(x_i)
 E[x]=0\times\tfrac14+4\times\tfrac34=3
 </span></p>
 <ul>
-<li>出る値に確率を掛けて足したものを、期待値と呼ぶ</li>
 <li>標本平均はデータから、期待値は分布から計算する</li>
 </ul>
 </section>
@@ -1007,11 +1032,11 @@ E[\mathbf A\boldsymbol x]=\begin{bmatrix}3\\-1\end{bmatrix}
 </ul>
 <p>右は、5つの数の対数尤度の等高線。最大点が1つある。</p>
 </div><div class="column" style="width:55%;">
-<div id="a7fb8fac" class="cell" data-execution_count="33">
+<div id="95cce1c5" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=4e7829ca" width="629" height="414"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=516a5cf4" width="629" height="414"></p>
 </figure>
 </div>
 </div>
@@ -1123,6 +1148,10 @@ E[\mathbf A\boldsymbol x]=\begin{bmatrix}3\\-1\end{bmatrix}
 </section>
 <section id="多変量正規分布の密度" class="slide level2">
 <h2>多変量正規分布の密度</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">多変量正規分布</span></p>
+<p><span class="math inline">\boldsymbol\mu</span> と <span class="math inline">\boldsymbol\Sigma</span> で決まる、次の密度をもつ分布</p>
+</div>
 <div style="font-size: 82%;">
 <p><span class="math display">
 f(\boldsymbol x)=\frac{1}{(2\pi)^{p/2}\lvert\boldsymbol\Sigma\rvert^{1/2}}\exp\left\{-\frac12(\boldsymbol x-\boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\boldsymbol x-\boldsymbol\mu)\right\}
@@ -1371,11 +1400,11 @@ f(\boldsymbol x)=\frac{1}{(2\pi)^{p/2}\lvert\boldsymbol\Sigma\rvert^{1/2}}\exp\l
 </ol>
 </div>
 </div><div class="column" style="width:45%;">
-<div id="212cd33b" class="cell" data-execution_count="35">
+<div id="9a2957a3" class="cell" data-execution_count="35">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=4e7829ca" width="408" height="414"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=516a5cf4" width="408" height="414"></p>
 </figure>
 </div>
 </div>
@@ -1417,11 +1446,11 @@ f(\boldsymbol x)=\frac{1}{(2\pi)^{p/2}\lvert\boldsymbol\Sigma\rvert^{1/2}}\exp\l
 </ul>
 </div>
 </div><div class="column" style="width:48%;">
-<div id="1eff311b" class="cell" data-execution_count="36">
+<div id="c3a89ba3" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=4e7829ca" width="408" height="414"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=516a5cf4" width="408" height="414"></p>
 </figure>
 </div>
 </div>

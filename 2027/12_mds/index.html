@@ -140,6 +140,13 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  /* 主な用語の定義の枠（読み物の青い枠と同じ色）。::: {.defbox} の1行目は [定義]{.tag} [用語]{.term} */
+  .reveal .slides section .defbox { background: #f1f6fc; border-left: 7px solid #0066cc; padding: 0.3em 0.6em; margin: 0.35em 0 0.6em; }
+  .reveal .slides section .defbox p { margin: 0.1em 0; }
+  .reveal .defbox .tag { font-size: 0.65em; color: #fff; background: #0066cc; border-radius: 5px; padding: 0.1em 0.5em; margin-right: 0.3em; vertical-align: 2px; }
+  .reveal .defbox .term { color: #0066cc; }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -170,20 +177,24 @@
 </section>
 <section id="距離しか測れない場面" class="slide level2">
 <h2>距離しか測れない場面</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">非類似度</span></p>
+<p>2つの対象の似ていなさを表す値</p>
+</div>
 <ul>
 <li>これまでは、データ行列や度数の表があった</li>
-<li>2つずつ見比べて、似ていなさを答えてもらう場面がある</li>
-<li>地点の間の経路長だけが、わかっている場面もある</li>
+<li>2つずつ見比べて、似ていなさを答えてもらう場面</li>
+<li>地点の間の経路長だけが、わかっている場面</li>
 </ul>
-<p>どちらも、対象を測る変数が無い。あるのは、2つずつの似ていなさだけ。これを非類似度と呼ぶ。</p>
+<p>どちらも、対象を測る変数が無い。あるのは非類似度だけ</p>
 </section>
 <section id="データ6つの対象の非類似度" class="slide level2">
 <h2>データ：6つの対象の非類似度</h2>
-<div id="53c0fb46" class="cell" data-execution_count="2">
+<div id="6723bf4c" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=8973ad86" width="798" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=e908d10d" width="798" height="330"></p>
 </figure>
 </div>
 </div>
@@ -201,11 +212,11 @@
 </ul>
 <p>軸の意味は、描いた後で、分かれた対象を見て読む。</p>
 </div><div class="column" style="width:55%;">
-<div id="624b1bb5" class="cell" data-execution_count="3">
+<div id="15859d82" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=8973ad86" width="487" height="486"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=e908d10d" width="487" height="486"></p>
 </figure>
 </div>
 </div>
@@ -216,30 +227,32 @@
 <h2>埋め込み：低次元に配置する</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
-<ul>
-<li>対象を1つずつ、低次元の点にする</li>
-<li>似た対象ほど、近い点にする</li>
-</ul>
-<p>この配置を埋め込みと呼ぶ。</p>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">埋め込み</span></p>
+<p>似た対象ほど近くなるように、対象を低次元の点に配置すること</p>
+</div>
 <p>主成分の得点（第3回）と、対応分析の座標（第11回）も仲間。</p>
 </div><div class="column" style="width:55%;">
-<div id="10202281" class="cell" data-execution_count="4">
+<div id="6d16073e" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=8973ad86" width="501" height="486"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=e908d10d" width="501" height="486"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="今回の問い" class="slide level2">
-<h2>今回の問い</h2>
-<p>非類似度の表だけから、対象を低次元にどう配置するか。</p>
+<section id="多次元尺度法表だけから配置する" class="slide level2">
+<h2>多次元尺度法：表だけから配置する</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">多次元尺度法</span></p>
+<p>非類似度が大きい組ほど、遠くに点を置く埋め込み</p>
+</div>
 <ul>
-<li>非類似度が大きい組ほど遠くに点を置く方法を、多次元尺度法と呼ぶ</li>
 <li>座標は無い。表に合うように、座標をこちらで作る</li>
+<li>今回の問い：表だけから、どう座標を作るか</li>
 </ul>
 </section>
 <section id="合わせる相手布置の距離" class="slide level2">
@@ -255,11 +268,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 <li><span class="math inline">d_{ij}</span> を、表の非類似度 <span class="math inline">\delta_{ij}</span> に合わせる</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="06dfd89a" class="cell" data-execution_count="5">
+<div id="9d629b5d" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=8973ad86" width="582" height="410"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=e908d10d" width="582" height="410"></p>
 </figure>
 </div>
 </div>
@@ -306,11 +319,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="答え3つの対象を置く" class="slide level2">
 <h2>答え：3つの対象を置く</h2>
-<div id="d41bc482" class="cell" data-execution_count="6">
+<div id="1e90f1c4" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=8973ad86" width="1051" height="303"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=e908d10d" width="1051" height="303"></p>
 </figure>
 </div>
 </div>
@@ -328,23 +341,23 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="古典的多次元尺度法の手順" class="slide level2">
 <h2>古典的多次元尺度法の手順</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">古典的多次元尺度法</span></p>
+<p>固有値分解1回で、表から座標を作る方法</p>
+</div>
 <ol type="1">
 <li>表を二乗し、行ごと、次に列ごとに平均を引き、<span class="math inline">-\frac12</span> を掛けて <span class="math inline">\mathbf B</span> とする</li>
 <li>第3回の固有値分解で、<span class="math inline">\mathbf B=\mathbf V\boldsymbol\Gamma\mathbf V^\top</span> と分ける</li>
-<li>大きい固有値 <span class="math inline">Q</span> 個ぶんを使い、座標を作る</li>
+<li>大きい固有値 <span class="math inline">Q</span> 個ぶんを使い、固有ベクトルに固有値の平方根を掛けて、座標 <span class="math inline">\hat{\mathbf X}=\mathbf V_1\boldsymbol\Gamma_1^{1/2}</span> を作る</li>
 </ol>
-<p><span class="math display">
-\hat{\mathbf X}=\mathbf V_1\boldsymbol\Gamma_1^{1/2}
-</span></p>
-<p>固有ベクトルに固有値の平方根を掛けると、座標になる。この方法を、古典的多次元尺度法と呼ぶ。</p>
 </section>
 <section id="直線距離の表なら元に戻る" class="slide level2">
 <h2>直線距離の表なら、元に戻る</h2>
-<div id="cb677fba" class="cell" data-execution_count="8">
+<div id="3356f2f1" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=8973ad86" width="765" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=e908d10d" width="765" height="366"></p>
 </figure>
 </div>
 </div>
@@ -361,11 +374,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 <li>経路長の表からも、同じように描けるか</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="d7cc5ae0" class="cell" data-execution_count="9">
+<div id="4163b0f8" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=8973ad86" width="486" height="486"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=e908d10d" width="486" height="486"></p>
 </figure>
 </div>
 </div>
@@ -374,11 +387,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="経路長なら負の固有値が出る" class="slide level2">
 <h2>経路長なら、負の固有値が出る</h2>
-<div id="0e01ff60" class="cell" data-execution_count="10">
+<div id="d2128d80" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=8973ad86" width="1060" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=e908d10d" width="1060" height="318"></p>
 </figure>
 </div>
 </div>
@@ -401,12 +414,15 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="ストレス距離の差の二乗和" class="slide level2">
 <h2>ストレス：距離の差の二乗和</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">ストレス</span></p>
+<p>表の非類似度と布置の距離の、差の二乗和</p>
+</div>
 <p><span class="math display">
 \sigma(\mathbf X)=\sum_{i&lt;j}\bigl(\delta_{ij}-d_{ij}(\mathbf X)\bigr)^2
 </span></p>
 <ul>
 <li><span class="math inline">\delta_{ij}</span>：表の非類似度、<span class="math inline">d_{ij}(\mathbf X)</span>：布置の距離</li>
-<li>すべての組のずれを二乗して足す。これをストレスと呼ぶ</li>
 <li>最小二乗法で作った目的関数。近づける相手が、表の距離になった</li>
 </ul>
 </section>
@@ -423,11 +439,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="smacof反復で下げる" class="slide level2">
 <h2>SMACOF：反復で下げる</h2>
-<div id="6e4abc3a" class="cell" data-execution_count="12">
+<div id="5a416c4e" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=8973ad86" width="911" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=e908d10d" width="911" height="306"></p>
 </figure>
 </div>
 </div>
@@ -436,11 +452,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="次元を増やすとストレスは下がる" class="slide level2">
 <h2>次元を増やすとストレスは下がる</h2>
-<div id="29577610" class="cell" data-execution_count="13">
+<div id="9f54ac0c" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=8973ad86" width="749" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=e908d10d" width="749" height="330"></p>
 </figure>
 </div>
 </div>
@@ -449,20 +465,22 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="非計量順序だけを合わせる" class="slide level2">
 <h2>非計量：順序だけを合わせる</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">非計量多次元尺度法</span></p>
+<p>非類似度の順序だけを合わせる多次元尺度法</p>
+</div>
 <div class="columns">
 <div class="column" style="width:45%;">
 <ul>
 <li>人の答えは、間隔が当てにならない</li>
-<li>布置の距離を、非類似度の順に並ぶようにならす（<span class="math inline">\hat d</span>）</li>
-<li><span class="math inline">\hat d</span> とのずれを小さくする</li>
+<li>布置の距離を、非類似度の順に並ぶようにならした <span class="math inline">\hat d</span> に近づける</li>
 </ul>
-<p>非計量多次元尺度法と呼ぶ。</p>
 </div><div class="column" style="width:55%;">
-<div id="0b44bea2" class="cell" data-execution_count="14">
+<div id="13f79b5d" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=8973ad86" width="774" height="462"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=e908d10d" width="774" height="342"></p>
 </figure>
 </div>
 </div>
@@ -471,11 +489,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="シェパード図で合い方を見る" class="slide level2">
 <h2>シェパード図で合い方を見る</h2>
-<div id="7a20f395" class="cell" data-execution_count="15">
+<div id="801a378d" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=8973ad86" width="990" height="341"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=e908d10d" width="990" height="341"></p>
 </figure>
 </div>
 </div>
@@ -489,11 +507,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="データ14色の似ている度合い" class="slide level2">
 <h2>データ：14色の似ている度合い</h2>
-<div id="ed6d4296" class="cell" data-execution_count="17">
+<div id="92aeb360" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=8973ad86" width="894" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=e908d10d" width="894" height="330"></p>
 </figure>
 </div>
 </div>
@@ -513,11 +531,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="結果①負の固有値はわずか" class="slide level2">
 <h2>結果①：負の固有値は、わずか</h2>
-<div id="438b2872" class="cell" data-execution_count="18">
+<div id="73e594f5" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=8973ad86" width="846" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=e908d10d" width="846" height="318"></p>
 </figure>
 </div>
 </div>
@@ -526,11 +544,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="結果②1次元では足りない" class="slide level2">
 <h2>結果②：1次元では足りない</h2>
-<div id="e47fcc5d" class="cell" data-execution_count="19">
+<div id="74540d1b" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=8973ad86" width="749" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=e908d10d" width="749" height="330"></p>
 </figure>
 </div>
 </div>
@@ -548,11 +566,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 <li>横の両端は青と赤、縦の両端は緑と紫</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="37476cbf" class="cell" data-execution_count="20">
+<div id="fa55f83a" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=8973ad86" width="534" height="534"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=e908d10d" width="534" height="534"></p>
 </figure>
 </div>
 </div>
@@ -569,11 +587,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 <li>予想③のとおり、答えの間隔は距離に比例していなかった</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="a085a1af" class="cell" data-execution_count="21">
+<div id="041fae2c" class="cell" data-execution_count="21">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=8973ad86" width="605" height="486"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=e908d10d" width="605" height="486"></p>
 </figure>
 </div>
 </div>
@@ -605,11 +623,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </ul>
 <p>→ 近くの点だけを合わせたら？</p>
 </div><div class="column" style="width:55%;">
-<div id="729f202f" class="cell" data-execution_count="24">
+<div id="e55448c7" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=8973ad86" width="558" height="462"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=e908d10d" width="558" height="462"></p>
 </figure>
 </div>
 </div>
@@ -618,40 +636,46 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="t-sneとumap近傍を合わせる" class="slide level2">
 <h2>t-SNEとUMAP：近傍を合わせる</h2>
-<div id="15a9f0e4" class="cell" data-execution_count="25">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">t-SNEとUMAP</span></p>
+<p>すべての距離ではなく、近い点どうしの近さを合わせる埋め込み</p>
+</div>
+<div id="87f62937" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=8973ad86" width="1110" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=e908d10d" width="1111" height="295"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>近くの点を近くに置くことを優先し、遠い距離は細かく合わせない。この考え方の代表がt-SNEとUMAPである。重なっていた6つのクラスターが、分かれた。</p>
+<p>重なっていた6つのクラスターが、分かれた。</p>
 </section>
 <section id="近傍の保存率" class="slide level2">
 <h2>近傍の保存率</h2>
-<div id="eba9225a" class="cell" data-execution_count="26">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">近傍の保存率</span></p>
+<p>元の空間で近い15点のうち、<br>
+布置図でも近い15点に残った割合</p>
+</div>
+<div id="f69ce292" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=8973ad86" width="802" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=e908d10d" width="802" height="274"></p>
 </figure>
 </div>
 </div>
 </div>
-<ul>
-<li>元の空間で近い15点のうち、布置図でも近い15点に残った割合</li>
-<li>すべての距離を合わせる布置図はストレスで、近傍を合わせる布置図は保存率で確かめる</li>
-</ul>
+<p>すべての距離を合わせる布置図は、ストレスで確かめる</p>
 </section>
 <section id="読めないもの①大きさと密度" class="slide level2">
 <h2>読めないもの①：大きさと密度</h2>
-<div id="5ac63776" class="cell" data-execution_count="27">
+<div id="cf136fbe" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=8973ad86" width="1134" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=e908d10d" width="1134" height="306"></p>
 </figure>
 </div>
 </div>
@@ -660,11 +684,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="読めないもの②島の間の距離" class="slide level2">
 <h2>読めないもの②：島の間の距離</h2>
-<div id="68a698cb" class="cell" data-execution_count="28">
+<div id="7a22ccb7" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=8973ad86" width="1134" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=e908d10d" width="1134" height="306"></p>
 </figure>
 </div>
 </div>
@@ -678,11 +702,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="データ血液の細胞2638個" class="slide level2">
 <h2>データ：血液の細胞2638個</h2>
-<div id="071628e3" class="cell" data-execution_count="30">
+<div id="0d96e89f" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=8973ad86" width="1060" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=e908d10d" width="1060" height="330"></p>
 </figure>
 </div>
 </div>
@@ -700,11 +724,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="結果④t細胞は1つにつながる" class="slide level2">
 <h2>結果④：T細胞は1つにつながる</h2>
-<div id="03c1e014" class="cell" data-execution_count="31">
+<div id="72d24e6d" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=8973ad86" width="1134" height="343"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=e908d10d" width="1134" height="343"></p>
 </figure>
 </div>
 </div>
@@ -713,24 +737,24 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="ずれの理由元の空間でつながる" class="slide level2">
 <h2>ずれの理由：元の空間でつながる</h2>
-<div id="2d431053" class="cell" data-execution_count="32">
+<div id="cfde88f0" class="cell" data-execution_count="32">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=8973ad86" width="917" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=e908d10d" width="917" height="318"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>50次元で、T細胞CD4とNK細胞の重心を結ぶ線に、細胞を映した。T細胞CD8が間を埋めている（青の棒は上で切った）。元の空間に無い隙間は、布置図にも出ない。</p>
+<p>50次元で、T細胞CD4とNK細胞の重心を結ぶ線に、細胞を映した。T細胞CD8が間を埋めている（青の棒は上で切った）。</p>
 </section>
 <section id="結果⑤島の大きさは読めない" class="slide level2">
 <h2>結果⑤：島の大きさは読めない</h2>
-<div id="712c5861" class="cell" data-execution_count="33">
+<div id="1fa57972" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=8973ad86" width="989" height="329"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=e908d10d" width="989" height="329"></p>
 </figure>
 </div>
 </div>
@@ -787,11 +811,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 <li>欲しいのは内積</li>
 </ul>
 </div><div class="column" style="width:53%;">
-<div id="535489ba" class="cell" data-execution_count="36">
+<div id="1e5e3f42" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=8973ad86" width="582" height="410"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=e908d10d" width="582" height="410"></p>
 </figure>
 </div>
 </div>
@@ -948,11 +972,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 <h2>Todo：3店のストレスを比べる</h2>
 <p><span class="todo">紙に書いて解く（5分）</span></p>
 <p>店1と店2、店2と店3の経路長は2、店1と店3は1。3店を、直線の上に2通りに並べた。</p>
-<div id="9ed6cecd" class="cell" data-execution_count="37">
+<div id="77755feb" class="cell" data-execution_count="37">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=8973ad86" width="807" height="219"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=e908d10d" width="807" height="219"></p>
 </figure>
 </div>
 </div>
@@ -1044,11 +1068,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="局所解で止まることがある" class="slide level2">
 <h2>局所解で止まることがある</h2>
-<div id="56fd5622" class="cell" data-execution_count="38">
+<div id="4843dfb0" class="cell" data-execution_count="38">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=8973ad86" width="1096" height="324"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=e908d10d" width="1096" height="324"></p>
 </figure>
 </div>
 </div>
@@ -1062,11 +1086,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="近さを確率で表す" class="slide level2">
 <h2>近さを、確率で表す</h2>
-<div id="500f2daa" class="cell" data-execution_count="40">
+<div id="b726c679" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=8973ad86" width="872" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=e908d10d" width="872" height="294"></p>
 </figure>
 </div>
 </div>
@@ -1075,11 +1099,11 @@ d_{ij}(\mathbf X)=\lVert\tilde{\boldsymbol x}_i-\tilde{\boldsymbol x}_j\rVert_2
 </section>
 <section id="パープレキシティ近傍の数の目安" class="slide level2">
 <h2>パープレキシティ：近傍の数の目安</h2>
-<div id="b584702e" class="cell" data-execution_count="41">
+<div id="0fb01bf8" class="cell" data-execution_count="41">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=8973ad86" width="559" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=e908d10d" width="559" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1100,11 +1124,11 @@ C(\mathbf X)=\sum_{i\neq j}p_{ij}\log\frac{p_{ij}}{q_{ij}(\mathbf X)}
 </section>
 <section id="組の損失近い組を離すと増える" class="slide level2">
 <h2>1組の損失：近い組を離すと増える</h2>
-<div id="2f3f9ab0" class="cell" data-execution_count="42">
+<div id="970bda52" class="cell" data-execution_count="42">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-43-output-1.png?v=8973ad86" width="773" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-43-output-1.png?v=e908d10d" width="773" height="306"></p>
 </figure>
 </div>
 </div>
@@ -1113,11 +1137,11 @@ C(\mathbf X)=\sum_{i\neq j}p_{ij}\log\frac{p_{ij}}{q_{ij}(\mathbf X)}
 </section>
 <section id="t分布で隙間を作る" class="slide level2">
 <h2>t分布で、隙間を作る</h2>
-<div id="83429028" class="cell" data-execution_count="43">
+<div id="96c04741" class="cell" data-execution_count="43">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-44-output-1.png?v=8973ad86" width="872" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-44-output-1.png?v=e908d10d" width="872" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1212,11 +1236,11 @@ C(\mathbf X)=\sum_{i\neq j}p_{ij}\log\frac{p_{ij}}{q_{ij}(\mathbf X)}
 </section>
 <section id="結果島は割れなかった" class="slide level2">
 <h2>結果：島は割れなかった</h2>
-<div id="8952971c" class="cell" data-execution_count="45">
+<div id="5e491e82" class="cell" data-execution_count="45">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=8973ad86" width="1134" height="367"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=e908d10d" width="1134" height="367"></p>
 </figure>
 </div>
 </div>
@@ -1225,11 +1249,11 @@ C(\mathbf X)=\sum_{i\neq j}p_{ij}\log\frac{p_{ij}}{q_{ij}(\mathbf X)}
 </section>
 <section id="細胞の布置図の揺れ" class="slide level2">
 <h2>細胞の布置図の揺れ</h2>
-<div id="8aec3194" class="cell" data-execution_count="46">
+<div id="b1075aac" class="cell" data-execution_count="46">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=8973ad86" width="1038" height="343"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=e908d10d" width="1038" height="343"></p>
 </figure>
 </div>
 </div>
@@ -1246,11 +1270,11 @@ C(\mathbf X)=\sum_{i\neq j}p_{ij}\log\frac{p_{ij}}{q_{ij}(\mathbf X)}
 <li>局所解で止まるから。標本を作り直さなくても、図は変わる</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="12d9f49c" class="cell" data-execution_count="47">
+<div id="cf9a2d2e" class="cell" data-execution_count="47">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=8973ad86" width="606" height="498"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=e908d10d" width="606" height="498"></p>
 </figure>
 </div>
 </div>

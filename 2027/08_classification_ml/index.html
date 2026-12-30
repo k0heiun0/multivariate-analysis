@@ -140,6 +140,13 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  /* 主な用語の定義の枠（読み物の青い枠と同じ色）。::: {.defbox} の1行目は [定義]{.tag} [用語]{.term} */
+  .reveal .slides section .defbox { background: #f1f6fc; border-left: 7px solid #0066cc; padding: 0.3em 0.6em; margin: 0.35em 0 0.6em; }
+  .reveal .slides section .defbox p { margin: 0.1em 0; }
+  .reveal .defbox .tag { font-size: 0.65em; color: #fff; background: #0066cc; border-radius: 5px; padding: 0.1em 0.5em; margin-right: 0.3em; vertical-align: 2px; }
+  .reveal .defbox .term { color: #0066cc; }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -170,11 +177,11 @@
 </section>
 <section id="前回01に直線を当てた" class="slide level2">
 <h2>前回：0/1に直線を当てた</h2>
-<div id="b227ea20" class="cell" data-execution_count="2">
+<div id="bb0ec39e" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=1b6c34aa" width="1014" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=663d8367" width="1014" height="342"></p>
 </figure>
 </div>
 </div>
@@ -183,11 +190,11 @@
 </section>
 <section id="割合はs字に曲がる" class="slide level2">
 <h2>割合はS字に曲がる</h2>
-<div id="24548840" class="cell" data-execution_count="3">
+<div id="c70eb30c" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=1b6c34aa" width="1014" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=663d8367" width="1014" height="342"></p>
 </figure>
 </div>
 </div>
@@ -205,43 +212,57 @@
 </section>
 <section id="シグモイド0と1の間に収める" class="slide level2">
 <h2>シグモイド：0と1の間に収める</h2>
-<div style="font-size: 95%;">
-<div id="97e62691" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=1b6c34aa" width="947" height="264"></p>
-</figure>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">シグモイド関数</span></p>
+<p>どんな数も0と1の間に移す関数</p>
 </div>
-</div>
-</div>
+<div class="columns">
+<div class="column" style="width:45%;">
 <p><span class="math display">
 \operatorname{sig}(a)=\frac{1}{1+e^{-a}}
 </span></p>
-<p>どんな数 <span class="math inline">a</span> も、0と1の間に移す。<span class="math inline">a=0</span> なら <span class="math inline">\frac12</span>。この関数をシグモイド関数と呼ぶ。</p>
-</div>
-</section>
-<section id="次式をシグモイドに通す" class="slide level2">
-<h2>1次式をシグモイドに通す</h2>
-<div style="font-size: 90%;">
-<div id="89dc7a29" class="cell" data-execution_count="5">
+<ul>
+<li><span class="math inline">a=0</span> なら <span class="math inline">\frac12</span></li>
+<li><span class="math inline">a</span> が大きいほど1に、小さいほど0に近づく</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div id="b8499ce9" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=1b6c34aa" width="1023" height="195"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=663d8367" width="557" height="330"></p>
 </figure>
 </div>
 </div>
+</div>
+</div></div>
+</section>
+<section id="次式をシグモイドに通す" class="slide level2">
+<h2>1次式をシグモイドに通す</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">ロジスティック回帰</span></p>
+<p>群に入る確率を、1次式のシグモイド関数で表すモデル</p>
 </div>
 <p><span class="math display">
 \boldsymbol\theta=\operatorname{sig}(\mathbf X\boldsymbol\beta)
 </span></p>
 <ul>
-<li><span class="math inline">\theta_i</span> は、サンプル <span class="math inline">i</span> が群1に入る確率。<span class="math inline">\mathbf X</span> の1列目は1（切片）</li>
-<li>係数 <span class="math inline">\boldsymbol\beta</span> で、S字の位置と急さが変わる</li>
-<li>これをロジスティック回帰と呼ぶ</li>
+<li><span class="math inline">\theta_i</span> は、サンプル <span class="math inline">i</span> が群1に入る確率</li>
+<li><span class="math inline">\mathbf X</span> の1列目は1（切片）</li>
 </ul>
+</section>
+<section id="係数でs字の位置と急さが変わる" class="slide level2">
+<h2>係数でS字の位置と急さが変わる</h2>
+<div id="bb7e5c0c" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=663d8367" width="1014" height="330"></p>
+</figure>
 </div>
+</div>
+</div>
+<p>係数 <span class="math inline">\boldsymbol\beta</span> を変えると、S字は何本でも引ける。</p>
 </section>
 <section id="尤度で係数を決める" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 尤度で係数を決める</h2>
@@ -250,11 +271,11 @@
 </section>
 <section id="第4回の尤度コインで" class="slide level2">
 <h2>第4回の尤度：コインで</h2>
-<div id="c103a950" class="cell" data-execution_count="7">
+<div id="954510e5" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=1b6c34aa" width="1024" height="225"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=663d8367" width="1024" height="225"></p>
 </figure>
 </div>
 </div>
@@ -267,11 +288,11 @@
 </section>
 <section id="サンプルごとに違うコイン" class="slide level2">
 <h2>サンプルごとに違うコイン</h2>
-<div id="0e6bbce4" class="cell" data-execution_count="8">
+<div id="f6b843bc" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=1b6c34aa" width="1020" height="258"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=663d8367" width="1020" height="258"></p>
 </figure>
 </div>
 </div>
@@ -332,11 +353,11 @@
 </section>
 <section id="反復計算で最大点を探す" class="slide level2">
 <h2>反復計算で最大点を探す</h2>
-<div id="6c68d5eb" class="cell" data-execution_count="9">
+<div id="b19da5f1" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=1b6c34aa" width="1061" height="354"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=663d8367" width="1061" height="354"></p>
 </figure>
 </div>
 </div>
@@ -345,19 +366,22 @@
 </section>
 <section id="交差エントロピー確率の外れ方" class="slide level2">
 <h2>交差エントロピー：確率の外れ方</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">交差エントロピー</span></p>
+<p>正解の側に付けた確率の <span class="math inline">-\log</span> の平均</p>
+</div>
 <div style="font-size: 95%;">
-<div id="0b5b7b86" class="cell" data-execution_count="10">
+<div id="ed0c993d" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=1b6c34aa" width="948" height="253"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=663d8367" width="951" height="219"></p>
 </figure>
 </div>
 </div>
 </div>
 <ul>
-<li>対数尤度の符号を変え、<span class="math inline">n</span> で割る。<span class="math inline">-\ell/n</span> を交差エントロピーと呼ぶ</li>
-<li>正解の側に付けた確率の <span class="math inline">-\log</span> の平均。小さいほどよい</li>
+<li>対数尤度から <span class="math inline">-\ell/n</span> で求まる。小さいほどよい</li>
 <li>自信をもって外すほど、大きな値が付く</li>
 </ul>
 </div>
@@ -369,27 +393,28 @@
 </section>
 <section id="オッズ2つの確率の比" class="slide level2">
 <h2>オッズ：2つの確率の比</h2>
-<div id="9e4f52b2" class="cell" data-execution_count="13">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">オッズ</span></p>
+<p>群1の確率が、群0の確率の何倍か</p>
+</div>
+<div id="cca2b347" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=1b6c34aa" width="996" height="258"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=663d8367" width="999" height="218"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><span class="math display">
-\text{オッズ}=\frac{\theta}{1-\theta}
-</span></p>
-<p>群1の確率が、群0の確率の何倍か。これをオッズと呼ぶ。半々なら1。</p>
+<p><span class="math inline">\text{オッズ}=\theta/(1-\theta)</span>。確率が半々なら1。</p>
 </section>
 <section id="対数オッズは1次式" class="slide level2">
 <h2>対数オッズは1次式</h2>
-<div id="188f3aaa" class="cell" data-execution_count="14">
+<div id="060591fc" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=1b6c34aa" width="1024" height="225"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=663d8367" width="1024" height="225"></p>
 </figure>
 </div>
 </div>
@@ -401,11 +426,11 @@
 </section>
 <section id="境界対数オッズが0の所" class="slide level2">
 <h2>境界：対数オッズが0の所</h2>
-<div id="c12221ba" class="cell" data-execution_count="15">
+<div id="c3760e97" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=1b6c34aa" width="1014" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=663d8367" width="1014" height="318"></p>
 </figure>
 </div>
 </div>
@@ -417,18 +442,22 @@
 </section>
 <section id="オッズ比オッズが何倍になるか" class="slide level2">
 <h2>オッズ比：オッズが何倍になるか</h2>
-<div id="f7938e05" class="cell" data-execution_count="16">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">オッズ比</span></p>
+<p>2つのオッズの比。オッズが何倍になるか</p>
+</div>
+<div id="0e62971a" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=1b6c34aa" width="1017" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=663d8367" width="1024" height="207"></p>
 </figure>
 </div>
 </div>
 </div>
 <ul>
-<li>変数1が1増えたとき、確率の増え方は場所で違う。対数オッズは、どこでも <span class="math inline">\beta</span> だけ増える</li>
-<li>オッズは <span class="math inline">e^{\beta}</span> 倍になる。この倍率をオッズ比と呼ぶ（ここでは約 15 倍）</li>
+<li>変数1が1増えると、対数オッズはどこでも <span class="math inline">\beta</span> 増える</li>
+<li>オッズは <span class="math inline">e^{\beta}</span> 倍（約 15 倍）。確率の増え方は場所で違う</li>
 </ul>
 </section>
 <section id="変数が多いとき" class="slide level2">
@@ -450,11 +479,11 @@
 </section>
 <section id="群ごとに1次式を1本ずつ" class="slide level2">
 <h2>群ごとに1次式を1本ずつ</h2>
-<div id="f0bec996" class="cell" data-execution_count="18">
+<div id="987f56d6" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=1b6c34aa" width="1016" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=663d8367" width="1016" height="295"></p>
 </figure>
 </div>
 </div>
@@ -466,23 +495,26 @@ a_{iq}=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta_q\qquad(q=1,\dots,k)
 </section>
 <section id="ソフトマックス足すと1にする" class="slide level2">
 <h2>ソフトマックス：足すと1にする</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">ソフトマックス関数</span></p>
+<p><span class="math inline">k</span> 個の数を、合計が1の確率に移す関数</p>
+</div>
 <p><span class="math display">
 \theta_{iq}=\frac{e^{a_{iq}}}{e^{a_{i1}}+\cdots+e^{a_{ik}}}
 </span></p>
 <ul>
 <li><span class="math inline">e</span> の肩に乗せて正の数にし、合計で割る</li>
-<li>どの群の確率も0と1の間に入り、<span class="math inline">k</span> 個を足すと1になる</li>
-<li>これをソフトマックス関数と呼ぶ</li>
+<li>どの群の確率も0と1の間に入る</li>
 <li>係数は2群と同じく、最尤法で選ぶ</li>
 </ul>
 </section>
 <section id="真ん中の群も選ばれる" class="slide level2">
 <h2>真ん中の群も選ばれる</h2>
-<div id="1810c2fe" class="cell" data-execution_count="19">
+<div id="377a13be" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=1b6c34aa" width="1013" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=663d8367" width="1013" height="342"></p>
 </figure>
 </div>
 </div>
@@ -504,11 +536,11 @@ a_{iq}=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta_q\qquad(q=1,\dots,k)
 </section>
 <section id="群ごとの分布から考える" class="slide level2">
 <h2>群ごとの分布から考える</h2>
-<div id="b838674a" class="cell" data-execution_count="21">
+<div id="2160bfbc" class="cell" data-execution_count="21">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=1b6c34aa" width="1065" height="285"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=663d8367" width="1065" height="285"></p>
 </figure>
 </div>
 </div>
@@ -520,11 +552,11 @@ a_{iq}=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta_q\qquad(q=1,\dots,k)
 </section>
 <section id="つの高さの比で分ける" class="slide level2">
 <h2>2つの高さの比で分ける</h2>
-<div id="c3bd65e1" class="cell" data-execution_count="22">
+<div id="04068490" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=1b6c34aa" width="1066" height="264"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=663d8367" width="1066" height="264"></p>
 </figure>
 </div>
 </div>
@@ -537,32 +569,39 @@ a_{iq}=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta_q\qquad(q=1,\dots,k)
 </section>
 <section id="ベイズの定理" class="slide level2">
 <h2>ベイズの定理</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">ベイズの定理</span></p>
+<p>群の割合と密度から、群に入る確率を出す式</p>
+</div>
 <p><span class="math display">
 \Pr(q\mid\boldsymbol x)=\frac{\pi_qf_q(\boldsymbol x)}{\sum_{q'=1}^{k}\pi_{q'}f_{q'}(\boldsymbol x)}
 </span></p>
 <ul>
 <li><span class="math inline">\pi_q</span>：群 <span class="math inline">q</span> の割合。<span class="math inline">f_q(\boldsymbol x)</span>：群 <span class="math inline">q</span> の中での密度</li>
-<li>掛けたものを、全部の群の合計で割る。これをベイズの定理と呼ぶ</li>
-<li><span class="math inline">\boldsymbol x</span> を見た後の確率なので、事後確率と呼ぶ</li>
+<li>左辺は <span class="math inline">\boldsymbol x</span> を見た後の確率なので、事後確率と呼ぶ</li>
 <li>群がいくつあっても、同じ式で済む</li>
 </ul>
 </section>
 <section id="線形判別分析" class="slide level2">
 <h2>線形判別分析</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">線形判別分析</span></p>
+<p>群ごとの正規分布から事後確率を出し、群を選ぶ方法</p>
+</div>
 <ol type="1">
-<li>群ごとの正規分布を当てる。共分散行列は、どの群でも同じとする（第4回）</li>
+<li>群ごとの正規分布を当てる。共分散行列は共通（第4回）</li>
 <li>群の割合 <span class="math inline">\pi_q</span> は、サンプルの割合で決める（第4回）</li>
 <li>ベイズの定理で事後確率を出し、最大の群を選ぶ</li>
 </ol>
-<p>これが、確率を出す線形判別分析。2群なら、前回の判別方向と同じ向きの式になる（標準の部で導く）。平均して数えるだけで、反復計算は要らない。</p>
+<p>2群なら、前回の判別方向と同じ向きになる（標準の部で導く）。反復計算は要らない。</p>
 </section>
 <section id="境界は少ない群の側へ動く" class="slide level2">
 <h2>境界は少ない群の側へ動く</h2>
-<div id="a5f5a37d" class="cell" data-execution_count="23">
+<div id="663aa92e" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=1b6c34aa" width="1013" height="341"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=663d8367" width="1013" height="341"></p>
 </figure>
 </div>
 </div>
@@ -571,22 +610,24 @@ a_{iq}=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta_q\qquad(q=1,\dots,k)
 </section>
 <section id="生成と識別何に合わせるか" class="slide level2">
 <h2>生成と識別：何に合わせるか</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">生成モデル・識別モデル</span></p>
+<p>分布を決めるモデルと、確率だけを決めるモデル</p>
+</div>
 <div class="columns">
 <div class="column" style="width:42%;">
 <div style="font-size: 88%;">
 <ul>
-<li>線形判別分析は、(a) 群ごとの分布を決める（生成）</li>
-<li>全サンプルの平均と散らばりに合わせる</li>
-<li>ロジスティック回帰は、(b) 確率だけを決める（識別）</li>
-<li>主に境界の近くのサンプルに合わせる</li>
+<li>線形判別分析は、(a) 生成モデル。全サンプルに合わせる</li>
+<li>ロジスティック回帰は、(b) 識別モデル。主に境界の近くに合わせる</li>
 </ul>
 </div>
 </div><div class="column" style="width:58%;">
-<div id="d57b849b" class="cell" data-execution_count="24">
+<div id="8f13bf0a" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=1b6c34aa" width="678" height="356"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=663d8367" width="678" height="356"></p>
 </figure>
 </div>
 </div>
@@ -644,11 +685,11 @@ a_{iq}=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta_q\qquad(q=1,\dots,k)
 </section>
 <section id="結果①確率は0と1の間" class="slide level2">
 <h2>結果①：確率は0と1の間</h2>
-<div id="ec136314" class="cell" data-execution_count="26">
+<div id="28708092" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=1b6c34aa" width="1013" height="390"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=663d8367" width="1013" height="390"></p>
 </figure>
 </div>
 </div>
@@ -694,11 +735,11 @@ a_{iq}=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta_q\qquad(q=1,\dots,k)
 </section>
 <section id="結果③オッズ比で読む" class="slide level2">
 <h2>結果③：オッズ比で読む</h2>
-<div id="8655c567" class="cell" data-execution_count="28">
+<div id="7b5276ea" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=1b6c34aa" width="1016" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=663d8367" width="1016" height="295"></p>
 </figure>
 </div>
 </div>
@@ -707,11 +748,11 @@ a_{iq}=\tilde{\boldsymbol x}_i^\top\boldsymbol\beta_q\qquad(q=1,\dots,k)
 </section>
 <section id="結果④オッズ比の揺れ" class="slide level2">
 <h2>結果④：オッズ比の揺れ</h2>
-<div id="3f2d5615" class="cell" data-execution_count="29">
+<div id="96c2a0e4" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=1b6c34aa" width="1047" height="273"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=663d8367" width="1047" height="273"></p>
 </figure>
 </div>
 </div>
@@ -866,11 +907,11 @@ L_B=\tfrac34\cdot\tfrac34\cdot\tfrac14\cdot\tfrac9{10}=\tfrac{81}{640}\approx0.1
 </section>
 <section id="最大点では勾配が0" class="slide level2">
 <h2>最大点では勾配が0</h2>
-<div id="3129cba2" class="cell" data-execution_count="34">
+<div id="4bf44573" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=1b6c34aa" width="951" height="210"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=663d8367" width="951" height="210"></p>
 </figure>
 </div>
 </div>
@@ -897,11 +938,11 @@ L_B=\tfrac34\cdot\tfrac34\cdot\tfrac14\cdot\tfrac9{10}=\tfrac{81}{640}\approx0.1
 <h2>①：シグモイドの微分</h2>
 <p><span class="crumb"><span class="now">①シグモイド</span>　②サンプル1つ　③足す</span></p>
 <div style="font-size: 85%;">
-<div id="c8eb8028" class="cell" data-execution_count="35">
+<div id="a5cf5bde" class="cell" data-execution_count="35">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=1b6c34aa" width="1000" height="202"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=663d8367" width="1000" height="202"></p>
 </figure>
 </div>
 </div>
@@ -1014,11 +1055,11 @@ L_B=\tfrac34\cdot\tfrac34\cdot\tfrac14\cdot\tfrac9{10}=\tfrac{81}{640}\approx0.1
 </section>
 <section id="残差が勾配を動かす" class="slide level2">
 <h2>残差が勾配を動かす</h2>
-<div id="975bcb6e" class="cell" data-execution_count="36">
+<div id="e644ff62" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=1b6c34aa" width="1014" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=663d8367" width="1014" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1032,11 +1073,11 @@ L_B=\tfrac34\cdot\tfrac34\cdot\tfrac14\cdot\tfrac9{10}=\tfrac{81}{640}\approx0.1
 </section>
 <section id="ニュートン法放物線の頂点へ" class="slide level2">
 <h2>ニュートン法：放物線の頂点へ</h2>
-<div id="6ec776a4" class="cell" data-execution_count="38">
+<div id="5244f83b" class="cell" data-execution_count="38">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=1b6c34aa" width="1019" height="263"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=663d8367" width="1019" height="263"></p>
 </figure>
 </div>
 </div>
@@ -1075,11 +1116,11 @@ t=\beta-\frac{\ell'(\beta)}{\ell''(\beta)}
 </section>
 <section id="完全に分かれると最大点が無い" class="slide level2">
 <h2>完全に分かれると最大点が無い</h2>
-<div id="00b32930" class="cell" data-execution_count="39">
+<div id="e4286569" class="cell" data-execution_count="39">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=1b6c34aa" width="1061" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=663d8367" width="1061" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1089,11 +1130,11 @@ t=\beta-\frac{\ell'(\beta)}{\ell''(\beta)}
 <section id="罰則で止める" class="slide level2">
 <h2>罰則で止める</h2>
 <div style="font-size: 88%;">
-<div id="7711fc30" class="cell" data-execution_count="40">
+<div id="f2142eba" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=1b6c34aa" width="1067" height="253"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=663d8367" width="1067" height="253"></p>
 </figure>
 </div>
 </div>
@@ -1450,11 +1491,11 @@ x=1+\frac{\log4}{2}\approx1.7
 </section>
 <section id="ずれの理由①散らばりが違う" class="slide level2">
 <h2>ずれの理由①：散らばりが違う</h2>
-<div id="809b8cfd" class="cell" data-execution_count="45">
+<div id="fccac655" class="cell" data-execution_count="45">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=1b6c34aa" width="1013" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-46-output-1.png?v=663d8367" width="1013" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1466,11 +1507,11 @@ x=1+\frac{\log4}{2}\approx1.7
 </section>
 <section id="散らばりの違う人工データで見る" class="slide level2">
 <h2>散らばりの違う人工データで見る</h2>
-<div id="338172c6" class="cell" data-execution_count="46">
+<div id="8bb705c0" class="cell" data-execution_count="46">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=1b6c34aa" width="1014" height="369"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=663d8367" width="1014" height="369"></p>
 </figure>
 </div>
 </div>

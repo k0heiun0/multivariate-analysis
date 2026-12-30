@@ -140,6 +140,13 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  /* 主な用語の定義の枠（読み物の青い枠と同じ色）。::: {.defbox} の1行目は [定義]{.tag} [用語]{.term} */
+  .reveal .slides section .defbox { background: #f1f6fc; border-left: 7px solid #0066cc; padding: 0.3em 0.6em; margin: 0.35em 0 0.6em; }
+  .reveal .slides section .defbox p { margin: 0.1em 0; }
+  .reveal .defbox .tag { font-size: 0.65em; color: #fff; background: #0066cc; border-radius: 5px; padding: 0.1em 0.5em; margin-right: 0.3em; vertical-align: 2px; }
+  .reveal .defbox .term { color: #0066cc; }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -262,27 +269,27 @@
 </section>
 <section id="ノードとエッジ-1" class="slide level2">
 <h2>ノードとエッジ</h2>
-<div id="de9024c2" class="cell" data-execution_count="2">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">グラフ</span>（ネットワーク）</p>
+<p>点（ノード）と、点を結ぶ線（エッジ）の集まり</p>
+</div>
+<div id="3f02b52e" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=ff609479" width="644" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=60aeb6c8" width="644" height="318"></p>
 </figure>
 </div>
 </div>
 </div>
-<ul>
-<li>点をノード、点を結ぶ線をエッジと呼ぶ</li>
-<li>その集まりが、グラフ。ネットワークとも呼ぶ</li>
-</ul>
 </section>
 <section id="向きと重み" class="slide level2">
 <h2>向きと重み</h2>
-<div id="3a67490c" class="cell" data-execution_count="3">
+<div id="ec17408e" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=ff609479" width="1137" height="290"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=60aeb6c8" width="1137" height="290"></p>
 </figure>
 </div>
 </div>
@@ -292,29 +299,30 @@
 <li>今回は、向きの無いグラフを扱う</li>
 </ul>
 </section>
-<section id="次数つながる数" class="slide level2">
-<h2>次数：つながる数</h2>
-<div id="7dc78bfb" class="cell" data-execution_count="4">
+<section id="隣接行列と次数" class="slide level2">
+<h2>隣接行列と次数</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">隣接行列</span> <span class="math inline">\mathbf A</span></p>
+<p>エッジの有無を1と0で書いた、対称な行列</p>
+</div>
+<div id="625f8590" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=ff609479" width="973" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=60aeb6c8" width="910" height="274"></p>
 </figure>
 </div>
 </div>
 </div>
-<ul>
-<li>つながりを0と1で書いた対称な表が、隣接行列 <span class="math inline">\mathbf A</span></li>
-<li>ノードから出るエッジの数が、次数。<span class="math inline">\mathbf A</span> の行の和</li>
-</ul>
+<p>ノードから出るエッジの数を、次数と呼ぶ。<span class="math inline">\mathbf A</span> の行の和</p>
 </section>
 <section id="ハブ次数がとびぬけて大きい" class="slide level2">
 <h2>ハブ：次数がとびぬけて大きい</h2>
-<div id="ae46e7fb" class="cell" data-execution_count="5">
+<div id="82234e73" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=ff609479" width="1110" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=60aeb6c8" width="1110" height="306"></p>
 </figure>
 </div>
 </div>
@@ -332,11 +340,11 @@
 <li>ノード4を外したときも、同じように数える</li>
 </ol>
 </div><div class="column" style="width:54%;">
-<div id="e069dddd" class="cell" data-execution_count="7">
+<div id="a57a9d53" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=ff609479" width="606" height="305"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-8-output-1.png?v=60aeb6c8" width="606" height="305"></p>
 </figure>
 </div>
 </div>
@@ -345,11 +353,11 @@
 </section>
 <section id="答えハブを外して数える" class="slide level2">
 <h2>答え：ハブを外して数える</h2>
-<div id="73e53fc8" class="cell" data-execution_count="8">
+<div id="61ddce4e" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=ff609479" width="931" height="225"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=60aeb6c8" width="931" height="225"></p>
 </figure>
 </div>
 </div>
@@ -375,11 +383,11 @@
 <li>どのノードどうしが塊になっているか、眺めてもわからない</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="6edfd965" class="cell" data-execution_count="9">
+<div id="cd199dc6" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=ff609479" width="411" height="414"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=60aeb6c8" width="411" height="414"></p>
 </figure>
 </div>
 </div>
@@ -388,11 +396,11 @@
 </section>
 <section id="隣接行列でも塊は見えない" class="slide level2">
 <h2>隣接行列でも、塊は見えない</h2>
-<div id="41c6511d" class="cell" data-execution_count="10">
+<div id="420d0082" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=ff609479" width="984" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=60aeb6c8" width="984" height="366"></p>
 </figure>
 </div>
 </div>
@@ -401,11 +409,11 @@
 </section>
 <section id="困りごと次数ではわからない" class="slide level2">
 <h2>困りごと：次数ではわからない</h2>
-<div id="be425ec5" class="cell" data-execution_count="11">
+<div id="62510b14" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=ff609479" width="999" height="243"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=60aeb6c8" width="999" height="243"></p>
 </figure>
 </div>
 </div>
@@ -415,11 +423,15 @@
 </section>
 <section id="グラフラプラシアン" class="slide level2">
 <h2>グラフラプラシアン</h2>
-<div id="71dde718" class="cell" data-execution_count="12">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">グラフラプラシアン</span></p>
+<p><span class="math inline">\mathbf L=\mathbf D-\mathbf A</span>（<span class="math inline">\mathbf D</span> は、次数を対角に並べた行列）</p>
+</div>
+<div id="e22b6109" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=ff609479" width="759" height="87"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=60aeb6c8" width="759" height="87"></p>
 </figure>
 </div>
 </div>
@@ -431,21 +443,18 @@
 -\underbrace{\begin{bmatrix}0&amp;1&amp;0&amp;0\\1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1\\0&amp;0&amp;1&amp;0\end{bmatrix}}_{\mathbf A}
 </span></p>
 </div>
-<ul>
-<li><span class="math inline">\mathbf D</span> は、次数を対角に並べた行列</li>
-<li><span class="math inline">\mathbf L=\mathbf D-\mathbf A</span> を、グラフラプラシアンと呼ぶ。行の和はどれも0</li>
-</ul>
+<p><span class="math inline">\mathbf L</span> の行の和は、どれも0</p>
 </section>
 <section id="値がそろうほど小さい" class="slide level2">
 <h2>値がそろうほど小さい</h2>
 <p><span class="math display">
 \boldsymbol x^\top\mathbf L\boldsymbol x=\text{エッジの両端の差の二乗を足したもの}
 </span></p>
-<div id="6d2f93cd" class="cell" data-execution_count="13">
+<div id="ce109e23" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=ff609479" width="952" height="253"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=60aeb6c8" width="952" height="253"></p>
 </figure>
 </div>
 </div>
@@ -454,11 +463,11 @@
 </section>
 <section id="固有ベクトルの符号で2群に" class="slide level2">
 <h2>固有ベクトルの符号で2群に</h2>
-<div id="ee4fce7d" class="cell" data-execution_count="14">
+<div id="3db55789" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=ff609479" width="1016" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=60aeb6c8" width="1016" height="295"></p>
 </figure>
 </div>
 </div>
@@ -470,11 +479,11 @@
 </section>
 <section id="並べ替えるとブロックが見える" class="slide level2">
 <h2>並べ替えると、ブロックが見える</h2>
-<div id="434e4f22" class="cell" data-execution_count="15">
+<div id="98219983" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=ff609479" width="1013" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=60aeb6c8" width="1013" height="366"></p>
 </figure>
 </div>
 </div>
@@ -483,22 +492,24 @@
 </section>
 <section id="固有ベクトルを座標にする" class="slide level2">
 <h2>固有ベクトルを座標にする</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">スペクトルクラスタリング</span></p>
+<p>固有ベクトルを座標にして、k-meansで分ける方法</p>
+</div>
 <div class="columns">
 <div class="column" style="width:45%;">
 <div style="font-size: 88%;">
 <ul>
-<li>小さい固有値の固有ベクトルを <span class="math inline">k</span> 本取り、ノードの座標にする</li>
-<li>k-means（第2回）で <span class="math inline">k</span> 群に分ける</li>
-<li>これをスペクトルクラスタリングと呼ぶ</li>
+<li>固有ベクトルは、固有値の小さいほうから <span class="math inline">k</span> 本</li>
+<li>図は <span class="math inline">\boldsymbol u_2</span> と <span class="math inline">\boldsymbol u_3</span> の値で描いた。色は <span class="math inline">k=4</span> の群</li>
 </ul>
-<p>図は <span class="math inline">\boldsymbol u_2</span> と <span class="math inline">\boldsymbol u_3</span> の値で描いた。色は <span class="math inline">k=4</span> の群。</p>
 </div>
 </div><div class="column" style="width:55%;">
-<div id="01047788" class="cell" data-execution_count="16">
+<div id="ccbed98c" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=ff609479" width="558" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=60aeb6c8" width="559" height="295"></p>
 </figure>
 </div>
 </div>
@@ -507,27 +518,28 @@
 </section>
 <section id="固有値0の数と連結成分" class="slide level2">
 <h2>固有値0の数と連結成分</h2>
-<div id="043e12de" class="cell" data-execution_count="17">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">連結成分</span></p>
+<p>エッジをたどって行き来できるノードの集まり</p>
+</div>
+<div id="f58766e6" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=ff609479" width="1067" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=60aeb6c8" width="1067" height="274"></p>
 </figure>
 </div>
 </div>
 </div>
-<ul>
-<li>エッジをたどって行き来できるノードの集まりを、連結成分と呼ぶ</li>
-<li>塊の間の5本を外すと、連結成分は3つ。固有値0も、ちょうど3個</li>
-</ul>
+<p>塊の間の5本を外すと、連結成分も固有値0も3つ</p>
 </section>
 <section id="固有値ギャップで群の数を選ぶ" class="slide level2">
 <h2>固有値ギャップで群の数を選ぶ</h2>
-<div id="ec9a7ac6" class="cell" data-execution_count="18">
+<div id="095b3787" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=ff609479" width="947" height="264"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=60aeb6c8" width="947" height="264"></p>
 </figure>
 </div>
 </div>
@@ -553,11 +565,11 @@
 </ul>
 <p>13は、エッジ1本でつながっているだけ。切るエッジが1本で済むので、切り離されやすい。</p>
 </div><div class="column" style="width:55%;">
-<div id="b89d142e" class="cell" data-execution_count="22">
+<div id="6b9ff039" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=ff609479" width="558" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=60aeb6c8" width="558" height="366"></p>
 </figure>
 </div>
 </div>
@@ -566,12 +578,15 @@
 </section>
 <section id="正規化カット次数の和で割る" class="slide level2">
 <h2>正規化カット：次数の和で割る</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">正規化カット</span></p>
+<p>切るエッジの数を、群の次数の和で割って足した値</p>
+</div>
 <p><span class="math display">
 \operatorname{Ncut}=\sum_{q=1}^{k}\frac{\text{群 }q\text{ から外へ出るエッジの数}}{\text{群 }q\text{ のノードの次数の和}}
 </span></p>
 <ul>
-<li>正規化カットと呼ぶ。小さいほどよい</li>
-<li>分母は群の大きさ。次数の和で測る</li>
+<li>小さいほどよい。分母は、次数の和で測った群の大きさ</li>
 <li>13だけの群は、分母が1しかない。値が大きくなるので選ばれない</li>
 </ul>
 </section>
@@ -590,11 +605,11 @@
 </ul>
 </div>
 </div><div class="column" style="width:55%;">
-<div id="6d562ae4" class="cell" data-execution_count="23">
+<div id="cf26c19e" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=ff609479" width="558" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=60aeb6c8" width="558" height="366"></p>
 </figure>
 </div>
 </div>
@@ -619,11 +634,11 @@
 </section>
 <section id="相関でエッジを引く" class="slide level2">
 <h2>相関でエッジを引く</h2>
-<div id="3bc8fcec" class="cell" data-execution_count="25">
+<div id="e827fc88" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=ff609479" width="1134" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-26-output-1.png?v=60aeb6c8" width="1134" height="318"></p>
 </figure>
 </div>
 </div>
@@ -632,11 +647,11 @@
 </section>
 <section id="困りごと間接的な相関" class="slide level2">
 <h2>困りごと：間接的な相関</h2>
-<div id="0bd6df7b" class="cell" data-execution_count="26">
+<div id="8b473976" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=ff609479" width="1135" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=60aeb6c8" width="1135" height="295"></p>
 </figure>
 </div>
 </div>
@@ -648,11 +663,11 @@
 </section>
 <section id="たとえ傘と長靴" class="slide level2">
 <h2>たとえ：傘と長靴</h2>
-<div id="07154e3d" class="cell" data-execution_count="27">
+<div id="6d0d8732" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=ff609479" width="1113" height="285"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=60aeb6c8" width="1113" height="285"></p>
 </figure>
 </div>
 </div>
@@ -664,8 +679,16 @@
 </section>
 <section id="偏相関ほかの変数の分を除く" class="slide level2">
 <h2>偏相関：ほかの変数の分を除く</h2>
-<p>2つの変数を、それぞれほかの全部の変数で回帰する。残差どうしの相関を、偏相関と呼ぶ。<span class="math inline">r_{jk\cdot\text{rest}}</span> と書く。</p>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">偏相関</span> <span class="math inline">r_{jk\cdot\text{rest}}</span></p>
+<p>2変数を、ほかの全部で回帰した残差どうしの相関</p>
+</div>
 <table class="caption-top">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 20%">
+<col style="width: 57%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;"></th>
@@ -675,9 +698,9 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">見ているもの</td>
-<td style="text-align: left;">そのままの値の動き</td>
-<td style="text-align: left;">ほかの変数の分を除いた動き</td>
+<td style="text-align: left;">見るもの</td>
+<td style="text-align: left;">もとの値</td>
+<td style="text-align: left;">ほかの変数の分を除いた残差</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">傘と長靴</td>
@@ -792,11 +815,11 @@
 </section>
 <section id="答え相関と偏相関でエッジを引く" class="slide level2">
 <h2>答え：相関と偏相関でエッジを引く</h2>
-<div id="24bdad07" class="cell" data-execution_count="30">
+<div id="a2c05b65" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=ff609479" width="729" height="284"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=60aeb6c8" width="729" height="284"></p>
 </figure>
 </div>
 </div>
@@ -808,18 +831,21 @@
 </section>
 <section id="精度行列0がエッジの無い組" class="slide level2">
 <h2>精度行列：0がエッジの無い組</h2>
-<div id="18b521bc" class="cell" data-execution_count="31">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">精度行列</span></p>
+<p>共分散行列の逆行列 <span class="math inline">\boldsymbol\Theta=\boldsymbol\Sigma^{-1}</span></p>
+</div>
+<div id="cc51bee8" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=ff609479" width="1137" height="284"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-32-output-1.png?v=60aeb6c8" width="1141" height="253"></p>
 </figure>
 </div>
 </div>
 </div>
 <div style="font-size: 90%;">
 <ul>
-<li>共分散行列の逆行列 <span class="math inline">\boldsymbol\Theta=\boldsymbol\Sigma^{-1}</span> を、精度行列と呼ぶ</li>
 <li><span class="math inline">r_{jk\cdot\text{rest}}=-\theta_{jk}/\sqrt{\theta_{jj}\theta_{kk}}</span>。<span class="math inline">\theta_{jk}=0</span> なら、偏相関も0</li>
 <li>0の場所が、エッジの無い組になる</li>
 </ul>
@@ -832,24 +858,27 @@
 </section>
 <section id="グラフィカルlasso" class="slide level2">
 <h2>グラフィカルLasso</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">グラフィカルLasso</span></p>
+<p>対数尤度に罰則を足して、精度行列を推定する方法</p>
+</div>
 <p><span class="math display">
 \max_{\boldsymbol\Theta}\ \underbrace{\log\lvert\boldsymbol\Theta\rvert-\mathrm{tr}(\mathbf S\boldsymbol\Theta)}_{\text{対数尤度（第4回）}}-\underbrace{\rho\sum_{j,k}|\theta_{jk}|}_{\text{罰則（第6回）}}
 </span></p>
 <div style="font-size: 90%;">
 <ul>
-<li>データから計算した偏相関は、ちょうど0にはならない</li>
-<li>Lassoと同じ罰則で、小さい成分をちょうど0にする。これをグラフィカルLassoと呼ぶ。<span class="math inline">\mathbf S</span> は相関行列</li>
-<li>罰則の強さは <span class="math inline">\rho</span> と書く（<span class="math inline">\lambda</span> は固有値に使うため）。第4回の相関係数 <span class="math inline">\rho_{12}</span> とは別のもの</li>
+<li>Lassoと同じ罰則で、小さい成分をちょうど0にする</li>
+<li><span class="math inline">\mathbf S</span> は相関行列、<span class="math inline">\rho</span> は罰則の強さ</li>
 </ul>
 </div>
 </section>
 <section id="ρを上げるとエッジが減る" class="slide level2">
 <h2>ρを上げるとエッジが減る</h2>
-<div id="4a45f864" class="cell" data-execution_count="33">
+<div id="408effe4" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=ff609479" width="1112" height="284"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=60aeb6c8" width="1112" height="284"></p>
 </figure>
 </div>
 </div>
@@ -861,11 +890,11 @@
 </section>
 <section id="ρをbicで選ぶ" class="slide level2">
 <h2>ρをBICで選ぶ</h2>
-<div id="4d0f8bb6" class="cell" data-execution_count="34">
+<div id="d985c9cf" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=ff609479" width="1137" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=60aeb6c8" width="1137" height="295"></p>
 </figure>
 </div>
 </div>
@@ -921,11 +950,11 @@
 </section>
 <section id="結果①相関はどの組も正" class="slide level2">
 <h2>結果①：相関はどの組も正</h2>
-<div id="369c369a" class="cell" data-execution_count="36">
+<div id="b41fe7ad" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=ff609479" width="941" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=60aeb6c8" width="941" height="318"></p>
 </figure>
 </div>
 </div>
@@ -934,11 +963,11 @@
 </section>
 <section id="ずれの理由市場全体の動き" class="slide level2">
 <h2>ずれの理由：市場全体の動き</h2>
-<div id="ed7e249c" class="cell" data-execution_count="37">
+<div id="420abfe3" class="cell" data-execution_count="37">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=ff609479" width="1116" height="253"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-38-output-1.png?v=60aeb6c8" width="1116" height="253"></p>
 </figure>
 </div>
 </div>
@@ -950,11 +979,11 @@
 </section>
 <section id="結果②エッジの8割は業種の中" class="slide level2">
 <h2>結果②：エッジの8割は業種の中</h2>
-<div id="171d67b0" class="cell" data-execution_count="38">
+<div id="25880e83" class="cell" data-execution_count="38">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=ff609479" width="1182" height="390"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=60aeb6c8" width="1182" height="390"></p>
 </figure>
 </div>
 </div>
@@ -963,11 +992,11 @@
 </section>
 <section id="結果③群と業種を比べる" class="slide level2">
 <h2>結果③：群と業種を比べる</h2>
-<div id="a6199614" class="cell" data-execution_count="39">
+<div id="c3a75ca2" class="cell" data-execution_count="39">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=ff609479" width="1182" height="390"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-40-output-1.png?v=60aeb6c8" width="1182" height="390"></p>
 </figure>
 </div>
 </div>
@@ -1076,11 +1105,11 @@
 <section id="todo二次形式を2通りで計算する" class="slide level2 tight" data-background-color="#fff6dc">
 <h2>Todo：二次形式を2通りで計算する</h2>
 <p><span class="todo">紙に書いて解く（5分）</span></p>
-<div id="67fee417" class="cell" data-execution_count="43">
+<div id="ca899f7a" class="cell" data-execution_count="43">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-44-output-1.png?v=ff609479" width="759" height="105"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-44-output-1.png?v=60aeb6c8" width="759" height="105"></p>
 </figure>
 </div>
 </div>
@@ -1133,11 +1162,11 @@
 <section id="レシオカットノード数で割る" class="slide level2">
 <h2>レシオカット：ノード数で割る</h2>
 <p><span class="crumb">二次形式　<span class="now">レシオカット</span>　固有ベクトル</span></p>
-<div id="1544549a" class="cell" data-execution_count="44">
+<div id="f8e740f2" class="cell" data-execution_count="44">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=ff609479" width="921" height="219"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=60aeb6c8" width="921" height="219"></p>
 </figure>
 </div>
 </div>
@@ -1227,11 +1256,11 @@ x_i=\begin{cases}\ \ 1/n_1&amp;(\text{群1})\\-1/n_2&amp;(\text{群2})\end{cases
 <section id="重みを小さい固有値に置く" class="slide level2">
 <h2>重みを小さい固有値に置く</h2>
 <p><span class="crumb">二次形式　レシオカット　<span class="now">固有ベクトル</span></span></p>
-<div id="839c8250" class="cell" data-execution_count="46">
+<div id="a79ba871" class="cell" data-execution_count="46">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=ff609479" width="1119" height="242"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-47-output-1.png?v=60aeb6c8" width="1119" height="242"></p>
 </figure>
 </div>
 </div>
@@ -1340,11 +1369,11 @@ x_i=\begin{cases}\ \ 1/n_1&amp;(\text{群1})\\-1/n_2&amp;(\text{群2})\end{cases
 <section id="逆行列からは0が出ない" class="slide level2">
 <h2>逆行列からは0が出ない</h2>
 <p><span class="crumb">精度行列の0　<span class="now">罰則を足す</span>　0になる条件</span></p>
-<div id="0504f176" class="cell" data-execution_count="47">
+<div id="fbdbca1c" class="cell" data-execution_count="47">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=ff609479" width="1062" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-48-output-1.png?v=60aeb6c8" width="1062" height="342"></p>
 </figure>
 </div>
 </div>
@@ -1396,11 +1425,11 @@ x_i=\begin{cases}\ \ 1/n_1&amp;(\text{群1})\\-1/n_2&amp;(\text{群2})\end{cases
 <section id="相関が小さければブロックに" class="slide level2">
 <h2>相関が小さければブロックに</h2>
 <p><span class="crumb">精度行列の0　罰則を足す　<span class="now">0になる条件</span></span></p>
-<div id="446ef431" class="cell" data-execution_count="48">
+<div id="5f329545" class="cell" data-execution_count="48">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=ff609479" width="1110" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-49-output-1.png?v=60aeb6c8" width="1110" height="306"></p>
 </figure>
 </div>
 </div>
@@ -1419,11 +1448,11 @@ x_i=\begin{cases}\ \ 1/n_1&amp;(\text{群1})\\-1/n_2&amp;(\text{群2})\end{cases
 </section>
 <section id="予想株価はいくつに切れるか" class="slide level2">
 <h2>予想：株価はいくつに切れるか</h2>
-<div id="956d7db4" class="cell" data-execution_count="50">
+<div id="2978c379" class="cell" data-execution_count="50">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-51-output-1.png?v=ff609479" width="993" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-51-output-1.png?v=60aeb6c8" width="993" height="274"></p>
 </figure>
 </div>
 </div>
@@ -1436,11 +1465,11 @@ x_i=\begin{cases}\ \ 1/n_1&amp;(\text{群1})\\-1/n_2&amp;(\text{群2})\end{cases
 </section>
 <section id="結果ブロックの数は予想どおり" class="slide level2">
 <h2>結果：ブロックの数は予想どおり</h2>
-<div id="48c1d17e" class="cell" data-execution_count="51">
+<div id="9a97b9d7" class="cell" data-execution_count="51">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-52-output-1.png?v=ff609479" width="992" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-52-output-1.png?v=60aeb6c8" width="992" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1479,11 +1508,11 @@ x_i=\begin{cases}\ \ 1/n_1&amp;(\text{群1})\\-1/n_2&amp;(\text{群2})\end{cases
 </section>
 <section id="エッジの揺れ人工データ" class="slide level2">
 <h2>エッジの揺れ：人工データ</h2>
-<div id="dcb74cf1" class="cell" data-execution_count="52">
+<div id="c51691aa" class="cell" data-execution_count="52">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=ff609479" width="1137" height="284"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-53-output-1.png?v=60aeb6c8" width="1137" height="284"></p>
 </figure>
 </div>
 </div>
@@ -1495,11 +1524,11 @@ x_i=\begin{cases}\ \ 1/n_1&amp;(\text{群1})\\-1/n_2&amp;(\text{群2})\end{cases
 </section>
 <section id="エッジの揺れsp-500" class="slide level2">
 <h2>エッジの揺れ：S&amp;P 500</h2>
-<div id="fad6665a" class="cell" data-execution_count="53">
+<div id="c919b6ac" class="cell" data-execution_count="53">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-54-output-1.png?v=ff609479" width="1182" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-54-output-1.png?v=60aeb6c8" width="1182" height="366"></p>
 </figure>
 </div>
 </div>

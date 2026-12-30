@@ -140,6 +140,13 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  /* 主な用語の定義の枠（読み物の青い枠と同じ色）。::: {.defbox} の1行目は [定義]{.tag} [用語]{.term} */
+  .reveal .slides section .defbox { background: #f1f6fc; border-left: 7px solid #0066cc; padding: 0.3em 0.6em; margin: 0.35em 0 0.6em; }
+  .reveal .slides section .defbox p { margin: 0.1em 0; }
+  .reveal .defbox .tag { font-size: 0.65em; color: #fff; background: #0066cc; border-radius: 5px; padding: 0.1em 0.5em; margin-right: 0.3em; vertical-align: 2px; }
+  .reveal .defbox .term { color: #0066cc; }
+  </style>
   <style>.reveal .quarto-title-block .title { font-size: 1.9em; }</style>
 </head>
 <body class="quarto-light">
@@ -180,11 +187,11 @@
 <li>100変数なら4950枚</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="0fdcca62" class="cell" data-execution_count="2">
+<div id="ef2e41a3" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=ee42bb5f" width="403" height="402"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=97fefa8b" width="403" height="402"></p>
 </figure>
 </div>
 </div>
@@ -202,11 +209,11 @@
 </ul>
 <p>灰の線が残差。その長さが、残差の大きさ。</p>
 </div><div class="column" style="width:55%;">
-<div id="0e839e84" class="cell" data-execution_count="3">
+<div id="f5fd0bbc" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=ee42bb5f" width="403" height="402"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=97fefa8b" width="403" height="402"></p>
 </figure>
 </div>
 </div>
@@ -215,12 +222,15 @@
 </section>
 <section id="今回の問い" class="slide level2">
 <h2>今回の問い</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">主成分分析</span></p>
+<p>たくさんの変数を、残差が最も小さくなる少ない軸にまとめる分析</p>
+</div>
 <ul>
-<li>たくさんの変数を、少ない軸にまとめて描きたい</li>
-<li>縮めると、残差が出る</li>
+<li>前回と前々回と同じく、残差の二乗和を小さくする</li>
+<li>直線の引き方を変えると、残差の大きさも変わる</li>
 </ul>
 <p>→ 残差が最も小さくなる軸は、どうすれば見つかるか</p>
-<p>前回と前々回と同じく、残差の二乗和を小さくする。</p>
 </section>
 <section id="行列の積" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>② 行列の積</h2>
@@ -232,11 +242,11 @@
 <p><span class="math display">
 \mathbf X\approx\mathbf F\mathbf A^\top
 </span></p>
-<div id="f37f955f" class="cell" data-execution_count="5">
+<div id="0af81255" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=ee42bb5f" width="469" height="283"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=97fefa8b" width="469" height="283"></p>
 </figure>
 </div>
 </div>
@@ -245,22 +255,26 @@
 </section>
 <section id="fは得点aは負荷量" class="slide level2">
 <h2>Fは得点、Aは負荷量</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">得点</span>・<span class="term">負荷量</span></p>
+<p>得点は軸の上での位置、負荷量は軸の向きの成分</p>
+</div>
 <ul>
-<li><span class="math inline">\mathbf A</span>（<span class="math inline">p\times Q</span>）：第 <span class="math inline">m</span> 列 <span class="math inline">\boldsymbol a_m</span> が、第 <span class="math inline">m</span> 主成分の向き。その成分を負荷量と呼ぶ</li>
-<li><span class="math inline">\mathbf F</span>（<span class="math inline">n\times Q</span>）：第 <span class="math inline">i</span> 行が、サンプル <span class="math inline">i</span> の軸の上での位置。その値を得点と呼ぶ</li>
+<li><span class="math inline">\mathbf F</span>（<span class="math inline">n\times Q</span>）：第 <span class="math inline">i</span> 行が、サンプル <span class="math inline">i</span> の得点</li>
+<li><span class="math inline">\mathbf A</span>（<span class="math inline">p\times Q</span>）：第 <span class="math inline">m</span> 列 <span class="math inline">\boldsymbol a_m</span> が、第 <span class="math inline">m</span> 主成分の向き</li>
 </ul>
-<p>2変数の例では、赤い直線の向きが <span class="math inline">\boldsymbol a_1</span>、直線の上の位置が得点。</p>
+<p>2変数の例：直線の向きが <span class="math inline">\boldsymbol a_1</span>、直線の上の位置が得点</p>
 <ul>
-<li>100サンプル・10変数を <span class="math inline">Q=2</span> にまとめると、1000個の数が <span class="math inline">200+20=220</span> 個になる</li>
+<li>100サンプル・10変数なら、1000個の数が <span class="math inline">Q=2</span> で220個になる</li>
 </ul>
 </section>
 <section id="主成分から変数へ" class="slide level2">
 <h2>主成分から変数へ</h2>
-<div id="7240c7f8" class="cell" data-execution_count="6">
+<div id="bcad0e09" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=ee42bb5f" width="812" height="378"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-7-output-1.png?v=97fefa8b" width="812" height="378"></p>
 </figure>
 </div>
 </div>
@@ -284,11 +298,11 @@
 <p><span class="math display">
 \lVert\mathbf X-\mathbf F\mathbf A^\top\rVert_F^2
 </span></p>
-<div id="cfcd6461" class="cell" data-execution_count="8">
+<div id="8241bb0f" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=ee42bb5f" width="677" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=97fefa8b" width="677" height="306"></p>
 </figure>
 </div>
 </div>
@@ -353,19 +367,20 @@
 </section>
 <section id="特異値分解3つの積に分ける" class="slide level2">
 <h2>特異値分解：3つの積に分ける</h2>
-<p><span class="math display">
-\mathbf X=\mathbf U\boldsymbol\Delta\mathbf V^\top
-</span></p>
-<div id="e6b0be22" class="cell" data-execution_count="9">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">特異値分解</span></p>
+<p>行列を <span class="math inline">\mathbf X=\mathbf U\boldsymbol\Delta\mathbf V^\top</span> の形に分けること</p>
+</div>
+<div id="49240780" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=ee42bb5f" width="646" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=97fefa8b" width="568" height="261"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>どんな行列も、この形に分けられる。これを特異値分解と呼ぶ。分ける計算は、計算機に任せる。</p>
+<p>どんな行列も分けられる。計算は、計算機に任せる。</p>
 </section>
 <section id="つの行列の中身" class="slide level2">
 <h2>3つの行列の中身</h2>
@@ -411,12 +426,15 @@
 </section>
 <section id="低ランク近似という考え方" class="slide level2">
 <h2>低ランク近似という考え方</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">低ランク近似</span></p>
+<p>行列を、ランクの低い行列で近似すること</p>
+</div>
 <ul>
 <li>行列の行を表すのに要る向きの本数を、ランクと呼ぶ</li>
 <li><span class="math inline">\mathbf F\mathbf A^\top</span> のランクは <span class="math inline">Q</span> 以下。どの行も、<span class="math inline">Q</span> 本の向きの組み合わせ</li>
-<li>低いランクの行列で近似することを、低ランク近似と呼ぶ</li>
 </ul>
-<p>主成分分析は、その代表。画像の圧縮や、測定の誤差を除くことにも使われる。</p>
+<p>主成分分析は、低ランク近似の代表。画像の圧縮や、測定の誤差を除くことにも使われる。</p>
 </section>
 <section id="主成分を読む" class="slide level2 door center" data-background-color="#eef2f7">
 <h2>④ 主成分を読む</h2>
@@ -434,11 +452,11 @@
 </ul>
 <p>動きは2つだけ。主成分は、この2つを見つけるはず。</p>
 </div><div class="column" style="width:55%;">
-<div id="2a7d4c7d" class="cell" data-execution_count="10">
+<div id="923ba787" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=ee42bb5f" width="530" height="496"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=97fefa8b" width="530" height="496"></p>
 </figure>
 </div>
 </div>
@@ -447,11 +465,11 @@
 </section>
 <section id="主成分ごとの得点の分散" class="slide level2">
 <h2>主成分ごとの得点の分散</h2>
-<div id="d2dff701" class="cell" data-execution_count="11">
+<div id="cc82215e" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=ee42bb5f" width="869" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-12-output-1.png?v=97fefa8b" width="869" height="318"></p>
 </figure>
 </div>
 </div>
@@ -460,29 +478,37 @@
 </section>
 <section id="寄与率全体の何割か" class="slide level2">
 <h2>寄与率：全体の何割か</h2>
-<div id="a393b566" class="cell" data-execution_count="12">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">寄与率</span></p>
+<p>得点の分散の合計に占める、その主成分の割合</p>
+</div>
+<div id="2ef95732" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=ee42bb5f" width="869" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=97fefa8b" width="873" height="274"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>寄与率 ＝ その主成分の得点の分散 ÷ 全部の主成分の合計。上から順に足したものを、累積寄与率と呼ぶ。2本で 98%。</p>
+<p>上から順に足したものが、累積寄与率。2本で 98%。</p>
 </section>
 <section id="エルボー小さくなる手前まで" class="slide level2">
 <h2>エルボー：小さくなる手前まで</h2>
-<div id="c5592c99" class="cell" data-execution_count="13">
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">エルボー</span></p>
+<p>得点の分散が急に小さくなる曲がり角</p>
+</div>
+<div id="98cff1e0" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=ee42bb5f" width="869" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=97fefa8b" width="873" height="274"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>第3主成分から急に小さくなる。その手前で止めると2本。この曲がり角をエルボーと呼ぶ。作ったときの2つの動きと、数が合った。</p>
+<p>第3主成分から急に小さくなる。その手前で止めると2本。作ったときの2つの動きと、数が合った。</p>
 </section>
 <section id="todo主成分の本数を選ぶ" class="slide level2" data-background-color="#fff6dc">
 <h2>Todo：主成分の本数を選ぶ</h2>
@@ -566,11 +592,11 @@
 </ul>
 <p>15枚の散布図が、1枚になった。では、横と縦は何を表すか。</p>
 </div><div class="column" style="width:55%;">
-<div id="72723034" class="cell" data-execution_count="14">
+<div id="eb73a17e" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=ee42bb5f" width="453" height="390"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=97fefa8b" width="453" height="390"></p>
 </figure>
 </div>
 </div>
@@ -579,11 +605,11 @@
 </section>
 <section id="負荷量を読む" class="slide level2">
 <h2>負荷量を読む</h2>
-<div id="fcd7f5ad" class="cell" data-execution_count="15">
+<div id="aabfacbe" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=ee42bb5f" width="1089" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-16-output-1.png?v=97fefa8b" width="1089" height="274"></p>
 </figure>
 </div>
 </div>
@@ -605,20 +631,25 @@
 </section>
 <section id="バイプロット矢印を重ねる" class="slide level2">
 <h2>バイプロット：矢印を重ねる</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">バイプロット</span></p>
+<p>得点の散布図に、負荷量を矢印で重ねた図</p>
+</div>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>負荷量を矢印にして、得点の散布図に重ねる。これをバイプロットと呼ぶ。</p>
 <ul>
 <li>矢印の向きにある点ほど、その変数が大きい</li>
 <li>同じ向きの変数は一緒に動き、逆向きの変数は逆に動く</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="a60ea745" class="cell" data-execution_count="16">
+<div style="width: 76%; margin: 0 auto;">
+<div id="014d9b50" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=ee42bb5f" width="453" height="390"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=97fefa8b" width="453" height="390"></p>
 </figure>
+</div>
 </div>
 </div>
 </div>
@@ -626,11 +657,11 @@
 </section>
 <section id="単位が違うときは標準化" class="slide level2">
 <h2>単位が違うときは標準化</h2>
-<div id="e9514f04" class="cell" data-execution_count="17">
+<div id="c23af7fe" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=ee42bb5f" width="1086" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=97fefa8b" width="1086" height="306"></p>
 </figure>
 </div>
 </div>
@@ -676,11 +707,11 @@
 <li>2本の軸にまとめて、1枚に描きたい</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="c850b354" class="cell" data-execution_count="20">
+<div id="4fd3e0eb" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=ee42bb5f" width="530" height="496"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=97fefa8b" width="530" height="496"></p>
 </figure>
 </div>
 </div>
@@ -708,11 +739,11 @@
 </section>
 <section id="結果①2本で約4分の3" class="slide level2">
 <h2>結果①：2本で約4分の3</h2>
-<div id="a2f988d9" class="cell" data-execution_count="21">
+<div id="e518c2d4" class="cell" data-execution_count="21">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=ee42bb5f" width="894" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-22-output-1.png?v=97fefa8b" width="894" height="318"></p>
 </figure>
 </div>
 </div>
@@ -730,11 +761,11 @@
 </ul>
 <p>種類を使わずに、違いが現れた。右や上は、何が多いのか。</p>
 </div><div class="column" style="width:58%;">
-<div id="6f80e142" class="cell" data-execution_count="22">
+<div id="a536dc39" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=ee42bb5f" width="522" height="417"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-23-output-1.png?v=97fefa8b" width="522" height="417"></p>
 </figure>
 </div>
 </div>
@@ -743,11 +774,11 @@
 </section>
 <section id="結果③第1主成分の負荷量" class="slide level2">
 <h2>結果③：第1主成分の負荷量</h2>
-<div id="631add97" class="cell" data-execution_count="23">
+<div id="80a98487" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=ee42bb5f" width="867" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=97fefa8b" width="867" height="330"></p>
 </figure>
 </div>
 </div>
@@ -756,11 +787,11 @@
 </section>
 <section id="結果④第2主成分の負荷量" class="slide level2">
 <h2>結果④：第2主成分の負荷量</h2>
-<div id="25711463" class="cell" data-execution_count="24">
+<div id="3c6b4cf4" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=ee42bb5f" width="867" height="330"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=97fefa8b" width="867" height="330"></p>
 </figure>
 </div>
 </div>
@@ -829,11 +860,11 @@
 </ul>
 </div>
 </div><div class="column" style="width:54%;">
-<div id="1ff341cb" class="cell" data-execution_count="26">
+<div id="0ed9589e" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=ee42bb5f" width="522" height="417"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=97fefa8b" width="522" height="417"></p>
 </figure>
 </div>
 </div>
@@ -895,11 +926,11 @@
 </ul>
 </div>
 </div><div class="column" style="width:54%;">
-<div id="6989143a" class="cell" data-execution_count="28">
+<div id="e77e28b9" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=ee42bb5f" width="522" height="417"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=97fefa8b" width="522" height="417"></p>
 </figure>
 </div>
 </div>
@@ -938,11 +969,11 @@
 <section id="つの行列の大きさ" class="slide level2">
 <h2>3つの行列の大きさ</h2>
 <p><span class="crumb"><span class="now">掛けて確かめる</span>　捨てて近似する　得点と平方和　固有値分解</span></p>
-<div id="0512cfb5" class="cell" data-execution_count="34">
+<div id="0c821d05" class="cell" data-execution_count="34">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=ee42bb5f" width="700" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-35-output-1.png?v=97fefa8b" width="700" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1044,11 +1075,11 @@
 <section id="上位q項と残りに分ける" class="slide level2">
 <h2>上位Q項と残りに分ける</h2>
 <p><span class="crumb">掛けて確かめる　<span class="now">捨てて近似する</span>　得点と平方和　固有値分解</span></p>
-<div id="138688e6" class="cell" data-execution_count="35">
+<div id="f81336f0" class="cell" data-execution_count="35">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=ee42bb5f" width="877" height="243"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-36-output-1.png?v=97fefa8b" width="877" height="243"></p>
 </figure>
 </div>
 </div>
@@ -1129,11 +1160,11 @@
 <section id="上位q項が最もよい近似" class="slide level2">
 <h2>上位Q項が最もよい近似</h2>
 <p><span class="crumb">掛けて確かめる　<span class="now">捨てて近似する</span>　得点と平方和　固有値分解</span></p>
-<div id="3fac2d83" class="cell" data-execution_count="36">
+<div id="2010cb11" class="cell" data-execution_count="36">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=ee42bb5f" width="896" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-37-output-1.png?v=97fefa8b" width="896" height="295"></p>
 </figure>
 </div>
 </div>
@@ -1220,11 +1251,11 @@
 </ul>
 </div><div class="column" style="width:55%;">
 <div style="width: 88%; margin: 0 auto;">
-<div id="8b90264f" class="cell" data-execution_count="38">
+<div id="c1f8151f" class="cell" data-execution_count="38">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=ee42bb5f" width="355" height="354"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-39-output-1.png?v=97fefa8b" width="355" height="354"></p>
 </figure>
 </div>
 </div>
@@ -1336,13 +1367,14 @@
 <section id="対称行列の固有値分解" class="slide level2">
 <h2>対称行列の固有値分解</h2>
 <p><span class="crumb">掛けて確かめる　捨てて近似する　得点と平方和　<span class="now">固有値分解</span></span></p>
-<p><span class="math display">
-\mathbf S=\mathbf V\boldsymbol\Gamma\mathbf V^\top,\qquad\mathbf V^\top\mathbf V=\mathbf I
-</span></p>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">固有値分解</span></p>
+<p>対称行列を <span class="math inline">\mathbf S=\mathbf V\boldsymbol\Gamma\mathbf V^\top</span> の形に分けること</p>
+</div>
 <ul>
-<li>どんな対称行列 <span class="math inline">\mathbf S</span> も、この形に分けられる。これを固有値分解と呼ぶ</li>
+<li>どんな対称行列 <span class="math inline">\mathbf S</span> も、この形に分けられる</li>
 <li><span class="math inline">\boldsymbol\Gamma</span> は対角行列。対角の <span class="math inline">\gamma_m</span> を固有値と呼ぶ</li>
-<li><span class="math inline">\mathbf V</span> の列 <span class="math inline">\boldsymbol v_m</span> を固有ベクトルと呼ぶ</li>
+<li><span class="math inline">\mathbf V</span> の列 <span class="math inline">\boldsymbol v_m</span> を固有ベクトルと呼ぶ。列は正規直交</li>
 </ul>
 <p><span class="math inline">\mathbf X^\top\mathbf X=\mathbf V\boldsymbol\Delta^2\mathbf V^\top</span> は、その1つ。固有値は <span class="math inline">\delta_m^2</span>。</p>
 </section>
@@ -1402,11 +1434,11 @@
 </ul>
 </div><div class="column" style="width:55%;">
 <div style="width: 88%; margin: 0 auto;">
-<div id="f6ae2040" class="cell" data-execution_count="40">
+<div id="b0a635c7" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=ee42bb5f" width="355" height="354"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-41-output-1.png?v=97fefa8b" width="355" height="354"></p>
 </figure>
 </div>
 </div>
@@ -1427,11 +1459,11 @@
 <p>小さい特異値を捨てた形。</p>
 </div><div class="column" style="width:55%;">
 <div style="width: 88%; margin: 0 auto;">
-<div id="fd7a58df" class="cell" data-execution_count="41">
+<div id="cabced0b" class="cell" data-execution_count="41">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=ee42bb5f" width="355" height="354"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-42-output-1.png?v=97fefa8b" width="355" height="354"></p>
 </figure>
 </div>
 </div>
@@ -1455,11 +1487,11 @@
 </section>
 <section id="結果第1主成分が入れ替わる" class="slide level2">
 <h2>結果：第1主成分が入れ替わる</h2>
-<div id="b0cf94ab" class="cell" data-execution_count="43">
+<div id="d207692b" class="cell" data-execution_count="43">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-44-output-1.png?v=ee42bb5f" width="1083" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-44-output-1.png?v=97fefa8b" width="1083" height="318"></p>
 </figure>
 </div>
 </div>
@@ -1468,11 +1500,11 @@
 </section>
 <section id="ずれの理由散らばりの大きさ" class="slide level2">
 <h2>ずれの理由：散らばりの大きさ</h2>
-<div id="6c81cc31" class="cell" data-execution_count="44">
+<div id="30349d8e" class="cell" data-execution_count="44">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=ee42bb5f" width="1084" height="294"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-45-output-1.png?v=97fefa8b" width="1084" height="294"></p>
 </figure>
 </div>
 </div>
