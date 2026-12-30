@@ -140,6 +140,13 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  /* 主な用語の定義の枠（読み物の青い枠と同じ色）。::: {.defbox} の1行目は [定義]{.tag} [用語]{.term} */
+  .reveal .slides section .defbox { background: #f1f6fc; border-left: 7px solid #0066cc; padding: 0.3em 0.6em; margin: 0.35em 0 0.6em; }
+  .reveal .slides section .defbox p { margin: 0.1em 0; }
+  .reveal .defbox .tag { font-size: 0.65em; color: #fff; background: #0066cc; border-radius: 5px; padding: 0.1em 0.5em; margin-right: 0.3em; vertical-align: 2px; }
+  .reveal .defbox .term { color: #0066cc; }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -170,11 +177,11 @@
 </section>
 <section id="糖尿病データbmiと進行度" class="slide level2">
 <h2>糖尿病データ：BMIと進行度</h2>
-<div id="7e7decd9" class="cell" data-execution_count="2">
+<div id="93b4ea4d" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=fe497de2" width="749" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-3-output-1.png?v=cc6e17d8" width="749" height="342"></p>
 </figure>
 </div>
 </div>
@@ -183,20 +190,23 @@
 </section>
 <section id="回帰分析目的変数を式で表す" class="slide level2">
 <h2>回帰分析：目的変数を式で表す</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">回帰分析</span></p>
+<p>目的変数を説明変数の式で表す分析</p>
+</div>
 <ul>
 <li>目的変数：知りたい変数</li>
 <li>説明変数：それを表すのに使う変数</li>
-<li>目的変数を説明変数の式で表す分析を、回帰分析と呼ぶ</li>
 <li>ここでは進行度が目的変数、BMI が説明変数</li>
 </ul>
 </section>
 <section id="目的①予測する" class="slide level2">
 <h2>目的①：予測する</h2>
-<div id="2e26526c" class="cell" data-execution_count="3">
+<div id="138eae9c" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=fe497de2" width="752" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-4-output-1.png?v=cc6e17d8" width="752" height="295"></p>
 </figure>
 </div>
 </div>
@@ -208,11 +218,11 @@
 </section>
 <section id="目的②関係を読む" class="slide level2">
 <h2>目的②：関係を読む</h2>
-<div id="599694c0" class="cell" data-execution_count="4">
+<div id="02afa8ad" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=fe497de2" width="745" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-5-output-1.png?v=cc6e17d8" width="745" height="295"></p>
 </figure>
 </div>
 </div>
@@ -257,11 +267,11 @@
 </section>
 <section id="直線は何本でも引ける" class="slide level2">
 <h2>直線は何本でも引ける</h2>
-<div id="6463b69e" class="cell" data-execution_count="5">
+<div id="2d4c1550" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=fe497de2" width="752" height="279"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-6-output-1.png?v=cc6e17d8" width="752" height="279"></p>
 </figure>
 </div>
 </div>
@@ -286,11 +296,11 @@
 点2と点3のどちらか。<br>
 図を見て選ぶ。</p>
 </div><div class="column" style="width:55%;">
-<div id="495d6c42" class="cell" data-execution_count="8">
+<div id="bd518775" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=fe497de2" width="380" height="312"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-9-output-1.png?v=cc6e17d8" width="380" height="312"></p>
 </figure>
 </div>
 </div>
@@ -307,11 +317,11 @@
 </div>
 <p>→ 点3のほうが近い</p>
 </div><div class="column" style="width:55%;">
-<div id="c5a0d4aa" class="cell" data-execution_count="9">
+<div id="5cb6ec95" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=fe497de2" width="380" height="312"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-10-output-1.png?v=cc6e17d8" width="380" height="312"></p>
 </figure>
 </div>
 </div>
@@ -332,11 +342,11 @@
 距離で測る</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="c7f8f14c" class="cell" data-execution_count="10">
+<div id="18ded387" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=fe497de2" width="380" height="312"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-11-output-1.png?v=cc6e17d8" width="380" height="312"></p>
 </figure>
 </div>
 </div>
@@ -355,11 +365,11 @@
 \end{aligned}
 </span></p>
 </div><div class="column" style="width:55%;">
-<div id="be7a00e0" class="cell" data-execution_count="12">
+<div id="f0bbe675" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=fe497de2" width="380" height="312"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-13-output-1.png?v=cc6e17d8" width="380" height="312"></p>
 </figure>
 </div>
 </div>
@@ -380,16 +390,20 @@
 </section>
 <section id="ユークリッドノルム大きさ" class="slide level2">
 <h2>ユークリッドノルム：大きさ</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">ユークリッドノルム</span>（<span class="math inline">\ell_2</span> ノルム）</p>
+<p>ベクトルの大きさ</p>
+</div>
 <div class="columns">
-<div class="column" style="width:45%;">
+<div class="column" style="width:62%;">
 <p><span class="math display">\begin{aligned}\lVert\boldsymbol a\rVert_2&amp;=\sqrt{2^2+2^2}\\&amp;=\sqrt8\end{aligned}</span></p>
-<p>ベクトルの大きさを、ユークリッドノルム（<span class="math inline">\ell_2</span> ノルム）と呼ぶ。三平方の定理と同じ計算。</p>
-</div><div class="column" style="width:55%;">
-<div id="c9e34948" class="cell" data-execution_count="13">
+<p>三平方の定理と同じ計算</p>
+</div><div class="column" style="width:38%;">
+<div id="2f8b4a17" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=fe497de2" width="366" height="321"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-14-output-1.png?v=cc6e17d8" width="366" height="321"></p>
 </figure>
 </div>
 </div>
@@ -409,11 +423,14 @@
 </section>
 <section id="距離差のユークリッドノルム" class="slide level2">
 <h2>距離：差のユークリッドノルム</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">ユークリッド距離</span></p>
+<p>差のベクトル <span class="math inline">\boldsymbol y-\boldsymbol z</span> のユークリッドノルム</p>
+</div>
 <p><span class="math display">
 \lVert\boldsymbol y-\boldsymbol z\rVert_2^2=\sum_{j=1}^{p}(y_j-z_j)^2
 </span></p>
 <ul>
-<li>差のベクトル <span class="math inline">\boldsymbol y-\boldsymbol z</span> の大きさが、2点の距離</li>
 <li>100次元の距離は目で見えないが、同じ式で計算できる</li>
 <li>患者442人のデータも、442次元のベクトルになる</li>
 </ul>
@@ -434,11 +451,14 @@
 </section>
 <section id="内積ベクトルどうしの掛け算" class="slide level2">
 <h2>内積：ベクトルどうしの掛け算</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">内積</span></p>
+<p>成分どうしの積の和</p>
+</div>
 <p><span class="math display">
 \boldsymbol y^\top\boldsymbol z=y_1z_1+y_2z_2+\dots+y_pz_p=\sum_{j=1}^{p}y_jz_j
 </span></p>
 <ul>
-<li>成分どうしの積の和を、内積と呼ぶ</li>
 <li>内積はスカラー</li>
 <li><span class="math inline">\boldsymbol x^\top\boldsymbol x</span> は、ユークリッドノルムの2乗</li>
 </ul>
@@ -471,11 +491,11 @@
 <li>逆の向き：負（−6）</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="451139fe" class="cell" data-execution_count="14">
+<div id="4ddeea37" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=fe497de2" width="366" height="321"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-15-output-1.png?v=cc6e17d8" width="366" height="321"></p>
 </figure>
 </div>
 </div>
@@ -594,6 +614,10 @@
 </section>
 <section id="行列②データ行列x" class="slide level2">
 <h2>行列②：データ行列X</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">データ行列</span></p>
+<p>行がサンプル（生徒）、列が変数（教科）を表す行列</p>
+</div>
 <p><span class="math display">
 \mathbf X =
 \begin{bmatrix}
@@ -601,6 +625,16 @@ x_{11} &amp; \cdots &amp; x_{1p} \\
 \vdots &amp; &amp; \vdots \\
 x_{n1} &amp; \cdots &amp; x_{np}
 \end{bmatrix}
+</span></p>
+<ul>
+<li>サンプルが <span class="math inline">n</span> 個、変数が <span class="math inline">p</span> 個なら、大きさは <span class="math inline">n\times p</span></li>
+<li>生徒の表なら、<span class="math inline">100\times5</span></li>
+</ul>
+</section>
+<section id="行列③ベクトルを並べたもの" class="slide level2">
+<h2>行列③：ベクトルを並べたもの</h2>
+<p><span class="math display">
+\mathbf X
 =
 \begin{bmatrix}
 \tilde{\boldsymbol x}_1^\top \\ \vdots \\ \tilde{\boldsymbol x}_n^\top
@@ -611,7 +645,6 @@ x_{n1} &amp; \cdots &amp; x_{np}
 \end{bmatrix}
 </span></p>
 <ul>
-<li>行 ＝ サンプル（生徒）、列 ＝ 変数（教科）</li>
 <li>行列は、ベクトルを並べたものとも考えられる</li>
 <li>行ベクトル <span class="math inline">\tilde{\boldsymbol x}_i^\top</span> を縦に <span class="math inline">n</span> 本：生徒 <span class="math inline">i</span> の全教科の得点</li>
 <li>列ベクトル <span class="math inline">\boldsymbol x_j</span> を横に <span class="math inline">p</span> 本：教科 <span class="math inline">j</span> の全員の得点</li>
@@ -619,22 +652,26 @@ x_{n1} &amp; \cdots &amp; x_{np}
 </section>
 <section id="モデルデータ予測値残差" class="slide level2">
 <h2>モデル：データ＝予測値＋残差</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">線形回帰モデル</span></p>
+<p>データを、予測値と残差の和で表す式</p>
+</div>
 <div class="columns">
 <div class="column" style="width:45%;">
 <p><span class="math display">
 \boldsymbol y=\mathbf X\boldsymbol\beta+\boldsymbol e
 </span></p>
 <ul>
-<li><span class="math inline">\mathbf X</span> の1列目は1（切片）、2列目は BMI</li>
-<li>予測値は <span class="math inline">\hat{\boldsymbol y}=\mathbf X\boldsymbol\beta</span>。<span class="math inline">\beta_0</span> が切片、<span class="math inline">\beta_1</span> が傾き</li>
-<li>残差は <span class="math inline">\boldsymbol e=\boldsymbol y-\hat{\boldsymbol y}</span>。データと予測値の差</li>
+<li>予測値：<span class="math inline">\hat{\boldsymbol y}=\mathbf X\boldsymbol\beta</span></li>
+<li>残差：<span class="math inline">\boldsymbol e=\boldsymbol y-\hat{\boldsymbol y}</span></li>
+<li><span class="math inline">\mathbf X</span> の列は、1と BMI</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="f94c8605" class="cell" data-execution_count="16">
+<div id="5d0b1ef2" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=fe497de2" width="451" height="295"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-17-output-1.png?v=cc6e17d8" width="415" height="272"></p>
 </figure>
 </div>
 </div>
@@ -658,11 +695,15 @@ x_{n1} &amp; \cdots &amp; x_{np}
 </section>
 <section id="最小二乗法距離を最小にする" class="slide level2">
 <h2>最小二乗法：距離を最小にする</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">最小二乗法</span></p>
+<p>データとモデルの距離の二乗を最小にする推定方法</p>
+</div>
 <p><span class="math display">
 \lVert\,\text{データ}-\text{モデル}\,\rVert_2^2
 </span></p>
 <ul>
-<li>データとモデルの距離の二乗を、目的関数にする</li>
+<li>この距離の二乗を、目的関数にする</li>
 <li>目的関数が最小になるように、係数の値を決める</li>
 <li>モデルは、線形回帰モデルでなくてもよい</li>
 </ul>
@@ -694,11 +735,11 @@ f(\boldsymbol\beta)=\lVert\boldsymbol y-\hat{\boldsymbol y}\rVert_2^2
 <li>2つの距離を縮める</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="94bbae13" class="cell" data-execution_count="17">
+<div id="e8f1d326" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=fe497de2" width="533" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-18-output-1.png?v=cc6e17d8" width="533" height="366"></p>
 </figure>
 </div>
 </div>
@@ -718,11 +759,11 @@ f(\boldsymbol\beta)=\lVert\boldsymbol e\rVert_2^2=\sum_{i=1}^{n}e_i^2
 <li>残差を小さくする</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="a80d6acc" class="cell" data-execution_count="18">
+<div id="8cd77dc7" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=fe497de2" width="483" height="366"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-19-output-1.png?v=cc6e17d8" width="483" height="366"></p>
 </figure>
 </div>
 </div>
@@ -741,11 +782,11 @@ f(\boldsymbol\beta)=\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2=\lVe
 </section>
 <section id="目的関数が最小の直線を選ぶ" class="slide level2">
 <h2>目的関数が最小の直線を選ぶ</h2>
-<div id="ee49447e" class="cell" data-execution_count="19">
+<div id="73dc5ce4" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=fe497de2" width="1181" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-20-output-1.png?v=cc6e17d8" width="1181" height="318"></p>
 </figure>
 </div>
 </div>
@@ -758,11 +799,11 @@ f(\boldsymbol\beta)=\lVert\boldsymbol y-\mathbf X\boldsymbol\beta\rVert_2^2=\lVe
 </section>
 <section id="最小点は微分して探す" class="slide level2">
 <h2>最小点は、微分して探す</h2>
-<div id="e8cca3f0" class="cell" data-execution_count="20">
+<div id="d405858d" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=fe497de2" width="1181" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-21-output-1.png?v=cc6e17d8" width="1181" height="318"></p>
 </figure>
 </div>
 </div>
@@ -915,11 +956,11 @@ f'(\beta)&amp;=-2b+2a\beta\\
 </section>
 <section id="結果①bmiだけのモデル" class="slide level2">
 <h2>結果①：BMIだけのモデル</h2>
-<div id="21219f3e" class="cell" data-execution_count="23">
+<div id="14152eb8" class="cell" data-execution_count="23">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=fe497de2" width="749" height="318"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-24-output-1.png?v=cc6e17d8" width="749" height="318"></p>
 </figure>
 </div>
 </div>
@@ -928,11 +969,11 @@ f'(\beta)&amp;=-2b+2a\beta\\
 </section>
 <section id="結果②説明変数を増やす" class="slide level2">
 <h2>結果②：説明変数を増やす</h2>
-<div id="e35f751c" class="cell" data-execution_count="24">
+<div id="8e917215" class="cell" data-execution_count="24">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=fe497de2" width="1006" height="274"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-25-output-1.png?v=cc6e17d8" width="1006" height="274"></p>
 </figure>
 </div>
 </div>
@@ -1001,11 +1042,11 @@ f'(\beta)&amp;=-2b+2a\beta\\
 <section id="掛け算の規則" class="slide level2">
 <h2>掛け算の規則</h2>
 <p><span class="crumb"><span class="now">展開</span>　微分　0とおく</span></p>
-<div id="ad4d597c" class="cell" data-execution_count="26">
+<div id="3097e8f7" class="cell" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=fe497de2" width="331" height="272"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-27-output-1.png?v=cc6e17d8" width="331" height="272"></p>
 </figure>
 </div>
 </div>
@@ -1018,11 +1059,11 @@ f'(\beta)&amp;=-2b+2a\beta\\
 <section id="転置行と列を入れ替える" class="slide level2">
 <h2>転置：行と列を入れ替える</h2>
 <p><span class="crumb"><span class="now">展開</span>　微分　0とおく</span></p>
-<div id="b7551177" class="cell" data-execution_count="27">
+<div id="9ddb1b46" class="cell" data-execution_count="27">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=fe497de2" width="428" height="250"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-28-output-1.png?v=cc6e17d8" width="428" height="250"></p>
 </figure>
 </div>
 </div>
@@ -1100,11 +1141,11 @@ f(\boldsymbol\beta)=\boldsymbol y^\top\boldsymbol y-2\boldsymbol\beta^\top\mathb
 <section id="xᵀx-は対称" class="slide level2">
 <h2>XᵀX は対称</h2>
 <p><span class="crumb"><span class="now">展開</span>　微分　0とおく</span></p>
-<div id="6c708f10" class="cell" data-execution_count="28">
+<div id="b5efd1ee" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=fe497de2" width="493" height="235"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-29-output-1.png?v=cc6e17d8" width="493" height="235"></p>
 </figure>
 </div>
 </div>
@@ -1132,11 +1173,11 @@ f(\boldsymbol\beta)=\boldsymbol y^\top\boldsymbol y-2\boldsymbol\beta^\top\mathb
 <li>図：係数2つの例。赤い星が最小点</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="2b587cac" class="cell" data-execution_count="29">
+<div id="43bd1f00" class="cell" data-execution_count="29">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=fe497de2" width="486" height="306"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-30-output-1.png?v=cc6e17d8" width="486" height="306"></p>
 </figure>
 </div>
 </div>
@@ -1154,11 +1195,11 @@ f(\boldsymbol\beta)=\boldsymbol y^\top\boldsymbol y-2\boldsymbol\beta^\top\mathb
 <li>最小点では、どちらの軸の向きにも傾きが0。つまり勾配が0</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="1ae13bf9" class="cell" data-execution_count="30">
+<div id="f01154ea" class="cell" data-execution_count="30">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=fe497de2" width="486" height="342"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-31-output-1.png?v=cc6e17d8" width="486" height="342"></p>
 </figure>
 </div>
 </div>
@@ -1487,11 +1528,11 @@ f(\boldsymbol\beta)=\boldsymbol y^\top\boldsymbol y-2\boldsymbol\beta^\top\mathb
 <li>向きは同じ、値は2倍</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="66032880" class="cell" data-execution_count="32">
+<div id="e776ae4e" class="cell" data-execution_count="32">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=fe497de2" width="413" height="292"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-33-output-1.png?v=cc6e17d8" width="413" height="292"></p>
 </figure>
 </div>
 </div>
@@ -1500,12 +1541,14 @@ f(\boldsymbol\beta)=\boldsymbol y^\top\boldsymbol y-2\boldsymbol\beta^\top\mathb
 </section>
 <section id="コサイン類似度大きさで割る" class="slide level2">
 <h2>コサイン類似度：大きさで割る</h2>
+<div class="defbox">
+<p><span class="tag">定義</span> <span class="term">コサイン類似度</span></p>
+<p>内積を、2つのユークリッドノルムで割った値</p>
+</div>
 <p><span class="math display">
 \frac{\boldsymbol y^\top\boldsymbol z}{\lVert\boldsymbol y\rVert_2\,\lVert\boldsymbol z\rVert_2}
 </span></p>
 <ul>
-<li>内積を、2つのユークリッドノルムで割る</li>
-<li>これを、コサイン類似度と呼ぶ</li>
 <li>大きさの違いが消え、向きだけを比べられる</li>
 </ul>
 </section>
@@ -1520,11 +1563,11 @@ f(\boldsymbol\beta)=\boldsymbol y^\top\boldsymbol y-2\boldsymbol\beta^\top\mathb
 <li>−1：逆向き</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div id="13357a7b" class="cell" data-execution_count="33">
+<div id="e7086c90" class="cell" data-execution_count="33">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=fe497de2" width="366" height="321"></p>
+<p><img data-src="slide_files/figure-revealjs/cell-34-output-1.png?v=cc6e17d8" width="366" height="321"></p>
 </figure>
 </div>
 </div>
